@@ -57,6 +57,15 @@ GROQ_API_KEY=your_key_here
 
 Lấy key miễn phí tại <https://console.groq.com/keys>.
 
+Nếu không muốn sửa `.env` thủ công, dùng công cụ nhập key ẩn:
+
+```powershell
+.\.venv\Scripts\python.exe set_key.py
+# hoặc: .\.venv\Scripts\python.exe set_key.py --provider qwen
+```
+
+Key không hiện trên màn hình và không bị in đầy đủ sau khi lưu.
+
 Kiểm tra môi trường:
 
 ```powershell
