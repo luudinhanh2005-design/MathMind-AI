@@ -45,7 +45,7 @@ EMBEDDING_MODEL = os.getenv(
     "bkai-foundation-models/vietnamese-bi-encoder",
 )
 TOP_K = int(os.getenv("TOP_K", "4"))
-MIN_SCORE = float(os.getenv("MIN_SCORE", "0.30"))
+MIN_SCORE = float(os.getenv("MIN_SCORE", "0.25"))
 MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "600"))
 LABEL_BOOST = float(os.getenv("LABEL_BOOST", "0.03"))
 DEDUPE = os.getenv("DEDUPE", "1") not in {"0", "false", "False"}

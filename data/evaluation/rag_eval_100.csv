@@ -1,0 +1,373 @@
+﻿id,problem_vi,solution_vi,reference_answer,labels,level
+0,"Một rạp chiếu phim có chỗ ngồi cho $100$ khán giả. Rạp chiếu phim đầy khách cho buổi chiếu phim lúc 5:00 chiều thứ Bảy. Vé người lớn được bán với giá $\$9.00$ mỗi vé và vé trẻ em được bán với giá $\$5.00$ mỗi vé. Nếu rạp chiếu phim thu được $\$640$ từ việc bán vé cho buổi chiếu phim lúc 5:00 chiều thứ Bảy, thì có bao nhiêu vé trẻ em đã được bán?","Chúng tôi đặt biến $x$ là số lượng khách hàng người lớn và $y$ là số lượng khách hàng trẻ em. Vì rạp chiếu phim đã đầy và có $100$ chỗ ngồi, $x+y=100$.
+
+Vé người lớn được bán với giá $\$9.00$ mỗi vé, vì vậy tổng số tiền thu được từ người lớn là $9x$ đô la. Vé trẻ em được bán với giá $\$5.00$ mỗi vé, vì vậy tổng số tiền thu được từ trẻ em là $5y$ đô la. Tổng số tiền thu được là $\$640$, vì vậy $9x+5y=640$.
+
+Bây giờ chúng tôi có hai phương trình, $x+y=100$ và $9x+5y=640$. Bây giờ chúng tôi giải cho $y$.
+
+Chúng tôi nhân phương trình đầu tiên với $9$ để có thể loại bỏ thuật ngữ $x$: $9x+9y=900$. Sau đó, chúng tôi trừ phương trình thứ hai khỏi nó để được $9x+9y-(9x+5y)=900-640 \rightarrow 4y=260 \rightarrow y=65$.
+
+Do đó, $\boxed{65 \text{ vé trẻ em }}$ đã được bán.",65 \text{ vé trẻ em },word_problem,Level 2
+1,Tôi cần tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{x^2+1}{x^2-x+c}$ có miền xác định là tất cả các số thực?,"Hàm cho có miền xác định là tất cả các số thực khi và chỉ khi tử số không bao giờ bằng không.  Nói cách khác, phương trình bậc hai $x^2-x+c = 0$ không có nghiệm thực.  Ký hiệu phân biệt của phương trình bậc hai này là $1 - 4c$.  Phương trình bậc hai không có nghiệm thực khi và chỉ khi ký hiệu phân biệt là âm, do đó $1 - 4c < 0$, hoặc $c > 1/4$.  Số nguyên nhỏ nhất $c$ thỏa mãn bất đẳng thức này là $c = \boxed{1}$.",1,function;integer_problem,Level 4
+2,"Nếu $\displaystyle{f(x)=x^{(x+1)}(x+2)^{(x+3)}}$, thì tìm giá trị của $f(0)+f(-1)+f(-2)+f(-3)$.","Vì $0^z=0$ với bất kỳ $z>0$, $f(0) =f(-2)= 0$. Vì $(-1)^0=1$, \begin{align*}
+f(0)+f(-1)+f(-2)+f(-3)&=(-1)^0(1)^2+(-3)^{-2}(-1)^0 \\
+&=1+\frac{1}{(-3)^2} = \boxed{\frac{10}{9}}.
+\end{align*}",\frac{10}{9},function;equation;expression,Level 5
+3,"Nếu $h(y)=\dfrac{1+y}{2-y}$, thì giá trị của $h^{-1}(5)$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất.","$h^{-1}(5)$ được định nghĩa là số $y$ sao cho $h(y)=5$. Do đó, chúng ta giải phương trình $$\frac{1+y}{2-y} = 5.$$Nhân cả hai vế với $2-y$, chúng ta có $$1+y = 5(2-y).$$Phát triển cho $$1+y = 10-5y,$$sau đó thêm $5y-1$ vào cả hai vế cho $$6y = 9.$$Cuối cùng, chúng ta chia cả hai vế cho $6$ và đơn giản hóa để được $y=\boxed{\dfrac{3}{2}}$.
+
+Lưu ý rằng chúng ta có thể kiểm tra công việc của mình bằng cách đặt $\dfrac{3}{2}$ vào công thức cho $h$: $$\dfrac{1+\frac32}{2-\frac32} = \dfrac{\left(\frac52\right)}{\left(\frac12\right)} = 5,$$đây là điều chúng ta mong đợi.",\dfrac{3}{2},expression,Level 4
+4,Integer hai chữ số dương nhỏ nhất là gì sao cho tích của hai chữ số của nó là một nửa của số nguyên đó?,"Chỉ định số của chúng tôi là $10a+b,$ nơi $a$ và $b$ đại diện cho chữ số hàng chục và hàng đơn vị, tương ứng. Từ đó, $2ab=10a+b,$ hoặc  \[2a(b-5)-(b-5)=5\] \[(2a-1)(b-5)=5.\] Chúng tôi bắt đầu bằng cách tối thiểu hóa $a.$ Nếu $2a-1=1$ và $b-5=5,$ $(a,b)=(1,10),$ điều này không hoạt động vì $b$ không thể vượt quá 9. Thử trường hợp thứ hai, $2a-1=5$ và $b-5=1,$ để lại cho chúng tôi $(a,b)=(3,6).$ Do đó, số nguyên dương nhỏ nhất đáp ứng các điều kiện của vấn đề là $\boxed{36}.$",36,integer_problem,Level 4
+5,"Cho \[f(n) = \left\{
+\begin{array}{cl}
+\lfloor n \rfloor & \text{ nếu }n \geq 4, \\
+\lceil n \rceil & \text{ nếu } n < 4.
+\end{array}
+\right.\]Tìm $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3})$.","Bắt đầu bằng cách tìm $f\left(\frac{\pi}{3}\right)$. Vì chúng ta biết rằng $\pi \approx 3.14$, $\frac{\pi}{3}$ phải hơi lớn hơn $1$, nên $f\left( \frac{\pi}{3} \right)= \left\lceil \frac{\pi}{3} \right\rceil = 2$. Để tìm $f(\sqrt{45})$, chúng ta nhận ra rằng $\sqrt{36} < \sqrt{45} < \sqrt{49}$, nên $6 < \sqrt{45} < 7$. Do đó, vì $\sqrt{45} \geq 4$, chúng ta có $f(\sqrt{45}) = \lfloor \sqrt{45} \rfloor = 6$. Cuối cùng, chúng ta xem xét $f(8^{2/3})$. Chúng ta biết rằng $8^{2/3}= (\sqrt[3]{8})^2 = 2^2 = 4$, nên $f(8^{2/3})= \lfloor 8^{2/3} \rfloor = 4$. Như vậy, chúng ta có $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3}) = 2 + 6 + 4 = \boxed{12}$.",12,exponent_radical,Level 4
+6,Hai hộp xanh giống hệt nhau cùng nặng bằng ba hộp đỏ giống hệt nhau cùng nhau. Mỗi hộp đỏ nặng 15.2 ounces. Một hộp xanh nặng bao nhiêu ounces?,"Vì một hộp đỏ nặng 15,2 ounces, ba hộp đỏ nặng 45,6 ounces. Điều này tương đương với hai hộp xanh, vì vậy chúng ta có phương trình $2b=45.6$ trong đó $b$ biểu thị trọng lượng của hộp xanh. Giải phương trình bằng cách nhân cả hai bên với $\frac{1}{2}$ để cô lập $b$ cho chúng ta $b=\boxed{22.8}$ ounces.",22.8,other,Level 1
+7,"Chữ số khác không tận cùng bên phải trong 
+\begin{align*}
+&(1001001)(1010101)+(989899)(1001001)\\
+&\qquad -(1001)(989899)-(1010101)(1001)
+\end{align*}là $a$, và nó được theo sau bởi $b$ số không. Tìm cặp thứ tự $(a,b)$.","Chúng ta có thể phân tích sản phẩm đã cho bằng cách sử dụng Mẹo Phân tích Yêu thích của Simon. Phân tích $1001001$ ra khỏi hai thuật ngữ đầu tiên và $-1001$ ra khỏi hai thuật ngữ thứ hai để tìm 
+$$(1001001)(1010101+989899)-1001(989899+1010101).$$
+Vì $1010101+989899=2000000$, chúng ta có thể hoàn thành việc phân tích như 
+\begin{align*}
+(1001001-1001)(2000000)&=(1000000)(2000000)\\
+&=2000000000000.
+\end{align*}
+Do đó, chúng ta có thể thấy rằng chữ số khác không phía bên phải nhất $a=2$ và nó được theo sau bởi 12 số không nên $b=12$. Do đó $(a,b)=\boxed{(2,12)}$.","(2,12)",other,Level 5
+8,"Trong bốn điểm $(2,2)$, $(9,11)$, $(5,7)$, và $(11,17)$, ba điểm nằm trên cùng một đường thẳng. Điểm nào không nằm trên đường thẳng?","Hãy xem xét các điểm $P$, $Q$, và $R$. Nếu độ dốc giữa điểm $P$ và điểm $Q$ giống với độ dốc giữa điểm $Q$ và điểm $R$, thì $P$, $Q$, và $R$ là thẳng hàng. Vì vậy, chúng ta phải tìm độ dốc giữa mọi cặp điểm có thể. Hãy đặt tên cho các điểm: $A=(2,2)$, $B=(9,11)$, $C=(5,7)$, và $D=(11,17)$. Chúng ta tạo một bảng của tất cả các cặp điểm có thể và tính toán độ dốc:
+
+\begin{tabular}{c|c}
+Điểm& Độ dốc \\ \hline
+\vspace{0.05in} A,B&$\frac{11-2}{9-2}=\frac{9}{7}$\\ \vspace{0.05in}
+$A,C$&$\frac{7-2}{5-2}=\frac{5}{3}$\\ \vspace{0.05in}
+$A,D$&$\frac{17-2}{11-2}=\frac{15}{9}=\frac{5}{3}$\\ \vspace{0.05in}
+$B,C$&$\frac{7-11}{5-9}=\frac{-4}{-4}=1$\\ \vspace{0.05in}
+$B,D$&$\frac{17-11}{11-9}=\frac{6}{2}=3$\\ \vspace{0.05in}
+$C,D$&$\frac{17-7}{11-5}=\frac{10}{6}=\frac{5}{3}$
+\end{tabular}Như chúng ta có thể thấy, độ dốc giữa $A$ và $C$, $A$ và $D$, và $C$ và $D$ là giống nhau, vì vậy $A$, $C$, và $D$ nằm trên một đường thẳng, Do đó, $B$, hay điểm $\boxed{(9,11)}$, không nằm trên đường thẳng.","(9,11)",geometry,Level 3
+9,"Đỉnh của parabol được mô tả bởi phương trình $y=2x^2-4x+4$ là $(m,n)$. Giá trị của $m$ là bao nhiêu?","Chúng tôi sẽ hoàn thành hình vuông trên biểu thức bậc hai đã cho để tìm đỉnh. Phân tích 2 từ hai thuật ngữ đầu, chúng tôi có \[y=2(x^2-2x)+4\]Chúng tôi hoàn thành hình vuông bên trong ngoặc bằng cách thêm $+1-1$ bên trong ngoặc để có \[y = 2(x^2-2x+1-1)+4 =2(x-1)^2+2\]Đồ thị của một phương trình dạng $y=a(x-h)^2+k$ là một parabol với đỉnh tại $(h,k)$, vì vậy đỉnh của parabol của chúng tôi nằm tại $(1,2)$. Do đó, $m=\boxed{1}$.",1,quadratic;geometry;equation,Level 3
+10,"Chủ sở hữu của Luray Caverns ở Virginia tổ chức các tour du lịch mỗi 20 phút. Mỗi ngày trong tháng Tư, tour du lịch đầu tiên bắt đầu vào lúc 9 giờ sáng, và tour du lịch cuối cùng bắt đầu vào lúc 6 giờ chiều. Có bao nhiêu tour du lịch mỗi ngày trong tháng Tư?","Từ 9 giờ sáng đến 6 giờ chiều có 9 giờ. Mỗi giờ có 3 chuyến (mỗi 20 phút). Do đó, trong 9 giờ, có $9 \cdot 3 = 27$ chuyến. Đừng quên đếm chuyến cuối cùng vào lúc 6 giờ chiều, vì vậy có tổng cộng $\boxed{28}$ chuyến mỗi ngày.",28,word_problem,Level 3
+11,"Nếu $70 + m + n - 20 = 80$ và $m = 2n$, thì giá trị của $n$ là bao nhiêu?","Thay $m=2n$ vào phương trình đầu tiên cho $70 + 2n + n - 20 = 80$.  Làm đơn giản phía bên trái cho $3n +50 = 80$.  Trừ 50 từ cả hai bên cho $3n = 30$, vì vậy $n = \boxed{10}$.",10,other,Level 1
+12,"Mở rộng tích $(x-2)^2(x+2)^2$. Tích của các hệ số khác không của biểu thức kết quả, bao gồm cả hạng tử hằng số là gì?","Bạn có thể nhân các biểu thức nhị thức theo thứ tự $(x-2)(x-2)(x+2)(x+2)$, nhưng nhân $(x-2)(x+2)$ trước và sau đó lấy bình phương kết quả có nghĩa là có ít hạng tử hơn để lo lắng vì $-2x$ và $2x$ hủy bỏ lẫn nhau. Khi chúng ta nhân $(x-2)(x+2)$, chúng ta nhận được $x^2+2x-2x-4=x^2-4$. Có một tập hợp khác của $(x-2)(x+2)$ cũng bằng $(x^2-4)$. Vậy, biểu thức đơn giản hóa là $(x^2-4)(x^2-4)=x^4-8x^2+16$. Tích của các hệ số là $1\cdot-8\cdot16=\boxed{-128}$.",-128,polynomial;expression,Level 5
+13,"Nếu chúng ta viết $\sqrt{2}+\frac{1}{\sqrt{2}} + \sqrt{3} + \frac{1}{\sqrt{3}}$ dưới dạng $\dfrac{a\sqrt{2} + b\sqrt{3}}{c}$ sao cho $a$, $b$ và $c$ là các số nguyên dương và $c$ là nhỏ nhất có thể, thì $a+b+c$ là gì?","Tử số chung mong muốn là $\sqrt{2}\cdot\sqrt{3} = \sqrt{6}$. Vậy, biểu thức này trở thành $\frac{\sqrt{2}\cdot(\sqrt{2}\cdot\sqrt{3})+1\cdot\sqrt{3}+\sqrt{3}\cdot(\sqrt{2}\cdot\sqrt{3})+1\cdot\sqrt{2}}{\sqrt{6}}$. Làm đơn giản biểu thức này cho $\frac{2\sqrt{3}+\sqrt{3}+3\sqrt{2}+\sqrt{2}}{\sqrt{6}} = \frac{4\sqrt{2}+3\sqrt{3}}{\sqrt{6}}$. Để hữu tỷ, nhân tử số và mẫu bởi $\sqrt{6}$ để được $\frac{4\sqrt{2}\sqrt{6}+3\sqrt{3}\sqrt{6}}{6}$. Làm đơn giản cho ${\frac{9\sqrt{2}+8\sqrt{3}}{6}}$, vậy tổng mong muốn là $9+8+6=\boxed{23}$.",23,exponent_radical,Level 4
+14,Với bao nhiêu giá trị nguyên dương của $x$ thì $x^{-1}>x$?,"Giả sử $x$ là số dương và thỏa mãn $x^{-1}>x$. Vì $x$ là số dương, chúng ta có thể nhân cả hai bên của bất đẳng thức bằng $x$ để được $1 > x^2$, một bất đẳng thức rõ ràng là sai cho tất cả các số nguyên dương $x$. Do đó, có $\boxed{0}$ giải pháp số nguyên dương.",0,inequality;integer_problem,Level 2
+15,"Tìm hiệu dương giữa tổng của 20 bội dương đầu tiên của 5 và tổng của 20 số nguyên dương, số chẵn đầu tiên?","Tổng của 20 bội chính dương đầu tiên của 5 là $5+10+15+\cdots+95+100 = 5 (1 + 2 + \dots + 20)$.  Đối với tất cả $n$, $1 + 2 + \dots + n = n(n + 1)/2$, vì vậy $5 (1 + 2 + \dots + 20) = 5 \cdot 20 \cdot 21/2 = 1050$.
+
+Tổng của 20 số nguyên dương chẵn đầu tiên là $2+4+6+8+\cdots+38+40 = 2 (1 + 2 + \dots + 20) = 2 \cdot 20 \cdot 21/2 = 420$.  Sự khác biệt là $1050-420=\boxed{630}.$
+
+Ngoài ra, chúng ta có thể trừ các tổng lại với nhau, để có
+\begin{align*}
+5(1 + 2 + \dots + 20) - 2(1 + 2 + \dots + 20) &= 3 (1 + 2 + \dots + 20) \\
+&= 3 \cdot \frac{20 \cdot 21}{2} \\
+&= 630.
+\end{align*}",630,integer_problem;expression,Level 3
+16,"Hãy lý tưởng hóa mẫu số: $\frac{1}{1 + \sqrt{2} - \sqrt{3}}$. Kết quả đơn giản hóa có thể được viết dưới dạng $\frac{\sqrt{2} + a + \sqrt{b}}{c}$, trong đó $a$, $b$ và $c$ là các số nguyên dương. Vậy $a + b + c$ là gì?","Bắt đầu bằng cách nhóm các thuật ngữ trong mẫu số để nó giống như một biểu thức hai thuật ngữ: $(1 + \sqrt{2}) - \sqrt{3}$. Điều này gợi ý rằng bước tiếp theo của chúng ta là nhân cả tử số và mẫu số của biểu thức ban đầu bằng $(1 + \sqrt{2}) + \sqrt{3}$ để chúng ta có một hiệu của các平方. Làm như vậy, chúng ta có:  \begin{align*}
+\frac{1}{1 + \sqrt{2} - \sqrt{3}} & = \frac{1}{(1 + \sqrt{2}) + \sqrt{3}} \times \frac{(1 + \sqrt{2}) + \sqrt{3}}{(1 + \sqrt{2}) - \sqrt{3}} \\
+& = \frac{(1 + \sqrt{2}) + \sqrt{3}}{(1 + \sqrt{2})^2 - (\sqrt{3})^2} \\
+& = \frac{1 + \sqrt{2} + \sqrt{3}}{(1 + 2\sqrt{2} + 2) - 3} \\
+& = \frac{1 + \sqrt{2} + \sqrt{3}}{2\sqrt{2}}.
+\end{align*}Sau đó, chúng ta có thể hợp lý hóa mẫu số của biểu thức này bằng cách nhân cả tử số và mẫu số bằng $\sqrt{2}$ để được: $$\frac{1 + \sqrt{2} + \sqrt{3}}{2\sqrt{2}} = \frac{1 + \sqrt{2} + \sqrt{3}}{2\sqrt{2}} \cdot \frac{\sqrt{2}}{\sqrt{2}} = \frac{\sqrt{2} + 2 + \sqrt{6}}{4}.$$Do đó, $a = 2$, $b=6$, và $c=4$, vì vậy chúng ta có $a+b+c=2+6+4=\boxed{12}$.",12,exponent_radical;expression,Level 5
+17,"Nếu \[\frac{x}{y} = \frac{4}{5}, \; \frac{y}{z} = \frac{3}{10}, \;\text{và} \; \frac{z}{w} = \frac{6}{7},\] giá trị của $\dfrac{x + y + w}{z}$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.","Nếu chúng ta nhân hai phân số đầu, chúng ta có thể tìm giá trị của $x/z$: $$\frac{x}{y}\cdot\frac{y}{z}=\frac{x}{z}=\frac{4}{5}\cdot\frac{3}{10}=\frac{12}{50}.$$
+
+Đảo ngược giá trị đã cho $\dfrac{z}{w} = \dfrac{6}{7}$ cho $$\frac{w}{z}=\frac{7}{6}.$$
+
+Thêm các kết quả này vào giá trị đã cho của $y/z$ sẽ cho giá trị chúng ta đang tìm: \begin{align*}
+\frac{x}{z}+\frac{y}{z}+\frac{w}{z}&=\frac{x+y+w}{z} \\&= \frac{12}{50}+\frac{7}{6}+\frac{3}{10}\\
+& = \frac{36}{150}+\frac{175}{150}+\frac{45}{150}\\
+& = \frac{256}{150} \\
+&= \boxed{\frac{128}{75}}.\end{align*}",\frac{128}{75},expression,Level 5
+18,Richard đang xây dựng một sân chơi hình chữ nhật từ 200 feet hàng rào. Hàng rào phải bao quanh hoàn toàn sân chơi. Diện tích tối đa của sân chơi này là gì?,"Cho chiều dài của sân chơi là $l$ và chiều rộng là $w$. Chúng ta có phương trình $2l+2w=200 \Rightarrow l + w = 100$. Chúng ta muốn tối đa hóa diện tích của sân chơi hình chữ nhật này, được cho bởi $lw$. Từ phương trình của chúng ta, chúng ta biết rằng $l=100-w$. Thay thế điều này vào biểu thức diện tích của chúng ta, chúng ta có \[(100-w)(w)=100w-w^2\]Bây giờ chúng ta sẽ hoàn thành bình phương để tìm giá trị tối đa của biểu thức này. Nhân yếu tố $-1$ ra, chúng ta có \[-(w^2-100w)\]Để biểu thức bên trong dấu ngoặc trở thành một bình phương hoàn hảo, chúng ta cần thêm và trừ $(100/2)^2=2500$ bên trong dấu ngoặc. Làm như vậy, chúng ta có \[-(w^2-100w+2500-2500) \Rightarrow -(w-50)^2+2500\]Vì giá trị tối đa của $-(w-50)^2$ là 0 (bình phương hoàn hảo luôn không âm), giá trị tối đa của toàn bộ biểu thức là 2500, đạt được khi $w=50$ và $l=100-w=50$ (sân chơi là một hình vuông). Do đó, diện tích tối đa của sân chơi là $\boxed{2500}$ feet vuông.",2500,geometry;word_problem,Level 3
+19,"Cho x = 3 và y = 2, hãy tìm giá trị của biểu thức $\frac{4x^2}{9y^2}$",Chúng tôi thay thế các giá trị cho $x$ và $y$ vào biểu thức và nhận được $$\frac{4(3)^2}{9(2)^2}=\frac{4\cdot9}{9\cdot4}=\boxed{1}.$$,1,expression,Level 1
+20,"Nếu $x \geq 0$ và $y \geq 0$, thì có bao nhiêu điểm lưới mà đường thẳng $y = -2x + 18$ đi qua? (Một điểm lưới là một điểm có tọa độ nguyên.)","Chúng tôi xem xét điểm cắt $x$ và điểm cắt $y$. Vì $y = -2(x - 9)$, tại $x = 0,\; y = 18$, và tại $x = 9,\; y = 0$, điểm cắt $y$ là $(0,18)$ và điểm cắt $x$ là $(9,0)$. Để giữ cả $x$ và $y$ là số nguyên, chúng tôi điều tra thêm. Vì độ dốc là $-2$, một số nguyên âm, và $y$ phải là một số nguyên không âm, $x - 9$ phải là một số nguyên không dương. Điều này có nghĩa là tất cả các giá trị $x$ nguyên giữa $0$ và $9$, bao gồm đều hợp lệ, vì $x \leq 9$ và do đó $x - 9 \leq 0$. Do đó, có $\boxed{10}$ điểm lưới tổng cộng.",10,inequality;geometry,Level 4
+21,"Tuổi của ông nội Andrew là tám lần tuổi của Andrew. Nếu ông nội của Andrew đã 56 tuổi khi Andrew sinh ra, thì Andrew bao nhiêu tuổi bây giờ?","Hãy để $a$ là tuổi của Andrew hiện tại và $g$ là tuổi của ông nội anh ấy hiện tại. Chúng tôi đang tìm giá trị của $a$. Chúng tôi có thể thiết lập một hệ thống gồm hai phương trình để đại diện cho thông tin đã cho, như sau:
+
+\begin{align*}
+g &= 8a \\
+g-a &= 56 \\
+\end{align*}Đặc biệt, phương trình thứ hai đại diện cho tuổi của ông nội $a$ năm trước, khi Andrew được sinh ra. Để giải cho $a$, chúng tôi cần loại bỏ $g$ khỏi các phương trình trên. Thay thế phương trình đầu tiên vào phương trình thứ hai để loại bỏ $g$, chúng tôi nhận được $8a-a=56$ hoặc $a=8$. Vì vậy, Andrew hiện tại là $\boxed{8}$ tuổi.",8,word_problem,Level 2
+22,Raymond thường có một món ăn nhẹ gồm mười chiếc bánh quy có 12 calo. Anh ấy phải ăn bao nhiêu chiếc bánh quy 20 calo để tiêu thụ cùng số lượng calo?,"Raymond tiêu thụ tổng cộng $10\cdot12=120$ calo cho bữa ăn nhẹ. Nếu anh ấy ăn $c$ bánh quy, anh ấy sẽ nhận được $20c$ calo, vì vậy vì anh ấy cần điều này phải bằng 120, anh ấy phải ăn $c=120/20=\boxed{6}$ bánh quy.",6,other,Level 1
+23,"Tổng của $n$ số hạng đầu trong dãy cấp số nhân vô hạn $\left\{\frac{1}{4},\frac{1}{8},\frac{1}{16},\dots \right\}$ là $\frac{255}{512}$. Tìm $n$.","Đây là một dãy cấp số nhân với số hạng đầu tiên là $\frac{1}{4}$ và tỷ lệ chung là $\frac{1}{2}$. Do đó, tổng của $n$ số hạng đầu tiên là:
+
+$\frac{255}{512}=\frac{1}{4}\left(\frac{1-\left(\frac{1}{2}\right)^n}{1-\frac{1}{2}}\right)=\frac{2^n-1}{2^{n+1}}$.
+
+Chúng ta thấy rằng $\frac{255}{512}=\frac{2^8-1}{2^9}$, vì vậy $n=\boxed{8}$.",8,sequence,Level 4
+24,"Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.","Bằng công thức квадrat, $x = \frac{-b + \sqrt{b^2 - 4c}}{2}, \frac{-b - \sqrt{b^2 - 4c}}{2}$. Sự khác biệt giữa các giá trị này là $\frac{2\sqrt{b^2 - 4c}}{2} = \sqrt{b^2 - 4c}$. Đặt giá trị này bằng $|b - 2c|$, ta có (sau khi bình phương) $b^2 - 4c = (b-2c)^2 = b^2 + 4c^2 - 4bc$. Do đó $$0 = 4c^2 + 4c - 4bc = 4c(c - b + 1).$$Vì $c \neq 0$, ta có $c = \boxed{b - 1}$.",b - 1,quadratic;equation;expression,Level 5
+25,Thuật ngữ thứ ba của một dãy số cấp số cộng là $5$ và thuật ngữ thứ sáu là $-1.$ Tìm thuật ngữ thứ mười hai của dãy số này.,"$\emph{Giải pháp 1: Tìm hạng tử đầu và hiệu số chung.}$
+
+Gọi hạng tử đầu của dãy số là $a$ và hiệu số chung là $d.$ Khi đó, hạng tử thứ ba là $a+2d$ và hạng tử thứ sáu là $a+5d,$ vì vậy chúng ta có hệ $a+2d = 5,$ $a+5d=-1.$ Lấy hiệu của hai phương trình này cho $3d = -6,$ nên $d=-2.$ Thay giá trị này vào một trong hai phương trình ban đầu cho $a=9,$ vì vậy hạng tử thứ mười hai của dãy số là $a+11d = 9+11(-2) = \boxed{-13}.$
+
+$\emph{Giải pháp 2: Sử dụng sự hiểu biết của chúng ta về dãy số cấp số cộng.}$
+
+Hạng tử thứ sáu là $6$ ít hơn hạng tử thứ ba. Hạng tử thứ mười hai là gấp đôi khoảng cách từ hạng tử thứ sáu $(6$ bước$)$ so với hạng tử thứ sáu là từ hạng tử thứ ba $(3$ bước$).$ Do đó, hạng tử thứ mười hai là $2\cdot 6 = 12$ ít hơn hạng tử thứ sáu, vì vậy nó là $-1-12=\boxed{-13}.$",-13,sequence,Level 3
+26,Hàm $f(x) = 2x+1$ và $g(x) = f(2x) - 3$. Tìm $g(g(2))$?,"Lưu ý rằng $g(x) = f(2x) - 3 = (2 \cdot (2x) + 1) - 3 = 4x - 2$. Do đó, $$g(g(2)) = g(4 \cdot 2 - 2) = g(6) = 4 \cdot 6 - 2 = \boxed{22}.$$",22,function,Level 4
+27,"Cho hai số thực $p>1$ và $q>1$ sao cho $\frac{1}{p} + \frac{1}{q} = 1$, giá trị của $(p-1)(q-1)$ là bao nhiêu?","Nhân cả hai vế của phương trình đã cho với $p$, chúng ta thấy rằng $1+\frac{p}{q} = p \Rightarrow \frac{p}{q} = p-1 \Rightarrow p = q(p-1)$. Nhưng thì $(p-1)(q-1) = q(p-1) - (p-1) = p -p +1 = \boxed{1}$.",1,inequality;expression,Level 2
+28,Tìm sự khác biệt dương giữa các giải pháp của phương trình $6t^2 + 30 = 41t$.,"Sắp xếp lại phương trình cho $6t^2 -41t + 30 = 0$. Phân tích thành nhân tử cho $(t-6)(6t-5)= 0$, vì vậy các nghiệm của phương trình là $t=6$ và $t=\frac{5}{6}$. Sự khác biệt dương giữa các nghiệm này là $6 - \frac56 = \boxed{\frac{31}{6}}$.",\frac{31}{6},quadratic;equation;expression,Level 3
+29,Một patio hình chữ nhật có diện tích $180$ feet vuông và chu vi $54$ feet. Độ dài của đường chéo (tính bằng feet) squared là bao nhiêu?,"Đặt một bên của hiên nhà bằng $a$ và bên còn lại bằng $b$, tạo ra hai phương trình: \begin{align*}
+ab&=180,\text{ và}\\
+2a+2b&=54.
+\end{align*}Phương trình thứ hai có thể được viết lại thành $b=27-a$. Thay thế, chúng ta có \begin{align*}
+180&=a\left(27-a\right) \quad \Rightarrow \\
+180&=27a-a^2 \quad \Rightarrow \\
+-180&=a^2-27a \quad \Rightarrow \\
+0&=a^2-27a+180 \quad \Rightarrow \\
+0&=\left(a-12\right)\left(a-15\right).
+\end{align*}Vậy $12$ feet và $15$ feet là chiều dài của hai bên của hiên nhà. Do đó, đường chéo là $\sqrt{12^2+15^2}$, hoặc $\sqrt{369}$. Do đó, chiều dài của đường chéo squared là $\boxed{369}$.",369,geometry;word_problem,Level 5
+30,"Với giá trị nào của hằng số $a$ thì hệ phương trình dưới đây có vô số nghiệm?   \begin{align*} 3x + 2y &= 8,\\ 6x &= 2a - 7 - 4y \end{align*}","Trước tiên, chúng ta đưa tất cả các hạng tử $x$ và $y$ sang bên trái và đặt tất cả các hạng tử khác ở bên phải. Điều này làm cho hệ của chúng ta trở thành \begin{align*} 3x+2y &=8,\\ 6x+4y&= 2a-7. \end{align*}Nhân phương trình đầu tiên với 2 làm cho hệ số của $x$ và $y$ trong phương trình này trùng với hệ số trong phương trình thứ hai: \begin{align*} 6x+4y &=16,\\ 6x+4y&= 2a-7. \end{align*}Nếu $2a-7=16$, các phương trình này sẽ giống nhau, vì vậy hệ sẽ có vô số nghiệm. Nếu $2a-7$ không bằng 16, thì hệ này sẽ không có nghiệm, vì $6x+4y$ không thể bằng hai số khác nhau. Giải $2a-7=16$ cho chúng ta $a=\boxed{\frac{23}{2}}$.",\frac{23}{2},linear_system;equation,Level 3
+31,"Mike đã trả $\$1.25$ cho một con tem三年 trước. Anh ấy vừa được đề nghị gấp đôi số tiền đó cho con tem. Giả sử giá đề nghị của con tem tăng gấp đôi mọi ba năm, thì anh ấy sẽ được đề nghị bao nhiêu đô la trong 12 năm nữa?","Con tem hiện có giá trị $\$2.50$. $12$ năm là bốn kỳ gấp đôi nữa, vì vậy vào cuối con tem sẽ có giá trị $2^4=16$ lần giá trị hiện tại, hoặc 
+
+$$16(\$2.50)=\boxed{\$40}$$",\$40,word_problem,Level 4
+32,Một cây hiện tại cao 12 feet và phát triển 18 inch mỗi năm. Sau bao nhiêu năm thì cây sẽ cao 36 feet?,"Từ 12 feet đến 36 foot, cây sẽ phát triển 24 feet. Nếu nó phát triển với tốc độ 1,5 feet mỗi năm, thì cây sẽ mất $\frac{24}{1.5}=\boxed{16}$ năm để đạt chiều cao 36 foot.",16,word_problem,Level 2
+33,"Cùng nhau, Amy và Betty có 20 quả táo. Amy có số lượng táo gấp ba lần số lượng táo mà Betty có. Amy có bao nhiêu quả táo hơn so với Betty?","Gọi số lượng táo Amy có là $a$ và số lượng táo Betty có là $b$. Chúng ta có thể sử dụng hệ phương trình sau để biểu diễn thông tin đã cho: \begin{align*}
+a + b &= 20 \\
+a &= 3b \\
+\end{align*}Thay thế $a$ vào phương trình đầu tiên cho $3b + b = 20$. Giải cho $b$ cho $b = 5$. Do đó $a = 15$. Vậy Amy có $15 - 5 = \boxed{10}$ quả táo hơn Betty.",10,word_problem,Level 1
+34,Tổng của các chữ số của một số hai chữ số là $13.$ Sự khác biệt giữa số này và số với các chữ số đảo ngược là $27.$ Tổng của số ban đầu và số với các chữ số đảo ngược là gì?,"Số có hai chữ số có thể được biểu diễn dưới dạng $10x + y,$ trong đó $x$ và $y$ là các chữ số, với $x \neq 0.$ Chúng ta biết rằng tổng của các chữ số là $13,$ nên $x + y = 13.$ Nếu chúng ta đảo ngược các chữ số của số này, chúng ta sẽ có $10y + x.$ Chúng ta biết rằng sự khác biệt là $27,$ nhưng chúng ta không biết liệu số ban đầu hay số với các chữ số đảo ngược là lớn hơn. Chúng ta có thể biểu diễn điều này như sau: $$|(10x + y) - (10y + x)| = 27.$$ Tuy nhiên, điều này không quan trọng vì chúng ta muốn tìm tổng của chúng. Vì vậy, không mất tính tổng quát, chúng ta sẽ cho số đầu tiên là lớn hơn trong hai số. Điều này có nghĩa là $x > y,$ nên chúng ta có thể loại bỏ các giá trị tuyệt đối trong phương trình cuối cùng của chúng ta để có $9x - 9y = 27,$ tương đương với $x - y = 3.$
+
+Bây giờ chúng ta có hai phương trình với hai biến: $x + y = 13$ và $x - y = 3.$ Khi cộng hai phương trình, chúng ta có $2x = 16,$ nên $x = 8.$ Khi trừ đi, chúng ta có $2y = 10,$ nên $y = 5.$ Vì vậy, số ban đầu là $85,$ và câu trả lời của chúng ta là $85 + 58 = \boxed{143}.$
+
+HOẶC
+
+Như trước, số có hai chữ số có thể được biểu thị dưới dạng $10x + y,$ và số với các chữ số đảo ngược là $10y + x.$ Chúng ta muốn tìm tổng của hai số này, đó là $$(10x + y) + (10y + x) = 11x + 11y = 11(x + y).$$ Chúng ta biết rằng tổng của các chữ số là $13,$ nên $x + y = 13.$ Vì tất cả những gì chúng ta muốn là $11(x + y),$ chúng ta có thể thay thế $x + y$ để có câu trả lời của chúng ta là $11\cdot 13 = \boxed{143}.$",143,integer_problem,Level 2
+35,"Giản hóa $(7b^3)^2 \cdot (4b^2)^{-3},$ với điều kiện $b$ khác không.","Chúng ta thấy rằng $(7b^3)^2 = 7^2 \cdot b^{3\cdot2} = 49 \cdot b^6.$ Tương tự, $(4b^2)^{-3} = 4^{-3} \cdot b^{-6}.$ Bây giờ, $(7b^3)^2 \cdot (4b^2)^{-3} = 49 \cdot b^6 \cdot 4^{-3} \cdot b^{-6},$ và vì $4^{-3} = \frac{1}{64},$ chúng ta có $\frac{49}{64} \cdot b^6 \cdot b^{-6} = \boxed{\frac{49}{64}},$ vì $b^0 = 1$ với tất cả $b$ khác không.",\frac{49}{64},expression,Level 3
+36,$a$ và $b$ là các số thực và thỏa mãn $ab^2=\frac{27}{5}$ và $a^2b=135$. Tính $a+5b$.,"Sắp xếp lại phương trình đầu tiên, chúng ta có $a=\frac{27}{5b^2}$. Nếu chúng ta thay thế điều này vào phương trình ban đầu, chúng ta sẽ có $\frac{729}{25b^4}b=135$; nhân mỗi bên với $\frac{b^3}{135}$ cho kết quả $b^3=\frac{27}{125}$. Lấy căn bậc ba, chúng ta thấy $b=\frac{3}{5}$. Thay $b$ vào phương trình đầu tiên, chúng ta có $\frac{9}{25}a=\frac{27}{5}$ hoặc $a=15$. Do đó, $a+5b=15+3=\boxed{18}$.",18,equation;expression,Level 5
+37,"Một công nhân nhận được mức lương hàng năm là $\$20{,}000$, mà anh ta luôn gửi vào tài khoản tiết kiệm vào cuối năm. Vào cuối năm thứ ba (khi anh ta thực hiện khoản tiền gửi thứ ba), anh ta muốn có ít nhất $\$66,200$ trong tài khoản để tài trợ cho việc mua một ngôi nhà. Tỷ suất lãi suất复 hợp tối thiểu mà tài khoản tiết kiệm phải cung cấp là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phần trăm, nhưng không bao gồm dấu phần trăm.","Nếu lãi suất là $r$, thì $$20000(1+r)^2 + 20000(1+r) + 20000 \ge 66200.$$ Nếu chúng ta đặt $x = 1+r$ và chia bất đẳng thức này cho $200$, thì $$100x^2 + 100x - 231 \ge 0.$$ Vì $231 = 11 \cdot 21$, chúng ta có thể phân tích hàm bậc hai thành $(10x - 11)(10x + 21) \ge 0$, do đó $x \ge \frac {11}{10}$ hoặc $x \le \frac{-21}{10}$. Vì chúng ta đang tìm kiếm tỷ lệ lãi suất phần trăm, thì $x \ge \frac{11}{10} = 1.1$, và $r = x - 1 = \boxed{10}\%$.",10,word_problem,Level 5
+38,"Đỉnh của parabol được mô tả bởi phương trình $y=-2x^2-12x-15$ là $(m,n)$. Vậy $m+n$ là gì?","Chúng tôi sẽ hoàn thành hình vuông trên biểu thức bậc hai đã cho để tìm đỉnh. Phân tích $-2$ từ hai thuật ngữ đầu, chúng tôi có \[y=-2(x^2+6x)-15\]Để làm cho biểu thức bên trong dấu ngoặc trở thành một hình vuông hoàn hảo, chúng tôi cần thêm và trừ $(6/2)^2=9$ bên trong dấu ngoặc. Làm như vậy, chúng tôi nhận được \[y=-2(x^2+6x+9-9)-15 \Rightarrow -2(x+3)^2+3\]Đồ thị của một phương trình có dạng $y=a(x-h)^2+k$ là một parabol với đỉnh tại $(h,k)$, vì vậy đỉnh của parabol của chúng tôi nằm tại $(-3,3)$. Do đó, $m+n=-3+3=\boxed{0}$.",0,quadratic;geometry,Level 4
+39,"Không sử dụng máy tính, tính $1002^2-502^2+298^2-202^2$.","Sử dụng phân tích nhân tử của hiệu của các số vuông riêng biệt cho từng cặp số hạng đầu tiên và thứ hai, chúng ta có 
+\begin{align*}
+1002^2&-502^2+298^2-202^2 \\
+&= (1002+502)(1002-502)+(298+202)(298-202) \\
+&= (1504)(500)+(500)(96)\\
+&= (500)(1504+96) \\
+&= (500)(1600) \\
+&= \boxed{800000}.
+\end{align*}",800000,expression,Level 3
+40,"Nếu $A$, $B$ và $C$ là các số nguyên dương sao cho $\frac{A\sqrt{B}}{C} = \frac{8}{3\sqrt{2}}$, thì giá trị của $A+B+C$ với điều kiện $A$ và $C$ không có thừa số nguyên tố chung, và $B$ không có thừa số chính phương nào khác ngoài 1?","Nhân tử số và mẫu số của vế phải của phương trình đã cho với $\sqrt{2}$, chúng ta có \[\frac{A\sqrt{B}}{C}=\frac{8}{3\sqrt{2}}\cdot\frac{\sqrt{2}}{\sqrt{2}}=\frac{8\sqrt{2}}{6}=\frac{4\sqrt{2}}{3}\]Do đó, $A=4$, $B=2$, và $C=3$, vậy $A+B+C=4+2+3=\boxed{9}$",9,exponent_radical;geometry;number_theory;expression,Level 4
+41,Với giá trị $c$ nào thì đường tròn với phương trình $x^2 + 8x + y^2 + 4y + c = 0$ sẽ có bán kính dài 3?,"Hoàn thành hình vuông cho chúng ta $(x + 4)^2 + (y + 2)^2 = 20 - c$. Vì chúng ta muốn bán kính là 3, chúng ta phải có $20 - c = 3^2$. Từ đó suy ra $c = \boxed{11}$.",11,geometry;equation,Level 4
+42,"Nếu hạng tử đầu tiên của một dãy cấp số cộng bằng hạng tử thứ ba trừ đi hạng tử thứ hai, và hạng tử thứ tư là $8$, thì hạng tử đầu tiên là gì?","Hãy để $d$ là hiệu số chung.  Chúng ta biết rằng số hạng đầu tiên bằng số hạng thứ ba trừ đi số hạng thứ hai, vì vậy số hạng đầu tiên bằng $d$.  Sau đó, số hạng thứ hai bằng $2d$, số hạng thứ ba bằng $3d$ và số hạng thứ tư bằng $4d = 8$.  Do đó, số hạng đầu tiên là $d = \boxed{2}$.",2,sequence,Level 3
+43,"Nếu $|4x+2|=10$ và $x<0$, giá trị của $x$ là gì?","Giá trị tuyệt đối của một số bằng 10 nếu số đó là 10 hoặc $-10$. Thiết lập $4x+2=10$ và $4x+2=-10$, chúng tôi tìm thấy các giải pháp của $x=2$ và $x=-3$. Chỉ có giải pháp $x=\boxed{-3}$ thỏa mãn $x<0$.",-3,inequality,Level 2
+44,"Nếu Wonder Woman có thể bắt 6 tên tội phạm trong một giờ, thì cô ấy có thể bắt được bao nhiêu tên trong $4\frac{1}{2}$ giờ?","Để tìm số lượng tội phạm mà Wonder Woman có thể bắt trong $4 \frac{1}{2}$ giờ, chúng ta nhân số lượng tội phạm mà cô có thể bắt trong một giờ với số giờ cô dành để bắt tội phạm. Do đó, cô có thể bắt $6 \cdot (4 \frac{1}{2})=6 \cdot \frac{9}{2} = \boxed{27}$ tội phạm trong $4 \frac{1}{2}$ giờ.",27,word_problem,Level 1
+45,"Tìm tổng của độ dốc và điểm cắt $y$ của đường thẳng đi qua các điểm $(7,8)$ và $(9,0)$.","Độ dốc của đường thẳng đi qua $(7,8)$ và $(9,0)$ là $\frac{8-0}{7-9}=\frac{8}{-2}=-4$.  Do đó, đường thẳng có phương trình $y=-4x+b$ với một số $b$.  Vì điểm $B(9,0)$ nằm trên đường thẳng này, chúng ta có $0=-4(9)+b $, nên $b=36$.  Do đó, phương trình của đường thẳng là $y=-4x+36$, và tổng mong muốn là $-4+36=\boxed{32}$.",32,geometry,Level 3
+46,Giải cho $x$: $$\dfrac{66-2^x}{2^x+3}=\dfrac{4-2^x}{2^{x+1}+6}$$,"Trước tiên, chúng ta nhận ra rằng $2^{x+1}+6=2(2^x+3)$: $$\dfrac{2(66-2^x)}{2(2^x+3)}=\dfrac{4-2^x}{2(2^x+3)}$$Sau đó, chúng ta mở rộng và thu thập các hạng tử tương tự: $$\dfrac{128-2^x}{2(2^x+3)} = 0$$Đẳng thức này chỉ có thể đúng khi $2^x = 128$, điều này cho thấy rằng $x = \boxed{7}$.",7,equation,Level 5
+47,"Nếu $h(x) = \sqrt{\frac{x+3}{2}}$, giá trị của $h(-1)$ là bao nhiêu?",Chúng ta có $h(-1) = \sqrt{\frac{-1+3}{2}} = \sqrt{\frac{2}{2}} = \sqrt{1} = \boxed{1}$.,1,function;exponent_radical;expression,Level 1
+48,"Các điểm $(x, y)$ được biểu diễn trong bảng này nằm trên một đường thẳng. Điểm $(13, q)$ nằm trên cùng một đường thẳng. Giá trị của $p + q$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất. $$\begin{array}{c|c}
+x & y \\ \hline
+2 & -5 \\
+p & -14 \\
+p+2 & -17 \\
+\end{array}$$","Nếu chúng ta có hai điểm $(x_1,y_1)$ và $(x_2,y_2)$ trên một đường thẳng, chúng ta có thể tìm độ dốc của đường thẳng bằng cách sử dụng công thức $\dfrac{y_1-y_2}{x_1-x_2}.$ Vì vậy, đối với đường thẳng mà chúng ta đã cho, độ dốc là $\dfrac{(-5)-(-14)}{2-p}=\dfrac{9}{2-p},$ và độ dốc cũng là $\dfrac{(-14)-(-17)}{p-(p+2)}=\dfrac{3}{-2}.$ Thiết lập các giá trị này bằng nhau, chúng ta có $$\dfrac{9}{2-p}=-\dfrac{3}{2}.$$ Nhân cả hai bên bằng tích của các phân母 và đơn giản hóa cho \begin{align*}
+(2-p)(3)&=(-2)(9)\\
+6-3p&=-18 \\
+p&=8.
+\end{align*} Bây giờ chúng ta cần tìm $q.$ Sử dụng chiến lược tương tự như trên, chúng ta tìm thấy rằng \begin{align*}
+\frac{q-(-5)}{13-2}&=\frac{3}{-2} \\
+(11)(3)&=(-2)(q+5)\\
+33&=-2q-10 \\
+q&=-21.5.\\
+\end{align*} Do đó, $p+q=8+(-21.5)=\boxed{-13.5}.$",-13.5,geometry;expression,Level 5
+49,Giá trị tối thiểu có thể cho $y$ trong phương trình $y = x^2 - 6x + 13$ là gì!,"Viết $x^2-6x$ dưới dạng $(x-3)^2-9$ để thu được 
+\[
+y=(x-3)^2+4.
+\]Vì $(x-3)^2\geq0$, chúng ta có $y\geq\boxed{4}$. Giá trị $y=4$ được thu khi $x=3$. (Lưu ý: phương pháp viết lại biểu thức bậc hai này được gọi là ``hoàn thành hình vuông'').",4,quadratic;equation;expression,Level 3
+50,Tổng của hai số là 25 và hiệu của chúng là 11. Số nào lớn hơn trong hai số?,"Hãy cho $x,y$ là hai số, $x>y$. Khi đó $x+y=25$ và $x-y=11$, do đó:
+
+$x=\frac{1}{2}\left((x+y)+(x-y)\right)=\frac{1}{2}(25+11)=\boxed{18}$.",18,linear_system,Level 1
+51,"Phương trình $x^2-6x+2=29$ có hai nghiệm, $a$ và $b$, với $a\geq b$. Giá trị của $2a-3b$ là bao nhiêu?","Giản hóa, chúng ta có $x^2-6x-27 = 0$. Bây giờ chúng ta phân tích và có $(x - 9)(x + 3) = 0$, do đó chúng ta có $x=9$ và $x=-3$. Vì $a \geq b$, $a=9$ và $b=-3$, nên $2a-3b=2(9)-3(-3)=18+9=\boxed{27}$.",27,quadratic;equation;expression,Level 3
+52,Tìm bán kính của đường tròn với phương trình $x^2 + 8x + y^2 - 6y = 0$.,"Hoàn thành hình vuông cho chúng ta $(x +4)^2 + (y -3)^2 -25 = 0$. Sắp xếp lại các thuật ngữ, chúng ta có $(x +4)^2 + (y -3)^2 = 25$. Từ đó, ta thấy rằng bình phương của bán kính là 25, do đó bán kính phải là $\boxed{5}$.",5,geometry,Level 3
+53,Tích của $3t^2+5t+a$ và $4t^2+bt-2$ là $12t^4+26t^3-8t^2-16t+6$. Vậy $a+b$ là gì?,"Số hạng hằng của tích của hai đa thức chỉ đơn giản là tích của hai số hạng hằng. Do đó, chúng ta biết rằng $6=-2a$, nên $a=-3$. Bây giờ chúng ta xem xét số hạng tuyến tính của tích của các đa thức của chúng ta. Nó được cho bởi $-16t=(5t\cdot-2)+a\cdot bt\Longrightarrow-16t=-10t+(-3)bt\Longrightarrow b=2$. Do đó, câu trả lời của chúng ta là $a+b=\boxed{-1}$.",-1,polynomial,Level 4
+54,"Giản hóa $(2-2i)(5+5i)$, trong đó $i^2 = -1.$","$(2-2i)(5+5i) = 2(5) + 2(5i) -2i(5) -2i(5i) = 10+10i-10i +10 = \boxed{20}$. 
+
+dịch là 
+$(2-2i)(5+5i) = 2(5) + 2(5i) -2i(5) -2i(5i) = 10+10i-10i +10 = \boxed{20}$ trở thành 
+$(2-2i)(5+5i)$ bằng $2(5) + 2(5i) -2i(5) -2i(5i)$ bằng $10+10i-10i +10$ bằng $\boxed{20}$ 
+và cuối cùng là 
+Kết quả của $(2-2i)(5+5i)$ là $2(5) + 2(5i) -2i(5) -2i(5i)$ bằng $10+10i-10i +10$ bằng $\boxed{20}$",20,expression,Level 3
+55,"Nếu \[f(x) =
+\begin{cases}
+2x-5 &\quad \text{if } x \ge 3, \\
+-x + 5 &\quad \text{if } x < 3,
+\end{cases}
+\]thì với bao nhiêu giá trị của $x$ là $f(f(x)) = 3$?","Cho $y = f(x)$. Sau đó, $f(f(x)) = f(y) = 3$, vì vậy либо $2y - 5 = 3$ hoặc $-y + 5 = 3$. Nếu $2y - 5 = 3$, thì $y = 4$. Lưu ý rằng $4 \ge 3$, vì vậy $f(4) = 3$. Nếu $-y + 5 = 3$, thì $y = 2$. Lưu ý rằng $2 < 3$, vì vậy $f(2) = 3$. Vậy hai giá trị có thể của $y$ là 2 và 4.
+
+Bây giờ, chúng ta giải phương trình $f(x) = 2$. Trong trường hợp này, либо $2x - 5 = 2$ hoặc $-x + 5 = 2$. Nếu $2x - 5 = 2$, thì $x = 7/2$. Lưu ý rằng $7/2 \ge 3$, vì vậy $f(7/2) = 2$. Nếu $-x + 5 = 2$, thì $x = 3$. Nhưng $3 \ge 3$, vì vậy $f(3) = 2 \cdot 3 - 5 = 1$, điều này không phải là 2.
+
+Tiếp theo, chúng ta giải phương trình $f(x) = 4$. Trong trường hợp này, либо $2x - 5 = 4$ hoặc $-x + 5 = 4$. Nếu $2x - 5 = 4$, thì $x = 9/2$. Lưu ý rằng $9/2 \ge 3$, vì vậy $f(9/2) = 3$. Nếu $-x + 5 = 4$, thì $x = 1$. Lưu ý rằng $1 < 3$, vì vậy $f(1) = 4$.
+
+Vậy, có $\boxed{3}$ giải pháp cho $f(f(x)) = 3$, cụ thể là $x = 1$, 7/2 và 9/2.",3,function,Level 5
+56,Hãy cho $a$ và $b$ là các số thực. Hàm số $h(x)=ax+b$ thỏa mãn $h(1)=5$ và $h(-1)=1$.  Hãy tìm $h(6)$?,"Vì $h(1)=5$, chúng ta có $a\cdot 1 + b= 5$, nên $a+b=5$. Vì $h(-1) = 1$, chúng ta có $a\cdot (-1) + b = 1$, nên $-a + b=1$. Cộng hai phương trình này lại cho $2b=6$, nên $b=3$.  Từ $a+b=5$, chúng ta tìm thấy $a=2$. Do đó, $h(x) = 2x+3$, nên $h(6) = 2\cdot 6+3=\boxed{15}$.",15,function;equation,Level 3
+57,Cho $f(x) = 2x - 3$ và $g(f(x)) = 5-4x.$ Tìm $g(4).$,"Chúng tôi không biết $g(x),$ nên chúng tôi không có biểu thức mà chúng tôi có thể đơn giản đặt $4$ vào để có được câu trả lời. Tuy nhiên, chúng tôi biết rằng $g(f(x)) = 5-4x.$ Vì vậy, nếu chúng tôi có thể tìm ra những gì cần đặt vào $f(x)$ để $4$ là đầu ra, chúng tôi có thể sử dụng biểu thức của $g(f(x))$ để tìm $g(4).$
+
+Vì $f(x) = 2x-3,$ giá trị của $x$ sao cho $f(x) = 4$ là giải pháp của phương trình $2x-3 = 4,$ mà là $x = 7/2.$ Vậy, chúng tôi có $f(7/2) = 4.$ Do đó, nếu chúng tôi đặt $x=7/2$ trong $g(f(x)) = 5-4x,$ chúng tôi có \[g(f(7/2)) = 5-4\cdot\frac{7}{2} \implies g(4) = 5-14 = \boxed{-9}.\]",-9,function,Level 5
+58,Tìm $\left \lceil \frac{\left \lfloor 52/3 \right. \rfloor}{5/23} \right \rceil$.,"Vì $17 = \frac{51}{3} < \frac {52}3 < \frac {54}3 = 18$, sàn của $52/3$ là $17$. Lượng cho trước do đó bằng $$\left \lceil \frac{17}{5/23} \right \rceil = \left \lceil \frac{391}{5} \right \rceil = \left \lceil 78.2 \right. \rceil = \boxed{79}.$$",79,expression,Level 4
+59,Tổng của bảy số nguyên liên tiếp là 49. Số nguyên nhỏ nhất trong bảy số nguyên đó là gì?,"Giả sử số nguyên nhỏ nhất trong các số nguyên liên tiếp này là $a-3$, và như vậy số lớn nhất sẽ là $a+3$. Tổng của tất cả bảy số nguyên này bằng trung bình của số hạng đầu và số hạng cuối, nhân với số lượng số hạng, tức là $7a = 49$. Do đó, $a=7$. Số nguyên nhỏ nhất trong bảy số nguyên là $a-3=7-3=\boxed{4}$.",4,integer_problem,Level 2
+60,"Nếu 
+
+\begin{align*}
+3x+4y-12z&=10,\\
+-2x-3y+9z&=-4,
+\end{align*}
+
+tính $x$.","Hãy để $w=y-3z$.  Các phương trình trở thành
+
+\begin{align*}
+3x+4w&=10,\\
+-2x-3w&=-4.
+\end{align*}
+
+Cộng bốn lần phương trình thứ hai vào ba lần phương trình thứ nhất,
+
+$$9x+12w-8x-12w=30-16\Rightarrow x=\boxed{14}.$$",14,expression,Level 4
+61,Giá trị của $\sqrt{5^5+5^5+5^5+5^5+5^5}$ là gì!,Chúng ta có $\sqrt{5^5+5^5+5^5+5^5+5^5} = \sqrt{5\cdot 5^5} = \sqrt{5^6} = 5^3 = \boxed{125}$.,125,exponent_radical;expression,Level 2
+62,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,Áp dụng tính chất phân phối hai lần ở vế trái cho \[x(x^2-4x+3) +5(x^2-4x+3) - x(x^2+4x-5) + c(x^2+4x-5) = 0 .\] Giản hóa bằng cách mở rộng từng tích và thu thập các lực giống nhau của $x$ cho chúng ta \[(c-3)x^2 +(4c-12)x +(15-5c) =0.\] Giá trị duy nhất của $c$ để phương trình này luôn đúng với tất cả $x$ là $c=\boxed{3}$.,3,equation,Level 4
+63,"Tìm khoảng cách giữa đỉnh của đồ thị của phương trình $y=x^2 + 2x - 6 $ và điểm $(4, 5)$.","Hoàn thành hình vuông, chúng ta có $y=(x + 1)^2 - 7 $. Đỉnh của đồ thị của phương trình này là $(-1, -7)$. Khoảng cách giữa $(4, 5)$ và $(-1, -7)$ là $\sqrt{(4-(-1))^2 + (5-(-7))^2} = \sqrt{25+144} =\boxed{13}$.",13,quadratic;geometry,Level 4
+64,Tổng của tất cả các bội của 7 giữa 100 và 200 là gì?,"Bội số nhỏ nhất của 7 giữa 100 và 200 là 105, và bội số lớn nhất là 196.  Do đó, chúng ta muốn tìm tổng của dãy số hạng $105 + 112 + \dots + 196$.
+
+Số hạng thứ $n^{\text{th}}$ trong dãy số hạng này là $105 + 7(n - 1) = 7n + 98$.  Nếu $7n + 98 = 196$, thì $n = 14$, vì vậy số số hạng trong dãy này là 14.
+
+Tổng của một dãy số hạng là bằng trung bình của số hạng đầu và số hạng cuối, nhân với số số hạng, vì vậy tổng là $(105 + 196)/2 \cdot 14 = \boxed{2107}$.",2107,other,Level 4
+65,Tính phạm vi của hàm $f(x) = \sqrt{x^2}$.,"Chúng ta có thể thấy rằng $f(x) = \sqrt{x^2} = |x|$. (Lưu ý rằng $f(x) \not = x$ vì $x$ có thể là số âm.) Bởi vì $|x|$ nhận tất cả các giá trị không âm, phạm vi là $\boxed{[0,\infty)}$.","[0,\infty)",function;exponent_radical;expression,Level 5
+66,"Hãy cho $P=(a,b)$ là điểm giao của đường thẳng $y=2x-10$ và đường thẳng đi qua $(7,8)$ và $(9,0)$.  Tính $a+b$.","Độ dốc của đường thẳng đi qua $(7,8)$ và $(9,0)$ là $\frac{8-0}{7-9}=\frac{8}{-2}=-4$.  Do đó, đường thẳng có phương trình $y=-4x+b$ với một số $b$.  Vì $B(9,0)$ nằm trên đường thẳng này, chúng ta có $0=-4(9)+b \Rightarrow b=36$, và do đó phương trình của đường thẳng là $y=-4x+36$.
+
+Để xác định điểm giao nhau giữa các đường thẳng có phương trình $y=-4x+36$ và $y=2x-10$, chúng ta đặt hai biểu thức của $y$ bằng nhau và giải cho $x$.  Chúng ta có $-4x+36=2x-10 \Rightarrow x = \frac{23}{3}$.  Theo đó,  $y=2x-10=2\left(\frac{23}{3}\right)-10 = \frac{46}{3}-\frac{30}{3}=\frac{16}{3}$.
+
+Do đó, $P=(\frac{23}{3},\frac{16}{3})$ và $a+b=\frac{23}{3}+\frac{16}{3}=\frac{39}{3}=\boxed{13}$.",13,geometry;expression,Level 4
+67,"Tìm một cặp thứ tự $(x,y)$ giải hệ: \begin{align*} 2x - 3y &= -3.2 - 0.2x + 0.1y,\\ x &= 0.6x - y + 8.8 \end{align*}","Trước tiên, chúng ta tổ chức mỗi phương trình bằng cách đưa các biến về một phía và các hằng số về phía kia. Điều này làm cho các phương trình của chúng ta là $2.2x -3.1y = -3.2$ và $0.4x + y = 8.8$. Giải phương trình thứ hai cho $y$ theo $x$ cho kết quả $y = 8.8-0.4x$. Thay thế điều này vào phương trình khác của chúng ta cho \begin{align*}&2.2x - 3.1(8.8-0.4x) = -3.2 \\ &2.2x -27.28 + 1.24x =-3.2 \\ &3.44x = 24.08 \\ &x = 7. \end{align*}Do đó, $y = 8.8-0.4x = 6$, và giải pháp của chúng ta là $(x,y) = \boxed{(7,6)}$.","(7,6)",linear_system,Level 5
+68,Ta tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{2x^2+x+5}{x^2+4x+c}$ có miền xác định là tất cả các số thực?,"Hàm cho có miền xác định là tất cả các số thực khi và chỉ khi tử số không bao giờ bằng không.  Nói cách khác, phương trình bậc hai $x^2 + 4x + c = 0$ không có nghiệm thực.  Ký hiệu phân biệt của phương trình bậc hai này là $16 - 4c$.  Phương trình bậc hai không có nghiệm thực khi và chỉ khi ký hiệu phân biệt là âm, vì vậy $16 - 4c < 0$, hoặc $c > 4$.  Số nguyên nhỏ nhất $c$ thỏa mãn bất đẳng thức này là $c = \boxed{5}$.",5,function;integer_problem,Level 5
+69,Định nghĩa $A\& B$ là $A\& B = \frac{(A+B)}{2}$. Giá trị của $(3\& 5) \& 8$ là bao nhiêu?,Chúng ta có $3 \& 5 = \frac{3+5}{2} = \frac{8}{2} = 4$. Sau đó $4 \& 8 = \frac{4+8}{2} = \frac{12}{2} = \boxed{6}$.,6,expression,Level 2
+70,"Với một số nguyên dương $n$, số tam giác thứ $n$ là $T(n)=\dfrac{n(n+1)}{2}.$
+
+Ví dụ, $T(3) = \frac{3(3+1)}{2}= \frac{3(4)}{2}=6$, vì vậy số tam giác thứ ba là 6.
+
+Xác định số nguyên nhỏ nhất $b>2011$ sao cho $T(b+1)-T(b)=T(x)$ với một số nguyên dương $x$.","Về phía bên trái của phương trình, $T(b+1)-T(b)$, cho $$\dfrac{(b+1)(b+2)}{2}-\dfrac{b(b+1)}{2},$$điều này được đơn giản hóa thành $$\dfrac{b^2+3b+2-b^2-b}{2}=\dfrac{2b+2}{2}=b+1.$$Tức là, $b+1$ bằng $T(x)$, một số tam giác.
+
+Vì $b>2011$, chúng ta đang tìm số tam giác nhỏ nhất lớn hơn 2012.
+
+Sau một số thử nghiệm và sai lầm, chúng ta quan sát thấy rằng $T(62)=1953$ và $T(63)=2016$, và như vậy $b+1=2016$ hoặc $b=\boxed{2015}$ là giá trị nhỏ nhất hoạt động.",2015,inequality;sequence;integer_problem;equation,Level 5
+71,Đánh giá $$\lfloor\sqrt{1}\rfloor + \lfloor\sqrt{2}\rfloor + \lfloor\sqrt{3}\rfloor + .... + \lfloor\sqrt{19}\rfloor$$,"Chúng tôi lưu ý rằng nếu $a^2 \leq n < (a+1)^2$ với một số nguyên $a$, thì $a \leq \sqrt{x} < a+1$, vì vậy $a$ là số nguyên lớn nhất nhỏ hơn hoặc bằng $x$. Do đó, chúng tôi chia tổng của mình thành các khối số nguyên giữa các số chính phương liên tiếp:
+
+Với $1\leq n \leq 3$, $\lfloor\sqrt{n}\rfloor=1$. Có $3$ giá trị của $n$ trong phạm vi này.
+Với $4\leq n\leq 8$, $\lfloor\sqrt{n}\rfloor=2$. Có $5$ giá trị của $n$ trong phạm vi này.
+Với $9\leq n \leq 15$, $\lfloor\sqrt{n}\rfloor=3$. Có $7$ giá trị của $n$ trong phạm vi này.
+Với $16\leq n \leq 19$, $\lfloor\sqrt{n}\rfloor=4$. Có $4$ giá trị của $n$ trong phạm vi này.
+
+Do đó, tổng của chúng tôi là $3\cdot1+5\cdot2+7\cdot3+4\cdot 4= \boxed{50}$.",50,exponent_radical;expression,Level 4
+72,"Hàm $f(x)=\frac{(x-2)^2-9}{3}$.
+
+Phương trình $y=f(x)$ được biểu diễn đồ thị, và các điểm cắt của đồ thị với trục $x$ và trục $y$ được nối với nhau để tạo thành một đa giác. Diện tích của đa giác đó là bao nhiêu?","Chúng tôi bắt đầu bằng cách vẽ đồ thị và đa giác trong câu hỏi (có thể giải quyết vấn đề này mà không cần vẽ hình ảnh, nhưng chúng tôi cung cấp nó để làm rõ): [asy]
+pair v1=(-1,0); pair v2=(0,-5/3); pair v3=(5,0);
+fill(v1--v2--v3--cycle,pink);
+draw(v1--v2--v3--cycle,black+0.5+dashed);
+dot(v1); dot(v2); dot(v3);
+
+import graph; size(7cm); real lsf=0.5; pen dps=linewidth(0.7)+fontsize(10); defaultpen(dps); pen ds=black; real xmin=-2.3,xmax=6.3,ymin=-3.3,ymax=2.3;
+
+pen cqcqcq=rgb(0.75,0.75,0.75);
+
+/*grid*/ pen gs=linewidth(0.7)+cqcqcq+linetype(""2 2""); real gx=1,gy=1;
+for(real i=ceil(xmin/gx)*gx;i<=floor(xmax/gx)*gx;i+=gx) draw((i,ymin)--(i,ymax),gs); for(real i=ceil(ymin/gy)*gy;i<=floor(ymax/gy)*gy;i+=gy) draw((xmin,i)--(xmax,i),gs);
+
+Label laxis; laxis.p=fontsize(10);
+
+xaxis("""",xmin,xmax,Ticks(laxis,Step=1.0,Size=2,NoZero),Arrows(6),above=true); yaxis("""",ymin,ymax,Ticks(laxis,Step=1.0,Size=2,NoZero),Arrows(6),above=true);
+real f1(real x){return ((x-2)^2-9)/3;} draw(graph(f1,-2,6),linewidth(0.75));
+clip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle);
+
+[/asy] Điểm cắt $y$ của đồ thị là $(0,f(0)) = \left(0,-\frac53\right)$. Để tìm điểm cắt $x$, chúng tôi giải phương trình $$\frac{(x-2)^2-9}{3} = 0,$$điều này cho $$ (x-2)^2 = 9$$và do đó $x=2\pm 3$. Vậy, điểm cắt $x$ là $(-1,0)$ và $(5,0)$.
+
+Tam giác có đỉnh là $(-1,0),$ $(5,0),$ và $\left(0,-\frac 53\right)$ có底 là $6$ và chiều cao $\frac 53$, vì vậy diện tích của nó là $$\frac 12\cdot 6\cdot \frac 53 = \boxed{5}.$$",5,function;geometry;equation,Level 5
+73,"Nếu $a$ và $b$ là các số thực, $a^2b^3=\frac{32}{27}$, và $\frac{a}{b^3}=\frac{27}{4}$, thì $a+b$ là gì?","Sắp xếp lại phương trình thứ hai, chúng ta có $b^3=\frac{4}{27}a$. Nếu chúng ta thay thế điều này vào phương trình ban đầu, chúng ta nhận được $\frac{4}{27}a^3=\frac{32}{27}$; sau khi nhân mỗi vế với $\frac{27}{4}$ và lấy căn bậc ba, chúng ta thấy rằng $a=2$. Thay thế $a$ vào phương trình đầu tiên, chúng ta nhận được $b^3=\frac{8}{27}$ hoặc $b=\frac23$. Do đó, $a+b=2+\frac23=\boxed{\frac83}$.",\frac83,other,Level 4
+74,Cho $f(x) = 5x+3$ và $g(x)=x^2-2$. Tìm $g(f(-1))$?,"Chúng ta lưu ý rằng $f(-1)=5\cdot(-1)+3=-2$, vì vậy thay thế vào đó chúng ta có $g(f(-1))=g(-2)=(-2)^2-2=2$. Do đó, câu trả lời của chúng ta là $\boxed{2}$.",2,function,Level 2
+75,"Một vận động viên tennis tính tỷ lệ thắng của mình bằng cách chia số trận đấu mà cô đã thắng cho tổng số trận đấu mà cô đã chơi. Vào đầu cuối tuần, tỷ lệ thắng của cô chính xác là $.500$. Trong suốt cuối tuần, cô chơi bốn trận đấu, thắng ba và thua một. Vào cuối cuối tuần, tỷ lệ thắng của cô lớn hơn $.503$. Số trận đấu lớn nhất mà cô có thể đã thắng trước khi cuối tuần bắt đầu là gì?","Hãy để $n$ là số trận đấu mà cô ấy đã thắng trước khi cuối tuần bắt đầu. Vì tỷ lệ thắng của cô ấy bắt đầu chính xác tại .$500 = \tfrac{1}{2},$ cô ấy phải đã chơi chính xác $2n$ trận đấu tổng trước khi cuối tuần bắt đầu. Sau cuối tuần, cô ấy sẽ thắng $n+3$ trận đấu trong tổng số $2n+4$ trận đấu. Do đó, tỷ lệ thắng của cô ấy sẽ là $(n+3)/(2n+4).$ Điều này có nghĩa là \[\frac{n+3}{2n+4} > .503 = \frac{503}{1000}.\]Cross-multiplying, chúng ta có $1000(n+3) > 503(2n+4),$ điều này tương đương với $n < \frac{988}{6} = 164.\overline{6}.$ Vì $n$ phải là một số nguyên, giá trị lớn nhất có thể cho $n$ là $\boxed{164}.$",164,other,Level 5
+76,Phương trình $y = -16t^2 + 26t + 105$ mô tả chiều cao (đơn vị feet) của một quả bóng ném lên không trung với tốc độ 26 feet mỗi giây từ độ cao 105 feet trên mặt đất. Sau bao nhiêu giây thì quả bóng sẽ chạm đất? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.,"Đặt $y$ bằng không, chúng ta tìm thấy như sau: \begin{align*}
+0& = -16t^2 + 26t + 105\\
+& = 16t^2 - 26t - 105\\
+& = (8t + 15)(2t - 7)
+\end{align*}Vì $t$ phải là dương, chúng ta có thể thấy rằng $t = \frac{7}{2} = \boxed{3.5}.$",3.5,quadratic;word_problem;equation,Level 5
+77,Đánh giá $(x+ y)(x-y)$ khi $x= 15$ và $y= 5$.,Chúng ta có $(x+y)(x-y) = (15+5)(15-5) = (20)(10) = \boxed{200}$.,200,expression,Level 1
+78,"Đối với các số nguyên $n$, hãy để \[f(n) = \left\{
+\begin{array}{cl}
+n^2 & \text{ nếu }n\text{ là số lẻ}, \\
+n^2 - 4n - 1 & \text{ nếu }n\text{ là số chẵn}.
+\end{array}
+\right.\]Tìm $f(f(f(f(f(4)))))$.","Làm việc từ bên trong ra, chúng ta đầu tiên tính $f(4) = 4^2-4(4)-1=-1$.  Tiếp theo chúng ta tìm $f(-1)=(-1)^2=1$, và rồi $f(1)=1^2=1$. Đặt những điều này lại với nhau, chúng ta có $f(f(f(f(f(4)))))=f(f(f(f(-1))))=f(f(f(1)))=f(f(1))=f(1)=\boxed{1}$.",1,other,Level 2
+79,"Một tam giác đều có cả ba đỉnh của nó nằm trên parabol $y=x^2-8x+5$. Một đỉnh của tam giác nằm trên đỉnh của parabol, và cạnh đối diện nằm dọc theo đường thẳng $y=k$. Giá trị của $k$ là bao nhiêu?","Một đỉnh của tam giác nằm trên đỉnh của parabol. Tọa độ $x$ của đỉnh là $\frac{-b}{2a}=\frac{-(-8)}{2(1)}=4$. Để tìm tọa độ $y$, chúng ta thế $x=4$ để tìm $y=4^2-8\cdot 4+5=16-32+5=-11$. Vậy một đỉnh của tam giác nằm tại $(4, -11)$.
+
+Hai đỉnh còn lại nằm trên giao điểm của parabol $y=x^2-8x+5$ và đường thẳng $y=k$. Vậy chúng ta có $x^2-8x+5=k$ hoặc $x^2-8x+(5-k)=0$. Theo công thức bậc hai, các giải pháp của phương trình này là \begin{align*}
+\frac{-(-8)\pm\sqrt{(-8)^2-4(1)(5-k)}}{2(1)}&=\frac{8\pm\sqrt{64-20+4k}}{2}\\
+&=4\pm\sqrt{11+k}.
+\end{align*}Vậy hai đỉnh còn lại của tam giác là $(4-\sqrt{11+k},k)$ và $(4+\sqrt{11+k},k)$. Bây giờ, chúng ta biết tam giác là đều. Vì hai đỉnh nằm trên cùng một đường thẳng ngang, độ dài cạnh là hiệu của tọa độ $x$ của chúng, là $(4+\sqrt{11+k})-(4-\sqrt{11+k})=2\sqrt{11+k}$. Chiều cao của tam giác đều là $\frac{\sqrt{3}}{2}$ lần độ dài cạnh, là $\frac{\sqrt{3}}{2}(2\sqrt{11+k})=\sqrt{3(11+k)}$. Nhưng chiều cao cũng là hiệu của tọa độ $y$ giữa đỉnh và cạnh ngang nằm tại $y=k$. Điều này có nghĩa là chiều cao bằng $k-(-11)=k+11$, vì $-11$ là tọa độ $y$ của đỉnh. Những chiều cao này phải bằng nhau, vì vậy chúng ta có thể viết phương trình \begin{align*}
+\sqrt{3(11+k)}&=k+11\quad\Rightarrow\\
+3(11+k)&=(k+11)^2\quad\Rightarrow\\
+33+3k&=k^2+22k+121\quad\Rightarrow\\
+0&=k^2+19k+88\quad\Rightarrow\\
+0&=(k+8)(k+11).
+\end{align*}Vậy chúng ta có $k=-8$ hoặc $k=-11$. Chúng ta có thể loại bỏ $k=-11$ vì thì đường thẳng $y=-11$ chỉ giao với parabol tại đỉnh, nên không có tam giác, chỉ là một điểm. Vậy chúng ta có $k=\boxed{-8}$.",-8,quadratic;geometry,Level 5
+80,"William Sydney Porter đã cố gắng thực hiện phép tính $\frac{-3+4i}{1+2i}$. Tuy nhiên, anh vô tình bỏ qua dấu trừ, tìm thấy $\frac{3+4i}{1+2i}=\frac{11}{5}-\frac{2}{5}i$. Kết quả nào anh nên có được?","Để thực hiện phép chia trong các số phức, chúng ta nhân cả tử và mẫu bởi phần liên hợp của mẫu. Trong trường hợp này, phần liên hợp của $1+2i$ là $1-2i$. Nhân: \begin{align*}
+\frac{-3+4i}{1+2i}&=\frac{(-3+4i)(1-2i)}{(1+2i)(1-2i)}\\
+&=\frac{-3+4i+6i-8i^2}{1+2i-2i-4i^2}\\
+&=\frac{5+10i}{5}\\
+&=\boxed{1+2i}
+\end{align*}",1+2i,expression,Level 5
+81,Định nghĩa \[f(x) = (x-1)(x-3)(x-7)(x-9).\]Tính $f(6) - f(4)$.,"Chúng ta thấy rằng \[f(4) = (4-1)(4-3)(4-7)(4-9) = (3)(1)(-3)(-5)\]\[f(6) = (6-1)(6-3)(6-7)(6-9) = (5)(3)(-1)(-3).\]Nhưng sau đó $f(4) = f(6)$, vì vậy $f(6) - f(4) = \boxed{0}$.",0,function;expression,Level 2
+82,"Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.","Từ phương trình đầu tiên, chúng ta có thể thấy rằng $x = \frac{5}{2}y$. Thay thế $x$ trong phương trình thứ hai, chúng ta nhận được $3\left(\frac{5}{2}y\right) - 4y = 7$, điều này giảm xuống $y = 2$. Giải cho $x$, chúng ta thấy rằng $x = 5$. Do đó, $Z = (5, 2)$ và câu trả lời của chúng ta là $5 + 2 = \boxed{7}$.",7,geometry,Level 4
+83,Đánh giá $\log_327$.,"Vì $3^3=27$, $\log_327=\boxed{3}$.",3,expression,Level 1
+84,Chi phí để trải thảm sàn là tỷ lệ trực tiếp với diện tích.  Chi phí $\$$105 để trải thảm sàn có kích thước $14\times 5$ feet vuông.  Bao nhiêu sẽ là chi phí để trải thảm sàn có kích thước $16\times 13$ feet vuông?  Hãy biểu thị câu trả lời của bạn bằng đô la.,"Hãy để $C$ là chi phí để trải thảm một sàn và $A$ là diện tích. Theo định nghĩa của tỷ lệ trực tiếp, chúng ta biết rằng $C=kA$, trong đó $k$ là một hằng số. Thay $105$ cho $C$ và $14\times 5=70$ cho $A$, chúng ta có thể tìm thấy $k=3/2$. Sau đó, chi phí để trải thảm một sàn có diện tích $16\times13$ feet vuông sẽ là: \begin{align*}
+C&=kA\\
+&=(3/2)(16\times13)\\
+&=\boxed{312 \text{ đô la}}.
+\end{align*}",312 \text{ đô la},geometry;word_problem,Level 3
+85,"Các giải pháp cho phương trình $(x+1)(x+2) = x+3$ có thể được viết dưới dạng $m+\sqrt n$ và $m-\sqrt n$, nơi $m$ và $n$ là số nguyên. Vậy $m+n$ là gì?","Trước tiên, chúng ta mở rộng phía bên trái của phương trình để được $$x^2+3x+2 = x+3.$$Sau đó, chúng ta trừ $x+3$ từ cả hai phía để được một phương trình bậc hai dưới dạng tiêu chuẩn: $$x^2+2x-1 = 0.$$Điều này không phân tích theo cách rõ ràng, vì vậy chúng ta áp dụng công thức bậc hai, nó cho các giải pháp $$x = \frac{-(2) \pm\sqrt{(2)^2 - 4(1)(-1)}}{2(1)} = \frac{-2\pm\sqrt{8}}{2}.$$Chúng ta có thể đơn giản hóa điều này, chia $2$ từ tử số và mẫu để được $$x = -1\pm\sqrt{2}.$$Do đó, các số nguyên $m$ và $n$ được đề cập trong vấn đề là $m=-1$, $n=2$ và tổng của chúng là $-1+2=\boxed{1}$.",1,exponent_radical;equation;expression,Level 4
+86,Giản hóa $(u+4)(u-1) - (u-3)(u+6)$.,"Mở rộng tích đầu tiên, tính chất phân phối cho thấy $$(u+4)(u-1) = u^2 + 4u - u - 4 = u^2 + 3u - 4.$$Tích thứ hai trở thành $$(u-3)(u+6) = u^2 - 3u + 6u - 18 = u^2 + 3u - 18.$$Trừ, cả các thuật ngữ $u^2$ và $3u$ bị hủy bỏ, để lại một câu trả lời là $-4 - (-18) = \boxed{14}$.",14,expression,Level 3
+87,"Đội bóng chày của tôi đã giành chiến thắng $2/9$ số trận đấu trong mùa giải này. Nếu chúng tôi thua 15 trận hơn số trận thắng, thì chúng tôi đã chơi bao nhiêu trận trong năm nay?","Giả sử chúng ta chơi $x$ trận.  Vì chúng ta thắng $2/9$ số trận chúng ta chơi, chúng ta thắng $(2/9)x = 2x/9$ trận.  Do đó, chúng ta thua $x - 2x/9 = 7x/9$ trận.  Vì chúng ta thua 15 trận hơn số trận chúng ta thắng, chúng ta có \[\frac{7x}{9} - \frac{2x}{9} = 15.\]Giản hóa vế trái cho $5x/9 = 15$, và giải phương trình này cho $x = \boxed{27}$ trận đã chơi.",27,word_problem,Level 3
+88,"Đồng hồ đánh một hồi vào một giờ, 2 hồi vào hai giờ, 3 hồi vào ba giờ, và như vậy. Tổng số hồi chuông mà đồng hồ sẽ đánh trong một khoảng thời gian mười hai giờ là bao nhiêu?","Chúng tôi muốn tìm tổng $1 + 2 + \dots + 12$. Tổng này bằng trung bình của số hạng đầu và số hạng cuối, nhân với tổng số số hạng, đó là \[\frac{1 + 12}{2} \cdot 12 = \boxed{78}.\]",78,word_problem,Level 1
+89,"Nếu \begin{align*}
+5x-2y&=7,\\
+3x+y&=2,
+\end{align*}tính $24x-14y$.","Lưu ý rằng $6(5x-2y)-2(3x+y)=24x-14y$.  Do đó, $24x-14y=6(7)-2(2)=\boxed{38}$.",38,expression,Level 2
+90,Mở rộng tích ${6(x+2)(x+3)}$.,"Trước tiên, chúng ta sử dụng tính chất phân phối để mở rộng hai yếu tố đầu tiên:
+
+\begin{align*}
+6(x+2)(x+3) &= (6\cdot x + 6 \cdot 2) (x+3)\\
+&=(6x+12)(x+3)
+\end{align*}Chúng ta sử dụng tính chất phân phối một lần nữa bằng cách cộng tích của $6x+12$ và $x$ vào tích của $6x+12$ và 3:
+
+\begin{align*}
+(6x+12)(x+3) &= (6x+12) \cdot x +(6x+12) \cdot 3\\
+&= x(6x+12) + 3(6x+12)
+\end{align*}Chúng ta sử dụng tính chất phân phối một lần nữa và kết hợp các thuật ngữ tương tự:
+
+\begin{align*}
+x(6x+12) + 3(6x+12) &= 6x^2 + 12x + 18x+ 36\\
+&= \boxed{6x^2 + 30x + 36}
+\end{align*}",6x^2 + 30x + 36,polynomial;expression,Level 2
+91,"Có bao nhiêu tam giác vuông không đồng dạng, tất cả các cạnh của chúng đều có độ dài là số nguyên dương và một trong các cạnh bên (tức là không phải là cạnh đối diện với góc vuông) có độ dài $162$?","Hãy để $x$ là độ dài của cạnh đối diện góc vuông, và hãy để $y$ là độ dài của chân còn lại.  Sau đó chúng ta có $x^2-y^2=162^2$.  Phân tích cả hai bên cho $(x+y)(x-y)=(2\times3^4)^2=2^2\times3^8$.  Một cặp số nguyên dương $(x,y)$ đưa ra một giải pháp cho phương trình này khi và chỉ khi $(x+y)$ và $(x-y)$ là các yếu tố mà tích của chúng là $2^2*3^8$.  Đối với số nguyên dương $a$ và $b$, các phương trình $x+y=a$ và $x-y=b$ có giải pháp số nguyên dương nếu và chỉ nếu  $a-b$ là một số nguyên dương chẵn.  Do đó nếu $ab=2^2*3^8$ và sự khác biệt giữa $a$ và $b$ là chẵn, thì chúng ta nhận được một tam giác hợp lệ với $x+y=a$ và $x-y=b$.  Vì $ab$ là chẵn, ít nhất một trong các yếu tố là chẵn, và vì sự khác biệt của chúng là chẵn, yếu tố còn lại cũng phải như vậy.  Vì $x+y>x-y$ chúng ta có $a>b$ tức là $a>2\times3^4.$  Vì phân tích nguyên tố của $a$ phải có chính xác một $2$, các lựa chọn cho $a$ mà đưa ra các tam giác hợp lệ là $2\times3^5,2\times3^6,2\times3^7,2\times3^8.$  Do đó có $\boxed{4}$ tam giác hợp lệ.",4,integer_problem;word_problem,Level 5
+92,"Nếu ba flicks tương đương với tám flecks, và sáu flocks tương đương với bốn flecks, thì bao nhiêu flocks tương đương với $12$ flicks?","Nếu ba flicks tương đương với tám flecks, thì mười hai flicks tương đương với $4 \cdot 8 = 32$ flecks. Ngoài ra, $32$ flecks tương đương với $(32\ \text{flecks}) \cdot \frac{6\ \text{flocks}}{4\ \text{flecks}} = 48\ \text{flocks}$. Do đó, $\boxed{48}$ flocks tương đương với $12$ flicks.",48,other,Level 2
+93,"Khoảng cách nhỏ nhất giữa gốc và một điểm trên parabol $y=x^2-5$ có thể được biểu thị dưới dạng $\sqrt{a}/b$, trong đó $a$ và $b$ là các số nguyên dương, và $a$ không chia hết cho平方 của bất kỳ số nguyên tố nào. Tìm $a+b$.","Bằng công thức khoảng cách, chúng ta đang cố gắng tối thiểu hóa $\sqrt{x^2+y^2}=\sqrt{x^2+x^4-10x^2+25}$. Thông thường, các vấn đề tối thiểu hóa như này yêu cầu tính toán, nhưng một phương pháp tối ưu hóa sơ cấp mà đôi khi hoạt động là hoàn thiện hình vuông. Chúng ta có $$\sqrt{x^2+x^4-10x^2+25}=\sqrt{(x^2-9/2)^2+(25-81/4)}.$$Biểu thức này được tối thiểu hóa khi hình vuông bằng $0$, tức là khi $x=\pm 3/\sqrt{2}.$ Đối với giá trị $x$ này, khoảng cách là $$\sqrt{25-\frac{81}{4}}=\frac{\sqrt{19}}{2}.$$Do đó, câu trả lời mong muốn là $\boxed{21}$.",21,quadratic;exponent_radical;geometry;equation,Level 5
+94,"Nếu $j$ và $k$ là tỉ lệ nghịch và $j = 42$ khi $k = 56$, thì giá trị của $j$ khi $k = 32$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.","Theo định nghĩa của tỷ lệ nghịch, tích $jk$ luôn bằng một hằng số $C$ nào đó.  Thay thế các giá trị đã cho, chúng ta có thể thấy rằng $42\cdot 56= 2352=C$.  Sử dụng giá trị $C$ này, chúng ta có thể giải cho $j$ khi $k=32$: \begin{align*}
+j\cdot 32&=2352\\
+\Rightarrow\qquad j&=\frac{2352}{32}=\boxed{73.5}
+\end{align*}",73.5,word_problem;expression,Level 3
+95,"Sue có thể vay $10,\!000$ đô la trong $5$ năm với lãi suất đơn giản là $7\%$ hàng năm hoặc lãi suất được tính gộp hàng năm với mức $6\%$. Số tiền nhiều hơn, làm tròn đến đô la gần nhất, mà cô ấy phải trả lại cho lãi suất đắt hơn so với lãi suất rẻ hơn là bao nhiêu?","Đối với lãi suất đơn giản, cô ấy sẽ phải trả lãi $10000 \cdot 0.07=700$ đô la mỗi năm. Vì có $5$ năm, cuối cùng cô ấy sẽ phải trả lại $10000+5\cdot 700=13500$ đô la.
+
+Đối với lãi suất kép, số dư của cô ấy được nhân với $1+6\%=1.06$ mỗi năm. Do đó, vào cuối 5 năm, số dư của cô ấy là $A=10000(1+0.06)^5=13382.255..$.
+
+Lãi suất đơn giản sẽ đắt hơn khoảng $13500-13382.255 \approx \boxed{118 \text{ dollars}}$.",118 \text{ dollars},word_problem,Level 5
+96,"Một đường tròn được tập trung tại $(5,15)$ và có bán kính $\sqrt{130}$ đơn vị. Điểm $Q = (x,y)$ nằm trên đường tròn, có tọa độ nguyên và giá trị của tọa độ $x$ là hai lần giá trị của tọa độ $y$. Giá trị tối đa có thể cho $x$ là gì?","Phương trình của một đường tròn tâm tại $(h,k)$ với bán kính $r$ là $(x-h)^2+(y-k)^2=r^2$, do đó phương trình của đường tròn là \[
+(x-5)^2+(y-15)^2=130.
+\] Vì $x=2y$, chúng ta thay thế để tìm  \[
+(2y-5)^2+(y-15)^2=130.
+\] Mở rộng vế trái và trừ 130 từ cả hai vế, phương trình này trở thành \[
+5y^2 -50y+ 120=0.
+\] Vế trái của phương trình này phân tích thành $5(y-6)(y-4)$, vì vậy $y=6$ và $y=4$ là hai tọa độ $y$ có thể.  Do đó, các tọa độ $x$ có thể là 12 và 8, trong đó lớn nhất là $\boxed{12}$.",12,exponent_radical;geometry;expression,Level 5
+97,"Nếu $192x^2 -16 = 0$, hãy tìm giá trị của $\frac{1}{x^4}$.","Chúng tôi giải cho $x^2$: \begin{align*}
+192x^2 -16 &= 0\\
+192x^2 &=16 \\
+x^2 &= \frac{1}{12}.
+\end{align*} Do đó, $x^4 = \frac{1}{144}$ và $\frac{1}{x^4} = \boxed{144}$.",144,expression,Level 3
+98,"Nếu $\&x$ được định nghĩa là $\&x = x + 5$ và $\#x$ được định nghĩa là $\#x = x^2$ , giá trị của $\#(\&4)$ là gì?",Chúng ta có $ \#(\&4) = \#(4+5) = \#(9) = 9^2 = \boxed{81}$.,81,expression,Level 2
+99,Giá trị tối thiểu của $a^2+6a-7$ là gì?,"Bắt đầu bằng cách hoàn thiện phương trình квадрат cho $a^2 + 6a - 7.$ Chúng ta biết rằng nhị thức để được lập phương sẽ ở dạng $a+b$ vì số mũ của $a^2$ là 1.
+
+Bằng cách khai triển $(a+b)^2$, chúng ta có $a^2+2ba+b^2$. Chúng ta thấy rằng $2ba=6a$, nên $b=3$, và từ đó $(a+3)^2=a^2+6a+9$.
+
+Do đó, $a^2+6a-7=a^2+6a+9-16=(a+3)^2-16$. Vì số квадrat của một số thực luôn lớn hơn hoặc bằng không, giá trị tối thiểu của $a^2+6a-7$ là $0-16=\boxed{-16}$.",-16,quadratic;expression,Level 4
