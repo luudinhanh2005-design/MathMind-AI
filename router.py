@@ -1,0 +1,217 @@
+"""Router gọi LLM: Groq-first, tự fallback khi lỗi/hết quota, có cache.
+
+Chạy thử:
+    python router.py --prompt "Giải phương trình x^2 - 5x + 6 = 0"
+    python router.py --quota
+"""
+
+from __future__ import annotations
+
+import argparse
+import time
+from dataclasses import dataclass, field
+
+import cache as cache_module
+import quota
+from config import (
+    CACHE_ENABLED,
+    LLM_FALLBACKS,
+    LLM_MAX_RETRIES,
+    LLM_PROVIDER,
+    MAX_OUTPUT_TOKENS,
+    TEMPERATURE,
+    setup_utf8,
+)
+from llm_client import (
+    SUPPORTED_PROVIDERS,
+    ChatResult,
+    ProviderError,
+    chat,
+    is_configured,
+    resolve_model,
+)
+
+
+@dataclass
+class RouteResult:
+    text: str
+    provider: str
+    model: str
+    cached: bool = False
+    attempts: list[dict] = field(default_factory=list)
+
+
+class AllProvidersFailed(RuntimeError):
+    def __init__(self, attempts: list[dict]):
+        self.attempts = attempts
+        details = "; ".join(
+            f"{item['provider']}: {item.get('error', item['status'])}"
+            for item in attempts
+        )
+        super().__init__(f"Tất cả provider đều thất bại. {details}")
+
+
+_default_cache = cache_module.ResponseCache()
+
+
+def provider_order(providers: list[str] | None = None) -> list[str]:
+    if providers:
+        candidates = providers
+    else:
+        candidates = [LLM_PROVIDER, *LLM_FALLBACKS]
+
+    order: list[str] = []
+    for name in candidates:
+        name = name.strip().lower()
+        if name and name in SUPPORTED_PROVIDERS and name not in order:
+            order.append(name)
+    return order
+
+
+def generate(
+    messages: list[dict],
+    providers: list[str] | None = None,
+    model: str | None = None,
+    temperature: float = TEMPERATURE,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
+    use_cache: bool = CACHE_ENABLED,
+    verbose: bool = False,
+) -> RouteResult:
+    attempts: list[dict] = []
+    order = provider_order(providers)
+    if not order:
+        raise AllProvidersFailed(
+            [{"provider": "none", "status": "error", "error": "Không có provider hợp lệ"}]
+        )
+
+    for provider in order:
+        chosen_model = resolve_model(provider, model)
+        attempt = {"provider": provider, "model": chosen_model, "status": "pending"}
+        attempts.append(attempt)
+
+        if not is_configured(provider):
+            attempt.update(status="skipped", error="chưa có API key")
+            continue
+
+        if not quota.is_available(provider):
+            attempt.update(status="skipped", error="hết quota ngày (client-side)")
+            continue
+
+        cache_key = _default_cache.key_for(
+            provider, chosen_model, messages, temperature, max_tokens
+        )
+        if use_cache:
+            cached = _default_cache.get(cache_key)
+            if cached:
+                attempt.update(status="cached")
+                if verbose:
+                    print(f"[router] cache hit: {provider}/{chosen_model}")
+                return RouteResult(
+                    text=cached["text"],
+                    provider=provider,
+                    model=cached.get("model", chosen_model),
+                    cached=True,
+                    attempts=attempts,
+                )
+
+        result: ChatResult | None = None
+        for retry in range(LLM_MAX_RETRIES + 1):
+            try:
+                result = chat(
+                    provider,
+                    messages,
+                    model=chosen_model,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                )
+                break
+            except ProviderError as error:
+                retryable = error.kind in {"connection", "timeout", "api_error"}
+                if retryable and retry < LLM_MAX_RETRIES:
+                    if verbose:
+                        print(f"[router] {provider} lỗi {error.kind}, thử lại...")
+                    time.sleep(min(2**retry, 4))
+                    continue
+
+                if error.kind == "rate_limit":
+                    quota.mark_exhausted(provider)
+                attempt.update(status="failed", error=f"{error.kind}: {error.message}")
+                if verbose:
+                    print(f"[router] {provider} thất bại: {error.kind}")
+                break
+
+        if result is None:
+            continue
+
+        quota.increment(provider)
+        attempt.update(status="ok")
+
+        if use_cache:
+            _default_cache.set(
+                cache_key,
+                {
+                    "text": result.text,
+                    "model": result.model,
+                    "provider": result.provider,
+                    "usage": result.usage,
+                },
+            )
+
+        return RouteResult(
+            text=result.text,
+            provider=result.provider,
+            model=result.model,
+            cached=False,
+            attempts=attempts,
+        )
+
+    raise AllProvidersFailed(attempts)
+
+
+def main() -> None:
+    setup_utf8()
+    parser = argparse.ArgumentParser(description="Kiểm tra router LLM")
+    parser.add_argument("--prompt", type=str, help="Prompt người dùng")
+    parser.add_argument("--system", type=str, default="Bạn là trợ lý toán học.")
+    parser.add_argument("--providers", type=str, default="", help="Ví dụ: groq,qwen")
+    parser.add_argument("--model", type=str, default=None)
+    parser.add_argument("--temperature", type=float, default=TEMPERATURE)
+    parser.add_argument("--max-tokens", type=int, default=MAX_OUTPUT_TOKENS)
+    parser.add_argument("--no-cache", action="store_true")
+    parser.add_argument("--quota", action="store_true", help="In tình trạng quota")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+
+    if args.quota or not args.prompt:
+        import json
+
+        print(json.dumps(quota.snapshot(), ensure_ascii=False, indent=2))
+        return
+
+    providers = [item for item in args.providers.split(",") if item.strip()] or None
+    messages = [
+        {"role": "system", "content": args.system},
+        {"role": "user", "content": args.prompt},
+    ]
+    try:
+        result = generate(
+            messages,
+            providers=providers,
+            model=args.model,
+            temperature=args.temperature,
+            max_tokens=args.max_tokens,
+            use_cache=not args.no_cache,
+            verbose=args.verbose,
+        )
+    except AllProvidersFailed as error:
+        print(f"LỖI: {error}")
+        print("\nGợi ý: copy .env.example -> .env và điền GROQ_API_KEY.")
+        return
+
+    print(f"Provider: {result.provider} | Model: {result.model} | Cache: {result.cached}")
+    print("-" * 60)
+    print(result.text)
+
+
+if __name__ == "__main__":
+    main()

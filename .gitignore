@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 data/logs/
+data/cache/
 data/vector_db/*.index
 data/vector_db/documents.json
 *.gguf

@@ -1,0 +1,163 @@
+"""Client OpenAI-compatible cho các provider free tier.
+
+Provider mặc định: Groq; fallback: Qwen (DashScope), OpenRouter, Ollama.
+Không phụ thuộc LangChain.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+from openai import (
+    APIConnectionError,
+    APIError,
+    APITimeoutError,
+    AuthenticationError,
+    BadRequestError,
+    NotFoundError,
+    OpenAI,
+    RateLimitError,
+)
+
+from config import (
+    LLM_MODEL,
+    MAX_OUTPUT_TOKENS,
+    PROVIDER_BASE_URLS,
+    PROVIDER_KEYS,
+    PROVIDER_MODELS,
+    REQUEST_TIMEOUT,
+    TEMPERATURE,
+)
+
+SUPPORTED_PROVIDERS = ("groq", "qwen", "openrouter", "ollama")
+
+
+@dataclass
+class ChatResult:
+    text: str
+    provider: str
+    model: str
+    latency: float = 0.0
+    usage: dict = field(default_factory=dict)
+
+
+class ProviderError(RuntimeError):
+    """Lỗi từ một provider, kèm loại lỗi để router quyết định fallback."""
+
+    def __init__(self, provider: str, kind: str, message: str):
+        super().__init__(f"[{provider}:{kind}] {message}")
+        self.provider = provider
+        self.kind = kind
+        self.message = message
+
+
+_clients: dict[str, OpenAI] = {}
+
+
+def is_configured(provider: str) -> bool:
+    if provider not in SUPPORTED_PROVIDERS:
+        return False
+    if provider == "ollama":
+        return True  # kiểm tra thực tế khi gọi
+    return bool(PROVIDER_KEYS.get(provider))
+
+
+def resolve_model(provider: str, override: str | None = None) -> str:
+    if override:
+        return override
+    if provider == "groq" and LLM_MODEL:
+        return LLM_MODEL
+    return PROVIDER_MODELS.get(provider, "")
+
+
+def get_client(provider: str) -> OpenAI:
+    if provider not in SUPPORTED_PROVIDERS:
+        raise ProviderError(provider, "unsupported", "Provider không được hỗ trợ")
+    if not is_configured(provider):
+        raise ProviderError(provider, "missing_key", "Chưa cấu hình API key")
+
+    if provider not in _clients:
+        _clients[provider] = OpenAI(
+            api_key=PROVIDER_KEYS[provider],
+            base_url=PROVIDER_BASE_URLS[provider],
+            timeout=REQUEST_TIMEOUT,
+            max_retries=0,  # router tự retry để kiểm soát fallback
+        )
+    return _clients[provider]
+
+
+def _classify_error(error: Exception) -> str:
+    if isinstance(error, RateLimitError):
+        return "rate_limit"
+    if isinstance(error, AuthenticationError):
+        return "auth"
+    if isinstance(error, APITimeoutError):
+        return "timeout"
+    if isinstance(error, APIConnectionError):
+        return "connection"
+    if isinstance(error, NotFoundError):
+        return "model_not_found"
+    if isinstance(error, BadRequestError):
+        message = str(error).lower()
+        if "model" in message and ("not found" in message or "does not exist" in message):
+            return "model_not_found"
+        return "bad_request"
+    if isinstance(error, APIError):
+        return "api_error"
+    return "unknown"
+
+
+def chat(
+    provider: str,
+    messages: list[dict],
+    model: str | None = None,
+    temperature: float = TEMPERATURE,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
+    timeout: float | None = None,
+) -> ChatResult:
+    """Gọi một provider và trả về câu trả lời dạng text."""
+    chosen_model = resolve_model(provider, model)
+    if not chosen_model:
+        raise ProviderError(provider, "unconfigured", "Chưa có model cho provider")
+
+    client = get_client(provider)
+    started = time.perf_counter()
+    try:
+        response = client.chat.completions.create(
+            model=chosen_model,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=timeout or REQUEST_TIMEOUT,
+        )
+    except Exception as error:  # noqa: BLE001 - chuyển thành ProviderError
+        raise ProviderError(provider, _classify_error(error), str(error)) from error
+
+    latency = time.perf_counter() - started
+    if not getattr(response, "choices", None):
+        raise ProviderError(provider, "empty_response", "Provider không trả về lựa chọn nào")
+
+    message = response.choices[0].message
+    text = (getattr(message, "content", None) or "").strip()
+    if not text:
+        # Một số model reasoning trả nội dung ở reasoning_content.
+        text = (getattr(message, "reasoning_content", None) or "").strip()
+    if not text:
+        raise ProviderError(provider, "empty_response", "Nội dung trả về rỗng")
+
+    usage = {}
+    if getattr(response, "usage", None) is not None:
+        usage = {
+            "prompt_tokens": getattr(response.usage, "prompt_tokens", 0),
+            "completion_tokens": getattr(response.usage, "completion_tokens", 0),
+            "total_tokens": getattr(response.usage, "total_tokens", 0),
+        }
+
+    return ChatResult(
+        text=text,
+        provider=provider,
+        model=chosen_model,
+        latency=latency,
+        usage=usage,
+    )

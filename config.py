@@ -23,6 +23,7 @@ PROCESSED_DIR = DATA_DIR / "processed"
 VECTOR_DB_DIR = DATA_DIR / "vector_db"
 EVAL_DIR = DATA_DIR / "evaluation"
 LOG_DIR = DATA_DIR / "logs"
+CACHE_DIR = DATA_DIR / "cache"
 
 TRAIN_CSV = PROCESSED_DIR / "algebra_train.csv"
 TEST_CSV = PROCESSED_DIR / "algebra_test.csv"
@@ -54,7 +55,7 @@ DEDUPE = os.getenv("DEDUPE", "1") not in {"0", "false", "False"}
 # LLM (điền trong .env; mặc định Groq free tier)
 # ---------------------------------------------------------------------------
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
-LLM_MODEL = os.getenv("LLM_MODEL", "")
+LLM_MODEL = os.getenv("LLM_MODEL", "")  # nếu đặt, chỉ override model của provider chính
 LLM_FALLBACKS = [
     item.strip()
     for item in os.getenv("LLM_FALLBACKS", "qwen,openrouter,ollama").split(",")
@@ -63,6 +64,32 @@ LLM_FALLBACKS = [
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "1200"))
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "120"))
+LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
+CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
+CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
+
+PROVIDER_MODELS = {
+    "groq": os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+    "qwen": os.getenv("QWEN_MODEL", "qwen-plus"),
+    "openrouter": os.getenv("OPENROUTER_MODEL", "deepseek/deepseek-r1:free"),
+    "ollama": os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
+}
+
+PROVIDER_BASE_URLS = {
+    "groq": os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
+    "qwen": os.getenv(
+        "DASHSCOPE_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+    ),
+    "openrouter": os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+    "ollama": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
+}
+
+PROVIDER_KEYS = {
+    "groq": os.getenv("GROQ_API_KEY", ""),
+    "qwen": os.getenv("DASHSCOPE_API_KEY", ""),
+    "openrouter": os.getenv("OPENROUTER_API_KEY", ""),
+    "ollama": "ollama",  # local, không cần key
+}
 
 # Giới hạn quota ước tính theo ngày cho từng provider (0 = không giới hạn).
 DAILY_REQUEST_LIMITS = {
@@ -76,7 +103,7 @@ DAILY_REQUEST_LIMITS = {
 # Tiện ích
 # ---------------------------------------------------------------------------
 def ensure_dirs() -> None:
-    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR):
+    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR):
         path.mkdir(parents=True, exist_ok=True)
 
 
