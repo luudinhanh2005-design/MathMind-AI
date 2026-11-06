@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/logs/
+data/vector_db/*.index
+data/vector_db/documents.json
+*.gguf
+finetune/outputs/
+finetune/*.jsonl

@@ -1,0 +1,11 @@
+{
+  "gold_rows": 100,
+  "micro_precision": 0.723404255319149,
+  "micro_recall": 0.6634146341463415,
+  "micro_f1": 0.6921119592875318,
+  "macro_f1": 0.6817213616979915,
+  "exact_match": 0.25,
+  "total_tp": 136,
+  "total_fp": 52,
+  "total_fn": 69
+}
