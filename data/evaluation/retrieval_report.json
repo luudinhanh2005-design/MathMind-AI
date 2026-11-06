@@ -5,13 +5,13 @@
   "top_k": 4,
   "min_score": 0.25,
   "coverage_at_k": 1.0,
-  "label_hit_at_1": 0.9451,
+  "label_hit_at_1": 0.956,
   "label_hit_at_k": 0.989,
-  "label_mrr": 0.9652,
+  "label_mrr": 0.9698,
   "answer_hit_at_k": 0.05,
   "answer_mrr": 0.0242,
-  "mean_top1_cosine": 0.7077,
-  "mean_top1_score": 0.7307,
+  "mean_top1_cosine": 0.7053,
+  "mean_top1_score": 0.8134,
   "mean_docs_per_query": 3.92,
   "by_level": {
     "Level 1": {
@@ -20,7 +20,7 @@
       "coverage_at_k": 1.0,
       "label_hit_at_k": 1.0,
       "answer_hit_at_k": 0.1818,
-      "mean_top1_cosine": 0.6048
+      "mean_top1_cosine": 0.5971
     },
     "Level 2": {
       "n": 17,
@@ -28,7 +28,7 @@
       "coverage_at_k": 1.0,
       "label_hit_at_k": 0.9333,
       "answer_hit_at_k": 0.0,
-      "mean_top1_cosine": 0.7163
+      "mean_top1_cosine": 0.7138
     },
     "Level 3": {
       "n": 22,
@@ -36,7 +36,7 @@
       "coverage_at_k": 1.0,
       "label_hit_at_k": 1.0,
       "answer_hit_at_k": 0.0455,
-      "mean_top1_cosine": 0.731
+      "mean_top1_cosine": 0.7305
     },
     "Level 4": {
       "n": 24,
@@ -44,7 +44,7 @@
       "coverage_at_k": 1.0,
       "label_hit_at_k": 1.0,
       "answer_hit_at_k": 0.0833,
-      "mean_top1_cosine": 0.7643
+      "mean_top1_cosine": 0.7613
     },
     "Level 5": {
       "n": 26,
@@ -52,7 +52,7 @@
       "coverage_at_k": 1.0,
       "label_hit_at_k": 1.0,
       "answer_hit_at_k": 0.0,
-      "mean_top1_cosine": 0.6737
+      "mean_top1_cosine": 0.6728
     }
   },
   "label_miss_examples": [
@@ -64,7 +64,8 @@
       ],
       "retrieved_labels": [
         "expression",
-        "function"
+        "function",
+        "other"
       ],
       "question": "Nếu $|4x+2|=10$ và $x<0$, giá trị của $x$ là gì?"
     }

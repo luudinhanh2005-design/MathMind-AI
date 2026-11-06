@@ -94,7 +94,7 @@ QWEN_MODEL=qwen-max
 .\.venv\Scripts\python.exe ask.py "..." --no-rag
 
 # Chỉ tìm bài tương tự, không gọi LLM
-.\.venv\Scripts\python.exe search_rag.py
+.\.venv\Scripts\python.exe search_rag.py "Tính diện tích hình tròn bán kính 5"
 
 # Kiểm tra provider/quota
 .\.venv\Scripts\python.exe router.py --quota
@@ -126,10 +126,14 @@ Baseline retrieval hiện tại trên 100 câu test (91 câu có nhãn để ch�
 | Chỉ số | Kết quả |
 |---|---|
 | Coverage@4 (có ít nhất 1 bài) | **100%** |
-| Label hit@1 | **94,5%** |
+| Label hit@1 | **95,6%** |
 | Label hit@4 | **98,9%** |
-| Label MRR | **0,965** |
-| Cosine top-1 trung bình | 0,708 |
+| Label MRR | **0,970** |
+| Cosine top-1 trung bình | 0,705 |
+
+Retrieval dùng hybrid rerank: cosine của BKAI + boost nhãn + boost khớp từ khoá toán
+(`LEXICAL_BOOST=0.15`). Nhờ vậy các câu ngắn như "diện tích hình tròn bán kính 5"
+trả về đúng nhóm hình học thay vì bài cùng động từ "tính".
 
 `Answer hit@4` chỉ 5% vì tập test là bài **khác** tập train; trùng đáp án cuối không phải thước đo tốt cho mức tương đồng đề bài. Dùng `label hit` và đánh giá end-to-end thay thế.
 
@@ -205,6 +209,15 @@ Chỉ là cảnh báo cache, không ảnh hưởng. Có thể bỏ qua hoặc b�
 
 **`ModuleNotFoundError: config`**
 Chạy script từ thư mục gốc project, không `cd` vào thư mục con.
+
+**Tiếng Việt bị lỗi khi pipe input trong PowerShell**
+Truyền đề bài qua tham số thay vì pipe:
+
+```powershell
+.\.venv\Scripts\python.exe search_rag.py "Tính diện tích hình tròn bán kính 5"
+```
+
+PowerShell 5.1 có thể pipe sai bảng mã, làm hỏng dấu tiếng Việt dù màn hình vẫn hiển thị đúng.
 
 **Router báo "chưa có API key"**
 Chưa có `.env` hoặc key rỗng. Copy `.env.example` → `.env` và điền key.

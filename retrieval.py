@@ -25,6 +25,7 @@ from config import (
     EMBEDDING_MODEL,
     INDEX_PATH,
     LABEL_BOOST,
+    LEXICAL_BOOST,
     MAX_CONTEXT_CHARS,
     MIN_SCORE,
     TOP_K,
@@ -35,6 +36,20 @@ CANDIDATE_K = 20
 CONSENSUS_THRESHOLD = 0.30
 MAX_CONSENSUS_LABELS = 3
 
+STOPWORDS = {
+    "và", "của", "là", "cho", "có", "các", "một", "tính", "tìm", "giải",
+    "bao", "nhiêu", "giá", "trị", "số", "hãy", "được", "trong", "với",
+    "thì", "nếu", "khi", "để", "từ", "này", "đó", "những", "theo", "ra",
+    "vào", "lên", "xuống", "bằng", "hay", "hoặc", "nhưng", "vì", "nên",
+    "ở", "tại", "đã", "đang", "sẽ", "không", "cần", "phải", "gì", "nào",
+    "sao", "đâu", "ai", "cái", "con", "chiếc", "người", "ta", "chúng",
+    "mình", "bạn", "em", "anh", "chị", "ông", "bà", "họ", "nó", "đi",
+    "đến", "rồi", "cũng", "chỉ", "còn", "rất", "quá", "lắm", "nhất",
+    "hơn", "kém", "mấy", "vậy", "thế", "nhé", "nha", "ơi", "hỏi", "làm",
+}
+
+_TOKEN_RE = re.compile(r"[0-9a-zA-ZÀ-ỹ]+", re.UNICODE)
+
 
 @dataclass
 class Document:
@@ -44,6 +59,7 @@ class Document:
     labels: list[str] = field(default_factory=list)
     score: float = 0.0
     cosine_score: float = 0.0
+    lexical_score: float = 0.0
 
     def to_dict(self) -> dict:
         return {
@@ -53,12 +69,39 @@ class Document:
             "labels": self.labels,
             "score": round(self.score, 6),
             "cosine_score": round(self.cosine_score, 6),
+            "lexical_score": round(self.lexical_score, 6),
         }
 
 
 def _normalize_text(text: str) -> str:
     text = re.sub(r"\s+", " ", str(text)).strip().lower()
     return text
+
+
+def _content_tokens(text: str) -> set[str]:
+    tokens = {token.lower() for token in _TOKEN_RE.findall(str(text))}
+    return {token for token in tokens if token not in STOPWORDS}
+
+
+def _token_weight(token: str) -> float:
+    if token.isdigit():
+        return 0.4
+    return 1.0 if len(token) >= 3 else 0.5
+
+
+def lexical_similarity(query: str, document: str) -> float:
+    """Tỉ lệ trọng số token nội dung của query xuất hiện trong document."""
+    query_tokens = _content_tokens(query)
+    if not query_tokens:
+        return 0.0
+    document_tokens = _content_tokens(document)
+    total = sum(_token_weight(token) for token in query_tokens)
+    if total <= 0:
+        return 0.0
+    matched = sum(
+        _token_weight(token) for token in query_tokens if token in document_tokens
+    )
+    return matched / total
 
 
 class Retriever:
@@ -70,6 +113,7 @@ class Retriever:
         config_path=VECTOR_CONFIG_PATH,
         min_score: float = MIN_SCORE,
         label_boost: float = LABEL_BOOST,
+        lexical_boost: float = LEXICAL_BOOST,
     ) -> None:
         self.model_name = model_name
         self.index_path = index_path
@@ -77,6 +121,7 @@ class Retriever:
         self.config_path = config_path
         self.min_score = min_score
         self.label_boost = label_boost
+        self.lexical_boost = lexical_boost
 
         self._model: SentenceTransformer | None = None
         self._index = None
@@ -154,6 +199,7 @@ class Retriever:
                     labels=list(raw.get("labels", [])),
                     cosine_score=float(cosine),
                     score=float(cosine),
+                    lexical_score=lexical_similarity(query, raw.get("problem", "")),
                 )
             )
 
@@ -169,11 +215,14 @@ class Retriever:
 
         target_set = set(target_labels)
         for doc in candidates:
+            boost = 0.0
             overlap = len(target_set.intersection(doc.labels))
             if target_set and overlap:
-                doc.score = doc.cosine_score + self.label_boost * (
-                    overlap / len(target_set)
-                )
+                boost += self.label_boost * (overlap / len(target_set))
+            # Khớp từ khoá toán có trọng số cao hơn cosine một chút, giúp các
+            # câu ngắn như "diện tích hình tròn" không bị bài cùng động từ lấn.
+            boost += self.lexical_boost * doc.lexical_score
+            doc.score = doc.cosine_score + boost
 
         candidates.sort(key=lambda d: (d.score, d.cosine_score), reverse=True)
 

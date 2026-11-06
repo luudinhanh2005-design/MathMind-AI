@@ -1,4 +1,4 @@
-from retrieval import Document, Retriever, _normalize_text
+from retrieval import Document, Retriever, _normalize_text, lexical_similarity
 
 
 def test_normalize_text():
@@ -20,6 +20,19 @@ def test_format_context():
     text = Retriever.format_context(docs, max_solution_chars=50)
     assert "[1] Đề: Đề A" in text
     assert "..." in text
+
+
+def test_lexical_similarity_prefers_matching_topic():
+    query = "Tính diện tích hình tròn bán kính 5"
+    circle = "Diện tích của hình tròn có bán kính 5 là bao nhiêu?"
+    unrelated = "Tính tổng của cấp số nhân vô hạn."
+    assert lexical_similarity(query, circle) > lexical_similarity(query, unrelated)
+    assert lexical_similarity(query, unrelated) < 0.3
+
+
+def test_lexical_similarity_empty():
+    assert lexical_similarity("", "bất kỳ") == 0.0
+    assert lexical_similarity("của và là", "bất kỳ") == 0.0
 
 
 def test_retrieve_empty_query():
