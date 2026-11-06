@@ -1,4 +1,4 @@
-from math_utils import extract_boxed, normalize_answer
+from math_utils import answers_equivalent, extract_boxed, normalize_answer
 
 
 def test_extract_simple():
@@ -18,3 +18,10 @@ def test_extract_none():
 def test_normalize_answer():
     assert normalize_answer(r"\boxed{\frac{1}{2}}") == "1/2"
     assert normalize_answer(" 5 ") == "5"
+
+
+def test_answers_equivalent():
+    assert answers_equivalent("3", "3")
+    assert answers_equivalent(r"\frac{1}{2}", "0.5")
+    assert not answers_equivalent(r"\frac{1}{2}", r"\frac{1}{3}")
+    assert not answers_equivalent("", "3")

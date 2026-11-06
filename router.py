@@ -134,7 +134,17 @@ def generate(
                     continue
 
                 if error.kind == "rate_limit":
-                    quota.mark_exhausted(provider)
+                    # 429 theo ngày -> tạm bỏ provider; 429 theo phút -> chỉ đếm
+                    # và fallback cho request hiện tại, lần sau vẫn thử lại.
+                    message = error.message.lower()
+                    daily = any(
+                        marker in message
+                        for marker in ("per day", "daily", "tpd", "tokens per day")
+                    )
+                    if daily:
+                        quota.mark_exhausted(provider)
+                    else:
+                        quota.increment(provider)
                 attempt.update(status="failed", error=f"{error.kind}: {error.message}")
                 if verbose:
                     print(f"[router] {provider} thất bại: {error.kind}")

@@ -1,0 +1,218 @@
+# MathMind-AI
+
+Trợ lý giải toán tiếng Việt dùng **RAG + LLM free tier**, chạy CLI trên máy không có GPU.
+Không dùng Gemini, không LangChain/LlamaIndex.
+
+```
+Câu hỏi
+  → BKAI Vietnamese bi-encoder (embedding)
+  → FAISS top-k (1.744 bài đại số)
+  → prompt có bài tham khảo
+  → Router: Groq → Qwen → OpenRouter → Ollama
+  → lời giải + đáp án \boxed{}
+```
+
+## Trạng thái
+
+| Phần | Nội dung | Trạng thái |
+|---|---|---|
+| 0 | Môi trường, dependencies, git | Xong |
+| 1 | Config, đường dẫn, UTF-8 | Xong |
+| 2 | Retrieval + test | Xong |
+| 3 | Eval set + đo retrieval | Xong |
+| 4 | LLM client, router, quota, cache | Xong |
+| 5–6 | Prompt, RAG pipeline, `ask.py` | Xong |
+| 7 | Đánh giá RAG end-to-end | Xong (chờ API key để chạy) |
+| 8 | README, đóng gói | Xong |
+| 9–10 | Fine-tune 1.5B trên Colab | Tuỳ chọn |
+
+## Yêu cầu
+
+- Windows 10/11, Python 3.10+
+- RAM tối thiểu 4 GB (khuyến nghị 8 GB)
+- Không cần GPU
+- Khoảng 2 GB dung lượng cho model embedding + dữ liệu
+
+## Cài đặt
+
+```powershell
+cd D:\MathMind-AI
+.\setup.ps1
+```
+
+Hoặc làm thủ công:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Sau đó mở `.env` và điền ít nhất một key:
+
+```dotenv
+GROQ_API_KEY=your_key_here
+```
+
+Lấy key miễn phí tại <https://console.groq.com/keys>.
+
+Chỉ cần **một** provider là pipeline chạy được. Các provider còn lại là fallback.
+
+### Provider mặc định
+
+| Provider | Model mặc định | Vai trò | Giới hạn client-side |
+|---|---|---|---|
+| Groq | `llama-3.3-70b-versatile` | Chính | 900 request/ngày |
+| Qwen / DashScope | `qwen-plus` | Fallback 1 | 900 request/ngày |
+| OpenRouter | `deepseek/deepseek-r1:free` | Fallback 2 | 45 request/ngày |
+| Ollama | `qwen2.5:1.5b` | Offline | Không giới hạn |
+
+Đổi model trong `.env`, ví dụ:
+
+```dotenv
+GROQ_MODEL=openai/gpt-oss-120b
+QWEN_MODEL=qwen-max
+```
+
+## Sử dụng
+
+```powershell
+# Hỏi một bài
+.\.venv\Scripts\python.exe ask.py "Giải phương trình x^2 - 5x + 6 = 0"
+
+# Kèm nguồn tham khảo
+.\.venv\Scripts\python.exe ask.py "Tính diện tích hình tròn bán kính 5" --sources
+
+# Chế độ tương tác
+.\.venv\Scripts\python.exe ask.py
+
+# Xuất JSON (dùng cho tích hợp khác)
+.\.venv\Scripts\python.exe ask.py "..." --json
+
+# Không dùng RAG (so sánh)
+.\.venv\Scripts\python.exe ask.py "..." --no-rag
+
+# Chỉ tìm bài tương tự, không gọi LLM
+.\.venv\Scripts\python.exe search_rag.py
+
+# Kiểm tra provider/quota
+.\.venv\Scripts\python.exe router.py --quota
+.\.venv\Scripts\python.exe router.py --prompt "1+1 bằng mấy?"
+```
+
+### Ollama offline
+
+```powershell
+ollama pull qwen2.5:1.5b
+ollama serve
+```
+
+Sau đó thêm `ollama` vào `LLM_FALLBACKS` (mặc định đã có).
+
+## Đánh giá
+
+```powershell
+# Retrieval (không cần API key)
+.\.venv\Scripts\python.exe evaluate_retrieval.py
+
+# RAG end-to-end (cần API key hoặc Ollama)
+.\.venv\Scripts\python.exe evaluate_rag.py --limit 20
+.\.venv\Scripts\python.exe evaluate_rag.py --limit 20 --no-rag
+```
+
+Baseline retrieval hiện tại trên 100 câu test (91 câu có nhãn để chấm):
+
+| Chỉ số | Kết quả |
+|---|---|
+| Coverage@4 (có ít nhất 1 bài) | **100%** |
+| Label hit@1 | **94,5%** |
+| Label hit@4 | **98,9%** |
+| Label MRR | **0,965** |
+| Cosine top-1 trung bình | 0,708 |
+
+`Answer hit@4` chỉ 5% vì tập test là bài **khác** tập train; trùng đáp án cuối không phải thước đo tốt cho mức tương đồng đề bài. Dùng `label hit` và đánh giá end-to-end thay thế.
+
+Kết quả end-to-end sẽ được ghi vào:
+
+- `data/evaluation/rag_report.json`
+- `data/evaluation/rag_predictions.csv`
+
+## Cấu trúc project
+
+| File | Vai trò |
+|---|---|
+| `config.py` | Đường dẫn, model, quota, provider |
+| `retrieval.py` | FAISS retrieval, rerank theo nhãn, format context |
+| `build_vector_db.py` | Rebuild index từ CSV |
+| `search_rag.py` | CLI chỉ retrieval |
+| `router.py` | Groq-first, fallback, retry, cache |
+| `llm_client.py` | Wrapper OpenAI-compatible cho 4 provider |
+| `quota.py` | Đếm request theo ngày |
+| `cache.py` | Cache phản hồi trên đĩa |
+| `prompts.py` | Prompt tiếng Việt |
+| `rag_pipeline.py` | Ghép retrieval + LLM + trích `\boxed{}` |
+| `ask.py` | CLI chính |
+| `build_eval_set.py` | Tạo eval set 100 câu |
+| `evaluate_retrieval.py` | Đo retrieval |
+| `evaluate_rag.py` | Đo end-to-end |
+| `math_utils.py` | Trích/chuẩn hoá/so sánh đáp án |
+
+Dữ liệu:
+
+- `data/processed/algebra_train_multilabel_v3.csv` — 1.744 bài dùng build index
+- `data/processed/algebra_test.csv` — 1.187 bài test
+- `data/evaluation/rag_eval_100.csv` — eval set
+- `data/vector_db/` — FAISS index + documents
+
+## Cache và quota
+
+- Cache mặc định bật, TTL 30 ngày, lưu ở `data/cache/`.
+- Cùng câu hỏi + cùng model → không gọi API lần hai.
+- Quota client-side lưu ở `data/logs/quota.json`, tự reset mỗi ngày.
+- Gặp HTTP 429 → router đánh dấu provider hết quota và chuyển fallback.
+- Đặt `CACHE_ENABLED=0` để tắt cache.
+
+## Giới hạn cần biết
+
+- Corpus hiện tại chỉ có **1.744 bài đại số**. Bài hình học, xác suất, chứng minh có thể
+  không có bài tham khảo phù hợp.
+- Retrieval tốt không đồng nghĩa lời giải đúng. LLM vẫn có thể sai số học hoặc logic.
+- Bài chứng minh / Olympic / bài rất khó: chỉ nên xem là gợi ý, không đảm bảo đúng.
+- Đáp án được trích từ `\boxed{}`; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
+- Chưa có bước kiểm chứng bằng SymPy trong pipeline chính (đã có hàm so sánh đáp án).
+
+## Roadmap
+
+1. `difficulty.py` — phân loại dễ/trung bình/khó, chọn model và số lần self-consistency.
+2. SymPy verifier cho đại số; thử lại khi đáp án không thỏa mãn.
+3. Self-consistency (best-of-3) cho bài khó.
+4. Mở rộng corpus (MATH, OlympiadBench, đề thi Việt Nam) và rebuild index.
+5. Fine-tune Qwen2.5-1.5B bằng QLoRA trên Colab (tuỳ chọn, chỉ để học format).
+
+## Xử lý lỗi thường gặp
+
+**`UnicodeEncodeError` trên PowerShell**
+Các script đã gọi `setup_utf8()`. Nếu vẫn lỗi, chạy:
+
+```powershell
+$env:PYTHONUTF8=1
+chcp 65001
+```
+
+**Cảnh báo symlink HuggingFace**
+Chỉ là cảnh báo cache, không ảnh hưởng. Có thể bỏ qua hoặc bật Developer Mode.
+
+**`ModuleNotFoundError: config`**
+Chạy script từ thư mục gốc project, không `cd` vào thư mục con.
+
+**Router báo "chưa có API key"**
+Chưa có `.env` hoặc key rỗng. Copy `.env.example` → `.env` và điền key.
+
+**Ollama connection error**
+Chưa chạy `ollama serve` hoặc chưa pull model.
+
+## Dữ liệu và license
+
+Dữ liệu toán được chuyển ngữ phục vụ học tập/nghiên cứu. Kiểm tra license của dataset gốc
+trước khi phân phối lại hoặc dùng thương mại.

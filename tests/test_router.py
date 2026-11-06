@@ -40,7 +40,7 @@ def test_rate_limit_marks_exhausted(isolated, monkeypatch):
     marked = []
 
     def fake_chat(provider, messages, **kwargs):
-        raise ProviderError(provider, "rate_limit", "429")
+        raise ProviderError(provider, "rate_limit", "daily limit reached (TPD)")
 
     monkeypatch.setattr(router, "chat", fake_chat)
     monkeypatch.setattr(router.quota, "mark_exhausted", marked.append)
@@ -52,6 +52,27 @@ def test_rate_limit_marks_exhausted(isolated, monkeypatch):
             use_cache=False,
         )
     assert marked == ["groq"]
+
+
+def test_per_minute_rate_limit_is_not_daily_exhaustion(isolated, monkeypatch):
+    marked = []
+    counted = []
+
+    def fake_chat(provider, messages, **kwargs):
+        raise ProviderError(provider, "rate_limit", "requests per minute (RPM)")
+
+    monkeypatch.setattr(router, "chat", fake_chat)
+    monkeypatch.setattr(router.quota, "mark_exhausted", marked.append)
+    monkeypatch.setattr(router.quota, "increment", lambda provider, amount=1: counted.append(provider))
+
+    with pytest.raises(router.AllProvidersFailed):
+        router.generate(
+            [{"role": "user", "content": "q"}],
+            providers=["groq"],
+            use_cache=False,
+        )
+    assert marked == []
+    assert counted == ["groq"]
 
 
 def test_cache_short_circuits(isolated, monkeypatch):

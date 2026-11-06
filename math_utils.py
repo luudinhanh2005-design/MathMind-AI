@@ -32,6 +32,38 @@ def extract_boxed(text: str) -> str:
     return raw[start : index - 1].strip()
 
 
+def _to_sympy(text: str):
+    """Chuyển đáp án đã chuẩn hoá sang biểu thức sympy (best effort)."""
+    import sympy
+
+    expr = text
+    expr = re.sub(r"\\text\{[^{}]*\}", "", expr)
+    expr = expr.replace("\\cdot", "*").replace("\\times", "*")
+    expr = expr.replace("\\sqrt", "sqrt").replace("\\pi", "pi")
+    expr = expr.replace("\\infty", "oo").replace("\\%", "/100")
+    expr = expr.replace("^", "**")
+    expr = re.sub(r"(?<=\d),(?=\d{3}\b)", "", expr)
+    return sympy.sympify(expr)
+
+
+def answers_equivalent(answer_a: str, answer_b: str) -> bool:
+    """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số."""
+    left = normalize_answer(answer_a)
+    right = normalize_answer(answer_b)
+    if not left or not right:
+        return False
+    if left == right:
+        return True
+
+    try:
+        import sympy
+
+        difference = sympy.simplify(_to_sympy(left) - _to_sympy(right))
+        return bool(difference == 0)
+    except Exception:  # noqa: BLE001 - đáp án chữ/LaTeX lạ: bỏ qua
+        return False
+
+
 def normalize_answer(answer: str) -> str:
     """Chuẩn hoá đáp án để so sánh thô (không thay thế sympy)."""
     text = str(answer).strip()
