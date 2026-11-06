@@ -4,15 +4,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from classify_multilabel import (
-    LABELS,
-    classify_with_evidence,
-    DEFAULT_OUTPUT,
-)
+from classify_multilabel import LABELS, classify_with_evidence
+from config import MULTILABEL_V3_CSV
 
 
-BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_FILE = BASE_DIR / "data" / "processed" / "algebra_train_multilabel_v2.csv"
+DEFAULT_FILE = MULTILABEL_V3_CSV
 
 
 def shorten(text, limit=420):

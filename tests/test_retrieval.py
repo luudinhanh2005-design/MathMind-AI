@@ -1,0 +1,37 @@
+from retrieval import Document, Retriever, _normalize_text
+
+
+def test_normalize_text():
+    assert _normalize_text("  Giải   PT  ") == "giải pt"
+
+
+def test_dedupe_keeps_first():
+    docs = [
+        Document(1, "Giải  phương trình x=1", "a", score=0.9),
+        Document(2, "giải phương trình x=1", "b", score=0.8),
+        Document(3, "Bài khác", "c", score=0.7),
+    ]
+    result = Retriever._dedupe(docs)
+    assert [d.id for d in result] == [1, 3]
+
+
+def test_format_context():
+    docs = [Document(1, "Đề A", "Lời giải A" * 100, ["equation"], score=0.9)]
+    text = Retriever.format_context(docs, max_solution_chars=50)
+    assert "[1] Đề: Đề A" in text
+    assert "..." in text
+
+
+def test_retrieve_empty_query():
+    retriever = Retriever()
+    assert retriever.retrieve("   ") == []
+
+
+def test_retrieve_basic():
+    retriever = Retriever()
+    docs = retriever.retrieve("Giải phương trình x^2 - 5x + 6 = 0", top_k=3)
+    assert len(docs) <= 3
+    assert len(docs) > 0
+    scores = [d.score for d in docs]
+    assert scores == sorted(scores, reverse=True)
+    assert all(d.cosine_score >= 0.0 for d in docs)

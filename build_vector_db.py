@@ -1,74 +1,87 @@
+"""Xây dựng FAISS index từ dữ liệu multi-label đã phân loại."""
+
+from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import faiss
-import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-# Đường dẫn dữ liệu và nơi lưu vector database
-DATA_PATH = Path("data/processed/algebra_train_multilabel_v3.csv")
-DB_DIR = Path("data/vector_db")
-DB_DIR.mkdir(parents=True, exist_ok=True)
+from config import (
+    DOCUMENTS_PATH,
+    EMBEDDING_MODEL,
+    INDEX_PATH,
+    MULTILABEL_V3_CSV,
+    VECTOR_CONFIG_PATH,
+    VECTOR_DB_DIR,
+    ensure_dirs,
+    setup_utf8,
+)
 
-# Đọc dữ liệu train
-df = pd.read_csv(DATA_PATH)
-df = df.dropna(subset=["problem_vi", "solution_vi"])
 
-# Tạo nội dung tài liệu để truy xuất
-documents = []
+def main() -> None:
+    setup_utf8()
+    ensure_dirs()
+    VECTOR_DB_DIR.mkdir(parents=True, exist_ok=True)
 
-for _, row in df.iterrows():
-    documents.append({
-        "problem": str(row["problem_vi"]).strip(),
-        "solution": str(row["solution_vi"]).strip(),
-        "labels": [
-            label.strip()
-            for label in str(row.get("labels", "")).split(",")
-            if label.strip()
-        ],
-        "text": (
-            f"Bài toán: {str(row['problem_vi']).strip()}\n"
-            f"Lời giải: {str(row['solution_vi']).strip()}"
-        ),
-    })
+    df = pd.read_csv(MULTILABEL_V3_CSV)
+    df = df.dropna(subset=["problem_vi", "solution_vi"])
 
-# Dùng embedding model đa ngôn ngữ
-model_name = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-print(f"Đang tải embedding model: {model_name}")
+    documents = []
+    for _, row in df.iterrows():
+        documents.append(
+            {
+                "problem": str(row["problem_vi"]).strip(),
+                "solution": str(row["solution_vi"]).strip(),
+                "labels": [
+                    label.strip()
+                    for label in str(row.get("labels", "")).split(",")
+                    if label.strip()
+                ],
+                # Chỉ embed đề bài: embedding cả lời giải làm nhiễu truy vấn.
+                "text": str(row["problem_vi"]).strip(),
+            }
+        )
 
-model = SentenceTransformer(model_name)
+    print(f"Đang tải embedding model: {EMBEDDING_MODEL}")
+    model = SentenceTransformer(EMBEDDING_MODEL)
 
-texts = [doc["text"] for doc in documents]
+    texts = [doc["text"] for doc in documents]
+    print(f"Đang mã hóa {len(texts)} tài liệu...")
+    embeddings = model.encode(
+        texts,
+        batch_size=16,
+        show_progress_bar=True,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+    ).astype("float32")
 
-print(f"Đang mã hóa {len(texts)} tài liệu...")
-embeddings = model.encode(
-    texts,
-    batch_size=16,
-    show_progress_bar=True,
-    convert_to_numpy=True,
-    normalize_embeddings=True,
-).astype("float32")
+    index = faiss.IndexFlatIP(embeddings.shape[1])
+    index.add(embeddings)
 
-# Tạo FAISS index dùng cosine similarity
-index = faiss.IndexFlatIP(embeddings.shape[1])
-index.add(embeddings)
+    faiss.write_index(index, str(INDEX_PATH))
 
-# Lưu database và metadata
-faiss.write_index(index, str(DB_DIR / "algebra.index"))
+    with DOCUMENTS_PATH.open("w", encoding="utf-8") as f:
+        json.dump(documents, f, ensure_ascii=False, indent=2)
 
-with open(DB_DIR / "documents.json", "w", encoding="utf-8") as f:
-    json.dump(documents, f, ensure_ascii=False, indent=2)
+    with VECTOR_CONFIG_PATH.open("w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "model_name": EMBEDDING_MODEL,
+                "num_documents": len(documents),
+                "embedding_dimension": int(embeddings.shape[1]),
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
 
-with open(DB_DIR / "config.json", "w", encoding="utf-8") as f:
-    json.dump({
-        "model_name": model_name,
-        "num_documents": len(documents),
-        "embedding_dimension": int(embeddings.shape[1]),
-    }, f, ensure_ascii=False, indent=2)
+    print("\nHoàn tất xây dựng vector database!")
+    print("Số tài liệu:", index.ntotal)
+    print("Kích thước vector:", embeddings.shape[1])
+    print("Đã lưu tại:", VECTOR_DB_DIR)
 
-print("\nHoàn tất xây dựng vector database!")
-print("Số tài liệu:", index.ntotal)
-print("Kích thước vector:", embeddings.shape[1])
-print("Đã lưu tại:", DB_DIR)
+
+if __name__ == "__main__":
+    main()

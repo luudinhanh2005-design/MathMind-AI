@@ -1,10 +1,11 @@
 
 import pandas as pd
 import re
-from pathlib import Path
 
-INPUT_FILE = Path("data/processed/algebra_train.csv")
-OUTPUT_FILE = Path("data/processed/algebra_train_classified.csv")
+from config import TRAIN_CLASSIFIED_CSV, TRAIN_CSV
+
+INPUT_FILE = TRAIN_CSV
+OUTPUT_FILE = TRAIN_CLASSIFIED_CSV
 
 
 def classify_problem(problem):

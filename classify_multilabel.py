@@ -4,11 +4,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from config import MULTILABEL_V2_CSV, MULTILABEL_V3_CSV, TRAIN_CSV
 
-BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_INPUT = BASE_DIR / "data" / "processed" / "algebra_train.csv"
-DEFAULT_OUTPUT = BASE_DIR / "data" / "processed" / "algebra_train_multilabel_v2.csv"
-OLD_OUTPUT = BASE_DIR / "data" / "processed" / "algebra_train_multilabel.csv"
+
+DEFAULT_INPUT = TRAIN_CSV
+DEFAULT_OUTPUT = MULTILABEL_V3_CSV
+OLD_OUTPUT = MULTILABEL_V2_CSV
 
 
 LABELS = (

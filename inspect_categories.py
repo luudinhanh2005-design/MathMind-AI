@@ -1,6 +1,8 @@
 import pandas as pd
 
-df = pd.read_csv("data/processed/algebra_train_classified.csv")
+from config import TRAIN_CLASSIFIED_CSV
+
+df = pd.read_csv(TRAIN_CLASSIFIED_CSV)
 
 print("=== TYPE GỐC ===")
 print(df["type"].value_counts(dropna=False).head(20))

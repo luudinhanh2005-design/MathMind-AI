@@ -1,9 +1,10 @@
 
 import pandas as pd
 
-df = pd.read_csv(
-    "data/processed/algebra_train_classified.csv"
-)
+from config import TRAIN_CLASSIFIED_CSV, setup_utf8
+
+setup_utf8()
+df = pd.read_csv(TRAIN_CLASSIFIED_CSV)
 
 other = df[df["category"] == "other"]
 

@@ -1,5 +1,5 @@
 {
-  "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "model_name": "bkai-foundation-models/vietnamese-bi-encoder",
   "num_documents": 1744,
-  "embedding_dimension": 384
+  "embedding_dimension": 768
 }

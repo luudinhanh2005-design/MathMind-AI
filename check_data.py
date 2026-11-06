@@ -1,11 +1,12 @@
 
 import pandas as pd
-from pathlib import Path
 
-data_dir = Path("data/processed")
+from config import TEST_CSV, TRAIN_CSV, setup_utf8
 
-train = pd.read_csv(data_dir / "algebra_train.csv")
-test = pd.read_csv(data_dir / "algebra_test.csv")
+setup_utf8()
+
+train = pd.read_csv(TRAIN_CSV)
+test = pd.read_csv(TEST_CSV)
 
 required = ["problem_vi", "solution_vi"]
 

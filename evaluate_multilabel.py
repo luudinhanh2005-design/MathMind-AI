@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from classify_multilabel import LABELS, classify_with_evidence
+from config import EVAL_DIR, GOLD_MULTILABEL_CSV
 
 
 def parse_labels(value):
@@ -117,12 +118,12 @@ def main():
     parser.add_argument(
         "--gold",
         type=Path,
-        default=Path("data/evaluation/gold_multilabel_100.csv"),
+        default=GOLD_MULTILABEL_CSV,
     )
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("data/evaluation"),
+        default=EVAL_DIR,
     )
     args = parser.parse_args()
 

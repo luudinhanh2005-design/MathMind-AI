@@ -42,7 +42,10 @@ for df in (train_df, test_df):
     )
 
 # Tao thu muc data
-output_dir = Path("data/processed")
+from config import PROCESSED_DIR, setup_utf8
+
+setup_utf8()
+output_dir = PROCESSED_DIR
 output_dir.mkdir(parents=True, exist_ok=True)
 
 # Luu file CSV UTF-8

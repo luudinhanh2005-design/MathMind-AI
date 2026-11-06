@@ -1,0 +1,244 @@
+"""Truy xuất bài toán tương tự từ FAISS, có lọc/boost theo nhãn.
+
+Thiết kế:
+- Load model + index + documents một lần (lazy singleton).
+- Lấy nhiều ứng viên (candidate_k), rerank theo cosine + độ trùng nhãn.
+- Nhãn của query được suy ra từ "đồng thuận" của các ứng viên, vì classifier
+  hiện tại được viết cho đề tiếng Anh còn dữ liệu truy vấn là tiếng Việt.
+- Dedupe đề bài trùng nhau và cắt lời giải quá dài trước khi đưa vào prompt.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from typing import Iterable, Sequence
+
+import faiss
+from sentence_transformers import SentenceTransformer
+
+from config import (
+    DEDUPE,
+    DOCUMENTS_PATH,
+    EMBEDDING_MODEL,
+    INDEX_PATH,
+    LABEL_BOOST,
+    MAX_CONTEXT_CHARS,
+    MIN_SCORE,
+    TOP_K,
+    VECTOR_CONFIG_PATH,
+)
+
+CANDIDATE_K = 20
+CONSENSUS_THRESHOLD = 0.30
+MAX_CONSENSUS_LABELS = 3
+
+
+@dataclass
+class Document:
+    id: int
+    problem: str
+    solution: str
+    labels: list[str] = field(default_factory=list)
+    score: float = 0.0
+    cosine_score: float = 0.0
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "problem": self.problem,
+            "solution": self.solution,
+            "labels": self.labels,
+            "score": round(self.score, 6),
+            "cosine_score": round(self.cosine_score, 6),
+        }
+
+
+def _normalize_text(text: str) -> str:
+    text = re.sub(r"\s+", " ", str(text)).strip().lower()
+    return text
+
+
+class Retriever:
+    def __init__(
+        self,
+        model_name: str = EMBEDDING_MODEL,
+        index_path=INDEX_PATH,
+        documents_path=DOCUMENTS_PATH,
+        config_path=VECTOR_CONFIG_PATH,
+        min_score: float = MIN_SCORE,
+        label_boost: float = LABEL_BOOST,
+    ) -> None:
+        self.model_name = model_name
+        self.index_path = index_path
+        self.documents_path = documents_path
+        self.config_path = config_path
+        self.min_score = min_score
+        self.label_boost = label_boost
+
+        self._model: SentenceTransformer | None = None
+        self._index = None
+        self._documents: list[dict] | None = None
+        self._loaded = False
+
+    # ------------------------------------------------------------------
+    # Load
+    # ------------------------------------------------------------------
+    def _load(self) -> None:
+        if self._loaded:
+            return
+
+        with self.config_path.open(encoding="utf-8") as f:
+            config = json.load(f)
+        with self.documents_path.open(encoding="utf-8") as f:
+            documents = json.load(f)
+
+        model_name = self.model_name or config.get("model_name", EMBEDDING_MODEL)
+        self._model = SentenceTransformer(model_name)
+        self._index = faiss.read_index(str(self.index_path))
+        self._documents = documents
+        self._loaded = True
+
+    @property
+    def size(self) -> int:
+        self._load()
+        return len(self._documents or [])
+
+    # ------------------------------------------------------------------
+    # Retrieve
+    # ------------------------------------------------------------------
+    def retrieve(
+        self,
+        query: str,
+        top_k: int = TOP_K,
+        label_filter: Sequence[str] | None = None,
+        min_score: float | None = None,
+        dedupe: bool = DEDUPE,
+        candidate_k: int = CANDIDATE_K,
+        drop_below_min_score: bool = True,
+    ) -> list[Document]:
+        """Trả về top_k tài liệu, điểm giảm dần.
+
+        - label_filter: nếu truyền vào, ưu tiên tài liệu có nhãn này.
+        - min_score: ngưỡng cosine tối thiểu (mặc định lấy từ config).
+        - dedupe: bỏ đề bài trùng nhau sau khi rerank.
+        """
+        self._load()
+        assert self._model is not None and self._index is not None
+        if not str(query).strip():
+            return []
+
+        threshold = self.min_score if min_score is None else min_score
+        candidate_k = max(candidate_k, top_k)
+
+        query_vector = self._model.encode(
+            [query],
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+        ).astype("float32")
+
+        scores, indices = self._index.search(query_vector, candidate_k)
+
+        candidates: list[Document] = []
+        for cosine, idx in zip(scores[0], indices[0]):
+            if idx == -1 or self._documents is None:
+                continue
+            raw = self._documents[int(idx)]
+            candidates.append(
+                Document(
+                    id=int(idx),
+                    problem=str(raw.get("problem", "")),
+                    solution=str(raw.get("solution", "")),
+                    labels=list(raw.get("labels", [])),
+                    cosine_score=float(cosine),
+                    score=float(cosine),
+                )
+            )
+
+        if not candidates:
+            return []
+
+        # Nhãn mục tiêu: ưu tiên filter do người dùng truyền, nếu không thì
+        # suy ra từ đồng thuận của các ứng viên đủ điểm.
+        target_labels = list(label_filter or [])
+        if not target_labels:
+            eligible = [c for c in candidates if c.cosine_score >= threshold]
+            target_labels = self._consensus_labels(eligible or candidates)
+
+        target_set = set(target_labels)
+        for doc in candidates:
+            overlap = len(target_set.intersection(doc.labels))
+            if target_set and overlap:
+                doc.score = doc.cosine_score + self.label_boost * (
+                    overlap / len(target_set)
+                )
+
+        candidates.sort(key=lambda d: (d.score, d.cosine_score), reverse=True)
+
+        if drop_below_min_score:
+            # Giữ tối thiểu top_k nếu tất cả đều dưới ngưỡng? Không: pipeline
+            # cần biết khi nào không có ngữ cảnh phù hợp.
+            candidates = [c for c in candidates if c.cosine_score >= threshold]
+
+        if dedupe:
+            candidates = self._dedupe(candidates)
+
+        return candidates[:top_k]
+
+    def _consensus_labels(self, candidates: Iterable[Document]) -> list[str]:
+        counts: Counter[str] = Counter()
+        docs = list(candidates)
+        for doc in docs:
+            counts.update(set(doc.labels))
+        if not docs:
+            return []
+        n = len(docs)
+        labels = [
+            label
+            for label, count in counts.most_common()
+            if count / n >= CONSENSUS_THRESHOLD
+        ]
+        return labels[:MAX_CONSENSUS_LABELS]
+
+    @staticmethod
+    def _dedupe(documents: Sequence[Document]) -> list[Document]:
+        seen: set[str] = set()
+        result: list[Document] = []
+        for doc in documents:
+            key = _normalize_text(doc.problem)
+            if key in seen:
+                continue
+            seen.add(key)
+            result.append(doc)
+        return result
+
+    # ------------------------------------------------------------------
+    # Format cho prompt
+    # ------------------------------------------------------------------
+    @staticmethod
+    def format_context(
+        documents: Sequence[Document],
+        max_solution_chars: int = MAX_CONTEXT_CHARS,
+    ) -> str:
+        lines: list[str] = []
+        for index, doc in enumerate(documents, start=1):
+            solution = doc.solution[:max_solution_chars].strip()
+            if len(doc.solution) > max_solution_chars:
+                solution += " ..."
+            lines.append(
+                f"[{index}] Đề: {doc.problem.strip()}\n"
+                f"    Lời giải: {solution}"
+            )
+        return "\n".join(lines)
+
+
+_default_retriever: Retriever | None = None
+
+
+def get_retriever(**kwargs) -> Retriever:
+    global _default_retriever
+    if _default_retriever is None:
+        _default_retriever = Retriever(**kwargs)
+    return _default_retriever

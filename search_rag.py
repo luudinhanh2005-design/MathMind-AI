@@ -1,49 +1,33 @@
+"""CLI kiểm tra nhanh retrieval."""
 
-import json
-import faiss
-import numpy as np
-from pathlib import Path
-from sentence_transformers import SentenceTransformer
+from __future__ import annotations
 
-DB_DIR = Path("data/vector_db")
+from config import TOP_K, setup_utf8
+from retrieval import get_retriever
 
-# Tải model và database
-with open(DB_DIR / "config.json", encoding="utf-8") as f:
-    config = json.load(f)
 
-with open(DB_DIR / "documents.json", encoding="utf-8") as f:
-    documents = json.load(f)
-
-model = SentenceTransformer(config["model_name"])
-index = faiss.read_index(str(DB_DIR / "algebra.index"))
-
-def search(query, top_k=5):
-    query_vector = model.encode(
-        [query],
-        normalize_embeddings=True,
-        convert_to_numpy=True
-    ).astype("float32")
-
-    scores, indices = index.search(query_vector, top_k)
-
-    for rank, (score, idx) in enumerate(
-        zip(scores[0], indices[0]), start=1
-    ):
-        if idx == -1:
-            continue
-
-        doc = documents[idx]
-
+def search(query: str, top_k: int = TOP_K) -> None:
+    documents = get_retriever().retrieve(query, top_k=top_k)
+    if not documents:
+        print("Không tìm thấy tài liệu phù hợp.")
+        return
+    for rank, doc in enumerate(documents, start=1):
         print(f"\n===== TOP {rank} =====")
-        print(f"Điểm tương đồng: {score:.4f}")
-        print("Đề bài:", doc["problem"])
-        print("Lời giải:", doc["solution"][:500])
+        print(f"Điểm tương đồng: {doc.cosine_score:.4f} (rerank: {doc.score:.4f})")
+        print("Nhãn:", ", ".join(doc.labels) or "(không có)")
+        print("Đề bài:", doc.problem)
+        print("Lời giải:", doc.solution[:500])
+
+
+def main() -> None:
+    setup_utf8()
+    get_retriever()  # load sớm để lần hỏi đầu không bị chậm
+    while True:
+        query = input("\nNhập bài toán (exit để thoát): ").strip()
+        if query.lower() in {"exit", "quit", ""}:
+            break
+        search(query)
+
 
 if __name__ == "__main__":
-    while True:
-        query = input("\nNhập bài toán (exit để thoát): ")
-
-        if query.lower() == "exit":
-            break
-
-        search(query)
+    main()
