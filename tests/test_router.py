@@ -5,6 +5,15 @@ from cache import ResponseCache
 from llm_client import ChatResult, ProviderError
 
 
+def _chat_result(text: str, provider: str = "groq", finish_reason: str = "stop"):
+    return ChatResult(
+        text=text,
+        provider=provider,
+        model="m",
+        finish_reason=finish_reason,
+    )
+
+
 @pytest.fixture
 def isolated(monkeypatch, tmp_path):
     monkeypatch.setattr(router, "_default_cache", ResponseCache(tmp_path))
@@ -22,7 +31,7 @@ def test_fallback_to_next_provider(isolated, monkeypatch):
     def fake_chat(provider, messages, **kwargs):
         if provider == "groq":
             raise ProviderError("groq", "auth", "bad key")
-        return ChatResult(text="x = 2", provider=provider, model="m")
+        return _chat_result("x = 2", provider=provider)
 
     monkeypatch.setattr(router, "chat", fake_chat)
     result = router.generate(
@@ -75,12 +84,49 @@ def test_per_minute_rate_limit_is_not_daily_exhaustion(isolated, monkeypatch):
     assert counted == ["groq"]
 
 
+def test_truncated_output_retries_with_more_tokens(isolated, monkeypatch):
+    calls = []
+
+    def fake_chat(provider, messages, **kwargs):
+        calls.append(kwargs.get("max_tokens"))
+        if len(calls) == 1:
+            return _chat_result("bị cắt", finish_reason="length")
+        return _chat_result("đầy đủ")
+
+    monkeypatch.setattr(router, "chat", fake_chat)
+    result = router.generate(
+        [{"role": "user", "content": "q"}],
+        providers=["groq"],
+        max_tokens=1000,
+        use_cache=False,
+    )
+
+    assert calls == [1000, 2000]
+    assert result.text == "đầy đủ"
+    assert result.truncated is False
+
+
+def test_still_truncated_after_retries_is_flagged(isolated, monkeypatch):
+    def fake_chat(provider, messages, **kwargs):
+        return _chat_result("vẫn cắt", finish_reason="length")
+
+    monkeypatch.setattr(router, "chat", fake_chat)
+    result = router.generate(
+        [{"role": "user", "content": "q"}],
+        providers=["groq"],
+        max_tokens=1000,
+        use_cache=False,
+    )
+    assert result.truncated is True
+    assert result.attempts[-1]["status"] == "truncated"
+
+
 def test_cache_short_circuits(isolated, monkeypatch):
     calls = []
 
     def fake_chat(provider, messages, **kwargs):
         calls.append(provider)
-        return ChatResult(text="kết quả", provider=provider, model="m")
+        return _chat_result("kết quả", provider=provider)
 
     monkeypatch.setattr(router, "chat", fake_chat)
     messages = [{"role": "user", "content": "cùng câu hỏi"}]

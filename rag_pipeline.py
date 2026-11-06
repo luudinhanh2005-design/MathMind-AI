@@ -31,6 +31,7 @@ class RAGAnswer:
     model: str
     cached: bool = False
     used_rag: bool = False
+    truncated: bool = False
     attempts: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -42,6 +43,7 @@ class RAGAnswer:
             "model": self.model,
             "cached": self.cached,
             "used_rag": self.used_rag,
+            "truncated": self.truncated,
             "sources": [
                 {
                     "id": source.id,
@@ -121,5 +123,6 @@ class RAGPipeline:
             model=result.model,
             cached=result.cached,
             used_rag=bool(documents),
+            truncated=getattr(result, "truncated", False),
             attempts=getattr(result, "attempts", []),
         )

@@ -26,6 +26,10 @@ def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
         "=" * 64,
         result.answer.strip(),
     ]
+    if result.truncated:
+        lines.append(
+            "\n[!] Lời giải có thể bị cắt vì giới hạn token; hãy kiểm tra lại."
+        )
     if result.final_answer:
         lines.append(f"\nĐáp án trích xuất: {result.final_answer}")
 

@@ -102,7 +102,7 @@ def main() -> None:
                 }
             )
             print(f"[{index + 1}/{len(df)}] LỖI PROVIDER: {error}")
-            break
+            continue
 
     predictions = pd.DataFrame(rows)
     EVAL_DIR.mkdir(parents=True, exist_ok=True)

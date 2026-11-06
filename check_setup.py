@@ -95,7 +95,7 @@ def main() -> None:
             try:
                 result = generate(
                     [{"role": "user", "content": "Trả lời đúng một từ: OK"}],
-                    max_tokens=10,
+                    max_tokens=256,
                     use_cache=False,
                 )
                 _status(True, "Gọi LLM", f"{result.provider}/{result.model}: {result.text[:60]}")

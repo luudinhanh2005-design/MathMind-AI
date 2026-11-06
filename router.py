@@ -32,12 +32,16 @@ from llm_client import (
 )
 
 
+MAX_TRUNCATION_TOKENS = 16000
+
+
 @dataclass
 class RouteResult:
     text: str
     provider: str
     model: str
     cached: bool = False
+    truncated: bool = False
     attempts: list[dict] = field(default_factory=list)
 
 
@@ -102,7 +106,8 @@ def generate(
         )
         if use_cache:
             cached = _default_cache.get(cache_key)
-            if cached:
+            # Bỏ qua cache cũ bị cắt để có cơ hội sinh lại đầy đủ.
+            if cached and cached.get("finish_reason") != "length":
                 attempt.update(status="cached")
                 if verbose:
                     print(f"[router] cache hit: {provider}/{chosen_model}")
@@ -115,6 +120,7 @@ def generate(
                 )
 
         result: ChatResult | None = None
+        effective_max_tokens = max_tokens
         for retry in range(LLM_MAX_RETRIES + 1):
             try:
                 result = chat(
@@ -122,8 +128,24 @@ def generate(
                     messages,
                     model=chosen_model,
                     temperature=temperature,
-                    max_tokens=max_tokens,
+                    max_tokens=effective_max_tokens,
                 )
+                # Output bị cắt vì hết token: thử lại với giới hạn cao hơn.
+                if (
+                    result.finish_reason == "length"
+                    and effective_max_tokens < MAX_TRUNCATION_TOKENS
+                    and retry < LLM_MAX_RETRIES
+                ):
+                    effective_max_tokens = min(
+                        effective_max_tokens * 2, MAX_TRUNCATION_TOKENS
+                    )
+                    attempt["max_tokens"] = effective_max_tokens
+                    if verbose:
+                        print(
+                            f"[router] {provider} output bị cắt, thử lại với "
+                            f"max_tokens={effective_max_tokens}"
+                        )
+                    continue
                 break
             except ProviderError as error:
                 retryable = error.kind in {"connection", "timeout", "api_error"}
@@ -154,7 +176,9 @@ def generate(
             continue
 
         quota.increment(provider)
-        attempt.update(status="ok")
+        truncated = result.finish_reason == "length"
+        attempt.update(status="truncated" if truncated else "ok")
+        attempt["max_tokens"] = effective_max_tokens
 
         if use_cache:
             _default_cache.set(
@@ -164,6 +188,7 @@ def generate(
                     "model": result.model,
                     "provider": result.provider,
                     "usage": result.usage,
+                    "finish_reason": result.finish_reason,
                 },
             )
 
@@ -172,6 +197,7 @@ def generate(
             provider=result.provider,
             model=result.model,
             cached=False,
+            truncated=truncated,
             attempts=attempts,
         )
 

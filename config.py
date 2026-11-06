@@ -63,16 +63,18 @@ LLM_FALLBACKS = [
     if item.strip()
 ]
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
-MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "1200"))
+MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "3000"))
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "120"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
 CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
 
 PROVIDER_MODELS = {
-    "groq": os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+    "groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     "qwen": os.getenv("QWEN_MODEL", "qwen-plus"),
-    "openrouter": os.getenv("OPENROUTER_MODEL", "deepseek/deepseek-r1:free"),
+    "openrouter": os.getenv(
+        "OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ),
     "ollama": os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
 }
 

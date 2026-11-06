@@ -40,6 +40,7 @@ class ChatResult:
     model: str
     latency: float = 0.0
     usage: dict = field(default_factory=dict)
+    finish_reason: str = ""
 
 
 class ProviderError(RuntimeError):
@@ -138,11 +139,17 @@ def chat(
     if not getattr(response, "choices", None):
         raise ProviderError(provider, "empty_response", "Provider không trả về lựa chọn nào")
 
-    message = response.choices[0].message
+    choice = response.choices[0]
+    finish_reason = getattr(choice, "finish_reason", "") or ""
+    message = choice.message
     text = (getattr(message, "content", None) or "").strip()
     if not text:
-        # Một số model reasoning trả nội dung ở reasoning_content.
-        text = (getattr(message, "reasoning_content", None) or "").strip()
+        # Một số model reasoning trả nội dung ở reasoning/reasoning_content.
+        text = (
+            getattr(message, "reasoning_content", None)
+            or getattr(message, "reasoning", None)
+            or ""
+        ).strip()
     if not text:
         raise ProviderError(provider, "empty_response", "Nội dung trả về rỗng")
 
@@ -160,4 +167,5 @@ def chat(
         model=chosen_model,
         latency=latency,
         usage=usage,
+        finish_reason=finish_reason,
     )

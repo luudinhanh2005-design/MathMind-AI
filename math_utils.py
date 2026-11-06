@@ -6,30 +6,29 @@ import re
 
 
 def extract_boxed(text: str) -> str:
-    """Trích nội dung trong ``\\boxed{...}`` đầu tiên (hỗ trợ ngoặc lồng nhau).
+    """Trích nội dung trong ``\\boxed{...}`` **cuối cùng**.
 
-    Trả về chuỗi rỗng nếu không tìm thấy.
+    Model đôi khi lỡ đóng khung cả kết quả trung gian; đáp án cuối cùng nằm ở
+    lần xuất hiện sau cùng. Hỗ trợ ngoặc lồng nhau. Trả về chuỗi rỗng nếu
+    không tìm thấy.
     """
     if not text:
         return ""
-    matches = list(re.finditer(r"\\boxed\s*\{", str(text)))
-    if not matches:
-        return ""
-
-    start = matches[0].end()
-    depth = 1
-    index = start
     raw = str(text)
-    while index < len(raw) and depth > 0:
-        char = raw[index]
-        if char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-        index += 1
-    if depth != 0:
-        return ""
-    return raw[start : index - 1].strip()
+    for match in reversed(list(re.finditer(r"\\boxed\s*\{", raw))):
+        start = match.end()
+        depth = 1
+        index = start
+        while index < len(raw) and depth > 0:
+            char = raw[index]
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            index += 1
+        if depth == 0:
+            return raw[start : index - 1].strip()
+    return ""
 
 
 def _to_sympy(text: str):
@@ -46,13 +45,36 @@ def _to_sympy(text: str):
     return sympy.sympify(expr)
 
 
+def _strip_trailing_units(text: str) -> str:
+    """Bỏ hậu tố đơn vị dạng ``\\text{...}`` ở cuối đáp án.
+
+    Ví dụ: ``65 \\text{ vé trẻ em }`` -> ``65``;
+    ``2500\\ \\text{ft}^{2}`` -> ``2500``.
+    """
+    stripped = re.sub(
+        r"\\text\s*\{[^{}]*\}\s*(?:\^\s*\{?[^{}]*\}?)?\s*$",
+        "",
+        str(text).strip(),
+    )
+    return stripped.rstrip("\\ \t\n")
+
+
 def answers_equivalent(answer_a: str, answer_b: str) -> bool:
     """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số."""
-    left = normalize_answer(answer_a)
-    right = normalize_answer(answer_b)
+    left = normalize_answer(_strip_trailing_units(answer_a))
+    right = normalize_answer(_strip_trailing_units(answer_b))
     if not left or not right:
         return False
     if left == right:
+        return True
+
+    # Chấp nhận "x=3", "(a,b)=(2,12)" khi vế còn lại chỉ là giá trị.
+    assignment = re.sub(
+        r"^\(?[a-zA-Z](?:\s*,\s*[a-zA-Z])*\)?\s*=\s*",
+        "",
+        left,
+    )
+    if assignment != left and assignment == right:
         return True
 
     try:
@@ -68,7 +90,11 @@ def normalize_answer(answer: str) -> str:
     """Chuẩn hoá đáp án để so sánh thô (không thay thế sympy)."""
     text = str(answer).strip()
     text = re.sub(r"\\boxed\s*\{", "{", text)
-    text = text.replace("$", "").replace("\\left", "").replace("\\right", "")
+    text = text.replace("\\$", "").replace("$", "")
+    text = text.replace("\\left", "").replace("\\right", "")
+    text = re.sub(
+        r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", "", text
+    )
     # \frac{a}{b} -> a/b, lặp để xử lý phân số lồng nhau.
     for _ in range(3):
         text = re.sub(
@@ -76,6 +102,12 @@ def normalize_answer(answer: str) -> str:
             r"\1/\2",
             text,
         )
+    # TeX cho phép \frac83 thay vì \frac{8}{3}.
+    text = re.sub(
+        r"\\(?:d|t)?frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])",
+        r"\1/\2",
+        text,
+    )
     text = text.replace("{", "").replace("}", "")
     text = re.sub(r"\\[,;:! ]", "", text)
     text = re.sub(r"\s+", "", text)

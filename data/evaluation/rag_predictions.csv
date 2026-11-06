@@ -1,0 +1,3731 @@
+﻿id,level,question,reference,prediction,correct,provider,model,cached,used_rag,latency,answer,error
+0,Level 2,"Một rạp chiếu phim có chỗ ngồi cho $100$ khán giả. Rạp chiếu phim đầy khách cho buổi chiếu phim lúc 5:00 chiều thứ Bảy. Vé người lớn được bán với giá $\$9.00$ mỗi vé và vé trẻ em được bán với giá $\$5.00$ mỗi vé. Nếu rạp chiếu phim thu được $\$640$ từ việc bán vé cho buổi chiếu phim lúc 5:00 chiều thứ Bảy, thì có bao nhiêu vé trẻ em đã được bán?",65 \text{ vé trẻ em },65,True,groq,openai/gpt-oss-120b,True,True,4.53,"Ta đặt  
+
+\[
+\begin{cases}
+a = \text{số vé người lớn}\\
+c = \text{số vé trẻ em}
+\end{cases}
+\]
+
+Theo đề bài:
+
+* Tổng số ghế đã bán đầy:  
+\[
+a + c = 100 \tag{1}
+\]
+
+* Doanh thu từ bán vé:  
+\[
+9a + 5c = 640 \tag{2}
+\]
+
+---
+
+**Bước 1: Thế \(a = 100 - c\) từ (1) vào (2).**
+
+\[
+9(100 - c) + 5c = 640
+\]
+
+\[
+900 - 9c + 5c = 640
+\]
+
+\[
+900 - 4c = 640
+\]
+
+**Bước 2: Giải phương trình trên để tìm \(c\).**
+
+\[
+4c = 900 - 640 = 260 \quad\Longrightarrow\quad c = \frac{260}{4}=65
+\]
+
+Vậy số vé trẻ em đã bán là \(c = 65\).
+
+Kiểm tra:  
+\(a = 100 - 65 = 35\) vé người lớn.  
+Doanh thu: \(9\cdot35 + 5\cdot65 = 315 + 325 = 640\) đồng, đúng với đề bài.
+
+\[
+\boxed{65}
+\]",
+1,Level 4,Tôi cần tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{x^2+1}{x^2-x+c}$ có miền xác định là tất cả các số thực?,1,1,True,groq,openai/gpt-oss-120b,False,True,4.43,"Ta xét hàm  
+
+\[
+f(x)=\frac{x^{2}+1}{x^{2}-x+c},\qquad x\in\mathbb R .
+\]
+
+Miền xác định của \(f\) là tập các \(x\) sao cho mẫu số khác \(0\).  
+Do \(x^{2}+1>0\) với mọi \(x\in\mathbb R\), nên chỉ cần xét điều kiện  
+
+\[
+x^{2}-x+c\neq 0\qquad\forall x\in\mathbb R .
+\]
+
+---
+
+### 1. Điều kiện để một đa thức bậc hai không có nghiệm thực  
+
+Với đa thức  
+
+\[
+g(x)=x^{2}-x+c,
+\]
+
+để \(g(x)\neq 0\) với mọi \(x\in\mathbb R\) thì nó không được có nghiệm thực, tức là  
+định thức (discriminant) phải âm:
+
+\[
+\Delta = (-1)^{2}-4\cdot 1\cdot c = 1-4c < 0 .
+\]
+
+---
+
+### 2. Tìm giá trị \(c\) thỏa mãn  
+
+\[
+1-4c<0 \Longrightarrow 4c>1 \Longrightarrow c>\frac14 .
+\]
+
+Vì \(c\) yêu cầu là **số nguyên**, nên giá trị nguyên nhỏ nhất lớn hơn \(\frac14\) là  
+
+\[
+c_{\min}=1 .
+\]
+
+---
+
+### 3. Kiểm tra  
+
+Với \(c=1\),
+
+\[
+x^{2}-x+1 = \left(x-\frac12\right)^{2}+\frac34 >0\qquad\forall x\in\mathbb R,
+\]
+
+nên mẫu số không bao giờ bằng \(0\). Do đó hàm \(f\) được xác định trên toàn bộ \(\mathbb R\).
+
+---
+
+\[
+\boxed{1}
+\]",
+2,Level 5,"Nếu $\displaystyle{f(x)=x^{(x+1)}(x+2)^{(x+3)}}$, thì tìm giá trị của $f(0)+f(-1)+f(-2)+f(-3)$.",\frac{10}{9},\dfrac{10}{9},True,groq,openai/gpt-oss-120b,False,True,3.39,"Ta có  
+
+\[
+f(x)=x^{\,x+1}\,(x+2)^{\,x+3}.
+\]
+
+Ta tính giá trị của \(f(x)\) tại các điểm \(x=0,-1,-2,-3\).
+
+---
+
+### 1. \(x=0\)
+
+\[
+\begin{aligned}
+f(0)&=0^{\,0+1}\,(0+2)^{\,0+3}
+      =0^{1}\cdot 2^{3}=0\cdot 8=0 .
+\end{aligned}
+\]
+
+---
+
+### 2. \(x=-1\)
+
+\[
+\begin{aligned}
+f(-1)&=(-1)^{\,(-1)+1}\,((-1)+2)^{\,(-1)+3}
+      =(-1)^{0}\cdot 1^{2}=1\cdot 1=1 .
+\end{aligned}
+\]
+
+---
+
+### 3. \(x=-2\)
+
+\[
+\begin{aligned}
+f(-2)&=(-2)^{\,(-2)+1}\,((-2)+2)^{\,(-2)+3}
+      =(-2)^{-1}\cdot 0^{1}=(-\tfrac12)\cdot 0=0 .
+\end{aligned}
+\]
+
+(Ở đây \(0^{1}=0\) nên tích bằng \(0\).)
+
+---
+
+### 4. \(x=-3\)
+
+\[
+\begin{aligned}
+f(-3)&=(-3)^{\,(-3)+1}\,((-3)+2)^{\,(-3)+3}
+      =(-3)^{-2}\cdot (-1)^{0}
+      =\frac{1}{(-3)^{2}}\cdot 1
+      =\frac{1}{9}.
+\end{aligned}
+\]
+
+---
+
+### 5. Tổng các giá trị
+
+\[
+\begin{aligned}
+f(0)+f(-1)+f(-2)+f(-3)
+&=0+1+0+\frac19
+=1+\frac19
+=\frac{10}{9}.
+\end{aligned}
+\]
+
+\[
+\boxed{\dfrac{10}{9}}
+\]",
+3,Level 4,"Nếu $h(y)=\dfrac{1+y}{2-y}$, thì giá trị của $h^{-1}(5)$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất.",\dfrac{3}{2},\dfrac{3}{2},True,groq,openai/gpt-oss-120b,True,True,0.2,"Ta có hàm  
+
+\[
+h(y)=\frac{1+y}{2-y},\qquad y\neq 2 .
+\]
+
+Giá trị \(h^{-1}(5)\) là số \(y\) thỏa mãn  
+
+\[
+h(y)=5\; \Longleftrightarrow\; \frac{1+y}{2-y}=5 .
+\]
+
+Giải phương trình:
+
+\[
+\begin{aligned}
+\frac{1+y}{2-y}&=5\\[4pt]
+1+y &=5(2-y)\\
+1+y &=10-5y\\[4pt]
+y+5y &=10-1\\
+6y &=9\\[4pt]
+y &=\frac{9}{6}= \frac{3}{2}.
+\end{aligned}
+\]
+
+Kiểm tra: \(2-y = 2-\frac32 = \frac12 \neq 0\) nên \(y=\frac32\) thuộc miền xác định của \(h\).
+
+Vì vậy  
+
+\[
+h^{-1}(5)=\frac{3}{2}.
+\]
+
+\[
+\boxed{\dfrac{3}{2}}
+\]",
+4,Level 4,Integer hai chữ số dương nhỏ nhất là gì sao cho tích của hai chữ số của nó là một nửa của số nguyên đó?,36,36,True,groq,openai/gpt-oss-120b,False,True,2.93,"Ta đặt số nguyên hai chữ số cần tìm là  
+
+\[
+N = 10a+b\qquad (a\in\{1,2,\dots ,9\},\; b\in\{0,1,\dots ,9\})
+\]
+
+trong đó \(a\) là chữ số hàng chục và \(b\) là chữ số hàng đơn vị.  
+Theo đề bài, tích của hai chữ số bằng một nửa của số nguyên, nên
+
+\[
+ab=\frac{1}{2}N=\frac{1}{2}(10a+b).
+\]
+
+Nhân hai vế với \(2\) được
+
+\[
+2ab = 10a+b .
+\]
+
+Sắp xếp lại để cô lập \(b\):
+
+\[
+2ab-b = 10a\quad\Longrightarrow\quad b(2a-1)=10a .
+\]
+
+Do đó  
+
+\[
+\boxed{\,b=\frac{10a}{2a-1}\,}.
+\]
+
+Ta cần \(b\) là một chữ số nguyên (từ \(0\) đến \(9\)).  
+Xét các giá trị có thể của \(a\) (từ \(1\) tới \(9\)):
+
+| \(a\) | \(2a-1\) | \(b=\dfrac{10a}{2a-1}\) | \(b\) nguyên? |
+|------|----------|--------------------------|----------------|
+| 1    | 1        | \(10\)                   | không (b>9)    |
+| 2    | 3        | \(\dfrac{20}{3}\)        | không          |
+| 3    | 5        | \(\dfrac{30}{5}=6\)      | **có**         |
+| 4    | 7        | \(\dfrac{40}{7}\)        | không          |
+| 5    | 9        | \(\dfrac{50}{9}\)        | không          |
+| 6    | 11       | \(\dfrac{60}{11}\)       | không          |
+| 7    | 13       | \(\dfrac{70}{13}\)       | không          |
+| 8    | 15       | \(\dfrac{80}{15}\)       | không          |
+| 9    | 17       | \(\dfrac{90}{17}\)       | không          |
+
+Chỉ có \(a=3\) cho \(b=6\) thỏa mãn điều kiện \(b\) là chữ số.  
+Số nguyên hai chữ số tương ứng là  
+
+\[
+N = 10a+b = 10\cdot 3 + 6 = 36 .
+\]
+
+Kiểm tra lại:  
+\[
+\text{tích các chữ số}=3\cdot 6 = 18,\qquad 
+\frac{1}{2}N = \frac{1}{2}\times 36 = 18.
+\]
+Điều kiện được thỏa mãn.
+
+Vì không có giá trị \(a<3\) cho ra \(b\) là chữ số, nên \(36\) là số nguyên hai chữ số dương **nhỏ nhất** thỏa yêu cầu.
+
+\[
+\boxed{36}
+\]",
+5,Level 4,"Cho \[f(n) = \left\{
+\begin{array}{cl}
+\lfloor n \rfloor & \text{ nếu }n \geq 4, \\
+\lceil n \rceil & \text{ nếu } n < 4.
+\end{array}
+\right.\]Tìm $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3})$.",12,12,True,groq,openai/gpt-oss-120b,False,True,2.85,"Ta có hàm  
+
+\[
+f(n)=\begin{cases}
+\lfloor n\rfloor , & n\ge 4,\\[4pt]
+\lceil n\rceil , & n<4 .
+\end{cases}
+\]
+
+Cần tính  
+
+\[
+f\!\left(\frac{\pi}{3}\right)+f\!\left(\sqrt{45}\right)+f\!\left(8^{2/3}\right).
+\]
+
+---
+
+### 1. Giá trị \(f\!\left(\dfrac{\pi}{3}\right)\)
+
+\[
+\frac{\pi}{3}\approx 1.047<4\quad\Longrightarrow\quad 
+f\!\left(\frac{\pi}{3}\right)=\Big\lceil \frac{\pi}{3}\Big\rceil .
+\]
+
+Vì \(\dfrac{\pi}{3}\) nằm giữa \(1\) và \(2\), nên  
+
+\[
+\Big\lceil \frac{\pi}{3}\Big\rceil =2.
+\]
+
+---
+
+### 2. Giá trị \(f\!\left(\sqrt{45}\right)\)
+
+\[
+\sqrt{45}= \sqrt{9\cdot5}=3\sqrt5\approx 6.708>4\quad\Longrightarrow\quad 
+f\!\left(\sqrt{45}\right)=\Big\lfloor \sqrt{45}\Big\rfloor .
+\]
+
+Do \(\sqrt{45}\) nằm trong khoảng \((6,7)\),
+
+\[
+\Big\lfloor \sqrt{45}\Big\rfloor =6.
+\]
+
+---
+
+### 3. Giá trị \(f\!\left(8^{2/3}\right)\)
+
+\[
+8^{2/3}= \left(8^{1/3}\right)^{2}=2^{2}=4.
+\]
+
+Vì \(4\ge 4\), ta dùng công thức \(\lfloor n\rfloor\):
+
+\[
+f\!\left(8^{2/3}\right)=\big\lfloor 4\big\rfloor =4.
+\]
+
+---
+
+### 4. Tổng các giá trị
+
+\[
+f\!\left(\frac{\pi}{3}\right)+f\!\left(\sqrt{45}\right)+f\!\left(8^{2/3}\right)
+=2+6+4=12.
+\]
+
+\[
+\boxed{12}
+\]",
+6,Level 1,Hai hộp xanh giống hệt nhau cùng nặng bằng ba hộp đỏ giống hệt nhau cùng nhau. Mỗi hộp đỏ nặng 15.2 ounces. Một hộp xanh nặng bao nhiêu ounces?,22.8,22.8\ \text{ounces},True,groq,openai/gpt-oss-120b,True,True,0.16,"Ta đặt  
+
+\[
+b = \text{trọng lượng của một hộp xanh (ounces)},\qquad 
+r = \text{trọng lượng của một hộp đỏ (ounces)} .
+\]
+
+Theo đề bài:
+
+* Hai hộp xanh có cùng trọng lượng bằng ba hộp đỏ:  
+
+\[
+2b = 3r .
+\]
+
+* Mỗi hộp đỏ nặng \(15.2\) ounces, tức là  
+
+\[
+r = 15.2 .
+\]
+
+Thay \(r\) vào phương trình \(2b = 3r\):
+
+\[
+2b = 3 \times 15.2 .
+\]
+
+Tính vế phải:
+
+\[
+3 \times 15.2 = 45.6 .
+\]
+
+Do đó  
+
+\[
+2b = 45.6 \quad\Longrightarrow\quad 
+b = \frac{45.6}{2}=22.8 .
+\]
+
+Vậy một hộp xanh nặng  
+
+\[
+\boxed{22.8\ \text{ounces}} .
+\]",
+7,Level 5,"Chữ số khác không tận cùng bên phải trong 
+\begin{align*}
+&(1001001)(1010101)+(989899)(1001001)\\
+&\qquad -(1001)(989899)-(1010101)(1001)
+\end{align*}là $a$, và nó được theo sau bởi $b$ số không. Tìm cặp thứ tự $(a,b)$.","(2,12)","(a,b)=(2,12)",True,groq,openai/gpt-oss-120b,True,True,0.3,"Ta đặt  
+
+\[
+A=1001001,\qquad B=1010101,\qquad C=989899,\qquad D=1001 .
+\]
+
+Biểu thức cần xét là  
+
+\[
+E=(AB)+(CA)-(DC)-(BD).
+\]
+
+---
+
+### 1. Nhóm các hạng tử  
+
+\[
+\begin{aligned}
+E &=AB+AC-DC-BD  \\
+  &=A(B+C)-D(C+B) \\
+  &=(A-D)(B+C).
+\end{aligned}
+\]
+
+---
+
+### 2. Tính các thừa số  
+
+\[
+\begin{aligned}
+A-D &=1001001-1001 = 1000000 =10^{6},\\[2mm]
+B+C &=1010101+989899 = 2000000 =2\cdot10^{6}.
+\end{aligned}
+\]
+
+---
+
+### 3. Tính giá trị của \(E\)
+
+\[
+E=(10^{6})(2\cdot10^{6}) = 2\cdot10^{12}.
+\]
+
+Do đó  
+
+\[
+E = 2\underbrace{00\ldots0}_{12\text{ chữ số }0}.
+\]
+
+---
+
+### 4. Xác định chữ số khác 0 cuối cùng và số số 0 sau nó  
+
+Số ở vị trí cuối cùng khác 0 là \(a=2\).  
+Sau chữ số này có \(b=12\) chữ số 0.
+
+\[
+\boxed{(a,b)=(2,12)}.
+\]",
+8,Level 3,"Trong bốn điểm $(2,2)$, $(9,11)$, $(5,7)$, và $(11,17)$, ba điểm nằm trên cùng một đường thẳng. Điểm nào không nằm trên đường thẳng?","(9,11)","(9,11)",True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,25.61,"Ta có bốn điểm: \(A(2,2)\), \(B(9,11)\), \(C(5,7)\), \(D(11,17)\). Ba trong số đó thẳng hàng. Để tìm điểm không nằm trên đường thẳng đó, ta kiểm tra độ dốc giữa các cặp điểm.
+
+Tính độ dốc:
+- \(m_{AB} = \dfrac{11-2}{9-2} = \dfrac{9}{7}\)
+- \(m_{AC} = \dfrac{7-2}{5-2} = \dfrac{5}{3}\)
+- \(m_{AD} = \dfrac{17-2}{11-2} = \dfrac{15}{9} = \dfrac{5}{3}\)
+- \(m_{BC} = \dfrac{7-11}{5-9} = \dfrac{-4}{-4} = 1\)
+- \(m_{BD} = \dfrac{17-11}{11-9} = \dfrac{6}{2} = 3\)
+- \(m_{CD} = \dfrac{17-7}{11-5} = \dfrac{10}{6} = \dfrac{5}{3}\)
+
+Nhận thấy \(m_{AC} = m_{AD} = m_{CD} = \dfrac{5}{3}\). Do đó ba điểm \(A(2,2)\), \(C(5,7)\), \(D(11,17)\) thẳng hàng (nằm trên cùng một đường thẳng có độ dốc \(\frac{5}{3}\)).
+
+Kiểm tra điểm \(B(9,11)\): độ dốc với \(A\) là \(\frac{9}{7} \neq \frac{5}{3}\), với \(C\) là \(1 \neq \frac{5}{3}\), với \(D\) là \(3 \neq \frac{5}{3}\). Vậy \(B\) không nằm trên đường thẳng đó.
+
+Có thể kiểm tra thêm bằng phương trình đường thẳng qua \(A\) độ dốc \(\frac{5}{3}\): \(y - 2 = \frac{5}{3}(x - 2) \Rightarrow y = \frac{5}{3}x - \frac{4}{3}\). Thay \(x=9\) cho \(y = \frac{45}{3} - \frac{4}{3} = \frac{41}{3} \neq 11\).
+
+Vậy điểm không nằm trên đường thẳng là \((9,11)\).
+
+\boxed{(9,11)}",
+9,Level 3,"Đỉnh của parabol được mô tả bởi phương trình $y=2x^2-4x+4$ là $(m,n)$. Giá trị của $m$ là bao nhiêu?",1,1,True,groq,openai/gpt-oss-120b,True,True,0.18,"Đồ thị của hàm bậc hai  
+
+\[
+y = 2x^{2}-4x+4
+\]
+
+có dạng \(y = ax^{2}+bx+c\) với  
+
+\[
+a = 2,\qquad b = -4,\qquad c = 4 .
+\]
+
+**Bước 1: Công thức tọa độ đỉnh**  
+
+Với hàm \(y = ax^{2}+bx+c\) ( \(a\neq 0\) ), hoành độ của đỉnh được cho bởi  
+
+\[
+x_{\text{đỉnh}} = -\frac{b}{2a}.
+\]
+
+**Bước 2: Thay các hệ số vào công thức**  
+
+\[
+m = -\frac{b}{2a}= -\frac{-4}{2\cdot 2}= \frac{4}{4}=1.
+\]
+
+Vậy hoành độ của đỉnh là \(m=1\). (Nếu muốn, có thể tính tung độ \(n\) bằng cách thế \(x=1\) vào phương trình, nhưng đề chỉ yêu cầu \(m\).)
+
+\[
+\boxed{1}
+\]",
+10,Level 3,"Chủ sở hữu của Luray Caverns ở Virginia tổ chức các tour du lịch mỗi 20 phút. Mỗi ngày trong tháng Tư, tour du lịch đầu tiên bắt đầu vào lúc 9 giờ sáng, và tour du lịch cuối cùng bắt đầu vào lúc 6 giờ chiều. Có bao nhiêu tour du lịch mỗi ngày trong tháng Tư?",28,28,True,groq,openai/gpt-oss-120b,True,True,0.22,"**Bước 1: Xác định khoảng thời gian hoạt động**
+
+- Tour đầu tiên bắt đầu lúc \(9\) giờ sáng.
+- Tour cuối cùng bắt đầu lúc \(6\) giờ chiều \((=18\) giờ\().
+- Khoảng thời gian từ \(9\) giờ đến \(18\) giờ là  
+
+\[
+18\text{ h}-9\text{ h}=9\text{ h}=9\times 60=540\text{ phút}.
+\]
+
+**Bước 2: Xác định tần suất xuất phát**
+
+Mỗi tour xuất phát cách nhau \(20\) phút.
+
+**Bước 3: Tính số khoảng cách (khoảng thời gian) giữa tour đầu và tour cuối**
+
+Số khoảng cách (số “khoảng” 20 phút) trong \(540\) phút là  
+
+\[
+\frac{540\text{ phút}}{20\text{ phút}} = 27.
+\]
+
+**Bước 4: Tính số tour**
+
+Nếu có \(27\) khoảng cách giữa các tour, thì số tour bằng số khoảng cách cộng 1 (vì tính cả tour đầu tiên):
+
+\[
+\text{số tour}=27+1=28.
+\]
+
+\[
+\boxed{28}
+\]",
+11,Level 1,"Nếu $70 + m + n - 20 = 80$ và $m = 2n$, thì giá trị của $n$ là bao nhiêu?",10,10,True,groq,openai/gpt-oss-120b,True,True,0.16,"**Bước 1: Rút gọn phương trình đầu tiên**
+
+\[
+70+m+n-20=80\Longrightarrow (70-20)+m+n=80\Longrightarrow 50+m+n=80.
+\]
+
+Suy ra  
+
+\[
+m+n=80-50=30. \tag{1}
+\]
+
+**Bước 2: Thay điều kiện \(m=2n\) vào (1)**  
+
+Thay \(m=2n\) vào (1) được  
+
+\[
+2n+n=30\Longrightarrow 3n=30.
+\]
+
+**Bước 3: Giải ra \(n\)**  
+
+\[
+n=\frac{30}{3}=10.
+\]
+
+Vậy giá trị của \(n\) là  
+
+\[
+\boxed{10}.
+\]",
+12,Level 5,"Mở rộng tích $(x-2)^2(x+2)^2$. Tích của các hệ số khác không của biểu thức kết quả, bao gồm cả hạng tử hằng số là gì?",-128,-128,True,groq,openai/gpt-oss-120b,False,True,2.52,"**Bước 1: Viết các bình phương dưới dạng đa thức**
+
+\[
+(x-2)^2 = x^{2}-4x+4,\qquad (x+2)^2 = x^{2}+4x+4 .
+\]
+
+**Bước 2: Nhận xét nhanh (cách ngắn gọn)**  
+
+\[
+(x-2)^2(x+2)^2=\big[(x-2)(x+2)\big]^2
+          = (x^{2}-4)^{2}.
+\]
+
+**Bước 3: Mở rộng \((x^{2}-4)^{2}\)**  
+
+\[
+(x^{2}-4)^{2}=x^{4}-2\cdot4x^{2}+4^{2}=x^{4}-8x^{2}+16.
+\]
+
+Vậy đa thức đã mở rộng là  
+
+\[
+\boxed{x^{4}-8x^{2}+16}.
+\]
+
+**Bước 4: Liệt kê các hệ số khác không (kể cả hằng số)**  
+
+\[
+\begin{array}{c|c}
+\text{hạng tử} & \text{hệ số} \\ \hline
+x^{4} & 1\\
+x^{3} & 0\\
+x^{2} & -8\\
+x^{1} & 0\\
+x^{0} & 16
+\end{array}
+\]
+
+Các hệ số khác không là \(1,\,-8,\,16\).
+
+**Bước 5: Tính tích của các hệ số khác không**
+
+\[
+1\cdot(-8)\cdot 16 = -128.
+\]
+
+\[
+\boxed{-128}
+\]",
+13,Level 4,"Nếu chúng ta viết $\sqrt{2}+\frac{1}{\sqrt{2}} + \sqrt{3} + \frac{1}{\sqrt{3}}$ dưới dạng $\dfrac{a\sqrt{2} + b\sqrt{3}}{c}$ sao cho $a$, $b$ và $c$ là các số nguyên dương và $c$ là nhỏ nhất có thể, thì $a+b+c$ là gì?",23,23,True,groq,openai/gpt-oss-120b,True,True,0.38,"Ta có  
+
+\[
+\sqrt{2}+\frac1{\sqrt{2}}+\sqrt{3}+\frac1{\sqrt{3}}
+= \left(\sqrt{2}+\frac{\sqrt{2}}{2}\right)+\left(\sqrt{3}+\frac{\sqrt{3}}{3}\right)
+= \frac{3}{2}\sqrt{2}+\frac{4}{3}\sqrt{3}.
+\]
+
+Đưa các hệ số về mẫu số chung \(6\):
+
+\[
+\frac{3}{2}\sqrt{2}= \frac{9}{6}\sqrt{2},\qquad 
+\frac{4}{3}\sqrt{3}= \frac{8}{6}\sqrt{3}.
+\]
+
+Do đó  
+
+\[
+\sqrt{2}+\frac1{\sqrt{2}}+\sqrt{3}+\frac1{\sqrt{3}}
+= \frac{9\sqrt{2}+8\sqrt{3}}{6}.
+\]
+
+Ta cần viết dưới dạng \(\displaystyle\frac{a\sqrt{2}+b\sqrt{3}}{c}\) với \(a,b,c\in\mathbb Z_{>0}\) và \(c\) nhỏ nhất.  
+Ở đây \(a=9,\;b=8,\;c=6\).  
+Vì \(\gcd(9,8,6)=1\), không thể rút gọn thêm nên \(c=6\) là nhỏ nhất có thể.
+
+Vậy  
+
+\[
+a+b+c = 9+8+6 = 23.
+\]
+
+\[
+\boxed{23}
+\]",
+14,Level 2,Với bao nhiêu giá trị nguyên dương của $x$ thì $x^{-1}>x$?,0,0,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta cần đếm số giá trị nguyên dương \(x\) thỏa mãn  
+
+\[
+x^{-1}>x\qquad\Longleftrightarrow\qquad \frac{1}{x}>x .
+\]
+
+Vì \(x>0\) nên có thể nhân cả hai vế của bất đẳng thức với \(x\) (không làm đổi dấu):
+
+\[
+\frac{1}{x}>x\;\Longrightarrow\;1> x^{2}.
+\]
+
+Do đó  
+
+\[
+x^{2}<1\;\Longrightarrow\;x<1 .
+\]
+
+Giá trị \(x\) phải là số nguyên dương, nên \(x\) phải thỏa mãn  
+
+\[
+1\le x<1,
+\]
+
+điều này không tồn tại. Kiểm tra trực tiếp các giá trị nhỏ nhất:
+
+* \(x=1:\; \dfrac{1}{1}=1\) không thỏa mãn \(\;1>1\) (bất đẳng thức không đúng);
+* \(x\ge 2:\; \dfrac{1}{x}\le \dfrac12 <2\le x\) nên chắc chắn không thỏa mãn.
+
+Vì không có giá trị nguyên dương nào thỏa mãn bất đẳng thức, số lượng các giá trị cần tìm là  
+
+\[
+\boxed{0}.
+\]",
+15,Level 3,"Tìm hiệu dương giữa tổng của 20 bội dương đầu tiên của 5 và tổng của 20 số nguyên dương, số chẵn đầu tiên?",630,630,True,groq,openai/gpt-oss-120b,False,True,2.04,"**Bước 1: Tính tổng 20 bội dương đầu tiên của 5**  
+
+Các bội này là  
+
+\[
+5,\;10,\;15,\;\dots ,\;5\cdot 20=100 .
+\]
+
+Đây là một cấp số cộng có công sai \(d=5\).  
+Tổng \(S_1\) của \(20\) số hạng được tính bằng công thức  
+
+\[
+S_1 = \frac{n}{2}\,(a_1+a_n)
+      =\frac{20}{2}\,(5+100)=10\cdot105=1050 .
+\]
+
+Hoặc dùng cách nhân hệ số:
+
+\[
+S_1 =5\,(1+2+\dots+20)=5\cdot\frac{20\cdot21}{2}=5\cdot210=1050 .
+\]
+
+---
+
+**Bước 2: Tính tổng 20 số nguyên dương chẵn đầu tiên**  
+
+Các số chẵn này là  
+
+\[
+2,\;4,\;6,\;\dots ,\;2\cdot 20=40 .
+\]
+
+Cũng là cấp số cộng với công sai \(d=2\).  
+Tổng \(S_2\) của \(20\) số hạng:
+
+\[
+S_2 = \frac{20}{2}\,(2+40)=10\cdot42=420 .
+\]
+
+Hoặc viết dưới dạng  
+
+\[
+S_2 =2\,(1+2+\dots+20)=2\cdot\frac{20\cdot21}{2}=2\cdot210=420 .
+\]
+
+---
+
+**Bước 3: Tìm hiệu dương**  
+
+Vì \(S_1 > S_2\), hiệu dương là  
+
+\[
+\Delta = S_1 - S_2 = 1050 - 420 = 630 .
+\]
+
+\[
+\boxed{630}
+\]",
+16,Level 5,"Hãy lý tưởng hóa mẫu số: $\frac{1}{1 + \sqrt{2} - \sqrt{3}}$. Kết quả đơn giản hóa có thể được viết dưới dạng $\frac{\sqrt{2} + a + \sqrt{b}}{c}$, trong đó $a$, $b$ và $c$ là các số nguyên dương. Vậy $a + b + c$ là gì?",12,12,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,25.99,"Ta có biểu thức:
+\[
+\frac{1}{1 + \sqrt{2} - \sqrt{3}}
+\]
+
+Để lý tưởng hóa mẫu số, nhân tử và mẫu cho công thức liên hợp của mẫu số. Xét mẫu số là \((1+\sqrt{2}) - \sqrt{3}\), công thức liên hợp là \((1+\sqrt{2}) + \sqrt{3}\).
+
+\[
+\frac{1}{(1+\sqrt{2}) - \sqrt{3}} \cdot \frac{(1+\sqrt{2}) + \sqrt{3}}{(1+\sqrt{2}) + \sqrt{3}} = \frac{1+\sqrt{2}+\sqrt{3}}{(1+\sqrt{2})^2 - (\sqrt{3})^2}
+\]
+
+Tính mẫu số:
+\[
+(1+\sqrt{2})^2 = 1 + 2\sqrt{2} + 2 = 3 + 2\sqrt{2}, \quad (\sqrt{3})^2 = 3
+\]
+\[
+\text{Mẫu số} = (3 + 2\sqrt{2}) - 3 = 2\sqrt{2}
+\]
+
+Vậy:
+\[
+\frac{1+\sqrt{2}+\sqrt{3}}{2\sqrt{2}}
+\]
+
+Mẫu số vẫn còn căn thức, tiếp tục nhân tử và mẫu cho \(\sqrt{2}\):
+\[
+\frac{(1+\sqrt{2}+\sqrt{3})\sqrt{2}}{2\sqrt{2} \cdot \sqrt{2}} = \frac{\sqrt{2} + 2 + \sqrt{6}}{4}
+\]
+
+Kết quả viết dưới dạng \(\frac{\sqrt{2} + a + \sqrt{b}}{c}\) với \(a, b, c\) là các số nguyên dương. So sánh ta được:
+\[
+a = 2,\quad b = 6,\quad c = 4
+\]
+
+Do đó:
+\[
+a + b + c = 2 + 6 + 4 = 12
+\]
+
+\[
+\boxed{12}
+\]",
+17,Level 5,"Nếu \[\frac{x}{y} = \frac{4}{5}, \; \frac{y}{z} = \frac{3}{10}, \;\text{và} \; \frac{z}{w} = \frac{6}{7},\] giá trị của $\dfrac{x + y + w}{z}$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.",\frac{128}{75},\dfrac{128}{75},True,groq,openai/gpt-oss-120b,False,True,3.37,"Ta có các tỉ số  
+
+\[
+\frac{x}{y}= \frac45,\qquad 
+\frac{y}{z}= \frac{3}{10},\qquad 
+\frac{z}{w}= \frac{6}{7}.
+\]
+
+---
+
+### Bước 1: Đưa các ẩn về cùng một biến (chọn \(z\))
+
+Từ \(\displaystyle \frac{y}{z}= \frac{3}{10}\) suy ra  
+
+\[
+y=\frac{3}{10}\,z\qquad\Longrightarrow\qquad z=\frac{10}{3}\,y .
+\]
+
+Từ \(\displaystyle \frac{x}{y}= \frac45\) nên  
+
+\[
+x=\frac45\,y.
+\]
+
+Thay \(y=\frac{3}{10}z\) vào biểu thức của \(x\):
+
+\[
+x=\frac45\left(\frac{3}{10}z\right)=\frac{12}{50}z=\frac{6}{25}z.
+\]
+
+Từ \(\displaystyle \frac{z}{w}= \frac{6}{7}\) suy ra  
+
+\[
+w=\frac{7}{6}\,z.
+\]
+
+Vậy các biến đều được viết dưới dạng bội của \(z\):
+
+\[
+\boxed{\,x=\frac{6}{25}z,\; y=\frac{3}{10}z,\; w=\frac{7}{6}z\, }.
+\]
+
+---
+
+### Bước 2: Tính \(\displaystyle \frac{x+y+w}{z}\)
+
+\[
+\frac{x+y+w}{z}= \frac{\frac{6}{25}z+\frac{3}{10}z+\frac{7}{6}z}{z}
+               =\frac{6}{25}+\frac{3}{10}+\frac{7}{6}.
+\]
+
+Ta cộng các phân số trên. Mẫu chung nhỏ nhất của \(25,10,6\) là \(150\):
+
+\[
+\frac{6}{25}= \frac{6\cdot6}{150}= \frac{36}{150},\qquad
+\frac{3}{10}= \frac{3\cdot15}{150}= \frac{45}{150},\qquad
+\frac{7}{6}= \frac{7\cdot25}{150}= \frac{175}{150}.
+\]
+
+\[
+\frac{6}{25}+\frac{3}{10}+\frac{7}{6}= \frac{36+45+175}{150}
+                                      =\frac{256}{150}
+                                      =\frac{128}{75}\quad(\text{rút gọn } \div 2).
+\]
+
+---
+
+\[
+\boxed{\dfrac{128}{75}}
+\]",
+18,Level 3,Richard đang xây dựng một sân chơi hình chữ nhật từ 200 feet hàng rào. Hàng rào phải bao quanh hoàn toàn sân chơi. Diện tích tối đa của sân chơi này là gì?,2500,2500\ \text{ft}^2,True,groq,openai/gpt-oss-120b,False,True,2.13,"Ta đặt  
+
+\[
+\text{chiều dài}=l\;(\text{ft}),\qquad \text{chiều rộng}=w\;(\text{ft}).
+\]
+
+Vì hàng rào bao quanh toàn bộ sân chơi, chu vi phải bằng \(200\) ft, nên  
+
+\[
+2l+2w = 200\quad\Longrightarrow\quad l+w = 100. \tag{1}
+\]
+
+Diện tích của sân là  
+
+\[
+A = lw .
+\]
+
+Từ (1) suy ra \(w = 100-l\). Thế vào biểu thức diện tích:
+
+\[
+A(l)=l(100-l)= -l^{2}+100l .
+\]
+
+Hoàn thành bình phương:
+
+\[
+\begin{aligned}
+A(l) &= -\bigl(l^{2}-100l\bigr) \\
+     &= -\bigl[(l-50)^{2}-2500\bigr] \\
+     &= 2500-(l-50)^{2}.
+\end{aligned}
+\]
+
+Vì \((l-50)^{2}\ge 0\) với mọi \(l\), nên  
+
+\[
+A(l)\le 2500,
+\]
+
+và dấu “=” xảy ra khi \((l-50)^{2}=0\), tức là  
+
+\[
+l = 50\;\text{ft},\qquad w = 100-l = 50\;\text{ft}.
+\]
+
+Do đó diện tích lớn nhất đạt được khi sân hình chữ nhật là một hình vuông \(50\text{ ft}\times 50\text{ ft}\), và giá trị tối đa là  
+
+\[
+\boxed{2500\ \text{ft}^2}.
+\]",
+19,Level 1,"Cho x = 3 và y = 2, hãy tìm giá trị của biểu thức $\frac{4x^2}{9y^2}$",1,1,True,groq,openai/gpt-oss-120b,True,True,0.16,"**Bước 1: Thay các giá trị đã cho vào biểu thức**  
+
+Ta có \(x = 3\) và \(y = 2\). Thay vào \(\displaystyle \frac{4x^{2}}{9y^{2}}\):
+
+\[
+\frac{4x^{2}}{9y^{2}}=\frac{4\,(3)^{2}}{9\,(2)^{2}}.
+\]
+
+**Bước 2: Tính các lũy thừa**  
+
+\[
+(3)^{2}=9,\qquad (2)^{2}=4.
+\]
+
+Thay lại:
+
+\[
+\frac{4\cdot 9}{9\cdot 4}.
+\]
+
+**Bước 3: Rút gọn phân số**  
+
+\[
+\frac{4\cdot 9}{9\cdot 4}= \frac{36}{36}=1.
+\]
+
+Vậy giá trị của biểu thức là  
+
+\[
+\boxed{1}.
+\]",
+20,Level 4,"Nếu $x \geq 0$ và $y \geq 0$, thì có bao nhiêu điểm lưới mà đường thẳng $y = -2x + 18$ đi qua? (Một điểm lưới là một điểm có tọa độ nguyên.)",10,10,True,groq,openai/gpt-oss-120b,False,True,2.84,"Ta cần đếm các cặp \((x,y)\) thỏa mãn  
+
+\[
+\begin{cases}
+y = -2x + 18,\\[2mm]
+x\ge 0,\; y\ge 0,\\[2mm]
+x,\;y\in\mathbb Z .
+\end{cases}
+\]
+
+---
+
+**Bước 1.** Điều kiện \(y\ge 0\) cho ta giới hạn của \(x\):
+
+\[
+-2x+18\ge 0\;\Longrightarrow\;2x\le 18\;\Longrightarrow\;x\le 9 .
+\]
+
+Kết hợp với \(x\ge 0\) suy ra  
+
+\[
+0\le x\le 9,\qquad x\in\mathbb Z .
+\]
+
+---
+
+**Bước 2.** Với mỗi \(x\) nguyên trong đoạn trên, giá trị \(y\) được tính bởi công thức  
+\(y = -2x+18\). Vì \(-2\) và \(18\) đều là số nguyên, nên \(y\) cũng luôn là số nguyên.  
+
+Các giá trị cụ thể:
+
+\[
+\begin{array}{c|c}
+x & y=-2x+18 \\ \hline
+0 & 18\\
+1 & 16\\
+2 & 14\\
+3 & 12\\
+4 & 10\\
+5 & 8\\
+6 & 6\\
+7 & 4\\
+8 & 2\\
+9 & 0
+\end{array}
+\]
+
+Mỗi cặp \((x,y)\) đều thỏa mãn \(x\ge0,\;y\ge0\).
+
+---
+
+**Bước 3.** Đếm số cặp \((x,y)\).  
+Các giá trị \(x\) có thể là \(0,1,\dots ,9\) – tổng cộng \(10\) giá trị, và mỗi giá trị cho một điểm lưới duy nhất.
+
+\[
+\boxed{10}
+\]",
+21,Level 2,"Tuổi của ông nội Andrew là tám lần tuổi của Andrew. Nếu ông nội của Andrew đã 56 tuổi khi Andrew sinh ra, thì Andrew bao nhiêu tuổi bây giờ?",8,8,True,groq,openai/gpt-oss-120b,True,True,0.16,"Ta đặt  
+
+\[
+a \;=\; \text{tuổi hiện tại của Andrew},\qquad 
+g \;=\; \text{tuổi hiện tại của ông nội Andrew}.
+\]
+
+Từ đề bài có hai thông tin:
+
+1. **Tuổi của ông nội gấp 8 lần tuổi của Andrew**  
+
+\[
+g = 8a. \tag{1}
+\]
+
+2. Khi Andrew sinh ra, ông nội đã 56 tuổi.  
+Khoảng cách tuổi giữa hai người luôn không đổi, vì vậy  
+
+\[
+g - a = 56. \tag{2}
+\]
+
+---
+
+### Giải hệ phương trình
+
+Thay (1) vào (2):
+
+\[
+8a - a = 56 \;\Longrightarrow\; 7a = 56.
+\]
+
+Suy ra  
+
+\[
+a = \frac{56}{7}=8.
+\]
+
+Vậy tuổi hiện tại của Andrew là \(8\) tuổi.  
+
+\[
+\boxed{8}
+\]",
+22,Level 1,Raymond thường có một món ăn nhẹ gồm mười chiếc bánh quy có 12 calo. Anh ấy phải ăn bao nhiêu chiếc bánh quy 20 calo để tiêu thụ cùng số lượng calo?,6,6,True,groq,openai/gpt-oss-120b,True,True,0.17,"**Bước 1: Tính tổng lượng calo của 10 chiếc bánh quy 12 calo**
+
+\[
+\text{Tổng calo}=10 \times 12 = 120\ \text{calo}.
+\]
+
+**Bước 2: Đặt ẩn \(x\) là số chiếc bánh quy 20 calo cần ăn**
+
+\[
+20x = 120.
+\]
+
+**Bước 3: Giải phương trình**
+
+\[
+x = \frac{120}{20}=6.
+\]
+
+Vậy Raymond cần ăn **6 chiếc bánh quy 20 calo** để tiêu thụ cùng lượng calo với 10 chiếc bánh quy 12 calo.
+
+\[
+\boxed{6}
+\]",
+23,Level 4,"Tổng của $n$ số hạng đầu trong dãy cấp số nhân vô hạn $\left\{\frac{1}{4},\frac{1}{8},\frac{1}{16},\dots \right\}$ là $\frac{255}{512}$. Tìm $n$.",8,8,True,groq,openai/gpt-oss-120b,True,True,0.25,"Ta có dãy cấp số nhân  
+
+\[
+a_1=\frac14,\qquad r=\frac12 .
+\]
+
+Tổng \(S_n\) của \(n\) số hạng đầu tiên được tính bằng công thức  
+
+\[
+S_n = a_1\frac{1-r^{\,n}}{1-r}
+      =\frac14\frac{1-\left(\frac12\right)^{n}}{1-\frac12}
+      =\frac12\Bigl(1-\left(\frac12\right)^{n}\Bigr)
+      =\frac12-\left(\frac12\right)^{n+1}.
+\]
+
+Theo đề bài  
+
+\[
+S_n=\frac{255}{512}.
+\]
+
+Ta viết \(\dfrac{255}{512}\) dưới dạng  
+
+\[
+\frac{255}{512}= \frac{256-1}{512}= \frac12-\frac1{512}.
+\]
+
+Do đó  
+
+\[
+\frac12-\left(\frac12\right)^{n+1}= \frac12-\frac1{512}
+\quad\Longrightarrow\quad
+\left(\frac12\right)^{n+1}= \frac1{512}=2^{-9}.
+\]
+
+Suy ra  
+
+\[
+2^{-(n+1)} = 2^{-9}\;\Longrightarrow\; n+1 = 9 \;\Longrightarrow\; n = 8.
+\]
+
+\[
+\boxed{8}
+\]",
+24,Level 5,"Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.",b - 1,c = b - 1,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,63.78,"Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 + bx + c = 0$. Theo định lý Viète:
+\[
+x_1 + x_2 = -b, \quad x_1 x_2 = c.
+\]
+Hiệu của hai nghiệm (theo giá trị tuyệt đối) là
+\[
+|x_1 - x_2| = \sqrt{(x_1 + x_2)^2 - 4x_1 x_2} = \sqrt{b^2 - 4c}.
+\]
+Đề bài cho biết hiệu này bằng $|b - 2c|$, do đó
+\[
+\sqrt{b^2 - 4c} = |b - 2c|.
+\]
+Bình phương hai vế (cả hai vế đều không âm):
+\[
+b^2 - 4c = (b - 2c)^2 = b^2 - 4bc + 4c^2.
+\]
+Rút gọn:
+\[
+-4c = -4bc + 4c^2 \quad\Longrightarrow\quad -c = -bc + c^2 \quad\Longrightarrow\quad c^2 - bc + c = 0.
+\]
+Nhân tử:
+\[
+c(c - b + 1) = 0.
+\]
+Vì $c \neq 0$, ta có $c - b + 1 = 0$, suy ra
+\[
+c = b - 1.
+\]
+
+Kiểm tra: Với $c = b - 1$, biệt thức $\Delta = b^2 - 4c = b^2 - 4(b-1) = (b-2)^2 \ge 0$, phương trình luôn có nghiệm thực. Hiệu nghiệm là $\sqrt{(b-2)^2} = |b-2|$. Mặt khác $|b - 2c| = |b - 2(b-1)| = |2 - b| = |b-2|$. Điều kiện thỏa mãn cho mọi $b$ thực.
+
+\[
+\boxed{c = b - 1}
+\]",
+25,Level 3,Thuật ngữ thứ ba của một dãy số cấp số cộng là $5$ và thuật ngữ thứ sáu là $-1.$ Tìm thuật ngữ thứ mười hai của dãy số này.,-13,-13,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta đặt  
+
+\[
+a_1=a,\qquad d=\text{công sai}
+\]
+
+với công thức số hạng thứ \(n\) của cấp số cộng  
+
+\[
+a_n=a+(n-1)d .
+\]
+
+---
+
+### Bước 1: Thiết lập các phương trình từ dữ kiện đã cho  
+
+- Số hạng thứ ba:  
+
+\[
+a_3=a+2d=5. \tag{1}
+\]
+
+- Số hạng thứ sáu:  
+
+\[
+a_6=a+5d=-1. \tag{2}
+\]
+
+---
+
+### Bước 2: Tìm công sai \(d\)
+
+Trừ (1) từ (2):
+
+\[
+(a+5d)-(a+2d)= -1-5\Longrightarrow 3d=-6\Longrightarrow d=-2.
+\]
+
+---
+
+### Bước 3: Tìm số hạng đầu tiên \(a\)
+
+Thay \(d=-2\) vào (1):
+
+\[
+a+2(-2)=5\Longrightarrow a-4=5\Longrightarrow a=9.
+\]
+
+---
+
+### Bước 4: Tính số hạng thứ 12
+
+\[
+a_{12}=a+11d = 9+11(-2)=9-22=-13.
+\]
+
+---
+
+\[
+\boxed{-13}
+\]",
+26,Level 4,Hàm $f(x) = 2x+1$ và $g(x) = f(2x) - 3$. Tìm $g(g(2))$?,22,22,True,groq,openai/gpt-oss-120b,True,True,0.18,"Ta có  
+
+\[
+f(x)=2x+1\qquad\Longrightarrow\qquad f(2x)=2(2x)+1=4x+1 .
+\]
+
+Do đó  
+
+\[
+g(x)=f(2x)-3=(4x+1)-3=4x-2 .
+\]
+
+---
+
+**Bước 1: Tính \(g(2)\)**  
+
+\[
+g(2)=4\cdot 2-2=8-2=6 .
+\]
+
+**Bước 2: Tính \(g(g(2))=g(6)\)**  
+
+\[
+g(6)=4\cdot 6-2=24-2=22 .
+\]
+
+Vậy  
+
+\[
+\boxed{22}
+\]",
+27,Level 2,"Cho hai số thực $p>1$ và $q>1$ sao cho $\frac{1}{p} + \frac{1}{q} = 1$, giá trị của $(p-1)(q-1)$ là bao nhiêu?",1,1,True,groq,openai/gpt-oss-120b,True,True,0.2,"Ta có  
+
+\[
+\frac{1}{p}+\frac{1}{q}=1\qquad (p>1,\;q>1)
+\]
+
+\[
+\Longrightarrow\frac{p+q}{pq}=1\quad\Longrightarrow\quad p+q=pq. \tag{1}
+\]
+
+Ta cần tính  
+
+\[
+(p-1)(q-1)=pq-p-q+1.
+\]
+
+Thay (1) vào biểu thức trên:
+
+\[
+\begin{aligned}
+(p-1)(q-1)&=pq-p-q+1\\
+&=(p+q)-p-q+1 \qquad (\text{vì }pq=p+q)\\
+&=1.
+\end{aligned}
+\]
+
+Vậy  
+
+\[
+\boxed{1}
+\]",
+28,Level 3,Tìm sự khác biệt dương giữa các giải pháp của phương trình $6t^2 + 30 = 41t$.,\frac{31}{6},\dfrac{31}{6},True,groq,openai/gpt-oss-120b,True,True,0.13,"Ta có phương trình  
+
+\[
+6t^{2}+30=41t\qquad\Longrightarrow\qquad 6t^{2}-41t+30=0 .
+\]
+
+---
+
+### 1. Tính biệt thức (discriminant)
+
+\[
+\Delta = (-41)^{2}-4\cdot 6\cdot 30 = 1681-720 = 961 = 31^{2}.
+\]
+
+---
+
+### 2. Tìm các nghiệm
+
+\[
+t=\frac{41\pm\sqrt{\Delta}}{2\cdot 6}
+   =\frac{41\pm 31}{12}.
+\]
+
+\[
+\begin{aligned}
+t_{1}&=\frac{41+31}{12}= \frac{72}{12}=6,\\[2mm]
+t_{2}&=\frac{41-31}{12}= \frac{10}{12}= \frac{5}{6}.
+\end{aligned}
+\]
+
+---
+
+### 3. Tính sự khác biệt dương giữa hai nghiệm  
+
+\[
+|t_{1}-t_{2}| = 6-\frac{5}{6}= \frac{36}{6}-\frac{5}{6}= \frac{31}{6}.
+\]
+
+---
+
+\[
+\boxed{\dfrac{31}{6}}
+\]",
+29,Level 5,Một patio hình chữ nhật có diện tích $180$ feet vuông và chu vi $54$ feet. Độ dài của đường chéo (tính bằng feet) squared là bao nhiêu?,369,369,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta đặt chiều dài và chiều rộng của patio lần lượt là \(a\) và \(b\) (đơn vị: feet).  
+
+---
+
+### 1. Thiết lập các phương trình
+
+- Diện tích:  
+\[
+ab = 180 \tag{1}
+\]
+
+- Chu vi:  
+\[
+2a+2b = 54 \;\Longrightarrow\; a+b = 27 \tag{2}
+\]
+
+---
+
+### 2. Tính độ dài đường chéo
+
+Độ dài đường chéo \(d\) của hình chữ nhật thỏa mãn định lý Pythagore:  
+
+\[
+d^{2}=a^{2}+b^{2}.
+\]
+
+Ta tính \(a^{2}+b^{2}\) bằng cách dùng (2) và (1):
+
+\[
+\begin{aligned}
+(a+b)^{2} &= a^{2}+2ab+b^{2} \\
+\Rightarrow\; a^{2}+b^{2} &= (a+b)^{2}-2ab.
+\end{aligned}
+\]
+
+Thay các giá trị đã biết:
+
+\[
+\begin{aligned}
+a^{2}+b^{2} &= 27^{2}-2\cdot 180 \\
+&= 729-360 \\
+&= 369.
+\end{aligned}
+\]
+
+Vì \(d^{2}=a^{2}+b^{2}\), nên
+
+\[
+d^{2}=369.
+\]
+
+---
+
+\[
+\boxed{369}
+\]",
+30,Level 3,"Với giá trị nào của hằng số $a$ thì hệ phương trình dưới đây có vô số nghiệm?   \begin{align*} 3x + 2y &= 8,\\ 6x &= 2a - 7 - 4y \end{align*}",\frac{23}{2},\displaystyle a=\frac{23}{2},True,groq,openai/gpt-oss-120b,False,True,2.42,"Ta xét hệ  
+
+\[
+\begin{cases}
+3x+2y = 8 \quad &(1)\\[2mm]
+6x = 2a-7-4y \quad &(2)
+\end{cases}
+\]
+
+---
+
+### Bước 1. Đưa (2) về dạng chuẩn  
+
+\[
+6x = 2a-7-4y \Longrightarrow 6x+4y = 2a-7. \tag{2'}
+\]
+
+### Bước 2. So sánh hai phương trình  
+
+Nhân (1) với 2 để có cùng hệ số \(x\) và \(y\) như (2'):
+
+\[
+2\,(3x+2y)= 6x+4y = 2\cdot 8 = 16. \tag{1'}
+\]
+
+Ta có hai phương trình tuyến tính
+
+\[
+\begin{cases}
+6x+4y = 16 \quad &(1')\\
+6x+4y = 2a-7 \quad &(2')
+\end{cases}
+\]
+
+---
+
+### Bước 3. Điều kiện để hệ có vô số nghiệm  
+
+Hai phương trình sẽ trùng nhau (tức là phụ thuộc) khi và chỉ khi vế phải của chúng bằng nhau, tức là  
+
+\[
+16 = 2a-7 \Longrightarrow 2a = 23 \Longrightarrow a = \frac{23}{2}.
+\]
+
+Khi \(a = \dfrac{23}{2}\) thì (1') và (2') là cùng một phương trình, do đó hệ có vô số nghiệm (mọi cặp \((x,y)\) thỏa \(3x+2y=8\)).  
+
+Nếu \(a\neq \dfrac{23}{2}\) thì hai phương trình độc lập, hệ chỉ có một nghiệm duy nhất.
+
+---
+
+\[
+\boxed{\displaystyle a=\frac{23}{2}}
+\]",
+31,Level 4,"Mike đã trả $\$1.25$ cho một con tem三年 trước. Anh ấy vừa được đề nghị gấp đôi số tiền đó cho con tem. Giả sử giá đề nghị của con tem tăng gấp đôi mọi ba năm, thì anh ấy sẽ được đề nghị bao nhiêu đô la trong 12 năm nữa?",\$40,40,True,groq,openai/gpt-oss-120b,True,True,0.22,"**Bước 1: Xác định giá đề nghị hiện tại**  
+
+Mike đã trả \(\$1.25\) cho tem ba năm trước.  
+Giờ anh ấy được đề nghị “gấp đôi số tiền đó”, nên giá đề nghị hiện tại là  
+
+\[
+P_0 = 2 \times 1.25 = \boxed{\$2.50}.
+\]
+
+**Bước 2: Mô hình tăng giá**  
+
+Giá đề nghị “tăng gấp đôi mọi ba năm”.  
+Với mỗi khoảng thời gian \(3\) năm, giá sẽ nhân với \(2\).  
+Nếu sau \(t\) năm (với \(t\) chia hết cho \(3\)) ta có  
+
+\[
+P(t)=P_0\cdot 2^{\,t/3}.
+\]
+
+**Bước 3: Tính giá đề nghị sau 12 năm**  
+
+\(12\) năm tương đương \( \dfrac{12}{3}=4\) chu kỳ gấp đôi, vì vậy  
+
+\[
+P(12)=P_0\cdot 2^{4}=2.50 \times 16 = \boxed{\$40}.
+\]
+
+Vậy trong 12 năm nữa, Mike sẽ được đề nghị \(\boxed{40}\) đô la cho con tem.",
+32,Level 2,Một cây hiện tại cao 12 feet và phát triển 18 inch mỗi năm. Sau bao nhiêu năm thì cây sẽ cao 36 feet?,16,16,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta có  
+
+* Chiều cao hiện tại của cây: \(h_0 = 12\) feet.  
+* Tốc độ tăng chiều cao mỗi năm: \(18\) inch \(= \dfrac{18}{12}\) feet \(=1.5\) feet/năm.  
+
+Giả sử sau \(n\) năm chiều cao của cây bằng \(36\) feet, ta có phương trình tăng chiều cao tuyến tính  
+
+\[
+h_0 + (\text{tốc độ tăng})\times n = 36.
+\]
+
+Thay các giá trị vào:
+
+\[
+12 + 1.5\,n = 36.
+\]
+
+Giải phương trình:
+
+\[
+\begin{aligned}
+1.5\,n &= 36 - 12 = 24,\\[2mm]
+n &= \frac{24}{1.5}= \frac{24}{\frac{3}{2}} = 24 \times \frac{2}{3}=16.
+\end{aligned}
+\]
+
+Vậy sau \(\boxed{16}\) năm, cây sẽ đạt chiều cao \(36\) feet.",
+33,Level 1,"Cùng nhau, Amy và Betty có 20 quả táo. Amy có số lượng táo gấp ba lần số lượng táo mà Betty có. Amy có bao nhiêu quả táo hơn so với Betty?",10,10,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta đặt số táo của Betty là \(x\) (quả).  
+Theo đề bài, Amy có số táo gấp ba lần Betty, nên số táo của Amy là \(3x\) (quả).
+
+Hai người cộng lại có tổng 20 quả, nên lập phương trình  
+
+\[
+x+3x = 20.
+\]
+
+Giải:
+
+\[
+\begin{aligned}
+4x &= 20 \\
+x &= \frac{20}{4}=5.
+\end{aligned}
+\]
+
+Vậy Betty có \(5\) quả, Amy có  
+
+\[
+3x = 3\cdot 5 = 15 \text{ quả}.
+\]
+
+Số táo mà Amy có hơn Betty là  
+
+\[
+15-5 = 10 \text{ quả}.
+\]
+
+\[
+\boxed{10}
+\]",
+34,Level 2,Tổng của các chữ số của một số hai chữ số là $13.$ Sự khác biệt giữa số này và số với các chữ số đảo ngược là $27.$ Tổng của số ban đầu và số với các chữ số đảo ngược là gì?,143,143,True,groq,openai/gpt-oss-120b,False,True,2.14,"Ta đặt số hai chữ số cần tìm là  
+
+\[
+N = 10a+b\qquad (a\in\{1,\dots ,9\},\; b\in\{0,\dots ,9\})
+\]
+
+trong đó \(a\) là chữ số hàng chục và \(b\) là chữ số hàng đơn vị.
+
+---
+
+### 1. Các điều kiện đã cho  
+
+* **Tổng các chữ số bằng 13**
+
+\[
+a+b = 13 \tag{1}
+\]
+
+* **Hiệu giữa số này và số đảo chữ số bằng 27**  
+
+Số đảo chữ số là \(10b+a\). Vì \(N\) lớn hơn số đảo (để hiệu dương), ta có  
+
+\[
+(10a+b)-(10b+a)=27 \Longrightarrow 9a-9b = 27 \Longrightarrow a-b = 3 \tag{2}
+\]
+
+---
+
+### 2. Giải hệ (1)–(2)
+
+Cộng (1) và (2):
+
+\[
+\begin{aligned}
+(a+b)+(a-b) &= 13+3\\
+2a &= 16 \\
+a &= 8 .
+\end{aligned}
+\]
+
+Thay \(a=8\) vào (1):
+
+\[
+8+b = 13 \Longrightarrow b = 5 .
+\]
+
+Vậy  
+
+\[
+N = 10a+b = 10\cdot 8+5 = 85,\qquad 
+\text{số đảo} = 10b+a = 10\cdot 5+8 = 58 .
+\]
+
+---
+
+### 3. Tính tổng của hai số
+
+\[
+N + \text{số đảo}= 85+58 = 143 .
+\]
+
+---
+
+\[
+\boxed{143}
+\]",
+35,Level 3,"Giản hóa $(7b^3)^2 \cdot (4b^2)^{-3},$ với điều kiện $b$ khác không.",\frac{49}{64},\dfrac{49}{64},True,groq,openai/gpt-oss-120b,True,True,0.16,"**Bước 1: Áp dụng quy tắc lũy thừa \((a^m)^n=a^{mn}\) và \((ab)^n=a^n b^n\).**  
+
+\[
+(7b^{3})^{2}=7^{2}\,(b^{3})^{2}=7^{2}\,b^{3\cdot 2}=49\,b^{6}.
+\]
+
+**Bước 2: Xử lý lũy thừa có số mũ âm \((a)^{-n}=a^{-n}= \dfrac{1}{a^{n}}\).**  
+
+\[
+(4b^{2})^{-3}=4^{-3}\,(b^{2})^{-3}= \frac{1}{4^{3}}\;b^{2\cdot(-3)}
+          =\frac{1}{64}\,b^{-6}.
+\]
+
+**Bước 3: Nhân hai biểu thức lại và dùng quy tắc cộng số mũ khi cơ số giống nhau \((a^{m}\cdot a^{n}=a^{m+n})\).**  
+
+\[
+\begin{aligned}
+(7b^{3})^{2}\cdot(4b^{2})^{-3}
+&= \bigl(49\,b^{6}\bigr)\cdot\left(\frac{1}{64}\,b^{-6}\right)  \\
+&= \frac{49}{64}\,b^{6+(-6)} \\
+&= \frac{49}{64}\,b^{0}.
+\end{aligned}
+\]
+
+**Bước 4: Vì \(b\neq 0\) nên \(b^{0}=1\).**  
+
+\[
+\frac{49}{64}\,b^{0}= \frac{49}{64}\cdot 1 = \frac{49}{64}.
+\]
+
+\[
+\boxed{\dfrac{49}{64}}
+\]",
+36,Level 5,$a$ và $b$ là các số thực và thỏa mãn $ab^2=\frac{27}{5}$ và $a^2b=135$. Tính $a+5b$.,18,18,True,groq,openai/gpt-oss-120b,False,True,5.21,"Ta có hệ  
+
+\[
+\begin{cases}
+ab^{2}= \dfrac{27}{5}\\[4pt]
+a^{2}b =135
+\end{cases}\qquad (a,b\in\mathbb R)
+\]
+
+---
+
+### Bước 1: Lấy tỉ số của hai phương trình  
+
+\[
+\frac{a^{2}b}{ab^{2}}=\frac{135}{\frac{27}{5}}
+\Longrightarrow \frac{a}{b}=135\cdot\frac{5}{27}=25 .
+\]
+
+Suy ra  
+
+\[
+a=25b. \tag{1}
+\]
+
+---
+
+### Bước 2: Thay \(a=25b\) vào một trong các phương trình  
+
+Thay (1) vào \(ab^{2}= \dfrac{27}{5}\):
+
+\[
+(25b)\,b^{2}= \frac{27}{5}
+\Longrightarrow 25b^{3}= \frac{27}{5}
+\Longrightarrow b^{3}= \frac{27}{125}.
+\]
+
+Vì \(b\) là số thực, nên  
+
+\[
+b=\sqrt[3]{\frac{27}{125}}=\frac{3}{5}. \tag{2}
+\]
+
+---
+
+### Bước 3: Tìm \(a\)
+
+\[
+a=25b = 25\cdot\frac{3}{5}=15. \tag{3}
+\]
+
+Kiểm tra:  
+
+\[
+a^{2}b = 15^{2}\cdot\frac{3}{5}=225\cdot\frac{3}{5}=135,
+\qquad 
+ab^{2}=15\left(\frac{3}{5}\right)^{2}=15\cdot\frac{9}{25}= \frac{27}{5},
+\]
+
+đúng với hệ đã cho.
+
+---
+
+### Bước 4: Tính \(a+5b\)
+
+\[
+a+5b = 15 + 5\left(\frac{3}{5}\right)=15+3=18.
+\]
+
+\[
+\boxed{18}
+\]",
+37,Level 5,"Một công nhân nhận được mức lương hàng năm là $\$20{,}000$, mà anh ta luôn gửi vào tài khoản tiết kiệm vào cuối năm. Vào cuối năm thứ ba (khi anh ta thực hiện khoản tiền gửi thứ ba), anh ta muốn có ít nhất $\$66,200$ trong tài khoản để tài trợ cho việc mua một ngôi nhà. Tỷ suất lãi suất复 hợp tối thiểu mà tài khoản tiết kiệm phải cung cấp là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phần trăm, nhưng không bao gồm dấu phần trăm.",10,10,True,groq,openai/gpt-oss-120b,False,True,4.2,"Ta ký hiệu  
+
+* \(P = 20\,000\) đô la là số tiền lương được gửi mỗi cuối năm,  
+* \(r\) là lãi suất kép hàng năm (được viết dưới dạng thập phân),  
+* \(A\) là số tiền trong tài khoản sau khi gửi lần thứ ba (cuối năm thứ ba).
+
+Vì mỗi khoản tiền được gửi vào cuối năm, nên:
+
+* Khoản tiền gửi năm 1 sẽ sinh lãi trong 2 năm,
+* Khoản tiền gửi năm 2 sẽ sinh lãi trong 1 năm,
+* Khoản tiền gửi năm 3 không sinh lãi (được gửi ngay trước khi tính tổng).
+
+Do đó  
+
+\[
+A = P\bigl[(1+r)^2 + (1+r) + 1\bigr].
+\]
+
+Yêu cầu \(A \ge 66\,200\). Thay \(P = 20\,000\) và chia hai vế cho \(20\,000\) ta được  
+
+\[
+(1+r)^2 + (1+r) + 1 \ge \frac{66\,200}{20\,000}=3.31.
+\]
+
+Đặt \(x = 1+r\;(x>0)\) thì bất phương trình trở thành  
+
+\[
+x^{2}+x+1 \ge 3.31\quad\Longrightarrow\quad x^{2}+x-2.31 \ge 0.
+\]
+
+Giải phương trình \(x^{2}+x-2.31 = 0\):
+
+\[
+\Delta = 1^{2}-4(1)(-2.31)=1+9.24=10.24,\qquad 
+\sqrt{\Delta}=3.2.
+\]
+
+\[
+x = \frac{-1\pm 3.2}{2}\Longrightarrow 
+x_{1}= \frac{-1+3.2}{2}=1.1,\qquad 
+x_{2}= \frac{-1-3.2}{2}=-2.1\;(không thỏa mãn x>0).
+\]
+
+Vì \(x^{2}+x-2.31\) là một đa thức bậc hai có hệ số chính dương, nên  
+
+\[
+x^{2}+x-2.31 \ge 0 \iff x\ge 1.1.
+\]
+
+Do \(x = 1+r\), ta có  
+
+\[
+1+r \ge 1.1 \;\Longrightarrow\; r \ge 0.10.
+\]
+
+Vậy lãi suất kép tối thiểu cần thiết là \(r_{\min}=0.10\), tức **10 %**.
+
+\[
+\boxed{10}
+\]",
+38,Level 4,"Đỉnh của parabol được mô tả bởi phương trình $y=-2x^2-12x-15$ là $(m,n)$. Vậy $m+n$ là gì?",0,0,True,groq,openai/gpt-oss-120b,True,True,0.18,"**Bước 1: Viết lại phương trình dạng chuẩn**  
+
+Phương trình đã cho  
+
+\[
+y=-2x^{2}-12x-15
+\]
+
+có dạng \(y=ax^{2}+bx+c\) với  
+
+\[
+a=-2,\qquad b=-12,\qquad c=-15 .
+\]
+
+**Bước 2: Tìm hoành độ của đỉnh**  
+
+Đối với một parabol \(y=ax^{2}+bx+c\) (với \(a\neq 0\)), hoành độ của đỉnh là  
+
+\[
+x_{0}= -\frac{b}{2a}.
+\]
+
+Thay \(a,b\) vào:
+
+\[
+m = -\frac{-12}{2(-2)}=\frac{12}{-4}= -3 .
+\]
+
+**Bước 3: Tìm tung độ của đỉnh**  
+
+Thay \(x=m=-3\) vào phương trình:
+
+\[
+\begin{aligned}
+n &= -2(-3)^{2}-12(-3)-15\\
+  &= -2\cdot 9 + 36 - 15\\
+  &= -18 + 36 - 15\\
+  &= 3 .
+\end{aligned}
+\]
+
+Vậy đỉnh của parabol là \((m,n)=(-3,\,3)\).
+
+**Bước 4: Tính tổng \(m+n\)**  
+
+\[
+m+n = (-3)+3 = 0 .
+\]
+
+\[
+\boxed{0}
+\]",
+39,Level 3,"Không sử dụng máy tính, tính $1002^2-502^2+298^2-202^2$.",800000,800000,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta khai triển các hiệu bình phương theo công thức  
+
+\[
+a^{2}-b^{2}=(a+b)(a-b).
+\]
+
+\[
+\begin{aligned}
+1002^{2}-502^{2}+298^{2}-202^{2}
+&=(1002^{2}-502^{2})+(298^{2}-202^{2})\\[4pt]
+&=(1002+502)(1002-502)+(298+202)(298-202).
+\end{aligned}
+\]
+
+Tính các tổng và hiệu:
+
+\[
+\begin{aligned}
+1002+502 &=1504, &\qquad 1002-502 &=500,\\
+298+202 &=500,  &\qquad 298-202 &=96.
+\end{aligned}
+\]
+
+Do đó  
+
+\[
+\begin{aligned}
+1002^{2}-502^{2}+298^{2}-202^{2}
+&=1504\cdot 500+500\cdot 96\\
+&= (1504\cdot 5)\cdot 100 + (5\cdot 96)\cdot 100\\
+&=7520\cdot 100+480\cdot 100\\
+&= (7520+480)\cdot 100\\
+&=8000\cdot 100\\
+&=800\,000.
+\end{aligned}
+\]
+
+\[
+\boxed{800000}
+\]",
+40,Level 4,"Nếu $A$, $B$ và $C$ là các số nguyên dương sao cho $\frac{A\sqrt{B}}{C} = \frac{8}{3\sqrt{2}}$, thì giá trị của $A+B+C$ với điều kiện $A$ và $C$ không có thừa số nguyên tố chung, và $B$ không có thừa số chính phương nào khác ngoài 1?",9,9,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,32.61,"Cho phương trình:
+\[
+\frac{A\sqrt{B}}{C} = \frac{8}{3\sqrt{2}}
+\]
+với \(A, B, C \in \mathbb{Z}^+\), \(\gcd(A, C) = 1\) và \(B\) không có thừa số chính phương nào khác ngoài 1 (tức là \(B\) là số không có thừa số bình phương).
+
+**Bước 1: Khử căn thức ở mẫu số vế phải.**
+\[
+\frac{8}{3\sqrt{2}} = \frac{8\sqrt{2}}{3 \cdot 2} = \frac{4\sqrt{2}}{3}.
+\]
+Phương trình trở thành:
+\[
+\frac{A\sqrt{B}}{C} = \frac{4\sqrt{2}}{3}.
+\]
+
+**Bước 2: Nhân chéo.**
+\[
+3A\sqrt{B} = 4C\sqrt{2}.
+\]
+Viết lại:
+\[
+3A\sqrt{B} = 4C\sqrt{2} \quad \Longrightarrow \quad \frac{\sqrt{B}}{\sqrt{2}} = \frac{4C}{3A}.
+\]
+Vì vế phải là số hữu tỉ, vế trái \(\sqrt{\frac{B}{2}}\) cũng phải là số hữu tỉ. Do \(B\) và \(2\) là số nguyên, \(\sqrt{\frac{B}{2}}\) hữu tỉ chỉ khi \(\frac{B}{2}\) là bình phương của một số hữu tỉ, hay tương đương \(2B\) là bình phương hoàn hảo.
+
+**Bước 3: Xác định \(B\) từ điều kiện \(B\) không có thừa số chính phương.**
+Gọi \(2B = k^2\) với \(k \in \mathbb{Z}^+\). Khi đó \(B = \frac{k^2}{2}\). Vì \(B\) là số nguyên, \(k^2\) chia hết cho \(2\) \(\Rightarrow\) \(k\) chia hết cho \(2\). Đặt \(k = 2m\) (\(m \in \mathbb{Z}^+\)). Khi đó:
+\[
+B = \frac{(2m)^2}{2} = 2m^2.
+\]
+Điều kiện \(B\) không có thừa số chính phương nào khác ngoài 1 nghĩa là trong phân tích thừa số nguyên tố của \(B\), mọi số mũ đều bằng 1. Với \(B = 2m^2\), nếu \(m > 1\) thì \(m^2\) mang lại thừa số bình phương (ít nhất là \(p^2\) với \(p\) nguyên tố chia \(m\)). Do đó phải có \(m = 1\). Suy ra:
+\[
+B = 2.
+\]
+
+**Bước 4: Tìm \(A\) và \(C\).**
+Thay \(B = 2\) vào phương trình \(3A\sqrt{B} = 4C\sqrt{2}\):
+\[
+3A\sqrt{2} = 4C\sqrt{2} \quad \Longrightarrow \quad 3A = 4C.
+\]
+Vì \(\gcd(A, C) = 1\) và \(3A = 4C\), ta có \(A = 4t\), \(C = 3t\) với \(t \in \mathbb{Z}^+\). Điều kiện \(\gcd(A, C) = 1\) buộc \(t = 1\). Do đó:
+\[
+A = 4,\quad C = 3.
+\]
+
+**Bước 5: Tính \(A + B + C\).**
+\[
+A + B + C = 4 + 2 + 3 = 9.
+\]
+
+\[
+\boxed{9}
+\]",
+41,Level 4,Với giá trị $c$ nào thì đường tròn với phương trình $x^2 + 8x + y^2 + 4y + c = 0$ sẽ có bán kính dài 3?,11,11,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta viết lại phương trình của đường tròn bằng cách **hoàn thành bình phương** cho các hạng tử chứa \(x\) và \(y\).
+
+\[
+\begin{aligned}
+x^{2}+8x &= (x+4)^{2}-4^{2}=(x+4)^{2}-16,\\
+y^{2}+4y &= (y+2)^{2}-2^{2}=(y+2)^{2}-4.
+\end{aligned}
+\]
+
+Thay vào phương trình đã cho:
+
+\[
+(x+4)^{2}-16+(y+2)^{2}-4+c=0
+\]
+
+\[
+\Longrightarrow\;(x+4)^{2}+(y+2)^{2}=20-c.
+\]
+
+Phương trình trên là dạng chuẩn của một đường tròn  
+\[
+(x-a)^{2}+(y-b)^{2}=R^{2},
+\]
+trong đó tâm \((a,b)=(-4,-2)\) và bán kính \(R=\sqrt{20-c}\).
+
+Ta yêu cầu bán kính bằng \(3\), tức là
+
+\[
+R^{2}=3^{2}=9\quad\Longrightarrow\quad 20-c=9.
+\]
+
+Giải ra:
+
+\[
+c = 20-9 = 11.
+\]
+
+Vậy giá trị của \(c\) để đường tròn có bán kính \(3\) là  
+
+\[
+\boxed{11}.
+\]",
+42,Level 3,"Nếu hạng tử đầu tiên của một dãy cấp số cộng bằng hạng tử thứ ba trừ đi hạng tử thứ hai, và hạng tử thứ tư là $8$, thì hạng tử đầu tiên là gì?",2,2,True,groq,openai/gpt-oss-120b,False,True,2.85,"Ta đặt  
+
+\[
+a_1=a,\qquad a_2=a+d,\qquad a_3=a+2d,\qquad a_4=a+3d
+\]
+
+với \(d\) là công sai của cấp số cộng.
+
+---
+
+**1. Điều kiện “hạng tử đầu tiên bằng hạng tử thứ ba trừ hạng tử thứ hai”.**  
+
+\[
+a_1 = a_3-a_2\Longrightarrow a = (a+2d)-(a+d)=d .
+\]
+
+Vì vậy  
+
+\[
+a=d. \tag{1}
+\]
+
+---
+
+**2. Điều kiện “hạng tử thứ tư là \(8\)”.**  
+
+\[
+a_4 = a+3d = 8 .
+\]
+
+Thay (1) \(d=a\) vào:
+
+\[
+a+3a = 4a = 8 \Longrightarrow a = 2 .
+\]
+
+---
+
+Vậy hạng tử đầu tiên của dãy cấp số cộng là  
+
+\[
+\boxed{2}
+\]",
+43,Level 2,"Nếu $|4x+2|=10$ và $x<0$, giá trị của $x$ là gì?",-3,-3,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta có phương trình  
+
+\[
+|4x+2|=10 ,\qquad x<0 .
+\]
+
+Giải phương trình tuyệt đối bằng cách xét hai trường hợp:
+
+---
+
+### Bước 1: Xét dấu của biểu thức trong dấu tuyệt đối  
+
+\[
+|4x+2|=10 \Longrightarrow 
+\begin{cases}
+4x+2 = 10,\\[4pt]
+4x+2 = -10 .
+\end{cases}
+\]
+
+---
+
+### Bước 2: Giải từng phương trình
+
+1. **Trường hợp \(4x+2 = 10\)**  
+
+   \[
+   4x = 8 \Longrightarrow x = \frac{8}{4}=2 .
+   \]
+
+   Tuy nhiên điều kiện \(x<0\) không thỏa mãn, nên nghiệm này bị loại.
+
+2. **Trường hợp \(4x+2 = -10\)**  
+
+   \[
+   4x = -12 \Longrightarrow x = \frac{-12}{4}= -3 .
+   \]
+
+   Kiểm tra: \(x=-3<0\) thỏa mãn điều kiện đã cho.
+
+---
+
+### Bước 3: Kết luận  
+
+Vì chỉ có nghiệm \(x=-3\) thỏa mãn cả hai điều kiện, nên giá trị của \(x\) là  
+
+\[
+\boxed{-3}.
+\]",
+44,Level 1,"Nếu Wonder Woman có thể bắt 6 tên tội phạm trong một giờ, thì cô ấy có thể bắt được bao nhiêu tên trong $4\frac{1}{2}$ giờ?",27,27,True,groq,openai/gpt-oss-120b,True,True,0.16,"**Bước 1: Xác định tốc độ bắt tội phạm**  
+
+Wonder Woman bắt được \(6\) tên trong \(1\) giờ, nên tốc độ bắt là  
+
+\[
+\frac{6\ \text{tên}}{1\ \text{giờ}}=6\ \text{tên/giờ}.
+\]
+
+**Bước 2: Chuyển đổi thời gian cần tính**  
+
+Thời gian cho câu hỏi là \(4\frac12\) giờ, tức là  
+
+\[
+4\frac12 = 4 + \frac12 = \frac{9}{2}\ \text{giờ}.
+\]
+
+**Bước 3: Dùng tỉ lệ để tính số tên bắt được**  
+
+Số tên bắt được trong \(\frac{9}{2}\) giờ là  
+
+\[
+\text{số tên}=6\ \frac{\text{tên}}{\text{giờ}}\times\frac{9}{2}\ \text{giờ}
+            =6 \times \frac{9}{2}
+            =\frac{54}{2}=27\ \text{tên}.
+\]
+
+**Kết luận**  
+
+Trong \(4\frac12\) giờ, Wonder Woman có thể bắt được  
+
+\[
+\boxed{27}
+\] 
+
+tên tội phạm.",
+45,Level 3,"Tìm tổng của độ dốc và điểm cắt $y$ của đường thẳng đi qua các điểm $(7,8)$ và $(9,0)$.",32,32,True,groq,openai/gpt-oss-120b,False,True,3.18,"**Bước 1: Tính độ dốc \(m\) của đường thẳng**  
+
+Độ dốc được tính bằng công thức  
+
+\[
+m=\frac{y_{2}-y_{1}}{x_{2}-x_{1}} .
+\]
+
+Với \((x_{1},y_{1})=(7,8)\) và \((x_{2},y_{2})=(9,0)\),
+
+\[
+m=\frac{0-8}{9-7}= \frac{-8}{2}= -4 .
+\]
+
+---
+
+**Bước 2: Viết phương trình đường thẳng**  
+
+Dùng dạng điểm‑nghiêng \(y-y_{1}=m(x-x_{1})\):
+
+\[
+y-8 = -4\,(x-7).
+\]
+
+Giải ra dạng \(y = mx + b\):
+
+\[
+\begin{aligned}
+y-8 &= -4x + 28\\
+y &= -4x + 28 + 8\\
+y &= -4x + 36 .
+\end{aligned}
+\]
+
+Vì vậy, điểm cắt trục \(y\) (hệ số \(b\)) là  
+
+\[
+b = 36 .
+\]
+
+---
+
+**Bước 3: Tính tổng của độ dốc và điểm cắt \(y\)**  
+
+\[
+m + b = (-4) + 36 = 32 .
+\]
+
+---
+
+\[
+\boxed{32}
+\]",
+46,Level 5,Giải cho $x$: $$\dfrac{66-2^x}{2^x+3}=\dfrac{4-2^x}{2^{x+1}+6}$$,7,7,True,groq,openai/gpt-oss-120b,False,True,2.98,"**Bước 1: Đặt ẩn phụ**  
+
+Đặt  
+\[
+t=2^{x}\qquad (t>0)
+\]
+
+Khi đó  
+
+\[
+2^{x+1}=2\cdot 2^{x}=2t .
+\]
+
+**Bước 2: Viết lại phương trình theo \(t\)**  
+
+\[
+\frac{66-2^{x}}{2^{x}+3}= \frac{4-2^{x}}{2^{x+1}+6}
+\Longrightarrow
+\frac{66-t}{t+3}= \frac{4-t}{2t+6}.
+\]
+
+Nhận xét \(2t+6 = 2(t+3)\), nên
+
+\[
+\frac{66-t}{t+3}= \frac{4-t}{2(t+3)}.
+\]
+
+**Bước 3: Nhân chéo**  
+
+Nhân cả hai vế với \(2(t+3)\) (điều kiện \(t\neq -3\) luôn thỏa mãn vì \(t>0\)):
+
+\[
+2(66-t)=4-t.
+\]
+
+**Bước 4: Giải phương trình bậc nhất với \(t\)**  
+
+\[
+\begin{aligned}
+2(66-t)&=4-t\\
+132-2t&=4-t\\
+132-4&=2t-t\\
+128&=t.
+\end{aligned}
+\]
+
+Vậy  
+
+\[
+t=128.
+\]
+
+**Bước 5: Quay lại biến \(x\)**  
+
+\[
+t=2^{x}=128=2^{7}\quad\Longrightarrow\quad x=7.
+\]
+
+**Kiểm tra**  
+
+\[
+\frac{66-2^{7}}{2^{7}+3}= \frac{66-128}{128+3}= \frac{-62}{131},
+\qquad
+\frac{4-2^{7}}{2^{8}+6}= \frac{4-128}{256+6}= \frac{-124}{262}= \frac{-62}{131},
+\]
+
+hai vế bằng nhau, nên \(x=7\) thỏa mãn.
+
+\[
+\boxed{7}
+\]",
+47,Level 1,"Nếu $h(x) = \sqrt{\frac{x+3}{2}}$, giá trị của $h(-1)$ là bao nhiêu?",1,1,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta có hàm  
+
+\[
+h(x)=\sqrt{\frac{x+3}{2}} .
+\]
+
+Để tính \(h(-1)\) ta thay \(x=-1\) vào biểu thức:
+
+\[
+\begin{aligned}
+h(-1) &= \sqrt{\frac{(-1)+3}{2}} \\
+      &= \sqrt{\frac{2}{2}} \\
+      &= \sqrt{1} \\
+      &= 1 .
+\end{aligned}
+\]
+
+Vì \(\dfrac{x+3}{2}\ge 0\) với mọi \(x\ge -3\), nên \(x=-1\) thuộc miền xác định và kết quả hợp lệ.
+
+\[
+\boxed{1}
+\]",
+48,Level 5,"Các điểm $(x, y)$ được biểu diễn trong bảng này nằm trên một đường thẳng. Điểm $(13, q)$ nằm trên cùng một đường thẳng. Giá trị của $p + q$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất. $$\begin{array}{c|c}
+x & y \\ \hline
+2 & -5 \\
+p & -14 \\
+p+2 & -17 \\
+\end{array}$$",-13.5,-13.5,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,40.18,"Các điểm \((2, -5)\), \((p, -14)\), \((p+2, -17)\) nằm trên một đường thẳng, nên độ dốc giữa hai cặp điểm bất kỳ đều bằng nhau.
+
+Độ dốc giữa \((p, -14)\) và \((p+2, -17)\):
+\[
+m = \frac{-17 - (-14)}{(p+2) - p} = \frac{-3}{2} = -1.5.
+\]
+
+Độ dốc giữa \((2, -5)\) và \((p, -14)\):
+\[
+m = \frac{-14 - (-5)}{p - 2} = \frac{-9}{p - 2}.
+\]
+
+Thiết lập hai độ dốc bằng nhau:
+\[
+\frac{-9}{p - 2} = -\frac{3}{2}.
+\]
+
+Giải phương trình:
+\[
+-9 \cdot 2 = -3(p - 2) \implies -18 = -3p + 6 \implies -24 = -3p \implies p = 8.
+\]
+
+Vậy \(p = 8\). Đường thẳng đi qua \((2, -5)\) với độ dốc \(-\frac{3}{2}\) có phương trình:
+\[
+y + 5 = -\frac{3}{2}(x - 2) \implies y = -\frac{3}{2}x - 2.
+\]
+
+Điểm \((13, q)\) nằm trên đường thẳng này:
+\[
+q = -\frac{3}{2} \cdot 13 - 2 = -\frac{39}{2} - 2 = -19.5 - 2 = -21.5.
+\]
+
+Tính \(p + q\):
+\[
+p + q = 8 + (-21.5) = -13.5.
+\]
+
+Đáp án dưới dạng thập phân đến chữ số thập phân gần nhất là \(-13.5\).
+
+\boxed{-13.5}",
+49,Level 3,Giá trị tối thiểu có thể cho $y$ trong phương trình $y = x^2 - 6x + 13$ là gì!,4,4,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta có  
+
+\[
+y = x^{2}-6x+13 .
+\]
+
+**Bước 1: Hoàn thành bình phương**  
+
+\[
+\begin{aligned}
+x^{2}-6x 
+&= x^{2}-6x+\left(\frac{-6}{2}\right)^{2}-\left(\frac{-6}{2}\right)^{2}  \\
+&= x^{2}-6x+9-9 \\
+&= (x-3)^{2}-9 .
+\end{aligned}
+\]
+
+Thay vào biểu thức của \(y\):
+
+\[
+\begin{aligned}
+y &= (x-3)^{2}-9+13 \\
+  &= (x-3)^{2}+4 .
+\end{aligned}
+\]
+
+**Bước 2: Xác định giá trị nhỏ nhất**  
+
+Với mọi số thực \(x\), bình phương \((x-3)^{2}\ge 0\) và bằng \(0\) khi \(x=3\).  
+Do đó
+
+\[
+y_{\min}=0+4=4,
+\]
+
+đạt được tại \(x=3\).
+
+\[
+\boxed{4}
+\]",
+50,Level 1,Tổng của hai số là 25 và hiệu của chúng là 11. Số nào lớn hơn trong hai số?,18,18,True,groq,openai/gpt-oss-120b,True,True,0.13,"**Bước 1: Đặt ẩn**
+
+Gọi  
+\[
+x \;=\; \text{số lớn hơn},\qquad y \;=\; \text{số nhỏ hơn}.
+\]
+
+**Bước 2: Lập hệ phương trình từ đề bài**
+
+\[
+\begin{cases}
+x+y = 25 &\text{(tổng)}\\[4pt]
+x-y = 11 &\text{(hiệu)}
+\end{cases}
+\]
+
+**Bước 3: Giải hệ**
+
+Cộng hai phương trình:
+\[
+(x+y)+(x-y)=25+11 \;\Longrightarrow\; 2x = 36 \;\Longrightarrow\; x = \frac{36}{2}=18.
+\]
+
+Thay \(x=18\) vào một trong hai phương trình (ví dụ \(x+y=25\)):
+\[
+18 + y = 25 \;\Longrightarrow\; y = 25-18 = 7.
+\]
+
+**Bước 4: Kết luận**
+
+Số lớn hơn là \(x = 18\) và số nhỏ hơn là \(y = 7\).
+
+\[
+\boxed{18}
+\]",
+51,Level 3,"Phương trình $x^2-6x+2=29$ có hai nghiệm, $a$ và $b$, với $a\geq b$. Giá trị của $2a-3b$ là bao nhiêu?",27,27,True,groq,openai/gpt-oss-120b,False,True,2.71,"Ta có  
+
+\[
+x^{2}-6x+2=29\Longrightarrow x^{2}-6x-27=0 .
+\]
+
+Đây là phương trình bậc hai dạng \(ax^{2}+bx+c=0\) với  
+\(a=1,\;b=-6,\;c=-27\).
+
+---
+
+### Bước 1: Tính biệt thức  
+
+\[
+\Delta =b^{2}-4ac =(-6)^{2}-4\cdot 1\cdot (-27)=36+108=144 .
+\]
+
+\[
+\sqrt{\Delta}=12 .
+\]
+
+---
+
+### Bước 2: Tìm nghiệm  
+
+\[
+x=\frac{-b\pm\sqrt{\Delta}}{2a}
+   =\frac{6\pm 12}{2}.
+\]
+
+\[
+\begin{aligned}
+x_{1}&=\frac{6+12}{2}=9,\\[2mm]
+x_{2}&=\frac{6-12}{2}=-3 .
+\end{aligned}
+\]
+
+Vì đề yêu cầu \(a\ge b\), nên  
+
+\[
+a=9,\qquad b=-3 .
+\]
+
+---
+
+### Bước 3: Tính biểu thức cần tìm  
+
+\[
+2a-3b = 2\cdot 9-3\cdot (-3)=18+9=27 .
+\]
+
+\[
+\boxed{27}
+\]",
+52,Level 3,Tìm bán kính của đường tròn với phương trình $x^2 + 8x + y^2 - 6y = 0$.,5,5,True,groq,openai/gpt-oss-120b,True,True,0.13,"Ta đưa phương trình về dạng chuẩn của đường tròn \((x-h)^2+(y-k)^2=r^2\) bằng cách **hoàn thành bình phương** cho các hạng tử chứa \(x\) và \(y\).
+
+\[
+\begin{aligned}
+x^2+8x+y^2-6y &=0 \\[4pt]
+x^2+8x &= (x+4)^2-4^2 =(x+4)^2-16,\\
+y^2-6y &= (y-3)^2-3^2 =(y-3)^2-9.
+\end{aligned}
+\]
+
+Thay vào phương trình:
+
+\[
+(x+4)^2-16+(y-3)^2-9=0
+\Longrightarrow (x+4)^2+(y-3)^2=16+9=25.
+\]
+
+Ta nhận được dạng chuẩn  
+
+\[
+(x+4)^2+(y-3)^2=25,
+\]
+
+nên tâm của đường tròn là \((-4,\,3)\) và **bán kính** \(r\) thỏa
+
+\[
+r^2 = 25 \quad\Longrightarrow\quad r = \sqrt{25}=5.
+\]
+
+\[
+\boxed{5}
+\]",
+53,Level 4,Tích của $3t^2+5t+a$ và $4t^2+bt-2$ là $12t^4+26t^3-8t^2-16t+6$. Vậy $a+b$ là gì?,-1,-1,True,groq,openai/gpt-oss-120b,False,True,3.26,"Ta có  
+
+\[
+(3t^{2}+5t+a)(4t^{2}+bt-2)=12t^{4}+26t^{3}-8t^{2}-16t+6 .
+\]
+
+Mở rộng tích hai đa thức:
+
+\[
+\begin{aligned}
+(3t^{2}+5t+a)(4t^{2}+bt-2)=&\;3t^{2}\cdot4t^{2}+3t^{2}\cdot bt+3t^{2}\cdot(-2)\\
+&+5t\cdot4t^{2}+5t\cdot bt+5t\cdot(-2)\\
+&+a\cdot4t^{2}+a\cdot bt+a\cdot(-2)\\[2mm]
+=&\;12t^{4}+(3b+20)t^{3}+(-6+5b+4a)t^{2}+(-10+ab)t-2a .
+\end{aligned}
+\]
+
+So sánh hệ số của các bậc tương ứng với đa thức cho trước:
+
+* **Bậc \(t^{3}\):**  
+
+  \[
+  3b+20 = 26 \quad\Longrightarrow\quad 3b = 6 \Longrightarrow b = 2 .
+  \]
+
+* **Bậc \(t^{2}\):**  
+
+  \[
+  -6+5b+4a = -8 .
+  \]
+  Thay \(b=2\):
+  \[
+  -6+5\cdot2+4a = -6+10+4a = 4+4a = -8 \Longrightarrow 4a = -12 \Longrightarrow a = -3 .
+  \]
+
+* **Bậc \(t^{1}\):**  
+
+  \[
+  -10+ab = -16 .
+  \]
+  Kiểm tra với \(a=-3,\;b=2\):
+  \[
+  -10+(-3)(2)= -10-6 = -16,
+  \]
+  đúng.
+
+* **Hằng số:**  
+
+  \[
+  -2a = 6 \Longrightarrow a = -3,
+  \]
+  cũng thỏa mãn.
+
+Vậy  
+
+\[
+a = -3,\qquad b = 2 \quad\Longrightarrow\quad a+b = -3+2 = -1 .
+\]
+
+\[
+\boxed{-1}
+\]",
+54,Level 3,"Giản hóa $(2-2i)(5+5i)$, trong đó $i^2 = -1.$",20,20,True,groq,openai/gpt-oss-120b,False,True,1.79,"Ta cần giản hóa biểu thức  
+
+\[
+(2-2i)(5+5i),\qquad\text{trong đó }i^{2}=-1 .
+\]
+
+---
+
+### Bước 1: Dùng tính chất phân phối (phép nhân nhị thức)
+
+\[
+\begin{aligned}
+(2-2i)(5+5i) &= 2\cdot5 + 2\cdot5i -2i\cdot5 -2i\cdot5i \\[2mm]
+&= 10 + 10i - 10i - 10i^{2}.
+\end{aligned}
+\]
+
+---
+
+### Bước 2: Rút gọn các hạng tử
+
+Các hạng tử  \(10i\) và \(-10i\) triệt tiêu nhau:
+
+\[
+10 + 10i - 10i = 10.
+\]
+
+Thay \(i^{2}\) bằng \(-1\):
+
+\[
+-10i^{2}= -10(-1)= 10.
+\]
+
+---
+
+### Bước 3: Cộng các phần thực lại
+
+\[
+10 + 10 = 20.
+\]
+
+Vậy biểu thức đã được giản hóa thành một số thực duy nhất.
+
+\[
+\boxed{20}
+\]",
+55,Level 5,"Nếu \[f(x) =
+\begin{cases}
+2x-5 &\quad \text{if } x \ge 3, \\
+-x + 5 &\quad \text{if } x < 3,
+\end{cases}
+\]thì với bao nhiêu giá trị của $x$ là $f(f(x)) = 3$?",3,3,True,groq,openai/gpt-oss-120b,False,True,4.29,"Ta có hàm  
+
+\[
+f(x)=
+\begin{cases}
+2x-5 &\text{nếu }x\ge 3,\\[2mm]
+-x+5 &\text{nếu }x<3 .
+\end{cases}
+\]
+
+Ta cần đếm số giá trị \(x\) thỏa mãn  
+
+\[
+f\bigl(f(x)\bigr)=3 .
+\]
+
+---
+
+### 1. Tìm các giá trị \(y\) sao cho \(f(y)=3\)
+
+\[
+f(y)=3\Longrightarrow 
+\begin{cases}
+2y-5=3 &\text{nếu }y\ge 3,\\[2mm]
+-y+5=3 &\text{nếu }y<3 .
+\end{cases}
+\]
+
+* Trường hợp \(y\ge 3\): \(2y-5=3\Rightarrow 2y=8\Rightarrow y=4\) (đúng vì \(4\ge3\)).  
+* Trường hợp \(y<3\): \(-y+5=3\Rightarrow -y=-2\Rightarrow y=2\) (đúng vì \(2<3\)).
+
+Vì vậy  
+
+\[
+f(y)=3 \iff y\in\{4,\;2\}.
+\]
+
+---
+
+### 2. Tìm các \(x\) sao cho \(f(x)=4\) hoặc \(f(x)=2\)
+
+#### (a) \(f(x)=4\)
+
+\[
+f(x)=4\Longrightarrow 
+\begin{cases}
+2x-5=4 &\text{nếu }x\ge 3,\\[2mm]
+-x+5=4 &\text{nếu }x<3 .
+\end{cases}
+\]
+
+* \(x\ge 3\): \(2x-5=4\Rightarrow 2x=9\Rightarrow x=\dfrac{9}{2}=4.5\) (thỏa mãn \(x\ge3\)).  
+* \(x<3\): \(-x+5=4\Rightarrow -x=-1\Rightarrow x=1\) (thỏa mãn \(x<3\)).
+
+Vậy \(f(x)=4\) khi \(x=1\) hoặc \(x=\dfrac{9}{2}\).
+
+#### (b) \(f(x)=2\)
+
+\[
+f(x)=2\Longrightarrow 
+\begin{cases}
+2x-5=2 &\text{nếu }x\ge 3,\\[2mm]
+-x+5=2 &\text{nếu }x<3 .
+\end{cases}
+\]
+
+* \(x\ge 3\): \(2x-5=2\Rightarrow 2x=7\Rightarrow x=\dfrac{7}{2}=3.5\) (thỏa mãn \(x\ge3\)).  
+* \(x<3\): \(-x+5=2\Rightarrow -x=-3\Rightarrow x=3\), nhưng \(x=3\) không thuộc trường hợp \(x<3\) nên bị loại.
+
+Vậy \(f(x)=2\) chỉ có nghiệm \(x=\dfrac{7}{2}\).
+
+---
+
+### 3. Tổng hợp các nghiệm của \(f(f(x))=3\)
+
+\[
+\begin{aligned}
+x=1 &\;\Rightarrow\; f(1)=4,\; f(4)=3,\\
+x=\dfrac{9}{2} &\;\Rightarrow\; f\!\left(\dfrac{9}{2}\right)=4,\; f(4)=3,\\
+x=\dfrac{7}{2} &\;\Rightarrow\; f\!\left(\dfrac{7}{2}\right)=2,\; f(2)=3.
+\end{aligned}
+\]
+
+Ba giá trị trên đều thỏa mãn \(f(f(x))=3\) và không có nghiệm nào khác.
+
+---
+
+\[
+\boxed{3}
+\]",
+56,Level 3,Hãy cho $a$ và $b$ là các số thực. Hàm số $h(x)=ax+b$ thỏa mãn $h(1)=5$ và $h(-1)=1$.  Hãy tìm $h(6)$?,15,15,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,True,True,0.41,"Cho hàm số $h(x) = ax + b$ với $a, b \in \mathbb{R}$.
+
+Theo đề bài:
+\[
+\begin{cases}
+h(1) = a \cdot 1 + b = a + b = 5 \\
+h(-1) = a \cdot (-1) + b = -a + b = 1
+\end{cases}
+\]
+
+Giải hệ phương trình:
+Cộng hai phương trình vế theo vế:
+\[
+(a + b) + (-a + b) = 5 + 1 \implies 2b = 6 \implies b = 3.
+\]
+Thay $b = 3$ vào phương trình đầu tiên:
+\[
+a + 3 = 5 \implies a = 2.
+\]
+
+Vậy $h(x) = 2x + 3$.
+
+Tính $h(6)$:
+\[
+h(6) = 2 \cdot 6 + 3 = 12 + 3 = 15.
+\]
+
+\[
+\boxed{15}
+\]",
+57,Level 5,Cho $f(x) = 2x - 3$ và $g(f(x)) = 5-4x.$ Tìm $g(4).$,-9,-9,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta có  
+
+\[
+f(x)=2x-3 ,\qquad g\bigl(f(x)\bigr)=5-4x .
+\]
+
+Đặt  
+
+\[
+y = f(x)=2x-3 .
+\]
+
+Vì hàm \(f\) là hàm bậc nhất nên có thể đảo ngược:
+
+\[
+x=\frac{y+3}{2}.
+\]
+
+Thay biểu thức của \(x\) vào công thức của \(g\bigl(f(x)\bigr)\):
+
+\[
+\begin{aligned}
+g(y) &= g\bigl(f(x)\bigr) = 5-4x \\
+     &= 5-4\left(\frac{y+3}{2}\right) \\
+     &= 5-2\,(y+3) \\
+     &= 5-2y-6 \\
+     &= -2y-1 .
+\end{aligned}
+\]
+
+Vậy hàm \(g\) được xác định bởi  
+
+\[
+\boxed{g(t) = -2t-1\qquad (t\in\mathbb{R})}.
+\]
+
+Để tính \(g(4)\) thay \(t=4\) vào:
+
+\[
+g(4)= -2\cdot 4 -1 = -8-1 = -9 .
+\]
+
+\[
+\boxed{-9}
+\]",
+58,Level 4,Tìm $\left \lceil \frac{\left \lfloor 52/3 \right. \rfloor}{5/23} \right \rceil$.,79,79,True,groq,openai/gpt-oss-120b,False,True,2.05,"Ta tính từng bước một, dùng các ký hiệu chuẩn và các định nghĩa của hàm sàn \(\lfloor\cdot\rfloor\) và hàm trần \(\lceil\cdot\rceil\).
+
+---
+
+**Bước 1: Tính \(\displaystyle \left\lfloor\frac{52}{3}\right\rfloor\).**  
+
+\[
+\frac{52}{3}=17.\overline{3}=17.333\ldots
+\]
+
+Vì \(\lfloor x\rfloor\) là số nguyên lớn nhất không vượt quá \(x\), nên  
+
+\[
+\left\lfloor\frac{52}{3}\right\rfloor = 17 .
+\]
+
+---
+
+**Bước 2: Chia kết quả ở Bước 1 cho \(\displaystyle \frac{5}{23}\).**  
+
+\[
+\frac{\displaystyle \left\lfloor\frac{52}{3}\right\rfloor}{\frac{5}{23}}
+= \frac{17}{\frac{5}{23}}
+= 17\cdot\frac{23}{5}
+= \frac{17\cdot 23}{5}
+= \frac{391}{5}
+= 78.2 .
+\]
+
+---
+
+**Bước 3: Lấy trần của kết quả ở Bước 2.**  
+
+Hàm trần \(\lceil x\rceil\) là số nguyên nhỏ nhất không nhỏ hơn \(x\).  
+Với \(78.2\) ta có  
+
+\[
+\lceil 78.2\rceil = 79 .
+\]
+
+---
+
+\[
+\boxed{79}
+\]",
+59,Level 2,Tổng của bảy số nguyên liên tiếp là 49. Số nguyên nhỏ nhất trong bảy số nguyên đó là gì?,4,4,True,groq,openai/gpt-oss-120b,True,True,0.14,"Ta đặt bảy số nguyên liên tiếp là  
+
+\[
+n,\; n+1,\; n+2,\; n+3,\; n+4,\; n+5,\; n+6\qquad (n\in\mathbb Z).
+\]
+
+**Bước 1: Viết tổng của dãy.**  
+
+Tổng của chúng là  
+
+\[
+S = n+(n+1)+(n+2)+(n+3)+(n+4)+(n+5)+(n+6)
+    = 7n + (0+1+2+3+4+5+6)
+    = 7n + 21.
+\]
+
+**Bước 2: Đặt tổng bằng 49 và giải ra \(n\).**  
+
+\[
+7n + 21 = 49 \Longrightarrow 7n = 28 \Longrightarrow n = 4.
+\]
+
+**Bước 3: Kiểm tra.**  
+
+Các số là \(4,5,6,7,8,9,10\).  
+Tổng: \(4+5+6+7+8+9+10 = 49\) – đúng.
+
+Vậy số nguyên nhỏ nhất trong bảy số nguyên liên tiếp là  
+
+\[
+\boxed{4}.
+\]",
+60,Level 4,"Nếu 
+
+\begin{align*}
+3x+4y-12z&=10,\\
+-2x-3y+9z&=-4,
+\end{align*}
+
+tính $x$.",14,14,True,groq,openai/gpt-oss-120b,True,True,0.18,"Ta có hệ  
+
+\[
+\begin{cases}
+3x+4y-12z = 10 \qquad (1)\\[2mm]
+-2x-3y+9z = -4 \qquad (2)
+\end{cases}
+\]
+
+Hệ có ba ẩn nhưng chỉ cần tìm \(x\).  
+Ta nhân (1) với \(3\) và (2) với \(4\) để khử các ẩn \(y\) và \(z\):
+
+\[
+\begin{aligned}
+3\cdot(1):\;& 9x+12y-36z = 30 \qquad (3)\\
+4\cdot(2):\;& -8x-12y+36z = -16 \qquad (4)
+\end{aligned}
+\]
+
+Cộng (3) và (4) lại:
+
+\[
+(9x-8x)+(12y-12y)+(-36z+36z)=x = 30-16 = 14 .
+\]
+
+Vậy  
+
+\[
+\boxed{14}
+\]",
+61,Level 2,Giá trị của $\sqrt{5^5+5^5+5^5+5^5+5^5}$ là gì!,125,125,True,groq,openai/gpt-oss-120b,True,True,0.16,"**Bước 1: Rút gọn biểu thức dưới dấu căn**
+
+Ta có năm số hạng bằng nhau:
+
+\[
+5^{5}+5^{5}+5^{5}+5^{5}+5^{5}=5\cdot 5^{5}=5^{1}\cdot 5^{5}=5^{6}.
+\]
+
+**Bước 2: Tính căn bậc hai**
+
+\[
+\sqrt{5^{6}}=(5^{6})^{\frac12}=5^{6\cdot\frac12}=5^{3}=125.
+\]
+
+\[
+\boxed{125}
+\]",
+62,Level 4,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,3,3,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,66.41,"Ta có phương trình:
+\[
+(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0 \quad \text{với mọi } x.
+\]
+
+Phân tích các đa thức bậc hai:
+\[
+x^2-4x+3 = (x-1)(x-3), \qquad x^2+4x-5 = (x+5)(x-1).
+\]
+
+Thay vào biểu thức:
+\[
+(x-1)(x-3)(x+5) - (x+5)(x-1)(x-c) = 0.
+\]
+
+Nhân tử chung \((x-1)(x+5)\):
+\[
+(x-1)(x+5)\bigl[(x-3) - (x-c)\bigr] = 0.
+\]
+
+Rút gọn trong ngoặc:
+\[
+(x-1)(x+5)(x-3-x+c) = (x-1)(x+5)(c-3) = 0.
+\]
+
+Vì đẳng thức phải đúng với **tất cả** \(x\), trong khi \((x-1)(x+5)\) không phải là đa thức bằng 0 (chỉ bằng 0 tại \(x=1\) và \(x=-5\)), nên hệ số \(c-3\) phải bằng 0:
+\[
+c-3 = 0 \quad\Longrightarrow\quad c = 3.
+\]
+
+\[
+\boxed{3}
+\]",
+63,Level 4,"Tìm khoảng cách giữa đỉnh của đồ thị của phương trình $y=x^2 + 2x - 6 $ và điểm $(4, 5)$.",13,13,True,groq,openai/gpt-oss-120b,True,True,0.14,"**Bước 1: Tìm đỉnh của đồ thị**  
+
+Phương trình  
+\[
+y = x^{2}+2x-6
+\]  
+hoàn thành bình phương:
+
+\[
+\begin{aligned}
+y &= x^{2}+2x-6 \\
+  &= (x^{2}+2x+1)-1-6 \\
+  &= (x+1)^{2}-7 .
+\end{aligned}
+\]
+
+Do đó dạng chuẩn của parabol là \(y=(x+1)^{2}-7\), nên **đỉnh** \(A\) có tọa độ  
+
+\[
+A\;=\;(-1,\,-7).
+\]
+
+---
+
+**Bước 2: Tính khoảng cách từ đỉnh \(A\) tới điểm \(P(4,5)\)**  
+
+Sử dụng công thức khoảng cách Euclid giữa hai điểm \((x_{1},y_{1})\) và \((x_{2},y_{2})\):
+
+\[
+d=\sqrt{(x_{2}-x_{1})^{2}+(y_{2}-y_{1})^{2}}.
+\]
+
+Thay \(A(-1,-7)\) và \(P(4,5)\) vào:
+
+\[
+\begin{aligned}
+d &= \sqrt{(4-(-1))^{2}+(5-(-7))^{2}} \\
+  &= \sqrt{(5)^{2}+(12)^{2}} \\
+  &= \sqrt{25+144} \\
+  &= \sqrt{169}=13.
+\end{aligned}
+\]
+
+---
+
+\[
+\boxed{13}
+\]",
+64,Level 4,Tổng của tất cả các bội của 7 giữa 100 và 200 là gì?,2107,2107,True,groq,openai/gpt-oss-120b,False,True,3.1,"**Bước 1: Xác định các bội số của 7 nằm trong khoảng \([100,200]\).**  
+
+- Bội số thứ \(k\) của 7 là \(7k\).  
+- Tìm \(k\) sao cho \(100<7k<200\).
+
+\[
+\frac{100}{7}=14.\overline{28}\qquad\Longrightarrow\qquad k_{\text{đầu}}=15\;(7\cdot15=105)
+\]
+
+\[
+\frac{200}{7}=28.\overline{57}\qquad\Longrightarrow\qquad k_{\text{cuối}}=28\;(7\cdot28=196)
+\]
+
+Vì \(100\) và \(200\) không phải là bội của 7, nên các số cần cộng là  
+
+\[
+105,\;112,\;119,\;\dots ,\;196 .
+\]
+
+**Bước 2: Đặt dãy số thành một cấp số cộng.**  
+
+- Số hạng đầu \(a_1 = 105\)  
+- Công sai \(d = 7\)  
+- Số hạng cuối \(a_n = 196\)
+
+Số lượng hạng:
+
+\[
+n = \frac{a_n-a_1}{d}+1
+   = \frac{196-105}{7}+1
+   = \frac{91}{7}+1
+   = 13+1 = 14 .
+\]
+
+**Bước 3: Tính tổng của cấp số cộng.**  
+
+Công thức tổng:
+
+\[
+S_n = \frac{n\,(a_1+a_n)}{2}.
+\]
+
+Thay các giá trị:
+
+\[
+S_{14}= \frac{14\,(105+196)}{2}
+      = \frac{14\cdot 301}{2}
+      = 7\cdot 301
+      = 2107 .
+\]
+
+**Hoặc** dùng cách nhân 7 ra ngoài:
+
+\[
+\begin{aligned}
+S &= 7\bigl(15+16+\dots+28\bigr) \\
+  &= 7\cdot\frac{(15+28)\cdot14}{2}
+   = 7\cdot\frac{43\cdot14}{2}
+   = 7\cdot301 = 2107 .
+\end{aligned}
+\]
+
+**Kết luận**
+
+Tổng của tất cả các bội của 7 nằm giữa 100 và 200 là  
+
+\[
+\boxed{2107}.
+\]",
+65,Level 5,Tính phạm vi của hàm $f(x) = \sqrt{x^2}$.,"[0,\infty)","[0,\infty)",True,groq,openai/gpt-oss-120b,True,True,0.12,"**Bước 1: Viết lại hàm dưới dạng giá trị tuyệt đối**  
+
+Với mọi số thực \(x\) ta có  
+
+\[
+\sqrt{x^{2}}=\bigl|x\bigr|
+\]
+
+vì căn bậc hai luôn trả về giá trị không âm (các nghiệm âm của \(\sqrt{\;}\) không tồn tại trong tập số thực).
+
+---
+
+**Bước 2: Xác định các giá trị mà \(|x|\) có thể nhận**  
+
+\[
+|x|\ge 0 \qquad\text{với mọi }x\in\mathbb R.
+\]
+
+Do đó hàm luôn cho kết quả không âm, nên  
+
+\[
+\text{phạm vi}(f)\subseteq[0,\infty).
+\]
+
+---
+
+**Bước 3: Chứng minh mọi số không âm đều thuộc phạm vi**  
+
+Cho bất kì \(y\ge 0\). Lấy \(x=y\) (hoặc \(x=-y\)) thì  
+
+\[
+f(x)=|x|=|y|=y.
+\]
+
+Vì vậy mỗi \(y\ge 0\) thực sự xuất hiện trong tập giá trị của hàm.
+
+---
+
+**Kết luận**  
+
+\[
+\boxed{[0,\infty)}
+\]",
+66,Level 4,"Hãy cho $P=(a,b)$ là điểm giao của đường thẳng $y=2x-10$ và đường thẳng đi qua $(7,8)$ và $(9,0)$.  Tính $a+b$.",13,13,True,groq,openai/gpt-oss-120b,False,True,2.34,"Ta có  
+
+* Đường thẳng thứ nhất:  
+\[
+y = 2x-10 .
+\]
+
+* Đường thẳng thứ hai đi qua hai điểm \((7,8)\) và \((9,0)\).  
+  Độ dốc  
+\[
+m=\frac{0-8}{9-7}= \frac{-8}{2}= -4 .
+\]  
+  Phương trình dạng \(y-y_1=m(x-x_1)\) với \((x_1,y_1)=(7,8)\) cho  
+\[
+y-8 = -4(x-7)\Longrightarrow y = -4x+36 .
+\]
+
+---
+
+### Tìm giao điểm \(P=(a,b)\)
+
+Giao điểm thỏa mãn đồng thời  
+\[
+\begin{cases}
+y = 2x-10,\\[2mm]
+y = -4x+36 .
+\end{cases}
+\]
+
+Đặt hai biểu thức của \(y\) bằng nhau:
+\[
+2x-10 = -4x+36 \Longrightarrow 6x = 46 \Longrightarrow x = \frac{46}{6}= \frac{23}{3}.
+\]
+
+Thay \(x\) vào một trong hai phương trình để tìm \(y\):
+\[
+y = 2\left(\frac{23}{3}\right)-10 = \frac{46}{3}-\frac{30}{3}= \frac{16}{3}.
+\]
+
+Vậy  
+\[
+a=\frac{23}{3},\qquad b=\frac{16}{3}.
+\]
+
+---
+
+### Tính \(a+b\)
+
+\[
+a+b = \frac{23}{3}+\frac{16}{3}= \frac{39}{3}=13.
+\]
+
+\[
+\boxed{13}
+\]",
+67,Level 5,"Tìm một cặp thứ tự $(x,y)$ giải hệ: \begin{align*} 2x - 3y &= -3.2 - 0.2x + 0.1y,\\ x &= 0.6x - y + 8.8 \end{align*}","(7,6)","(7,6)",True,groq,openai/gpt-oss-120b,False,True,4.28,"Ta có hệ  
+
+\[
+\begin{cases}
+2x-3y = -3.2-0.2x+0.1y,\\[2mm]
+x = 0.6x-y+8.8 .
+\end{cases}
+\]
+
+---
+
+### Bước 1.  Rút gọn từng phương trình  
+
+**Phương trình (1)**  
+
+\[
+2x-3y = -3.2-0.2x+0.1y
+\Longrightarrow 2x+0.2x-3y-0.1y = -3.2
+\]
+
+\[
+\boxed{2.2x-3.1y = -3.2}\qquad (A)
+\]
+
+**Phương trình (2)**  
+
+\[
+x = 0.6x-y+8.8
+\Longrightarrow x-0.6x+y = 8.8
+\]
+
+\[
+\boxed{0.4x+y = 8.8}\qquad (B)
+\]
+
+Để loại bỏ thập phân, nhân (A) và (B) cho 10:
+
+\[
+\begin{cases}
+22x-31y = -32,\\
+4x+10y = 88 .
+\end{cases}
+\]
+
+---
+
+### Bước 2.  Giải hệ tuyến tính  
+
+Từ (B) suy ra  
+
+\[
+4x = 88-10y \Longrightarrow x = 22-\frac{10}{4}y = 22-2.5y .
+\]
+
+Thế vào (A):
+
+\[
+22\bigl(22-2.5y\bigr)-31y = -32
+\]
+
+\[
+484-55y-31y = -32 \Longrightarrow 484-86y = -32 .
+\]
+
+\[
+-86y = -516 \Longrightarrow y = \frac{516}{86}=6 .
+\]
+
+Thay \(y=6\) vào công thức \(x = 22-2.5y\):
+
+\[
+x = 22-2.5\cdot 6 = 22-15 = 7 .
+\]
+
+---
+
+### Bước 3.  Kiểm tra  
+
+\[
+\begin{aligned}
+2x-3y &= 2\cdot7-3\cdot6 = 14-18 = -4,\\
+-3.2-0.2x+0.1y &= -3.2-0.2\cdot7+0.1\cdot6 = -3.2-1.4+0.6 = -4,\\[2mm]
+0.4x+y &= 0.4\cdot7+6 = 2.8+6 = 8.8 .
+\end{aligned}
+\]
+
+Hai phương trình đều thỏa mãn, nên \((x,y)=(7,6)\) là nghiệm của hệ.
+
+\[
+\boxed{(7,6)}
+\]",
+68,Level 5,Ta tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{2x^2+x+5}{x^2+4x+c}$ có miền xác định là tất cả các số thực?,5,5,True,groq,openai/gpt-oss-120b,False,True,2.11,"Ta có  
+
+\[
+f(x)=\frac{2x^{2}+x+5}{x^{2}+4x+c},\qquad x\in\mathbb R .
+\]
+
+Miền xác định của \(f\) là tập các \(x\) sao cho mẫu số khác \(0\).  
+Vì mẫu số là một đa thức bậc hai  
+
+\[
+g(x)=x^{2}+4x+c,
+\]
+
+để \(g(x)\neq 0\) với mọi \(x\in\mathbb R\) thì \(g(x)\) **không có nghiệm thực**.  
+Điều này xảy ra khi và chỉ khi biệt thức (discriminant) của \(g\) âm:
+
+\[
+\Delta = b^{2}-4ac = 4^{2}-4\cdot 1\cdot c = 16-4c < 0 .
+\]
+
+Suy ra  
+
+\[
+16-4c<0 \Longrightarrow 4c>16 \Longrightarrow c>4 .
+\]
+
+\(c\) phải là một số nguyên, vì đề yêu cầu “giá trị nguyên nhỏ nhất”.  
+Do đó giá trị nguyên nhỏ nhất thỏa mãn \(c>4\) là  
+
+\[
+c_{\min}=5 .
+\]
+
+Với \(c=5\) ta có \(\Delta = 16-20 = -4<0\), nên mẫu số luôn dương và hàm \(f\) được xác định trên toàn bộ \(\mathbb R\).
+
+\[
+\boxed{5}
+\]",
+69,Level 2,Định nghĩa $A\& B$ là $A\& B = \frac{(A+B)}{2}$. Giá trị của $(3\& 5) \& 8$ là bao nhiêu?,6,6,True,groq,openai/gpt-oss-120b,True,True,0.17,"Ta có phép toán mới được định nghĩa  
+
+\[
+A\;\&\;B=\frac{A+B}{2}.
+\]
+
+**Bước 1:** Tính \(3\;\&\;5\).
+
+\[
+3\;\&\;5=\frac{3+5}{2}= \frac{8}{2}=4.
+\]
+
+**Bước 2:** Dùng kết quả trên làm đối số thứ nhất và tính với \(8\).
+
+\[
+(3\;\&\;5)\;\&\;8 = 4\;\&\;8 = \frac{4+8}{2}= \frac{12}{2}=6.
+\]
+
+Vậy giá trị cần tìm là  
+
+\[
+\boxed{6}.
+\]",
+70,Level 5,"Với một số nguyên dương $n$, số tam giác thứ $n$ là $T(n)=\dfrac{n(n+1)}{2}.$
+
+Ví dụ, $T(3) = \frac{3(3+1)}{2}= \frac{3(4)}{2}=6$, vì vậy số tam giác thứ ba là 6.
+
+Xác định số nguyên nhỏ nhất $b>2011$ sao cho $T(b+1)-T(b)=T(x)$ với một số nguyên dương $x$.",2015,2015,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,29.11,"Ta có công thức số tam giác: $T(n) = \frac{n(n+1)}{2}$.
+
+Tính hiệu:
+\[
+T(b+1) - T(b) = \frac{(b+1)(b+2)}{2} - \frac{b(b+1)}{2} = \frac{b+1}{2}\bigl((b+2)-b\bigr) = \frac{b+1}{2} \cdot 2 = b+1.
+\]
+
+Yêu cầu bài toán: $b+1 = T(x) = \frac{x(x+1)}{2}$ với $x$ là số nguyên dương, và $b > 2011$.
+
+Suy ra $b+1$ phải là một số tam giác. Ta cần tìm số tam giác nhỏ nhất lớn hơn $2012$ (vì $b > 2011 \Rightarrow b+1 > 2012$).
+
+Giải bất phương trình $\frac{x(x+1)}{2} > 2012 \Leftrightarrow x(x+1) > 4024$.
+Thử $x = 62$: $62 \times 63 = 3906 < 4024$.
+Thử $x = 63$: $63 \times 64 = 4032 > 4024$.
+
+Vậy số tam giác nhỏ nhất lớn hơn $2012$ là $T(63) = \frac{63 \times 64}{2} = 2016$.
+
+Do đó $b+1 = 2016 \Rightarrow b = 2015$. Kiểm tra: $b = 2015 > 2011$ thỏa mãn.
+
+Đáp án: $\boxed{2015}$",
+71,Level 4,Đánh giá $$\lfloor\sqrt{1}\rfloor + \lfloor\sqrt{2}\rfloor + \lfloor\sqrt{3}\rfloor + .... + \lfloor\sqrt{19}\rfloor$$,50,50,True,groq,openai/gpt-oss-120b,False,True,2.98,"Ta cần tính  
+
+\[
+S=\sum_{k=1}^{19}\bigl\lfloor\sqrt{k}\bigr\rfloor .
+\]
+
+Đối với mỗi số nguyên \(n\ge 0\) ta có  
+
+\[
+n^{2}\le k<(n+1)^{2}\quad\Longrightarrow\quad 
+\bigl\lfloor\sqrt{k}\bigr\rfloor =n .
+\]
+
+Các bình phương liên tiếp:
+
+\[
+1^{2}=1,\;2^{2}=4,\;3^{2}=9,\;4^{2}=16,\;5^{2}=25 .
+\]
+
+Do đó các khoảng giá trị của \(k\) và giá trị \(\lfloor\sqrt{k}\rfloor\) tương ứng là  
+
+\[
+\begin{array}{c|c|c}
+k\text{ thuộc khoảng} & \text{số phần tử} & \bigl\lfloor\sqrt{k}\bigr\rfloor \\ \hline
+1\le k\le 3   & 3 & 1\\
+4\le k\le 8   & 5 & 2\\
+9\le k\le 15  & 7 & 3\\
+16\le k\le 19 & 4 & 4
+\end{array}
+\]
+
+Vì vậy  
+
+\[
+\begin{aligned}
+S &= 3\cdot 1 \;+\; 5\cdot 2 \;+\; 7\cdot 3 \;+\; 4\cdot 4 \\
+  &= 3 + 10 + 21 + 16 \\
+  &= 50 .
+\end{aligned}
+\]
+
+\[
+\boxed{50}
+\]",
+72,Level 5,"Hàm $f(x)=\frac{(x-2)^2-9}{3}$.
+
+Phương trình $y=f(x)$ được biểu diễn đồ thị, và các điểm cắt của đồ thị với trục $x$ và trục $y$ được nối với nhau để tạo thành một đa giác. Diện tích của đa giác đó là bao nhiêu?",5,5,True,groq,openai/gpt-oss-120b,False,True,2.97,"Ta có  
+
+\[
+f(x)=\frac{(x-2)^2-9}{3}
+      =\frac{x^{2}-4x+4-9}{3}
+      =\frac{x^{2}-4x-5}{3}.
+\]
+
+---
+
+### 1. Các điểm cắt với trục \(x\)
+
+\[
+y=0\Longrightarrow \frac{x^{2}-4x-5}{3}=0
+\Longrightarrow x^{2}-4x-5=0.
+\]
+
+\[
+\Delta =(-4)^{2}-4\cdot1\cdot(-5)=16+20=36\quad\Rightarrow\quad 
+x=\frac{4\pm\sqrt{36}}{2}= \frac{4\pm6}{2}.
+\]
+
+\[
+\Rightarrow x_{1}= -1,\qquad x_{2}=5.
+\]
+
+Vì vậy các điểm cắt trục \(x\) là  
+
+\[
+A(-1,0),\qquad B(5,0).
+\]
+
+---
+
+### 2. Điểm cắt với trục \(y\)
+
+\[
+x=0\Longrightarrow y=f(0)=\frac{(0-2)^{2}-9}{3}
+        =\frac{4-9}{3}= -\frac{5}{3}.
+\]
+
+Do đó điểm cắt trục \(y\) là  
+
+\[
+C\!\left(0,-\frac{5}{3}\right).
+\]
+
+---
+
+### 3. Diện tích đa giác tạo bởi ba điểm
+
+Ba điểm \(A,B,C\) tạo thành một tam giác.  
+Cạnh \(AB\) nằm trên trục \(x\) nên độ dài  
+
+\[
+|AB| = 5-(-1)=6.
+\]
+
+Chiều cao của tam giác tính từ \(C\) tới đường \(AB\) (đường \(y=0\)) là  
+
+\[
+h = \bigl|-\tfrac{5}{3}\bigr| = \frac{5}{3}.
+\]
+
+Vì vậy diện tích  
+
+\[
+S=\frac12\cdot |AB|\cdot h
+   =\frac12\cdot 6\cdot\frac{5}{3}
+   =3\cdot\frac{5}{3}=5.
+\]
+
+\[
+\boxed{5}
+\]",
+73,Level 4,"Nếu $a$ và $b$ là các số thực, $a^2b^3=\frac{32}{27}$, và $\frac{a}{b^3}=\frac{27}{4}$, thì $a+b$ là gì?",\frac83,\frac{8}{3},True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,16.46,"Cho hệ phương trình:
+\[
+\begin{cases}
+a^2 b^3 = \dfrac{32}{27} \quad (1)\\[6pt]
+\dfrac{a}{b^3} = \dfrac{27}{4} \quad (2)
+\end{cases}
+\]
+
+Từ (2) suy ra:
+\[
+a = \frac{27}{4} b^3
+\]
+
+Thay vào (1):
+\[
+\left(\frac{27}{4} b^3\right)^2 \cdot b^3 = \frac{32}{27}
+\]
+\[
+\frac{729}{16} b^6 \cdot b^3 = \frac{32}{27}
+\]
+\[
+\frac{729}{16} b^9 = \frac{32}{27}
+\]
+
+Nhân hai vế với \(\frac{16}{729}\):
+\[
+b^9 = \frac{32}{27} \cdot \frac{16}{729} = \frac{512}{19683}
+\]
+
+Nhận thấy \(512 = 2^9\) và \(19683 = 3^9\), nên:
+\[
+b^9 = \left(\frac{2}{3}\right)^9
+\]
+
+Vì \(b\) là số thực và căn bậc 9 (số lẻ) giữ nguyên dấu, ta có:
+\[
+b = \frac{2}{3}
+\]
+
+Thay \(b\) vào biểu thức của \(a\):
+\[
+a = \frac{27}{4} \left(\frac{2}{3}\right)^3 = \frac{27}{4} \cdot \frac{8}{27} = \frac{8}{4} = 2
+\]
+
+Kiểm tra: \(a^2 b^3 = 4 \cdot \frac{8}{27} = \frac{32}{27}\) (đúng).
+
+Vậy:
+\[
+a + b = 2 + \frac{2}{3} = \frac{8}{3}
+\]
+
+\[
+\boxed{\frac{8}{3}}
+\]",
+74,Level 2,Cho $f(x) = 5x+3$ và $g(x)=x^2-2$. Tìm $g(f(-1))$?,2,2,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,7.83,"**Lời giải:**
+
+Ta có $f(x) = 5x + 3$ và $g(x) = x^2 - 2$. Cần tìm $g(f(-1))$.
+
+**Bước 1:** Tính giá trị của $f(-1)$.
+$$f(-1) = 5 \cdot (-1) + 3 = -5 + 3 = -2.$$
+
+**Bước 2:** Thay kết quả vào hàm $g$.
+$$g(f(-1)) = g(-2) = (-2)^2 - 2 = 4 - 2 = 2.$$
+
+Vậy $g(f(-1)) = 2$.
+
+\boxed{2}",
+75,Level 5,"Một vận động viên tennis tính tỷ lệ thắng của mình bằng cách chia số trận đấu mà cô đã thắng cho tổng số trận đấu mà cô đã chơi. Vào đầu cuối tuần, tỷ lệ thắng của cô chính xác là $.500$. Trong suốt cuối tuần, cô chơi bốn trận đấu, thắng ba và thua một. Vào cuối cuối tuần, tỷ lệ thắng của cô lớn hơn $.503$. Số trận đấu lớn nhất mà cô có thể đã thắng trước khi cuối tuần bắt đầu là gì?",164,164,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,69.86,"Gọi $W$ là số trận thắng và $T$ là tổng số trận đấu trước cuối tuần.  
+Tỷ lệ thắng ban đầu là $.500 = \frac{1}{2}$, nên  
+\[
+\frac{W}{T} = \frac{1}{2} \quad\Longrightarrow\quad W = \frac{T}{2}.
+\]
+Trong cuối tuần, cô chơi thêm 4 trận, thắng 3, thua 1.  
+Số trận thắng mới: $W+3$, tổng số trận mới: $T+4$.  
+Tỷ lệ thắng cuối tuần lớn hơn $.503 = \frac{503}{1000}$:
+\[
+\frac{W+3}{T+4} > \frac{503}{1000}.
+\]
+Thay $W = \frac{T}{2}$:
+\[
+\frac{\frac{T}{2}+3}{T+4} > \frac{503}{1000}.
+\]
+Nhân chéo (với $T+4>0$):
+\[
+1000\left(\frac{T}{2}+3\right) > 503(T+4).
+\]
+\[
+500T + 3000 > 503T + 2012.
+\]
+\[
+3000 - 2012 > 3T \quad\Longrightarrow\quad 988 > 3T \quad\Longrightarrow\quad T < \frac{988}{3} \approx 329.33.
+\]
+Vì $T$ phải là số nguyên chẵn (để $W = T/2$ là số nguyên), giá trị lớn nhất của $T$ là $328$.  
+Khi đó $W = \frac{328}{2} = 164$.
+
+Kiểm tra: $\frac{164+3}{328+4} = \frac{167}{332} \approx 0.503012 > 0.503$. Đúng.
+
+Số trận thắng lớn nhất trước cuối tuần là $\boxed{164}$.",
+76,Level 5,Phương trình $y = -16t^2 + 26t + 105$ mô tả chiều cao (đơn vị feet) của một quả bóng ném lên không trung với tốc độ 26 feet mỗi giây từ độ cao 105 feet trên mặt đất. Sau bao nhiêu giây thì quả bóng sẽ chạm đất? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.,3.5,3.5,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,30.05,"Quả bóng chạm đất khi chiều cao $y = 0$. Ta giải phương trình:
+\[
+-16t^2 + 26t + 105 = 0
+\]
+Nhân hai vế với $-1$:
+\[
+16t^2 - 26t - 105 = 0
+\]
+Áp dụng công thức nghiệm của phương trình bậc hai $at^2 + bt + c = 0$ với $a = 16$, $b = -26$, $c = -105$:
+\[
+\Delta = b^2 - 4ac = (-26)^2 - 4 \cdot 16 \cdot (-105) = 676 + 6720 = 7396
+\]
+\[
+\sqrt{\Delta} = \sqrt{7396} = 86
+\]
+Nghiệm:
+\[
+t = \frac{-b \pm \sqrt{\Delta}}{2a} = \frac{26 \pm 86}{32}
+\]
+Hai nghiệm:
+\[
+t_1 = \frac{26 + 86}{32} = \frac{112}{32} = 3.5, \quad t_2 = \frac{26 - 86}{32} = \frac{-60}{32} = -1.875
+\]
+Vì thời gian $t$ phải là số dương, ta lấy $t = 3.5$ giây. Đây đã là số thập phân có một chữ số sau dấu phẩy, làm tròn đến chữ số thập phân gần nhất vẫn là $3.5$.
+
+\[
+\boxed{3.5}
+\]",
+77,Level 1,Đánh giá $(x+ y)(x-y)$ khi $x= 15$ và $y= 5$.,200,200,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,True,True,0.14,"Thay \(x = 15\) và \(y = 5\) vào biểu thức \((x+y)(x-y)\):
+
+\[
+(x+y)(x-y) = (15+5)(15-5) = 20 \times 10 = 200.
+\]
+
+Hoặc sử dụng hiệu hai bình phương: \((x+y)(x-y) = x^2 - y^2 = 15^2 - 5^2 = 225 - 25 = 200\).
+
+\[
+\boxed{200}
+\]",
+78,Level 2,"Đối với các số nguyên $n$, hãy để \[f(n) = \left\{
+\begin{array}{cl}
+n^2 & \text{ nếu }n\text{ là số lẻ}, \\
+n^2 - 4n - 1 & \text{ nếu }n\text{ là số chẵn}.
+\end{array}
+\right.\]Tìm $f(f(f(f(f(4)))))$.",1,1,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,23.17,"Ta tính lần lượt từ trong ra ngoài:
+
+1. $f(4)$: $4$ là số chẵn $\Rightarrow f(4) = 4^2 - 4\cdot4 - 1 = 16 - 16 - 1 = -1$.
+2. $f(f(4)) = f(-1)$: $-1$ là số lẻ $\Rightarrow f(-1) = (-1)^2 = 1$.
+3. $f(f(f(4))) = f(1)$: $1$ là số lẻ $\Rightarrow f(1) = 1^2 = 1$.
+4. $f(f(f(f(4)))) = f(1) = 1$.
+5. $f(f(f(f(f(4))))) = f(1) = 1$.
+
+Vậy kết quả là $1$.
+
+\boxed{1}",
+79,Level 5,"Một tam giác đều có cả ba đỉnh của nó nằm trên parabol $y=x^2-8x+5$. Một đỉnh của tam giác nằm trên đỉnh của parabol, và cạnh đối diện nằm dọc theo đường thẳng $y=k$. Giá trị của $k$ là bao nhiêu?",-8,-8,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,137.83,"**Lời giải:**
+
+1. **Tìm đỉnh của parabol**  
+   Parabol cho bởi $y = x^2 - 8x + 5$. Hoàn thiện bình phương:
+   \[
+   y = (x^2 - 8x + 16) - 16 + 5 = (x-4)^2 - 11.
+   \]
+   Suy ra đỉnh parabol là $A(4, -11)$.
+
+2. **Thiết lập tọa độ các đỉnh tam giác**  
+   Gọi tam giác đều là $ABC$ với $A(4, -11)$ là đỉnh nằm trên đỉnh parabol. Cạnh đối diện $BC$ nằm trên đường thẳng $y = k$ ($k > -11$ vì tam giác không suy biến).  
+   Vì $BC$ song song với trục $Ox$, độ cao từ $A$ xuống $BC$ là đoạn thẳng vuông góc với $BC$, nên nó thẳng đứng. Chân độ cao là $H(4, k)$.  
+   Độ cao của tam giác:
+   \[
+   h = AH = k - (-11) = k + 11.
+   \]
+
+3. **Mối liên hệ giữa cạnh và độ cao của tam giác đều**  
+   Nếu độ dài cạnh là $a$, thì $h = \frac{\sqrt{3}}{2}a$, hay
+   \[
+   a = \frac{2}{\sqrt{3}}h = \frac{2}{\sqrt{3}}(k+11). \tag{1}
+   \]
+
+4. **Tìm độ dài cạnh $BC$ từ giao điểm với parabol**  
+   $B, C$ là giao điểm của đường thẳng $y = k$ với parabol $y = x^2 - 8x + 5$. Hoành độ của chúng là nghiệm của phương trình:
+   \[
+   x^2 - 8x + 5 = k \quad\Longrightarrow\quad x^2 - 8x + (5-k) = 0.
+   \]
+   Gọi hai nghiệm là $x_1, x_2$. Khi đó:
+   \[
+   BC = |x_1 - x_2| = \sqrt{(x_1+x_2)^2 - 4x_1x_2} = \sqrt{8^2 - 4(5-k)} = \sqrt{64 - 20 + 4k} = \sqrt{44 + 4k} = 2\sqrt{11+k}. \tag{2}
+   \]
+
+5. **So sánh hai biểu thức của $a$**  
+   Từ (1) và (2):
+   \[
+   \frac{2}{\sqrt{3}}(k+11) = 2\sqrt{11+k}.
+   \]
+   Chia cả hai vế cho $2$ và đặt $t = \sqrt{11+k} > 0$ ($k > -11$):
+   \[
+   \frac{1}{\sqrt{3}} t^2 = t \quad\Longrightarrow\quad \frac{1}{\sqrt{3}} t = 1 \quad\Longrightarrow\quad t = \sqrt{3}.
+   \]
+   Suy ra $t^2 = 3 = 11 + k$, do đó
+   \[
+   k = 3 - 11 = -8.
+   \]
+
+6. **Kiểm tra**  
+   Với $k = -8$, phương trình giao điểm: $x^2 - 8x + 13 = 0$ cho $x = 4 \pm \sqrt{3}$.  
+   $BC = 2\sqrt{3}$, độ cao $h = -8 - (-11) = 3$.  
+   $\frac{\sqrt{3}}{2} \times 2\sqrt{3} = 3 = h$. Tam giác thỏa mãn điều kiện.
+
+\[
+\boxed{-8}
+\]",
+80,Level 5,"William Sydney Porter đã cố gắng thực hiện phép tính $\frac{-3+4i}{1+2i}$. Tuy nhiên, anh vô tình bỏ qua dấu trừ, tìm thấy $\frac{3+4i}{1+2i}=\frac{11}{5}-\frac{2}{5}i$. Kết quả nào anh nên có được?",1+2i,1+2i,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,26.15,"Ta cần tính \(\frac{-3+4i}{1+2i}\).  
+Nhân tử và mẫu cho số phức liên hợp của mẫu \((1-2i)\):
+
+\[
+\frac{-3+4i}{1+2i} = \frac{(-3+4i)(1-2i)}{(1+2i)(1-2i)}.
+\]
+
+Tính mẫu:
+\[
+(1+2i)(1-2i) = 1^2 - (2i)^2 = 1 - 4i^2 = 1 + 4 = 5.
+\]
+
+Tính tử:
+\[
+(-3+4i)(1-2i) = -3\cdot 1 + (-3)(-2i) + 4i\cdot 1 + 4i\cdot(-2i)
+= -3 + 6i + 4i - 8i^2.
+\]
+Vì \(i^2 = -1\), nên \(-8i^2 = 8\). Do đó:
+\[
+-3 + 6i + 4i + 8 = 5 + 10i.
+\]
+
+Vậy:
+\[
+\frac{-3+4i}{1+2i} = \frac{5+10i}{5} = 1 + 2i.
+\]
+
+Kết quả William Sydney Porter nên có được là \(\boxed{1+2i}\).",
+81,Level 2,Định nghĩa \[f(x) = (x-1)(x-3)(x-7)(x-9).\]Tính $f(6) - f(4)$.,0,0,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,12.66,"Ta có hàm số:
+\[
+f(x) = (x-1)(x-3)(x-7)(x-9).
+\]
+
+**Cách 1: Tính trực tiếp**
+
+- Với \(x = 6\):
+\[
+f(6) = (6-1)(6-3)(6-7)(6-9) = 5 \cdot 3 \cdot (-1) \cdot (-3) = 5 \cdot 3 \cdot 3 = 45.
+\]
+
+- Với \(x = 4\):
+\[
+f(4) = (4-1)(4-3)(4-7)(4-9) = 3 \cdot 1 \cdot (-3) \cdot (-5) = 3 \cdot 1 \cdot 15 = 45.
+\]
+
+Do đó:
+\[
+f(6) - f(4) = 45 - 45 = 0.
+\]
+
+**Cách 2: Nhận thấy đối xứng**
+
+Các nghiệm của \(f(x)\) là \(1, 3, 7, 9\). Trung điểm của cặp nghiệm \((1,9)\) và \((3,7)\) đều là \(5\). Đặt \(u = x-5\), thì:
+\[
+f(x) = (u+4)(u+2)(u-2)(u-4) = (u^2-16)(u^2-4).
+\]
+Hàm số này chỉ phụ thuộc vào \(u^2\), nên \(f(5+u) = f(5-u)\). Vì \(6 = 5+1\) và \(4 = 5-1\), ta có \(f(6) = f(4)\), nên hiệu bằng \(0\).
+
+\[
+\boxed{0}
+\]",
+82,Level 4,"Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.",7,7,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,56.19,"Để tìm điểm giao $Z$ của hai đường thẳng, ta giải hệ phương trình:
+\[
+\begin{cases}
+5y = 2x \quad \text{(1)}\\
+3x - 4y = 7 \quad \text{(2)}
+\end{cases}
+\]
+
+Từ (1) suy ra $y = \dfrac{2}{5}x$. Thay vào (2):
+\[
+3x - 4\left(\frac{2}{5}x\right) = 7
+\]
+\[
+3x - \frac{8}{5}x = 7
+\]
+\[
+\frac{15}{5}x - \frac{8}{5}x = 7
+\]
+\[
+\frac{7}{5}x = 7 \quad \Rightarrow \quad x = 5
+\]
+
+Thay $x = 5$ vào $y = \dfrac{2}{5}x$:
+\[
+y = \frac{2}{5} \cdot 5 = 2
+\]
+
+Vậy điểm $Z$ có tọa độ $(5, 2)$. Tổng các tọa độ của $Z$ là $5 + 2 = 7$.
+
+\boxed{7}",
+83,Level 1,Đánh giá $\log_327$.,3,3,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,5.53,"Để đánh giá $\log_3 27$, ta cần tìm số mũ $x$ sao cho $3^x = 27$.
+
+Vì $27 = 3^3$, ta có:
+$$3^x = 3^3$$
+
+So sánh số mũ (cơ số $3 > 0$ và $3 \neq 1$), ta được:
+$$x = 3$$
+
+Vậy $\log_3 27 = 3$.
+
+\boxed{3}",
+84,Level 3,Chi phí để trải thảm sàn là tỷ lệ trực tiếp với diện tích.  Chi phí $\$$105 để trải thảm sàn có kích thước $14\times 5$ feet vuông.  Bao nhiêu sẽ là chi phí để trải thảm sàn có kích thước $16\times 13$ feet vuông?  Hãy biểu thị câu trả lời của bạn bằng đô la.,312 \text{ đô la},312,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,30.27,"Chi phí trải thảm tỷ lệ trực tiếp với diện tích, nên ta có:
+
+\[
+\frac{\text{Chi phí}_1}{\text{Diện tích}_1} = \frac{\text{Chi phí}_2}{\text{Diện tích}_2}
+\]
+
+Tính diện tích hai miếng thảm:
+- Diện tích 1: \(14 \times 5 = 70\) feet vuông.
+- Diện tích 2: \(16 \times 13 = 208\) feet vuông.
+
+Chi phí cho miếng thảm đầu tiên là \(105\) đô la. Gọi chi phí cho miếng thảm thứ hai là \(x\) đô la. Theo tỷ lệ:
+
+\[
+\frac{105}{70} = \frac{x}{208}
+\]
+
+Giải phương trình:
+\[
+x = 105 \times \frac{208}{70} = \frac{105}{70} \times 208 = \frac{3}{2} \times 208 = 3 \times 104 = 312
+\]
+
+Vậy chi phí để trải thảm sàn kích thước \(16 \times 13\) feet vuông là \(312\) đô la.
+
+\boxed{312}",
+85,Level 4,"Các giải pháp cho phương trình $(x+1)(x+2) = x+3$ có thể được viết dưới dạng $m+\sqrt n$ và $m-\sqrt n$, nơi $m$ và $n$ là số nguyên. Vậy $m+n$ là gì?",1,1,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,11.41,"Phương trình cho là:
+\[
+(x+1)(x+2) = x+3
+\]
+
+Khai triển vế trái:
+\[
+x^2 + 3x + 2 = x + 3
+\]
+
+Chuyển tất cả các hạng tử về một vế:
+\[
+x^2 + 3x + 2 - x - 3 = 0 \implies x^2 + 2x - 1 = 0
+\]
+
+Giải phương trình bậc hai $x^2 + 2x - 1 = 0$ bằng công thức nghiệm:
+\[
+x = \frac{-2 \pm \sqrt{2^2 - 4\cdot1\cdot(-1)}}{2} = \frac{-2 \pm \sqrt{4 + 4}}{2} = \frac{-2 \pm \sqrt{8}}{2} = \frac{-2 \pm 2\sqrt{2}}{2} = -1 \pm \sqrt{2}
+\]
+
+Hai nghiệm là $-1 + \sqrt{2}$ và $-1 - \sqrt{2}$. Chúng có dạng $m + \sqrt{n}$ và $m - \sqrt{n}$ với $m = -1$, $n = 2$ (cả hai đều là số nguyên).
+
+Vậy $m + n = -1 + 2 = 1$.
+
+\[
+\boxed{1}
+\]",
+86,Level 3,Giản hóa $(u+4)(u-1) - (u-3)(u+6)$.,14,,False,,,False,False,15.47,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side); qwen: chưa có API key; openrouter: hết quota ngày (client-side); ollama: connection: Connection error.

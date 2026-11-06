@@ -82,10 +82,16 @@ Chỉ cần **một** provider là pipeline chạy được. Các provider còn 
 
 | Provider | Model mặc định | Vai trò | Giới hạn client-side |
 |---|---|---|---|
-| Groq | `llama-3.3-70b-versatile` | Chính | 900 request/ngày |
+| Groq | `openai/gpt-oss-120b` | Chính | 900 request/ngày |
 | Qwen / DashScope | `qwen-plus` | Fallback 1 | 900 request/ngày |
-| OpenRouter | `deepseek/deepseek-r1:free` | Fallback 2 | 45 request/ngày |
+| OpenRouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback 2 | 45 request/ngày |
 | Ollama | `qwen2.5:1.5b` | Offline | Không giới hạn |
+
+Model free tier thay đổi theo thời gian. Nếu gặp `model_not_found`, lấy danh sách mới:
+
+```powershell
+.\.venv\Scripts\python.exe experiments\provider_probe.py groq
+```
 
 Đổi model trong `.env`, ví dụ:
 
@@ -156,7 +162,25 @@ trả về đúng nhóm hình học thay vì bài cùng động từ "tính".
 
 `Answer hit@4` chỉ 5% vì tập test là bài **khác** tập train; trùng đáp án cuối không phải thước đo tốt cho mức tương đồng đề bài. Dùng `label hit` và đánh giá end-to-end thay thế.
 
-Kết quả end-to-end sẽ được ghi vào:
+### Kết quả end-to-end (Groq `openai/gpt-oss-120b`)
+
+| Lần chạy | Số câu | Kết quả |
+|---|---|---|
+| 1 | 20 | 20/20 đúng |
+| 2 | 40 | 40/40 đúng |
+| 3 | 100 | 98/100 đúng |
+| 4 (sau khi sửa lỗi chấm) | 87 | 86/86 câu chấm được đúng, 1 câu hết quota |
+
+Hai lỗi ở lần 3 đã được sửa:
+
+- `\frac83` không được chuẩn hoá thành `8/3`.
+- Câu Level 5 bị cắt vì hết 3.000 token; router giờ tự tăng lên 6.000 → 12.000 → 16.000 token.
+
+Lần 4 dừng ở câu 87 vì **hết quota token/ngày** của cả Groq và OpenRouter free tier, không phải lỗi code.
+13 câu còn lại cần chạy lại sau khi quota reset (hoặc dùng Ollama). Không nên báo cáo “100/100”
+khi 13 câu đó chưa được chấm.
+
+Kết quả được ghi vào:
 
 - `data/evaluation/rag_report.json`
 - `data/evaluation/rag_predictions.csv`
@@ -202,7 +226,11 @@ Dữ liệu:
   không có bài tham khảo phù hợp.
 - Retrieval tốt không đồng nghĩa lời giải đúng. LLM vẫn có thể sai số học hoặc logic.
 - Bài chứng minh / Olympic / bài rất khó: chỉ nên xem là gợi ý, không đảm bảo đúng.
-- Đáp án được trích từ `\boxed{}`; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
+- Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
+- Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu
+  `truncated` nếu vẫn chưa xong.
+- Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần;
+  khi đó router báo hết quota và chuyển fallback.
 - Chưa có bước kiểm chứng bằng SymPy trong pipeline chính (đã có hàm so sánh đáp án).
 
 ## Roadmap
