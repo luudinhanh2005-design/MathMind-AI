@@ -57,6 +57,16 @@ GROQ_API_KEY=your_key_here
 
 Lấy key miễn phí tại <https://console.groq.com/keys>.
 
+Kiểm tra môi trường:
+
+```powershell
+.\.venv\Scripts\python.exe check_setup.py
+# Kiểm tra cả kết nối LLM (tốn 1 request nhỏ)
+.\.venv\Scripts\python.exe check_setup.py --llm
+```
+
+`check_setup.py` trả mã 0 khi sẵn sàng, mã 1 khi còn thiếu file/provider.
+
 Chỉ cần **một** provider là pipeline chạy được. Các provider còn lại là fallback.
 
 ### Provider mặc định
