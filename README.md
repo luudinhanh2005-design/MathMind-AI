@@ -172,6 +172,7 @@ trả về đúng nhóm hình học thay vì bài cùng động từ "tính".
 | 2 | 40 | 40/40 đúng |
 | 3 | 100 | 98/100 đúng |
 | 4 (sau khi sửa lỗi chấm) | 87 | 86/86 câu chấm được đúng, 1 câu hết quota |
+| 5 (quota reset, verifier + sửa chấm) | 100 | **99/100 đúng**, 1 câu bị cắt |
 
 Hai lỗi ở lần 3 đã được sửa:
 
@@ -179,8 +180,12 @@ Hai lỗi ở lần 3 đã được sửa:
 - Câu Level 5 bị cắt vì hết 3.000 token; router giờ tự tăng lên 6.000 → 12.000 → 16.000 token.
 
 Lần 4 dừng ở câu 87 vì **hết quota token/ngày** của cả Groq và OpenRouter free tier, không phải lỗi code.
-13 câu còn lại cần chạy lại sau khi quota reset (hoặc dùng Ollama). Không nên báo cáo “100/100”
-khi 13 câu đó chưa được chấm.
+
+Lần 5 đã chấm đủ 100 câu. Câu sai duy nhất (Level 5, đếm tam giác Pythagore) bị
+`truncated`: model reasoning dùng hết ngân sách token trước khi kịp đưa `\boxed{}`.
+Đây là giới hạn của model reasoning trên free tier, không phải lỗi verifier; eval giờ
+ghi rõ cột `truncated` và in `SAI (CẮT)`. Tăng `MAX_TRUNCATION_TOKENS` hoặc fallback
+sang model không reasoning sẽ xử lý được, nhưng tốn quota hơn.
 
 Kết quả được ghi vào:
 
@@ -214,7 +219,7 @@ Cấu hình trong `.env`:
 | `VERIFY_TIMEOUT` | `5` | Giây; chạy SymPy trong tiến trình con để không treo CLI. `0` = chạy trực tiếp (dùng cho batch). |
 | `VERIFY_MAX_RETRIES` | `1` | Số lần nhờ LLM sửa khi `failed`. |
 
-Đo offline trên 87 dự đoán đã có (không tốn API):
+Đo offline trên 100 dự đoán của lần chạy đầy đủ (không tốn API):
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\verify_predictions.py
@@ -222,10 +227,10 @@ Cấu hình trong `.env`:
 
 | Chỉ số | Kết quả |
 |---|---|
-| Verified | 2/87 (2,3%) |
-| Failed | 0/87 |
-| Unverified | 85/87 (97,7%) |
-| False negative thô (đúng nhưng bị `failed`) | **0/87 (0%)** |
+| Verified | 2/100 (2%) |
+| Failed | 0/100 |
+| Unverified | 98/100 (98%) |
+| False negative thô (đúng nhưng bị `failed`) | **0/100 (0%)** |
 
 Tỉ lệ `unverified` cao là dự kiến: phần lớn eval set là bài đếm, bài chữ, hình học và
 đại lượng suy ra, không phải dạng "giải phương trình" thuần túy. Verifier cố tình không
@@ -280,7 +285,8 @@ Dữ liệu:
 - Bài chứng minh / Olympic / bài rất khó: chỉ nên xem là gợi ý, không đảm bảo đúng.
 - Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
 - Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu
-  `truncated` nếu vẫn chưa xong.
+  `truncated` nếu vẫn chưa xong. Model reasoning có thể đốt hết ngân sách trước khi ra
+  `\boxed{}`; khi đó eval in `SAI (CẮT)` thay vì tính là sai kiến thức.
 - Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần;
   khi đó router báo hết quota và chuyển fallback.
 - Verifier chỉ kiểm chứng được phương trình/hệ phương trình một ẩn. Bài đếm, hình học,

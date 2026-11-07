@@ -44,6 +44,11 @@ def test_answers_equivalent_accepts_assignment_form():
     assert not answers_equivalent("x=3", "4")
 
 
+def test_answers_equivalent_ignores_trailing_condition():
+    assert answers_equivalent(r"c=b-1\;(b\neq 1)", "b - 1")
+    assert answers_equivalent(r"x=2\ (x>0)", "2")
+
+
 def test_answers_equivalent_ignores_latex_and_currency_noise():
     assert answers_equivalent(r"\displaystyle a=\frac{23}{2}", r"\frac{23}{2}")
     assert answers_equivalent(r"\$40", "40")

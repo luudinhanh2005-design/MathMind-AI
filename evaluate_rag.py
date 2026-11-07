@@ -91,6 +91,7 @@ def main() -> None:
                     "latency": round(elapsed, 2),
                     "answer": result.answer,
                     "error": "",
+                    "truncated": result.truncated,
                     "verification_status": (
                         result.verification.status if result.verification else None
                     ),
@@ -107,6 +108,8 @@ def main() -> None:
                 }
             )
             status = "ĐÚNG" if correct else "SAI"
+            if result.truncated:
+                status += " (CẮT)"
             print(
                 f"[{index + 1}/{len(df)}] {status} | ref={reference!r}"
                 f" | pred={result.final_answer!r} | {elapsed:.1f}s"
@@ -127,6 +130,7 @@ def main() -> None:
                     "latency": round(time.perf_counter() - started, 2),
                     "answer": "",
                     "error": str(error),
+                    "truncated": False,
                     "verification_status": None,
                     "verification_raw_status": None,
                     "verification_method": None,
@@ -158,6 +162,7 @@ def main() -> None:
             float(successful["cached"].mean()) if len(successful) else 0.0, 4
         ),
         "rag_rate": round(float(successful["used_rag"].mean()) if len(successful) else 0.0, 4),
+        "truncated": int(successful["truncated"].fillna(False).sum()),
         "verification": {},
         "by_level": {},
         "by_provider": {},
@@ -214,6 +219,7 @@ def main() -> None:
     print(f"Accuracy: {summary['accuracy']:.2%}")
     print(f"Latency TB: {summary['mean_latency']:.1f}s | Cache hit: {summary['cache_hit_rate']:.0%}")
     print(f"RAG dùng được: {summary['rag_rate']:.0%}")
+    print(f"Output bị cắt: {summary['truncated']}")
     verification = summary.get("verification") or {}
     if verification:
         print(

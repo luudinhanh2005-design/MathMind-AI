@@ -108,6 +108,13 @@ def normalize_answer(answer: str) -> str:
         r"\1/\2",
         text,
     )
+    # Bỏ điều kiện miền kèm theo ở cuối, ví dụ "b-1\;(b\neq 1)".
+    # Điều kiện không làm thay đổi đáp án, chỉ bổ sung ràng buộc.
+    text = re.sub(
+        r"\(\s*[^()]*(?:\\(?:neq|ne|geq|leq|ge|le|gt|lt)|[<>]=?)[^()]*\)\s*$",
+        "",
+        text,
+    )
     text = text.replace("{", "").replace("}", "")
     text = re.sub(r"\\[,;:! ]", "", text)
     text = re.sub(r"\s+", "", text)

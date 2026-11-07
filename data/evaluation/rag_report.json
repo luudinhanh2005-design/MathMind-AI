@@ -1,48 +1,62 @@
 {
   "eval_csv": "D:\\MathMind-AI\\data\\evaluation\\rag_eval_100.csv",
-  "num_questions": 87,
-  "num_evaluated": 86,
-  "num_errors": 1,
+  "num_questions": 100,
+  "num_evaluated": 100,
+  "num_errors": 0,
   "use_rag": true,
   "top_k": 4,
-  "accuracy": 1.0,
-  "mean_latency": 9.35,
-  "cache_hit_rate": 0.4651,
+  "accuracy": 0.99,
+  "mean_latency": 1.81,
+  "cache_hit_rate": 0.94,
   "rag_rate": 1.0,
+  "truncated": 1,
+  "verification": {
+    "verified": 2,
+    "failed": 0,
+    "unverified": 97,
+    "verified_rate": 0.02,
+    "failed_rate": 0.0,
+    "unverified_rate": 0.97,
+    "retried": 0,
+    "raw_false_negatives": 0,
+    "raw_false_negative_rate": 0.0,
+    "raw_false_negative_rate_correct": 0.0,
+    "false_negative_rate": 0.0
+  },
   "by_level": {
     "Level 1": {
-      "n": 10,
+      "n": 11,
       "accuracy": 1.0,
-      "mean_latency": 0.7
+      "mean_latency": 1.57
     },
     "Level 2": {
-      "n": 13,
+      "n": 17,
       "accuracy": 1.0,
-      "mean_latency": 3.97
+      "mean_latency": 2.02
     },
     "Level 3": {
-      "n": 18,
-      "accuracy": 1.0,
-      "mean_latency": 4.15
-    },
-    "Level 4": {
-      "n": 23,
-      "accuracy": 1.0,
-      "mean_latency": 9.21
-    },
-    "Level 5": {
       "n": 22,
       "accuracy": 1.0,
-      "mean_latency": 20.86
+      "mean_latency": 1.61
+    },
+    "Level 4": {
+      "n": 24,
+      "accuracy": 1.0,
+      "mean_latency": 1.54
+    },
+    "Level 5": {
+      "n": 26,
+      "accuracy": 0.9615,
+      "mean_latency": 2.18
     }
   },
   "by_provider": {
     "groq": {
-      "n": 65,
-      "accuracy": 1.0
+      "n": 97,
+      "accuracy": 0.9897
     },
     "openrouter": {
-      "n": 21,
+      "n": 3,
       "accuracy": 1.0
     }
   }
