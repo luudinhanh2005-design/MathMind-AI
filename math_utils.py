@@ -95,6 +95,8 @@ def normalize_answer(answer: str) -> str:
     text = re.sub(
         r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", "", text
     )
+    # \dfrac/\tfrac -> \frac để xử lý chung cùng quy tắc dưới đây
+    text = text.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
     # \frac{a}{b} -> a/b, lặp để xử lý phân số lồng nhau.
     for _ in range(3):
         text = re.sub(
@@ -106,6 +108,25 @@ def normalize_answer(answer: str) -> str:
     text = re.sub(
         r"\\(?:d|t)?frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])",
         r"\1/\2",
+        text,
+    )
+    # \sqrt[n]{x} -> (x)**(1/n)
+    text = re.sub(
+        r"\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}",
+        r"(\2)**(1/(\1))",
+        text,
+    )
+    # \sqrt{x} -> sqrt(x), lặp để xử lý căn lồng nhau
+    for _ in range(3):
+        text = re.sub(
+            r"\\sqrt\s*\{([^{}]*)\}",
+            r"sqrt(\1)",
+            text,
+        )
+    # \sqrt7 -> sqrt(7) (viết tắt không dùng ngoặc nhọn)
+    text = re.sub(
+        r"\\sqrt\s*([0-9a-zA-Z])",
+        r"sqrt(\1)",
         text,
     )
     # Bỏ điều kiện miền kèm theo ở cuối, ví dụ "b-1\;(b\neq 1)".

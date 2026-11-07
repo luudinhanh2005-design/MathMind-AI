@@ -141,6 +141,7 @@ ollama serve
 Sau đó thêm `ollama` vào `LLM_FALLBACKS` (mặc định đã có).
 
 ### Đọc ảnh đề bài
+
 Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nemotron-3.5-super-vl:free`, miễn phí trên OpenRouter). Ảnh tối đa 8 MB.
 
 ## Đánh giá
@@ -272,17 +273,40 @@ ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
 | `vision.py` | Đọc đề từ ảnh qua OpenRouter vision (nemotron/gemma VL) |
 | `explain.py` | Viết lại lời giải chi tiết (sư phạm) |
 | `prepare_math_data.py` | Tải 7 nhóm bài Vietnamese-MATH (12.500 bài) |
+| `download_viet_geo_vqa.py` | Tải dataset Viet-Geometry-VQA từ Hugging Face (gated) |
 
 Dữ liệu:
 
 - `data/processed/math_all_train.csv` — 7.495 bài train (7 nhóm: algebra, prealgebra, intermediate_algebra, geometry, counting_and_probability, number_theory, precalculus)
 - `data/processed/math_all_test.csv` — 4.996 bài test
+- `data/processed/viet_geo_vqa.csv` — dataset Viet-Geometry-VQA (tải bằng `download_viet_geo_vqa.py`, cần quyền truy cập gated)
 - `data/processed/algebra_train_multilabel_v3.csv` — 1.744 bài algebra (cũ, còn giữ lại)
 - `data/evaluation/rag_eval_100.csv` — eval set algebra 100 câu
 - `data/evaluation/rag_eval_hard.csv` — eval set Hard Level 4–5 (150 câu, nhiều môn)
 - `data/evaluation/rag_eval_geometry.csv` — eval set hình học 100 câu
 - `data/vector_db/` — FAISS index 7.495 tài liệu (768 dims) + documents
 - `data/figures/` — hình vẽ 2D đầu ra (PNG)
+
+## Tải dataset Viet-Geometry-VQA (bổ sung hình học tiếng Việt)
+
+Dataset này là **gated** (cần đăng ký truy cập trên Hugging Face):
+
+```powershell
+# 1. Đăng ký truy cập trên https://huggingface.co/datasets/5CD-AI/Viet-Geometry-VQA
+# 2. Tạo token tại https://huggingface.co/settings/tokens
+# 3. Tải dataset về
+.\.venv\Scripts\python.exe download_viet_geo_vqa.py --hf-token your_hf_token
+
+# Kết quả sẽ lưu tại data/processed/viet_geo_vqa.csv
+```
+
+Sau khi tải, bạn có thể hợp nhất vào corpus chính và rebuild FAISS index:
+
+```powershell
+# Hợp nhất Viet-Geometry-VQA vào math_all_train.csv (tùy chọn, thủ công)
+# Sau đó rebuild index
+.\.venv\Scripts\python.exe build_vector_db.py
+```
 
 ## Cache và quota
 
@@ -299,17 +323,10 @@ Dữ liệu:
 - Retrieval tốt không đồng nghĩa lời giải đúng. LLM vẫn có thể sai số học hoặc logic.
 - Bài chứng minh / Olympic / bài rất khó: chỉ nên xem là gợi ý, không đảm bảo đúng.
 - Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
-- Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu
-  `truncated` nếu vẫn chưa xong. Model reasoning có thể đốt hết ngân sách trước khi ra
-  `\boxed{}`; khi đó eval in `SAI (CẮT)` thay vì tính là sai kiến thức.
-- Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần;
-  khi đó router báo hết quota và chuyển fallback.
-- Verifier chỉ kiểm chứng được phương trình/hệ phương trình một ẩn. Bài đếm, hình học,
-  chứng minh, bất phương trình và đại lượng suy ra vẫn là `unverified` (an toàn, không
-  đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
-- False negative của verifier trên eval set hiện là **0%**. Không dùng guard trong
-  `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser
-  của `verifier.py` và thêm test hồi quy.
+- Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu `truncated` nếu vẫn chưa xong. Model reasoning có thể đốt hết ngân sách trước khi ra `\boxed{}`; khi đó eval in `SAI (CẮT)` thay vì tính là sai kiến thức.
+- Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần; khi đó router báo hết quota và chuyển fallback.
+- Verifier chỉ kiểm chứng được phương trình/hệ phương trình một ẩn. Bài đếm, hình học, chứng minh, bất phương trình và đại lượng suy ra vẫn là `unverified` (an toàn, không đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
+- False negative của verifier trên eval set hiện là **0%**. Không dùng guard trong `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser của `verifier.py` và thêm test hồi quy.
 
 ## Roadmap
 

@@ -1,0 +1,44 @@
+{
+  "eval_csv": "data/evaluation/rag_eval_hard.csv",
+  "num_questions": 5,
+  "num_evaluated": 5,
+  "num_errors": 0,
+  "use_rag": true,
+  "top_k": 4,
+  "accuracy": 0.0,
+  "mean_latency": 1.9,
+  "cache_hit_rate": 1.0,
+  "rag_rate": 1.0,
+  "truncated": 0,
+  "verification": {
+    "verified": 0,
+    "failed": 0,
+    "unverified": 4,
+    "verified_rate": 0.0,
+    "failed_rate": 0.0,
+    "unverified_rate": 0.8,
+    "retried": 0,
+    "raw_false_negatives": 0,
+    "raw_false_negative_rate": 0.0,
+    "raw_false_negative_rate_correct": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "by_level": {
+    "Level 4": {
+      "n": 4,
+      "accuracy": 0.0,
+      "mean_latency": 2.04
+    },
+    "Level 5": {
+      "n": 1,
+      "accuracy": 0.0,
+      "mean_latency": 1.31
+    }
+  },
+  "by_provider": {
+    "ollama": {
+      "n": 5,
+      "accuracy": 0.0
+    }
+  }
+}

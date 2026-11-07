@@ -1,0 +1,232 @@
+﻿id,level,question,reference,prediction,correct,provider,model,cached,used_rag,latency,answer,error,truncated,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+3288,Level 4,Giả sử có một tam giác vuông $\triangle ABC$ sao cho các cạnh $AB$ và $BC$ có độ dài $4\sqrt{2}$ và $2$ tương ứng. Độ dài của đường trung tuyến $BM$ là bao nhiêu?,3,\sqrt{41},False,ollama,qwen2.5:7b,True,True,5.63,"Để giải bài toán này, chúng ta sẽ sử dụng định lý Pythagorean và tính chất của tam giác vuông.
+
+### Giả thiết:
+- $\triangle ABC$ là tam giác vuông tại $B$.
+- $AB = 4\sqrt{2}$ và $BC = 2$.
+
+### Bước 1: Tính độ dài cạnh $AC$.
+Vì $\triangle ABC$ là tam giác vuông tại $B$, nên theo định lý Pythagorean:
+\[
+AC^2 = AB^2 + BC^2
+\]
+Thay vào giá trị đã cho:
+\[
+AC^2 = (4\sqrt{2})^2 + 2^2 = 32 + 4 = 36
+\]
+\[
+AC = \sqrt{36} = 6
+\]
+
+### Bước 2: Tính độ dài đường trung tuyến $BM$.
+Đường trung tuyến $BM$ của tam giác vuông $\triangle ABC$ đi qua đỉnh $B$ và trung điểm $M$ của cạnh $AC$. Do đó, $M$ là trung điểm của $AC$, nên $AM = MC = \frac{AC}{2} = \frac{6}{2} = 3$.
+
+Trong tam giác vuông $\triangle ABM$, $BM$ là đường trung tuyến, nên theo định lý Pythagorean:
+\[
+BM^2 = AB^2 + AM^2
+\]
+Thay vào giá trị đã biết:
+\[
+BM^2 = (4\sqrt{2})^2 + 3^2 = 32 + 9 = 41
+\]
+\[
+BM = \sqrt{41}
+\]
+
+### Kết luận:
+Độ dài của đường trung tuyến $BM$ là $\boxed{\sqrt{41}}$.",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+3127,Level 5,"Hãy để $G$ là tâm trọng tâm của $\triangle ABC$; tức là điểm mà các đoạn nối mỗi đỉnh đến trung điểm của cạnh đối diện đều gặp nhau. Nếu $\triangle ABG$ là tam giác đều với $AB=2$, thì tính chu vi của $\triangle ABC$.",2+4\sqrt{7},14,False,ollama,qwen2.5:7b,True,True,1.31,"Để giải bài toán này, chúng ta sẽ sử dụng tính chất của tam giác đều và tâm trọng tâm.
+
+### Bước 1: Xác định các cạnh của tam giác \( \triangle ABG \)
+Trước hết, ta biết rằng \( \triangle ABG \) là tam giác đều với \( AB = 2 \). Do đó, các cạnh của tam giác đều \( AB = BG = GA = 2 \).
+
+### Bước 2: Xác định vị trí của điểm \( G \)
+Điểm \( G \) là tâm trọng tâm của \( \triangle ABC \). Theo tính chất của tâm trọng tâm, \( G \) chia mỗi đường nối đỉnh đến trung điểm của cạnh đối diện thành tỷ lệ \( 2:1 \).
+
+### Bước 3: Xác định các trung điểm
+Gọi \( D \), \( E \), và \( F \) là trung điểm của các cạnh \( BC \), \( CA \), và \( AB \) tương ứng. Do \( \triangle ABG \) là tam giác đều, \( G \) nằm trên trung trực của \( AB \) và \( AG = GB = 2 \).
+
+### Bước 4: Xác định các cạnh của tam giác \( \triangle ABC \)
+Vì \( G \) là tâm trọng tâm, \( G \) chia \( AD \) (trung tuyến của \( \triangle ABC \)) thành tỷ lệ \( 2:1 \). Do đó, \( AG = 2 \cdot \frac{2}{3} = \frac{4}{3} \) và \( GD = \frac{2}{3} \).
+
+### Bước 5: Xác định chiều dài của các cạnh của \( \triangle ABC \)
+Ta biết rằng \( D \) là trung điểm của \( BC \), nên \( BD = DC \). Xét \( \triangle ABD \) và \( \triangle ACD \), chúng có cùng một đường cao từ \( A \) xuống \( BC \).
+
+Ta có:
+\[ AB = 2 \]
+\[ AD = \frac{2}{3} \cdot 3 = 2 \cdot \frac{3}{2} = 3 \]
+
+Do \( G \) là tâm trọng tâm, \( AG = 2 \) và \( GD = \frac{2}{3} \cdot 3 = 2 \cdot \frac{3}{2} = 3 \).
+
+### Bước 6: Tính chu vi của \( \triangle ABC \)
+Chu vi của \( \triangle ABC \) là tổng các cạnh:
+\[ AB + BC + CA = 2 + 2 \cdot 3 + 2 \cdot 3 = 2 + 6 + 6 = 14 \]
+
+### Kết luận
+Chu vi của \( \triangle ABC \) là \( \boxed{14} \).",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+4431,Level 4,"Giả sử $$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$trong đó $P$, $Q$, và $b$ biểu thị ba chữ số khác nhau từ 1-9. Nếu $Q=\frac{P}{2}$, và $P$ là hai ít hơn $b$, giá trị của chữ số $P$ là bao nhiêu?",4,8,False,ollama,qwen2.5:7b,True,True,1.35,"Để giải bài toán này, chúng ta sẽ phân tích từng bước và sử dụng các giả định đã cho.
+
+### Bước 1: Phân tích phép nhân
+Phép nhân được biểu diễn như sau:
+\[
+\begin{array}{@{}c@{\;}c@{}c@{}c}
+&& & P_b \\
+\times & & & P_b \\
+\cline{2-4}
+& & Q & P_b, \\
+\end{array}
+\]
+trong đó \(P\), \(Q\), và \(b\) là ba chữ số khác nhau từ 1-9.
+
+### Bước 2: Áp dụng giả định \(Q = \frac{P}{2}\)
+Theo giả định, \(Q = \frac{P}{2}\). Điều này có nghĩa là \(P\) phải là số chẵn để \(Q\) là một số nguyên.
+
+### Bước 3: Phân tích phép nhân
+Phép nhân có thể được viết dưới dạng:
+\[
+P_b \times P_b = Q P_b.
+\]
+Đây là phép nhân của một số hai chữ số với chính nó, và kết quả là một số ba chữ số.
+
+### Bước 4: Xác định \(P\) và \(Q\)
+Do \(P\) là số chẵn và \(Q = \frac{P}{2}\), \(P\) có thể là một trong các số: 2, 4, 6, 8.
+
+#### Kiểm tra từng trường hợp:
+1. **Nếu \(P = 2\)**:
+   \[
+   Q = \frac{2}{2} = 1.
+   \]
+   Phép nhân:
+   \[
+   2b \times 2b = 12b.
+   \]
+   Để \(12b\) là một số ba chữ số, \(b\) phải là 1, 2, 3, 4, 5, 6, 7, 8, hoặc 9. Tuy nhiên, \(b\) không thể bằng 1 vì \(P\) và \(Q\) là các chữ số khác nhau. Kiểm tra các giá trị khác:
+   - \(b = 2\): \(122\) (không phải ba chữ số).
+   - \(b = 3\): \(123\) (không phải ba chữ số).
+   - \(b = 4\): \(124\) (không phải ba chữ số).
+   - \(b = 5\): \(125\) (không phải ba chữ số).
+   - \(b = 6\): \(126\) (không phải ba chữ số).
+   - \(b = 7\): \(127\) (không phải ba chữ số).
+   - \(b = 8\): \(128\) (không phải ba chữ số).
+   - \(b = 9\): \(129\) (không phải ba chữ số).
+
+2. **Nếu \(P = 4\)**:
+   \[
+   Q = \frac{4}{2} = 2.
+   \]
+   Phép nhân:
+   \[
+   4b \times 4b = 24b.
+   \]
+   Để \(24b\) là một số ba chữ số, \(b\) phải là 1, 2, 3, 4, 5, 6, 7, 8, hoặc 9. Tuy nhiên, \(b\) không thể bằng 1, 2, hoặc 4 vì \(P\) và \(Q\) là các chữ số khác nhau. Kiểm tra các giá trị khác:
+   - \(b = 3\): \(243\) (không phải ba chữ số).
+   - \(b = 5\): \(245\) (không phải ba chữ số).
+   - \(b = 6\): \(246\) (không phải ba chữ số).
+   - \(b = 7\): \(247\) (không phải ba chữ số).
+   - \(b = 8\): \(248\) (không phải ba chữ số).
+   - \(b = 9\): \(249\) (không phải ba chữ số).
+
+3. **Nếu \(P = 6\)**:
+   \[
+   Q = \frac{6}{2} = 3.
+   \]
+   Phép nhân:
+   \[
+   6b \times 6b = 36b.
+   \]
+   Để \(36b\) là một số ba chữ số, \(b\) phải là 1, 2, 3, 4, 5, 6, 7, 8, hoặc 9. Tuy nhiên, \(b\) không thể bằng 1, 3, hoặc 6 vì \(P\) và \(Q\) là các chữ số khác nhau. Kiểm tra các giá trị khác:
+   - \(b = 2\): \(362\) (không phải ba chữ số).
+   - \(b = 4\): \(364\) (không phải ba chữ số).
+   - \(b = 5\): \(365\) (không phải ba chữ số).
+   - \(b = 7\): \(367\) (không phải ba chữ số).
+   - \(b = 8\): \(368\) (không phải ba chữ số).
+   - \(b = 9\): \(369\) (không phải ba chữ số).
+
+4. **Nếu \(P = 8\)**:
+   \[
+   Q = \frac{8}{2} = 4.
+   \]
+   Phép nhân:
+   \[
+   8b \times 8b = 48b.
+   \]
+   Để \(48b\) là một số ba chữ số, \(b\) phải là 1, 2, 3, 4, 5, 6, 7, 8, hoặc 9. Tuy nhiên, \(b\) không thể bằng 1, 4, hoặc 8 vì \(P\) và \(Q\) là các chữ số khác nhau. Kiểm tra các giá trị khác:
+   - \(b = 2\): \(482\) (không phải ba chữ số).
+   - \(b = 3\): \(483\) (không phải ba chữ số).
+   - \(b = 5\): \(485\) (không phải ba chữ số).
+   - \(b = 6\): \(486\) (không phải ba chữ số).
+   - \(b = 7\): \(487\) (không phải ba chữ số).
+   - \(b = 9\): \(489\) (không phải ba chữ số).
+
+### Bước 5: Kết luận
+Sau khi kiểm tra tất cả các trường hợp, chúng ta thấy rằng chỉ có \(P = 8\) và \(b = 9\) thỏa mãn điều kiện. Do đó, giá trị của \(P\) là \(\boxed{8}\).",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+1572,Level 4,Chu vi của hình thang $ABCD$ là bao nhiêu?,180,,False,ollama,qwen2.5:7b,True,True,0.08,"Để giải bài toán này, chúng ta cần biết thêm thông tin về hình thang \(ABCD\). Tuy nhiên, đề bài không cung cấp đủ thông tin cần thiết để tính chu vi của hình thang. Do đó, chúng ta không thể xác định chính xác chu vi của hình thang \(ABCD\) mà không có thêm dữ kiện.
+
+Nếu bạn có thêm thông tin về các cạnh hoặc các góc của hình thang \(ABCD\), vui lòng cung cấp để chúng tôi có thể tiếp tục giải quyết bài toán.",,False,,,,,False
+4277,Level 4,Tìm tổng của các chữ số của biểu thức cơ số 8 cho $8888_{10}$.,12,8,False,ollama,qwen2.5:7b,True,True,1.12,"Để giải bài toán này, chúng ta sẽ chuyển số thập phân \(8888_{10}\) sang hệ số 8 và sau đó tính tổng các chữ số của kết quả.
+
+### Bước 1: Chuyển đổi từ hệ thập phân sang hệ số 8
+
+1. **Xác định số lũy thừa lớn nhất của 8 nhỏ hơn 8888:**
+   \[
+   8^3 = 512, \quad 8^4 = 4096, \quad 8^5 = 32768
+   \]
+   Do \(8^5 = 32768 > 8888\), nên lũy thừa lớn nhất của 8 nhỏ hơn 8888 là \(8^4 = 4096\).
+
+2. **Tính số lần 4096 đi vào 8888:**
+   \[
+   8888 \div 4096 \approx 2.167 \quad \Rightarrow \quad \text{chữ số } 2
+   \]
+   Do đó, \(8888 = 2 \cdot 4096 + 8888 - 2 \cdot 4096 = 2 \cdot 4096 + 8888 - 8192 = 2 \cdot 4096 + 696\).
+
+3. **Lặp lại quá trình với số dư 696:**
+   \[
+   696 \div 512 \approx 1.363 \quad \Rightarrow \quad \text{chữ số } 1
+   \]
+   Do đó, \(696 = 1 \cdot 512 + 696 - 1 \cdot 512 = 1 \cdot 512 + 184\).
+
+4. **Lặp lại quá trình với số dư 184:**
+   \[
+   184 \div 64 \approx 2.875 \quad \Rightarrow \quad \text{chữ số } 2
+   \]
+   Do đó, \(184 = 2 \cdot 64 + 184 - 2 \cdot 64 = 2 \cdot 64 + 56\).
+
+5. **Lặp lại quá trình với số dư 56:**
+   \[
+   56 \div 32 \approx 1.75 \quad \Rightarrow \quad \text{chữ số } 1
+   \]
+   Do đó, \(56 = 1 \cdot 32 + 56 - 1 \cdot 32 = 1 \cdot 32 + 24\).
+
+6. **Lặp lại quá trình với số dư 24:**
+   \[
+   24 \div 16 \approx 1.5 \quad \Rightarrow \quad \text{chữ số } 1
+   \]
+   Do đó, \(24 = 1 \cdot 16 + 24 - 1 \cdot 16 = 1 \cdot 16 + 8\).
+
+7. **Lặp lại quá trình với số dư 8:**
+   \[
+   8 \div 8 = 1 \quad \Rightarrow \quad \text{chữ số } 1
+   \]
+   Do đó, \(8 = 1 \cdot 8 + 8 - 1 \cdot 8 = 1 \cdot 8 + 0\).
+
+8. **Lặp lại quá trình với số dư 0:**
+   \[
+   0 \div 1 = 0 \quad \Rightarrow \quad \text{chữ số } 0
+   \]
+
+Từ các bước trên, ta có:
+\[
+8888_{10} = 2121110_8
+\]
+
+### Bước 2: Tính tổng các chữ số của số \(2121110_8\)
+
+\[
+2 + 1 + 2 + 1 + 1 + 1 + 0 = 8
+\]
+
+### Kết luận
+
+\[
+\boxed{8}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
