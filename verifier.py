@@ -229,6 +229,13 @@ class _Equation:
     symbols: frozenset
 
 
+@dataclass
+class _Inequality:
+    expr: object  # lhs - rhs
+    op: str  # ">", "<", ">=", "<="
+    symbols: frozenset
+
+
 # ---------------------------------------------------------------------------
 # Làm sạch LaTeX -> biểu thức SymPy
 # ---------------------------------------------------------------------------
@@ -511,6 +518,92 @@ def _extract_equations(question: str) -> list[_Equation]:
         seen.add(key)
         equations.append(parsed)
     return equations
+
+
+# ---------------------------------------------------------------------------
+# Trích xuất bất phương trình
+# ---------------------------------------------------------------------------
+def _extract_inequalities(question: str) -> list[_Inequality]:
+    """Trích xuất các bất phương trình từ câu hỏi."""
+    text = _strip_noise(question)
+    raw_candidates: list[str] = []
+
+    # Đoạn công thức trong $...$, \[...\], \(...\).
+    segments: list[str] = []
+    plain = _remove_environments(text)
+    for pattern in (
+        r"\$\$(.+?)\$\$",
+        r"\\\[(.+?)\\\]",
+        r"\\\((.+?)\\\)",
+        r"\$(.+?)\$",
+    ):
+        for match in re.finditer(pattern, plain, flags=re.S):
+            segments.append(match.group(1))
+        plain = re.sub(pattern, " ", plain, flags=re.S)
+
+    for segment in segments:
+        for row in re.split(r"\\\\", segment):
+            # Kiểm tra có dấu bất phương trình
+            if any(op in row for op in (">", "<", "≥", "≤", "\\ge", "\\le", "\\gt", "\\lt")):
+                raw_candidates.append(row)
+
+    # Fallback: tìm bất phương trình trong văn bản thù
+    # Tìm mẫu: biểu thức >/</>=/<= biểu thức
+    for match in re.finditer(
+        r"([0-9A-Za-z]+(?:[\-+*/^()][0-9A-Za-z]+)*)\s*(>=|<=|>|<)\s*"
+        r"([0-9A-Za-z]+(?:[\-+*/^()][0-9A-Za-z]+)*)",
+        plain,
+    ):
+        raw_candidates.append(match.group(0))
+
+    inequalities: list[_Inequality] = []
+    seen: set[str] = set()
+    for candidate in raw_candidates:
+        parsed = _parse_inequality_text(candidate)
+        if parsed is None:
+            continue
+        key = str(parsed.expr) + parsed.op
+        if key in seen:
+            continue
+        seen.add(key)
+        inequalities.append(parsed)
+    return inequalities
+
+
+def _parse_inequality_text(raw: str) -> _Inequality | None:
+    """Parse một bất phương trình thành biểu thức SymPy."""
+    cleaned = _remove_text_blocks(_strip_noise(raw)).strip()
+    # Chuẩn hóa các ký hiệu bất phương trình LaTeX
+    cleaned = cleaned.replace("\\ge", ">=").replace("\\leq", "<=").replace("\\le", "<=")
+    cleaned = cleaned.replace("\\gt", ">").replace("\\lt", "<")
+
+    # Tìm vị trí của dấu bất phương trình (ưu tiên >= và <= trước > và <)
+    match = re.search(r"(>=|<=|>|<)", cleaned)
+    if not match:
+        return None
+
+    op = match.group(1)
+    pos = match.start()
+    lhs = cleaned[:pos].strip()
+    rhs = cleaned[pos + len(op):].strip()
+
+    try:
+        lhs_expr = _sympify_side(lhs)
+        rhs_expr = _sympify_side(rhs)
+    except Exception:
+        return None
+
+    if not lhs_expr.free_symbols:
+        return None
+
+    # Tạo biểu thức bất phương trình: lhs - rhs
+    diff = sympy.expand(lhs_expr - rhs_expr)
+    symbols = frozenset(diff.free_symbols)
+
+    if len(symbols) != 1:
+        return None
+
+    return _Inequality(expr=diff, op=op, symbols=symbols)
 
 
 # ---------------------------------------------------------------------------
@@ -807,6 +900,255 @@ def _verify_system(equations: list[_Equation], answer: str) -> VerificationResul
     )
 
 
+# ---------------------------------------------------------------------------
+# Kiểm tra bất phương trình
+# ---------------------------------------------------------------------------
+def _parse_interval(answer: str) -> tuple | None:
+    """Parse khoảng cách từ đáp án như (1, 5), [1, 5), x ∈ (1, 5).
+
+    Trả về (left, right, left_inclusive, right_inclusive) hoặc None.
+    """
+    text = _strip_noise(answer).strip()
+    # Bỏ tiền tố "x ∈", "x ∈ ", etc.
+    text = re.sub(r"^[a-zA-Z]\s*[∈]\s*", "", text)
+    text = re.sub(r"^[a-zA-Z]\s*:\s*", "", text)
+
+    match = re.match(r"^([\(\[])\s*(.+?)\s*,\s*(.+?)\s*([\)\]])$", text)
+    if not match:
+        return None
+
+    left_bracket = match.group(1)
+    left_val_str = match.group(2).strip()
+    right_val_str = match.group(3).strip()
+    right_bracket = match.group(4)
+
+    left_inclusive = left_bracket == "["
+    right_inclusive = right_bracket == "]"
+
+    try:
+        left_val = _sympify_side(left_val_str)
+        right_val = _sympify_side(right_val_str)
+    except Exception:
+        return None
+
+    return (left_val, right_val, left_inclusive, right_inclusive)
+
+
+def _verify_inequality(ineq: _Inequality, answer: str) -> VerificationResult:
+    """Kiểm tra xem đáp án có thỏa mãn bất phương trình không."""
+    variable = next(iter(ineq.symbols))
+
+    # Thử parse đáp án thành giá trị số
+    values = _parse_values(answer)
+    if values:
+        satisfied = []
+        failed = []
+        inconclusive = []
+        for value in values:
+            try:
+                result = ineq.expr.subs({variable: value})
+                if result.has(sympy.nan, sympy.zoo, sympy.oo, -sympy.oo):
+                    inconclusive.append(f"{variable}={sympy.sstr(value)} (không xác định)")
+                    continue
+                if ineq.op == ">":
+                    ok = bool(result > 0)
+                elif ineq.op == "<":
+                    ok = bool(result < 0)
+                elif ineq.op == ">=":
+                    ok = bool(result >= 0)
+                elif ineq.op == "<=":
+                    ok = bool(result <= 0)
+                else:
+                    ok = None
+
+                if ok is True:
+                    satisfied.append(value)
+                elif ok is False:
+                    failed.append(f"{variable}={sympy.sstr(value)}")
+                else:
+                    inconclusive.append(f"{variable}={sympy.sstr(value)} (không kiểm tra được)")
+            except Exception:
+                failed.append(f"{variable}={sympy.sstr(value)} (lỗi tính toán)")
+
+        if inconclusive and not satisfied and not failed:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_inequality",
+                "Không kiểm tra chắc chắn được: " + "; ".join(inconclusive),
+            )
+        if failed:
+            return VerificationResult(
+                STATUS_FAILED,
+                "sympy_inequality",
+                f"Giá trị không thỏa mãn bất phương trình: {'; '.join(failed)}",
+            )
+        if satisfied:
+            rendered = ", ".join(sympy.sstr(v) for v in satisfied)
+            return VerificationResult(
+                STATUS_VERIFIED,
+                "sympy_inequality",
+                f"Giá trị {variable} = {rendered} thỏa mãn bất phương trình.",
+            )
+
+    # Thử parse đáp án thành khoảng cách
+    interval = _parse_interval(answer)
+    if interval:
+        left_val, right_val, left_inc, right_inc = interval
+        try:
+            # Kiểm tra xem khoảng có hợp lệ không (left < right)
+            diff = right_val - left_val
+            if diff.is_number and float(diff) <= 0:
+                return VerificationResult(
+                    STATUS_FAILED,
+                    "sympy_inequality",
+                    "Khoảng nghiệm không hợp lệ (v trái nhỏ hơn hoặc bằng v phải).",
+                )
+        except Exception:
+            pass
+
+        # Thử dùng solveset để tính tập giải thực tế
+        try:
+            if ineq.op == ">":
+                solution_set = sympy.solveset(ineq.expr > 0, variable, domain=sympy.S.Reals)
+            elif ineq.op == "<":
+                solution_set = sympy.solveset(ineq.expr < 0, variable, domain=sympy.S.Reals)
+            elif ineq.op == ">=":
+                solution_set = sympy.solveset(ineq.expr >= 0, variable, domain=sympy.S.Reals)
+            elif ineq.op == "<=":
+                solution_set = sympy.solveset(ineq.expr <= 0, variable, domain=sympy.S.Reals)
+            else:
+                return VerificationResult(
+                    STATUS_UNVERIFIED,
+                    "sympy_inequality",
+                    "Độ bất phương trình không hỗ trợ.",
+                )
+        except Exception:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_inequality",
+                "SymPy không giải được bất phương trình.",
+            )
+
+        # Kiểm tra xem khoảng đáp án có khớp với tập giải không
+        # Dùng cách đơn giản: kiểm tra xem các điểm đầu/cuối của khoảng đáp án
+        # có thuộc tập giải không
+        test_points = [left_val, right_val]
+        mid = (left_val + right_val) / 2
+        test_points.append(mid)
+
+        all_in = True
+        any_in = False
+        for pt in test_points:
+            try:
+                in_set = pt in solution_set
+                if in_set:
+                    any_in = True
+                else:
+                    all_in = False
+            except Exception:
+                all_in = False
+
+        if all_in and any_in:
+            return VerificationResult(
+                STATUS_VERIFIED,
+                "sympy_inequality",
+                f"Khoảng nghiệm {answer} khớp với tập giải {sympy.sstr(solution_set)}.",
+            )
+        if any_in:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_inequality",
+                f"Một phần khoảng nghiệm khớp tập giải {sympy.sstr(solution_set)}.",
+            )
+
+    # Thử dùng solveset để tính tập giải và so sánh với đáp án chuỗi
+    try:
+        if ineq.op == ">":
+            solution_set = sympy.solveset(ineq.expr > 0, variable, domain=sympy.S.Reals)
+        elif ineq.op == "<":
+            solution_set = sympy.solveset(ineq.expr < 0, variable, domain=sympy.S.Reals)
+        elif ineq.op == ">=":
+            solution_set = sympy.solveset(ineq.expr >= 0, variable, domain=sympy.S.Reals)
+        elif ineq.op == "<=":
+            solution_set = sympy.solveset(ineq.expr <= 0, variable, domain=sympy.S.Reals)
+        else:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_inequality",
+                "Độ bất phương trình không hỗ trợ.",
+            )
+    except Exception:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "sympy_inequality",
+            "SymPy không giải được bất phương trình.",
+        )
+
+    answer_compact = _compact(answer).replace(" ", "")
+    solution_str = str(solution_set).replace(" ", "").lower()
+    if answer_compact and (answer_compact in solution_str or solution_str in answer_compact):
+        return VerificationResult(
+            STATUS_VERIFIED,
+            "sympy_inequality",
+            f"Tập giải {sympy.sstr(solution_set)} khớp đáp án.",
+        )
+
+    return VerificationResult(
+        STATUS_UNVERIFIED,
+        "sympy_inequality",
+        "Không kiểm tra chắc chắn được đáp án bất phương trình.",
+    )
+
+
+def _verify_expression(question: str, answer: str) -> VerificationResult:
+    """Kiểm tra xem đáp án có đúng giá trị của biểu thức trong đề không."""
+    # Tìm các biểu thức toán học trong câu hỏi
+    text = _strip_noise(question)
+    segments: list[str] = []
+    plain = _remove_environments(text)
+    for pattern in (
+        r"\$\$(.+?)\$\$",
+        r"\\\[(.+?)\\\]",
+        r"\\\((.+?)\\\)",
+        r"\$(.+?)\$",
+    ):
+        for match in re.finditer(pattern, plain, flags=re.S):
+            segments.append(match.group(1))
+        plain = re.sub(pattern, " ", plain, flags=re.S)
+
+    # Tìm các chuỗi có dạng "tính ...", "giá trị của ..."
+    calc_patterns = [
+        r"tính\s+(.+?)(?:[.!?]|$)",
+        r"giá\s+trị\s+của\s+(.+?)(?:[.!?]|$)",
+        r"tính\s+giá\s+trị\s+(.+?)(?:[.!?]|$)",
+    ]
+    for pattern in calc_patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            expr_str = match.group(1).strip()
+            if not expr_str:
+                continue
+            try:
+                expr_value = _sympify_side(expr_str)
+                answer_value = _sympify_side(answer)
+                if expr_value.free_symbols or answer_value.free_symbols:
+                    continue
+                difference = sympy.simplify(expr_value - answer_value)
+                if difference == 0:
+                    return VerificationResult(
+                        STATUS_VERIFIED,
+                        "sympy_expression",
+                        f"Biểu thức {expr_str} = {sympy.sstr(answer_value)}.",
+                    )
+            except Exception:
+                continue
+
+    return VerificationResult(
+        STATUS_UNVERIFIED,
+        "none",
+        "Không tìm thấy biểu thức để kiểm chứng.",
+    )
+
+
 def _verify_no_solution(equation: _Equation, all_solutions: bool) -> VerificationResult:
     variable = next(iter(equation.symbols))
     try:
@@ -880,12 +1222,41 @@ def _verify_core(question: str, final_answer: str) -> VerificationResult:
     if _is_system_request(question):
         return _verify_system(equations, answer)
 
-    if not _is_solve_request(question):
+    # Kiểm tra bất phương trình nếu đề có dấu bất phương trình
+    inequalities = _extract_inequalities(question)
+    if inequalities:
+        if len(inequalities) == 1:
+            return _verify_inequality(inequalities[0], answer)
+        # Nhiều bất phương trình: kiểm tra từng cái, tất cả phải thỏa mãn
+        all_ok = True
+        any_fail = False
+        for ineq in inequalities:
+            result = _verify_inequality(ineq, answer)
+            if result.status == STATUS_FAILED:
+                any_fail = True
+            elif result.status != STATUS_VERIFIED:
+                all_ok = False
+        if any_fail:
+            return VerificationResult(
+                STATUS_FAILED,
+                "sympy_inequality",
+                "Một số giá trị không thỏa mãn bất phương trình.",
+            )
+        if all_ok:
+            return VerificationResult(
+                STATUS_VERIFIED,
+                "sympy_inequality",
+                "Tất cả giá trị thỏa mãn các bất phương trình.",
+            )
         return VerificationResult(
             STATUS_UNVERIFIED,
-            "none",
-            "Đề không phải dạng giải phương trình thuần túy.",
+            "sympy_inequality",
+            "Không kiểm tra chắc chắn được tất cả các bất phương trình.",
         )
+
+    if not _is_solve_request(question):
+        # Thử kiểm tra dạng tính giá trị biểu thức
+        return _verify_expression(question, answer)
 
     if len(equations) != 1:
         return VerificationResult(

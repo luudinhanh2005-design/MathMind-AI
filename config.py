@@ -70,8 +70,11 @@ LLM_FALLBACKS = [
 ]
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "3000"))
+MAX_TRUNCATION_TOKENS = int(os.getenv("MAX_TRUNCATION_TOKENS", "32000"))
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "120"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
+# Nếu bật, router sẽ ưu tiên model không reasoning khi gặp truncation trên bài khó.
+REASONING_EFFORT = os.getenv("REASONING_EFFORT", "auto").strip().lower()
 CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
 

@@ -23,9 +23,11 @@ from openai import (
 from config import (
     LLM_MODEL,
     MAX_OUTPUT_TOKENS,
+    MAX_TRUNCATION_TOKENS,
     PROVIDER_BASE_URLS,
     PROVIDER_KEYS,
     PROVIDER_MODELS,
+    REASONING_EFFORT,
     REQUEST_TIMEOUT,
     TEMPERATURE,
 )
@@ -116,6 +118,7 @@ def chat(
     temperature: float = TEMPERATURE,
     max_tokens: int = MAX_OUTPUT_TOKENS,
     timeout: float | None = None,
+    reasoning_effort: str | None = None,
 ) -> ChatResult:
     """Gọi một provider và trả về câu trả lời dạng text."""
     chosen_model = resolve_model(provider, model)
@@ -125,13 +128,17 @@ def chat(
     client = get_client(provider)
     started = time.perf_counter()
     try:
-        response = client.chat.completions.create(
-            model=chosen_model,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            timeout=timeout or REQUEST_TIMEOUT,
-        )
+        create_kwargs = {
+            "model": chosen_model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "timeout": timeout or REQUEST_TIMEOUT,
+        }
+        # Groq hỗ trợ reasoning_effort cho model reasoning (gpt-oss...).
+        if reasoning_effort and provider == "groq":
+            create_kwargs["reasoning_effort"] = reasoning_effort
+        response = client.chat.completions.create(**create_kwargs)
     except Exception as error:  # noqa: BLE001 - chuyển thành ProviderError
         raise ProviderError(provider, _classify_error(error), str(error)) from error
 

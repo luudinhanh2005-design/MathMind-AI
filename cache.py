@@ -23,6 +23,7 @@ class ResponseCache:
         messages: list[dict],
         temperature: float,
         max_tokens: int,
+        reasoning_effort: str | None = None,
     ) -> str:
         payload = {
             "provider": provider,
@@ -30,6 +31,7 @@ class ResponseCache:
             "messages": messages,
             "temperature": round(float(temperature), 4),
             "max_tokens": int(max_tokens),
+            "reasoning_effort": reasoning_effort,
         }
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()

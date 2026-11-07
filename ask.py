@@ -118,6 +118,13 @@ def main() -> None:
     parser.add_argument(
         "--explain", action="store_true", help="Viết lại lời giải chi tiết cho học sinh"
     )
+    parser.add_argument(
+        "--reasoning-effort",
+        type=str,
+        default=None,
+        choices=["none", "low", "medium", "high"],
+        help="Khả năng reasoning của model (Groq gpt-oss)",
+    )
     args = parser.parse_args()
 
     pipeline = RAGPipeline()
@@ -136,6 +143,7 @@ def main() -> None:
                 temperature=args.temperature,
                 max_tokens=args.max_tokens,
                 draw=not args.no_draw,
+                reasoning_effort=args.reasoning_effort,
             )
         except AllProvidersFailed as error:
             print(f"LỖI: {error}")

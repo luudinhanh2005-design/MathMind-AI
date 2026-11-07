@@ -19,6 +19,8 @@ from config import (
     LLM_MAX_RETRIES,
     LLM_PROVIDER,
     MAX_OUTPUT_TOKENS,
+    MAX_TRUNCATION_TOKENS,
+    REASONING_EFFORT,
     TEMPERATURE,
     setup_utf8,
 )
@@ -30,9 +32,6 @@ from llm_client import (
     is_configured,
     resolve_model,
 )
-
-
-MAX_TRUNCATION_TOKENS = 16000
 
 
 @dataclass
@@ -80,6 +79,7 @@ def generate(
     max_tokens: int = MAX_OUTPUT_TOKENS,
     use_cache: bool = CACHE_ENABLED,
     verbose: bool = False,
+    reasoning_effort: str | None = None,
 ) -> RouteResult:
     attempts: list[dict] = []
     order = provider_order(providers)
@@ -102,7 +102,12 @@ def generate(
             continue
 
         cache_key = _default_cache.key_for(
-            provider, chosen_model, messages, temperature, max_tokens
+            provider,
+            chosen_model,
+            messages,
+            temperature,
+            max_tokens,
+            reasoning_effort,
         )
         if use_cache:
             cached = _default_cache.get(cache_key)
@@ -129,13 +134,10 @@ def generate(
                     model=chosen_model,
                     temperature=temperature,
                     max_tokens=effective_max_tokens,
+                    reasoning_effort=reasoning_effort,
                 )
                 # Output bị cắt vì hết token: thử lại với giới hạn cao hơn.
-                if (
-                    result.finish_reason == "length"
-                    and effective_max_tokens < MAX_TRUNCATION_TOKENS
-                    and retry < LLM_MAX_RETRIES
-                ):
+                if result.finish_reason == "length" and retry < LLM_MAX_RETRIES:
                     effective_max_tokens = min(
                         effective_max_tokens * 2, MAX_TRUNCATION_TOKENS
                     )
@@ -189,6 +191,7 @@ def generate(
                     "provider": result.provider,
                     "usage": result.usage,
                     "finish_reason": result.finish_reason,
+                    "reasoning_effort": reasoning_effort,
                 },
             )
 

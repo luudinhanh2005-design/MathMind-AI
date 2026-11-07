@@ -8,6 +8,7 @@ import router
 from config import (
     GEOMETRY_ENABLED,
     MIN_SCORE,
+    REASONING_EFFORT,
     TOP_K,
     VERIFY_ENABLED,
     VERIFY_MAX_RETRIES,
@@ -105,6 +106,7 @@ class RAGPipeline:
         temperature: float | None = None,
         max_tokens: int | None = None,
         draw: bool = True,
+        reasoning_effort: str | None = None,
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
@@ -130,6 +132,8 @@ class RAGPipeline:
             kwargs["temperature"] = temperature
         if max_tokens is not None:
             kwargs["max_tokens"] = max_tokens
+        if reasoning_effort is not None:
+            kwargs["reasoning_effort"] = reasoning_effort
 
         result = self.generator(messages, **kwargs)
 
