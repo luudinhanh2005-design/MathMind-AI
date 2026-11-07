@@ -5,10 +5,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import router
-from config import MIN_SCORE, TOP_K
+from config import (
+    MIN_SCORE,
+    TOP_K,
+    VERIFY_ENABLED,
+    VERIFY_MAX_RETRIES,
+    VERIFY_MODE,
+)
 from math_utils import extract_boxed
-from prompts import build_messages
+from prompts import build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
+from verifier import STATUS_FAILED, VerificationResult, verify_answer
 
 
 @dataclass
@@ -32,6 +39,7 @@ class RAGAnswer:
     cached: bool = False
     used_rag: bool = False
     truncated: bool = False
+    verification: VerificationResult | None = None
     attempts: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -55,6 +63,15 @@ class RAGAnswer:
                 }
                 for source in self.sources
             ],
+            "verification": {
+                "status": self.verification.status if self.verification else None,
+                "method": self.verification.method if self.verification else None,
+                "detail": self.verification.detail if self.verification else None,
+                "retried": self.verification.retried if self.verification else False,
+            }
+            if self.verification
+            else None,
+            "attempts": self.attempts,
         }
 
 
@@ -114,15 +131,49 @@ class RAGPipeline:
             for doc in documents
         ]
 
+        # --- BƯỚC XÁC MINH TỰ ĐỘNG ---
+        final_answer = extract_boxed(result.text)
+        verification = None
+        if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
+            verification = verify_answer(question, result.text, final_answer)
+
+            # Chỉ sửa lời giải khi verifier kết luận chắc chắn "failed".
+            if verification.status == STATUS_FAILED and VERIFY_MAX_RETRIES > 0:
+                verification.retried = True
+                try:
+                    repair_messages = build_repair_messages(
+                        question,
+                        result.text,
+                        verification.detail,
+                        context,
+                    )
+                    repaired = self.generator(repair_messages, **kwargs)
+                except Exception:  # noqa: BLE001 - giữ lời giải cũ nếu retry lỗi
+                    repaired = None
+
+                repaired_answer = (
+                    extract_boxed(repaired.text) if repaired is not None else ""
+                )
+                if repaired is not None and repaired_answer:
+                    repaired_verification = verify_answer(
+                        question, repaired.text, repaired_answer
+                    )
+                    repaired_verification.retried = True
+                    result = repaired
+                    final_answer = repaired_answer
+                    verification = repaired_verification
+        # -------------------------------------
+
         return RAGAnswer(
             question=question,
             answer=result.text,
-            final_answer=extract_boxed(result.text),
+            final_answer=final_answer,
             sources=sources,
             provider=result.provider,
             model=result.model,
             cached=result.cached,
             used_rag=bool(documents),
             truncated=getattr(result, "truncated", False),
+            verification=verification,
             attempts=getattr(result, "attempts", []),
         )

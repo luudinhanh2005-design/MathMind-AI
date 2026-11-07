@@ -69,6 +69,15 @@ LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
 CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
 
+# ---------------------------------------------------------------------------
+# Verifier (SymPy)
+# ---------------------------------------------------------------------------
+VERIFY_ENABLED = os.getenv("VERIFY_ENABLED", "1") not in {"0", "false", "False"}
+VERIFY_MODE = os.getenv("VERIFY_MODE", "auto").strip().lower()
+# > 0: chạy trong tiến trình con để có timeout thật; 0: chạy trực tiếp.
+VERIFY_TIMEOUT = float(os.getenv("VERIFY_TIMEOUT", "5"))
+VERIFY_MAX_RETRIES = int(os.getenv("VERIFY_MAX_RETRIES", "1"))
+
 PROVIDER_MODELS = {
     "groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     "qwen": os.getenv("QWEN_MODEL", "qwen-plus"),

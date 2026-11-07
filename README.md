@@ -10,6 +10,7 @@ Câu hỏi
   → prompt có bài tham khảo
   → Router: Groq → Qwen → OpenRouter → Ollama
   → lời giải + đáp án \boxed{}
+  → SymPy verifier (verified / unverified / failed) + retry 1 lần
 ```
 
 ## Trạng thái
@@ -24,7 +25,8 @@ Câu hỏi
 | 5–6 | Prompt, RAG pipeline, `ask.py` | Xong |
 | 7 | Đánh giá RAG end-to-end | Xong (chờ API key để chạy) |
 | 8 | README, đóng gói | Xong |
-| 9–10 | Fine-tune 1.5B trên Colab | Tuỳ chọn |
+| 9 | Verifier SymPy + retry khi sai | Xong |
+| 10–11 | Fine-tune 1.5B trên Colab | Tuỳ chọn |
 
 ## Yêu cầu
 
@@ -185,6 +187,54 @@ Kết quả được ghi vào:
 - `data/evaluation/rag_report.json`
 - `data/evaluation/rag_predictions.csv`
 
+### Kiểm chứng đáp án bằng SymPy
+
+Sau khi trích `\boxed{}`, pipeline kiểm chứng đáp án bằng SymPy (miễn phí, không gọi API):
+
+| Trạng thái | Ý nghĩa |
+|---|---|
+| `verified` | Thay nghiệm vào phương trình/hệ đều thỏa mãn. |
+| `failed` | Chắc chắn không thỏa mãn, kể cả nghiệm ngoại lai (mẫu số bằng 0). |
+| `unverified` | Không đủ chắc chắn: bài đếm, hình học, chứng minh, đại lượng suy ra... |
+
+Nguyên tắc thiết kế: **thà `unverified` còn hơn `failed` sai**. Verifier chỉ kết luận
+`failed` khi đã trích chắc chắn phương trình, parse được đáp án và phép thế cho kết quả
+khác 0 rõ ràng. Vì vậy false negative trên câu đã đúng phải bằng 0.
+
+Khi verifier báo `failed`, pipeline gửi lại lời giải kèm lý do và yêu cầu model sửa
+đúng **một lần** (`VERIFY_MAX_RETRIES=1`). Nếu lần sửa vẫn `failed`, đáp án được giữ
+lại và CLI in cảnh báo `[✗]`.
+
+Cấu hình trong `.env`:
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `VERIFY_ENABLED` | `1` | Bật/tắt kiểm chứng. |
+| `VERIFY_MODE` | `auto` | `auto` hoặc `off`. |
+| `VERIFY_TIMEOUT` | `5` | Giây; chạy SymPy trong tiến trình con để không treo CLI. `0` = chạy trực tiếp (dùng cho batch). |
+| `VERIFY_MAX_RETRIES` | `1` | Số lần nhờ LLM sửa khi `failed`. |
+
+Đo offline trên 87 dự đoán đã có (không tốn API):
+
+```powershell
+.\.venv\Scripts\python.exe experiments\verify_predictions.py
+```
+
+| Chỉ số | Kết quả |
+|---|---|
+| Verified | 2/87 (2,3%) |
+| Failed | 0/87 |
+| Unverified | 85/87 (97,7%) |
+| False negative thô (đúng nhưng bị `failed`) | **0/87 (0%)** |
+
+Tỉ lệ `unverified` cao là dự kiến: phần lớn eval set là bài đếm, bài chữ, hình học và
+đại lượng suy ra, không phải dạng "giải phương trình" thuần túy. Verifier cố tình không
+đoán bừa. Báo cáo chi tiết ở `data/evaluation/verifier_report.json`.
+
+Ngoài ra `evaluate_rag.py` vẫn giữ một guard: nếu đáp án khớp reference nhưng verifier
+báo `failed`, trạng thái được hạ xuống `unverified` và **false negative thô vẫn được
+ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
+
 ## Cấu trúc project
 
 | File | Vai trò |
@@ -204,6 +254,8 @@ Kết quả được ghi vào:
 | `evaluate_retrieval.py` | Đo retrieval |
 | `evaluate_rag.py` | Đo end-to-end |
 | `math_utils.py` | Trích/chuẩn hoá/so sánh đáp án |
+| `verifier.py` | Kiểm chứng đáp án bằng SymPy (3 trạng thái, timeout, retry) |
+| `experiments/verify_predictions.py` | Đo verifier offline trên file predictions |
 
 Dữ liệu:
 
@@ -231,12 +283,17 @@ Dữ liệu:
   `truncated` nếu vẫn chưa xong.
 - Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần;
   khi đó router báo hết quota và chuyển fallback.
-- Chưa có bước kiểm chứng bằng SymPy trong pipeline chính (đã có hàm so sánh đáp án).
+- Verifier chỉ kiểm chứng được phương trình/hệ phương trình một ẩn. Bài đếm, hình học,
+  chứng minh, bất phương trình và đại lượng suy ra vẫn là `unverified` (an toàn, không
+  đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
+- False negative của verifier trên eval set hiện là **0%**. Không dùng guard trong
+  `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser
+  của `verifier.py` và thêm test hồi quy.
 
 ## Roadmap
 
 1. `difficulty.py` — phân loại dễ/trung bình/khó, chọn model và số lần self-consistency.
-2. SymPy verifier cho đại số; thử lại khi đáp án không thỏa mãn.
+2. Mở rộng verifier sang rút gọn biểu thức, bất phương trình và khoảng nghiệm.
 3. Self-consistency (best-of-3) cho bài khó.
 4. Mở rộng corpus (MATH, OlympiadBench, đề thi Việt Nam) và rebuild index.
 5. Fine-tune Qwen2.5-1.5B bằng QLoRA trên Colab (tuỳ chọn, chỉ để học format).

@@ -33,6 +33,22 @@ def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
     if result.final_answer:
         lines.append(f"\nĐáp án trích xuất: {result.final_answer}")
 
+    # Hiển thị kết quả kiểm chứng SymPy
+    if result.verification:
+        v = result.verification
+        if v.status == "verified":
+            lines.append(
+                f"\n[✓] Đã kiểm chứng bằng SymPy: {v.detail}"
+            )
+        elif v.status == "failed":
+            lines.append(
+                f"\n[✗] Kiểm chứng thất bại: {v.detail}"
+            )
+        else:
+            lines.append(
+                f"\n[?] Chưa kiểm chứng được: {v.detail}"
+            )
+
     if show_sources:
         lines.append("\nNguồn tham khảo:")
         if not result.sources:

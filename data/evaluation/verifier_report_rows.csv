@@ -1,0 +1,125 @@
+﻿id,level,question,reference,prediction,correct,verification_status,verification_method,verification_detail,false_negative
+0,Level 2,"Một rạp chiếu phim có chỗ ngồi cho $100$ khán giả. Rạp chiếu phim đầy khách cho buổi chiếu phim lúc 5:00 chiều thứ Bảy. Vé người lớn được bán với giá $\$9.00$ mỗi vé và vé trẻ em được bán với giá $\$5.00$ mỗi vé. Nếu rạp chiếu phim thu được $\$640$ từ việc bán vé cho buổi chiếu phim lúc 5:00 chiều thứ Bảy, thì có bao nhiêu vé trẻ em đã được bán?",65 \text{ vé trẻ em },65,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+1,Level 4,Tôi cần tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{x^2+1}{x^2-x+c}$ có miền xác định là tất cả các số thực?,1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+2,Level 5,"Nếu $\displaystyle{f(x)=x^{(x+1)}(x+2)^{(x+3)}}$, thì tìm giá trị của $f(0)+f(-1)+f(-2)+f(-3)$.",\frac{10}{9},\dfrac{10}{9},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+3,Level 4,"Nếu $h(y)=\dfrac{1+y}{2-y}$, thì giá trị của $h^{-1}(5)$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất.",\dfrac{3}{2},\dfrac{3}{2},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+4,Level 4,Integer hai chữ số dương nhỏ nhất là gì sao cho tích của hai chữ số của nó là một nửa của số nguyên đó?,36,36,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+5,Level 4,"Cho \[f(n) = \left\{
+\begin{array}{cl}
+\lfloor n \rfloor & \text{ nếu }n \geq 4, \\
+\lceil n \rceil & \text{ nếu } n < 4.
+\end{array}
+\right.\]Tìm $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3})$.",12,12,True,unverified,none,"Trích được 0 phương trình, cần đúng 1.",False
+6,Level 1,Hai hộp xanh giống hệt nhau cùng nặng bằng ba hộp đỏ giống hệt nhau cùng nhau. Mỗi hộp đỏ nặng 15.2 ounces. Một hộp xanh nặng bao nhiêu ounces?,22.8,22.8\ \text{ounces},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+7,Level 5,"Chữ số khác không tận cùng bên phải trong 
+\begin{align*}
+&(1001001)(1010101)+(989899)(1001001)\\
+&\qquad -(1001)(989899)-(1010101)(1001)
+\end{align*}là $a$, và nó được theo sau bởi $b$ số không. Tìm cặp thứ tự $(a,b)$.","(2,12)","(a,b)=(2,12)",True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+8,Level 3,"Trong bốn điểm $(2,2)$, $(9,11)$, $(5,7)$, và $(11,17)$, ba điểm nằm trên cùng một đường thẳng. Điểm nào không nằm trên đường thẳng?","(9,11)","(9,11)",True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+9,Level 3,"Đỉnh của parabol được mô tả bởi phương trình $y=2x^2-4x+4$ là $(m,n)$. Giá trị của $m$ là bao nhiêu?",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+10,Level 3,"Chủ sở hữu của Luray Caverns ở Virginia tổ chức các tour du lịch mỗi 20 phút. Mỗi ngày trong tháng Tư, tour du lịch đầu tiên bắt đầu vào lúc 9 giờ sáng, và tour du lịch cuối cùng bắt đầu vào lúc 6 giờ chiều. Có bao nhiêu tour du lịch mỗi ngày trong tháng Tư?",28,28,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+11,Level 1,"Nếu $70 + m + n - 20 = 80$ và $m = 2n$, thì giá trị của $n$ là bao nhiêu?",10,10,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+12,Level 5,"Mở rộng tích $(x-2)^2(x+2)^2$. Tích của các hệ số khác không của biểu thức kết quả, bao gồm cả hạng tử hằng số là gì?",-128,-128,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+13,Level 4,"Nếu chúng ta viết $\sqrt{2}+\frac{1}{\sqrt{2}} + \sqrt{3} + \frac{1}{\sqrt{3}}$ dưới dạng $\dfrac{a\sqrt{2} + b\sqrt{3}}{c}$ sao cho $a$, $b$ và $c$ là các số nguyên dương và $c$ là nhỏ nhất có thể, thì $a+b+c$ là gì?",23,23,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+14,Level 2,Với bao nhiêu giá trị nguyên dương của $x$ thì $x^{-1}>x$?,0,0,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+15,Level 3,"Tìm hiệu dương giữa tổng của 20 bội dương đầu tiên của 5 và tổng của 20 số nguyên dương, số chẵn đầu tiên?",630,630,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+16,Level 5,"Hãy lý tưởng hóa mẫu số: $\frac{1}{1 + \sqrt{2} - \sqrt{3}}$. Kết quả đơn giản hóa có thể được viết dưới dạng $\frac{\sqrt{2} + a + \sqrt{b}}{c}$, trong đó $a$, $b$ và $c$ là các số nguyên dương. Vậy $a + b + c$ là gì?",12,12,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+17,Level 5,"Nếu \[\frac{x}{y} = \frac{4}{5}, \; \frac{y}{z} = \frac{3}{10}, \;\text{và} \; \frac{z}{w} = \frac{6}{7},\] giá trị của $\dfrac{x + y + w}{z}$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.",\frac{128}{75},\dfrac{128}{75},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+18,Level 3,Richard đang xây dựng một sân chơi hình chữ nhật từ 200 feet hàng rào. Hàng rào phải bao quanh hoàn toàn sân chơi. Diện tích tối đa của sân chơi này là gì?,2500,2500\ \text{ft}^2,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+19,Level 1,"Cho x = 3 và y = 2, hãy tìm giá trị của biểu thức $\frac{4x^2}{9y^2}$",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+20,Level 4,"Nếu $x \geq 0$ và $y \geq 0$, thì có bao nhiêu điểm lưới mà đường thẳng $y = -2x + 18$ đi qua? (Một điểm lưới là một điểm có tọa độ nguyên.)",10,10,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+21,Level 2,"Tuổi của ông nội Andrew là tám lần tuổi của Andrew. Nếu ông nội của Andrew đã 56 tuổi khi Andrew sinh ra, thì Andrew bao nhiêu tuổi bây giờ?",8,8,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+22,Level 1,Raymond thường có một món ăn nhẹ gồm mười chiếc bánh quy có 12 calo. Anh ấy phải ăn bao nhiêu chiếc bánh quy 20 calo để tiêu thụ cùng số lượng calo?,6,6,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+23,Level 4,"Tổng của $n$ số hạng đầu trong dãy cấp số nhân vô hạn $\left\{\frac{1}{4},\frac{1}{8},\frac{1}{16},\dots \right\}$ là $\frac{255}{512}$. Tìm $n$.",8,8,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+24,Level 5,"Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.",b - 1,c = b - 1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+25,Level 3,Thuật ngữ thứ ba của một dãy số cấp số cộng là $5$ và thuật ngữ thứ sáu là $-1.$ Tìm thuật ngữ thứ mười hai của dãy số này.,-13,-13,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+26,Level 4,Hàm $f(x) = 2x+1$ và $g(x) = f(2x) - 3$. Tìm $g(g(2))$?,22,22,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+27,Level 2,"Cho hai số thực $p>1$ và $q>1$ sao cho $\frac{1}{p} + \frac{1}{q} = 1$, giá trị của $(p-1)(q-1)$ là bao nhiêu?",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+28,Level 3,Tìm sự khác biệt dương giữa các giải pháp của phương trình $6t^2 + 30 = 41t$.,\frac{31}{6},\dfrac{31}{6},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+29,Level 5,Một patio hình chữ nhật có diện tích $180$ feet vuông và chu vi $54$ feet. Độ dài của đường chéo (tính bằng feet) squared là bao nhiêu?,369,369,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+30,Level 3,"Với giá trị nào của hằng số $a$ thì hệ phương trình dưới đây có vô số nghiệm?   \begin{align*} 3x + 2y &= 8,\\ 6x &= 2a - 7 - 4y \end{align*}",\frac{23}{2},\displaystyle a=\frac{23}{2},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+31,Level 4,"Mike đã trả $\$1.25$ cho một con tem三年 trước. Anh ấy vừa được đề nghị gấp đôi số tiền đó cho con tem. Giả sử giá đề nghị của con tem tăng gấp đôi mọi ba năm, thì anh ấy sẽ được đề nghị bao nhiêu đô la trong 12 năm nữa?",\$40,40,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+32,Level 2,Một cây hiện tại cao 12 feet và phát triển 18 inch mỗi năm. Sau bao nhiêu năm thì cây sẽ cao 36 feet?,16,16,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+33,Level 1,"Cùng nhau, Amy và Betty có 20 quả táo. Amy có số lượng táo gấp ba lần số lượng táo mà Betty có. Amy có bao nhiêu quả táo hơn so với Betty?",10,10,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+34,Level 2,Tổng của các chữ số của một số hai chữ số là $13.$ Sự khác biệt giữa số này và số với các chữ số đảo ngược là $27.$ Tổng của số ban đầu và số với các chữ số đảo ngược là gì?,143,143,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+35,Level 3,"Giản hóa $(7b^3)^2 \cdot (4b^2)^{-3},$ với điều kiện $b$ khác không.",\frac{49}{64},\dfrac{49}{64},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+36,Level 5,$a$ và $b$ là các số thực và thỏa mãn $ab^2=\frac{27}{5}$ và $a^2b=135$. Tính $a+5b$.,18,18,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+37,Level 5,"Một công nhân nhận được mức lương hàng năm là $\$20{,}000$, mà anh ta luôn gửi vào tài khoản tiết kiệm vào cuối năm. Vào cuối năm thứ ba (khi anh ta thực hiện khoản tiền gửi thứ ba), anh ta muốn có ít nhất $\$66,200$ trong tài khoản để tài trợ cho việc mua một ngôi nhà. Tỷ suất lãi suất复 hợp tối thiểu mà tài khoản tiết kiệm phải cung cấp là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phần trăm, nhưng không bao gồm dấu phần trăm.",10,10,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+38,Level 4,"Đỉnh của parabol được mô tả bởi phương trình $y=-2x^2-12x-15$ là $(m,n)$. Vậy $m+n$ là gì?",0,0,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+39,Level 3,"Không sử dụng máy tính, tính $1002^2-502^2+298^2-202^2$.",800000,800000,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+40,Level 4,"Nếu $A$, $B$ và $C$ là các số nguyên dương sao cho $\frac{A\sqrt{B}}{C} = \frac{8}{3\sqrt{2}}$, thì giá trị của $A+B+C$ với điều kiện $A$ và $C$ không có thừa số nguyên tố chung, và $B$ không có thừa số chính phương nào khác ngoài 1?",9,9,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+41,Level 4,Với giá trị $c$ nào thì đường tròn với phương trình $x^2 + 8x + y^2 + 4y + c = 0$ sẽ có bán kính dài 3?,11,11,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+42,Level 3,"Nếu hạng tử đầu tiên của một dãy cấp số cộng bằng hạng tử thứ ba trừ đi hạng tử thứ hai, và hạng tử thứ tư là $8$, thì hạng tử đầu tiên là gì?",2,2,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+43,Level 2,"Nếu $|4x+2|=10$ và $x<0$, giá trị của $x$ là gì?",-3,-3,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+44,Level 1,"Nếu Wonder Woman có thể bắt 6 tên tội phạm trong một giờ, thì cô ấy có thể bắt được bao nhiêu tên trong $4\frac{1}{2}$ giờ?",27,27,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+45,Level 3,"Tìm tổng của độ dốc và điểm cắt $y$ của đường thẳng đi qua các điểm $(7,8)$ và $(9,0)$.",32,32,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+46,Level 5,Giải cho $x$: $$\dfrac{66-2^x}{2^x+3}=\dfrac{4-2^x}{2^{x+1}+6}$$,7,7,True,verified,sympy_equation,Thay x = 7 vào phương trình đều thỏa mãn.,False
+47,Level 1,"Nếu $h(x) = \sqrt{\frac{x+3}{2}}$, giá trị của $h(-1)$ là bao nhiêu?",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+48,Level 5,"Các điểm $(x, y)$ được biểu diễn trong bảng này nằm trên một đường thẳng. Điểm $(13, q)$ nằm trên cùng một đường thẳng. Giá trị của $p + q$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất. $$\begin{array}{c|c}
+x & y \\ \hline
+2 & -5 \\
+p & -14 \\
+p+2 & -17 \\
+\end{array}$$",-13.5,-13.5,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+49,Level 3,Giá trị tối thiểu có thể cho $y$ trong phương trình $y = x^2 - 6x + 13$ là gì!,4,4,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+50,Level 1,Tổng của hai số là 25 và hiệu của chúng là 11. Số nào lớn hơn trong hai số?,18,18,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+51,Level 3,"Phương trình $x^2-6x+2=29$ có hai nghiệm, $a$ và $b$, với $a\geq b$. Giá trị của $2a-3b$ là bao nhiêu?",27,27,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+52,Level 3,Tìm bán kính của đường tròn với phương trình $x^2 + 8x + y^2 - 6y = 0$.,5,5,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+53,Level 4,Tích của $3t^2+5t+a$ và $4t^2+bt-2$ là $12t^4+26t^3-8t^2-16t+6$. Vậy $a+b$ là gì?,-1,-1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+54,Level 3,"Giản hóa $(2-2i)(5+5i)$, trong đó $i^2 = -1.$",20,20,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+55,Level 5,"Nếu \[f(x) =
+\begin{cases}
+2x-5 &\quad \text{if } x \ge 3, \\
+-x + 5 &\quad \text{if } x < 3,
+\end{cases}
+\]thì với bao nhiêu giá trị của $x$ là $f(f(x)) = 3$?",3,3,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+56,Level 3,Hãy cho $a$ và $b$ là các số thực. Hàm số $h(x)=ax+b$ thỏa mãn $h(1)=5$ và $h(-1)=1$.  Hãy tìm $h(6)$?,15,15,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+57,Level 5,Cho $f(x) = 2x - 3$ và $g(f(x)) = 5-4x.$ Tìm $g(4).$,-9,-9,True,unverified,none,Phương trình có nhiều hơn một ẩn/ký hiệu.,False
+58,Level 4,Tìm $\left \lceil \frac{\left \lfloor 52/3 \right. \rfloor}{5/23} \right \rceil$.,79,79,True,unverified,none,"Trích được 0 phương trình, cần đúng 1.",False
+59,Level 2,Tổng của bảy số nguyên liên tiếp là 49. Số nguyên nhỏ nhất trong bảy số nguyên đó là gì?,4,4,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+60,Level 4,"Nếu 
+
+\begin{align*}
+3x+4y-12z&=10,\\
+-2x-3y+9z&=-4,
+\end{align*}
+
+tính $x$.",14,14,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+61,Level 2,Giá trị của $\sqrt{5^5+5^5+5^5+5^5+5^5}$ là gì!,125,125,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+62,Level 4,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,3,3,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+63,Level 4,"Tìm khoảng cách giữa đỉnh của đồ thị của phương trình $y=x^2 + 2x - 6 $ và điểm $(4, 5)$.",13,13,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+64,Level 4,Tổng của tất cả các bội của 7 giữa 100 và 200 là gì?,2107,2107,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+65,Level 5,Tính phạm vi của hàm $f(x) = \sqrt{x^2}$.,"[0,\infty)","[0,\infty)",True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+66,Level 4,"Hãy cho $P=(a,b)$ là điểm giao của đường thẳng $y=2x-10$ và đường thẳng đi qua $(7,8)$ và $(9,0)$.  Tính $a+b$.",13,13,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+67,Level 5,"Tìm một cặp thứ tự $(x,y)$ giải hệ: \begin{align*} 2x - 3y &= -3.2 - 0.2x + 0.1y,\\ x &= 0.6x - y + 8.8 \end{align*}","(7,6)","(7,6)",True,verified,sympy_system,"Cặp (7, 6) thỏa mãn hệ.",False
+68,Level 5,Ta tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{2x^2+x+5}{x^2+4x+c}$ có miền xác định là tất cả các số thực?,5,5,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+69,Level 2,Định nghĩa $A\& B$ là $A\& B = \frac{(A+B)}{2}$. Giá trị của $(3\& 5) \& 8$ là bao nhiêu?,6,6,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+70,Level 5,"Với một số nguyên dương $n$, số tam giác thứ $n$ là $T(n)=\dfrac{n(n+1)}{2}.$
+
+Ví dụ, $T(3) = \frac{3(3+1)}{2}= \frac{3(4)}{2}=6$, vì vậy số tam giác thứ ba là 6.
+
+Xác định số nguyên nhỏ nhất $b>2011$ sao cho $T(b+1)-T(b)=T(x)$ với một số nguyên dương $x$.",2015,2015,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+71,Level 4,Đánh giá $$\lfloor\sqrt{1}\rfloor + \lfloor\sqrt{2}\rfloor + \lfloor\sqrt{3}\rfloor + .... + \lfloor\sqrt{19}\rfloor$$,50,50,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+72,Level 5,"Hàm $f(x)=\frac{(x-2)^2-9}{3}$.
+
+Phương trình $y=f(x)$ được biểu diễn đồ thị, và các điểm cắt của đồ thị với trục $x$ và trục $y$ được nối với nhau để tạo thành một đa giác. Diện tích của đa giác đó là bao nhiêu?",5,5,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+73,Level 4,"Nếu $a$ và $b$ là các số thực, $a^2b^3=\frac{32}{27}$, và $\frac{a}{b^3}=\frac{27}{4}$, thì $a+b$ là gì?",\frac83,\frac{8}{3},True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+74,Level 2,Cho $f(x) = 5x+3$ và $g(x)=x^2-2$. Tìm $g(f(-1))$?,2,2,True,unverified,none,"Trích được 2 phương trình, cần đúng 1.",False
+75,Level 5,"Một vận động viên tennis tính tỷ lệ thắng của mình bằng cách chia số trận đấu mà cô đã thắng cho tổng số trận đấu mà cô đã chơi. Vào đầu cuối tuần, tỷ lệ thắng của cô chính xác là $.500$. Trong suốt cuối tuần, cô chơi bốn trận đấu, thắng ba và thua một. Vào cuối cuối tuần, tỷ lệ thắng của cô lớn hơn $.503$. Số trận đấu lớn nhất mà cô có thể đã thắng trước khi cuối tuần bắt đầu là gì?",164,164,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+76,Level 5,Phương trình $y = -16t^2 + 26t + 105$ mô tả chiều cao (đơn vị feet) của một quả bóng ném lên không trung với tốc độ 26 feet mỗi giây từ độ cao 105 feet trên mặt đất. Sau bao nhiêu giây thì quả bóng sẽ chạm đất? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.,3.5,3.5,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+77,Level 1,Đánh giá $(x+ y)(x-y)$ khi $x= 15$ và $y= 5$.,200,200,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+78,Level 2,"Đối với các số nguyên $n$, hãy để \[f(n) = \left\{
+\begin{array}{cl}
+n^2 & \text{ nếu }n\text{ là số lẻ}, \\
+n^2 - 4n - 1 & \text{ nếu }n\text{ là số chẵn}.
+\end{array}
+\right.\]Tìm $f(f(f(f(f(4)))))$.",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+79,Level 5,"Một tam giác đều có cả ba đỉnh của nó nằm trên parabol $y=x^2-8x+5$. Một đỉnh của tam giác nằm trên đỉnh của parabol, và cạnh đối diện nằm dọc theo đường thẳng $y=k$. Giá trị của $k$ là bao nhiêu?",-8,-8,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+80,Level 5,"William Sydney Porter đã cố gắng thực hiện phép tính $\frac{-3+4i}{1+2i}$. Tuy nhiên, anh vô tình bỏ qua dấu trừ, tìm thấy $\frac{3+4i}{1+2i}=\frac{11}{5}-\frac{2}{5}i$. Kết quả nào anh nên có được?",1+2i,1+2i,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+81,Level 2,Định nghĩa \[f(x) = (x-1)(x-3)(x-7)(x-9).\]Tính $f(6) - f(4)$.,0,0,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+82,Level 4,"Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.",7,7,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+83,Level 1,Đánh giá $\log_327$.,3,3,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+84,Level 3,Chi phí để trải thảm sàn là tỷ lệ trực tiếp với diện tích.  Chi phí $\$$105 để trải thảm sàn có kích thước $14\times 5$ feet vuông.  Bao nhiêu sẽ là chi phí để trải thảm sàn có kích thước $16\times 13$ feet vuông?  Hãy biểu thị câu trả lời của bạn bằng đô la.,312 \text{ đô la},312,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+85,Level 4,"Các giải pháp cho phương trình $(x+1)(x+2) = x+3$ có thể được viết dưới dạng $m+\sqrt n$ và $m-\sqrt n$, nơi $m$ và $n$ là số nguyên. Vậy $m+n$ là gì?",1,1,True,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+86,Level 3,Giản hóa $(u+4)(u-1) - (u-3)(u+6)$.,14,nan,False,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False

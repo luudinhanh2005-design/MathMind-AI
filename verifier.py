@@ -1,0 +1,971 @@
+"""Kiểm chứng đáp án bằng SymPy.
+
+Nguyên tắc: **thà báo ``unverified`` còn hơn báo ``failed`` sai**. Chỉ kết luận
+``failed`` khi đã chắc chắn trích được phương trình, chắc chắn parse được đáp án
+và phép thế cho kết quả khác 0 rõ ràng.
+
+Ba trạng thái:
+
+- ``verified``: đáp án thay vào phương trình/hệ đều thỏa mãn.
+- ``failed``: đáp án chắc chắn không thỏa mãn (hoặc là nghiệm ngoại lai).
+- ``unverified``: không đủ chắc chắn để kết luận (bài đếm, hình học, chứng minh,
+  đề không phải dạng giải phương trình, đáp án có tham số, ...).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import sympy
+
+from config import (
+    BASE_DIR,
+    VERIFY_ENABLED,
+    VERIFY_MODE,
+    VERIFY_TIMEOUT,
+)
+from math_utils import answers_equivalent, normalize_answer
+
+STATUS_VERIFIED = "verified"
+STATUS_FAILED = "failed"
+STATUS_UNVERIFIED = "unverified"
+
+_SYMPY_LOCALS = {
+    "sqrt": sympy.sqrt,
+    "sin": sympy.sin,
+    "cos": sympy.cos,
+    "tan": sympy.tan,
+    "cot": sympy.cot,
+    "sec": sympy.sec,
+    "csc": sympy.csc,
+    "log": sympy.log,
+    "ln": sympy.log,
+    "exp": sympy.exp,
+    "Abs": sympy.Abs,
+    "pi": sympy.pi,
+    "oo": sympy.oo,
+    "E": sympy.E,
+}
+
+_FUNCTION_NAMES = (
+    "sqrt",
+    "sin",
+    "cos",
+    "tan",
+    "cot",
+    "sec",
+    "csc",
+    "log",
+    "ln",
+    "exp",
+    "Abs",
+    "pi",
+    "oo",
+)
+
+# Từ khóa chỉ dẫn hợp lệ trong một yêu cầu "giải phương trình" thuần túy.
+_INSTRUCTION_WORDS = {
+    "giải",
+    "phương",
+    "trình",
+    "pt",
+    "tìm",
+    "nghiệm",
+    "của",
+    "là",
+    "các",
+    "và",
+    "hoặc",
+    "hãy",
+    "sau",
+    "đây",
+    "cho",
+    "biết",
+    "rằng",
+    "sao",
+    "thực",
+    "phân",
+    "biệt",
+    "kép",
+    "tập",
+    "hợp",
+    "dưới",
+    "dạng",
+    "viết",
+    "kết",
+    "quả",
+    "ra",
+    "bậc",
+    "nhất",
+    "hai",
+    "ba",
+    "bốn",
+    "năm",
+    "số",
+    "dương",
+    "âm",
+    "nguyên",
+    "thỏa",
+    "mãn",
+    "điều",
+    "kiện",
+    "xác",
+    "định",
+    "miền",
+    "cần",
+    "tất",
+    "cả",
+    "vào",
+    "ô",
+    "trống",
+    "chọn",
+    "đáp",
+    "án",
+    "đúng",
+    "giúp",
+    "mình",
+    "với",
+    "nhé",
+    "có",
+    "không",
+    "được",
+    "bằng",
+    "cách",
+    "bạn",
+    "đầy",
+    "đủ",
+    "rõ",
+    "ràng",
+    "từng",
+    "bước",
+    "câu",
+    "hỏi",
+    "bài",
+    "toán",
+    "đơn",
+    "giản",
+    "nhanh",
+    "gọn",
+    "chính",
+    "hệ",
+    "cặp",
+    "thứ",
+    "tự",
+    "một",
+    "ẩn",
+    "gồm",
+    "theo",
+}
+
+# Các cụm cho thấy đáp án là đại lượng suy ra, không phải nghiệm.
+_DERIVED_PATTERNS = (
+    r"\bsố\s+nghiệm\b",
+    r"\bbao\s+nhiêu\s+nghiệm\b",
+    r"\bcó\s+bao\s+nhiêu\b",
+    r"\bđếm\b",
+    r"\btổng\b",
+    r"\btích\b",
+    r"\bhiệu\b",
+    r"\bkhác\s+biệt\b",
+    r"\bchênh\s+lệch\b",
+    r"\blớn\s+nhất\b",
+    r"\bnhỏ\s+nhất\b",
+    r"\btối\s+thiểu\b",
+    r"\btối\s+đa\b",
+    r"\bgiá\s+trị\s+của\b",
+    r"\btính\b",
+    r"\bchứng\s+minh\b",
+    r"\bbiện\s+luận\b",
+    r"\bso\s+sánh\b",
+)
+
+_NO_SOLUTION = {
+    "vônghiệm",
+    "vônghiệmthực",
+    "khôngcónghiệm",
+    "khôngcónghiệmthực",
+    "nosolution",
+    "nosolutions",
+    "emptyset",
+    "∅",
+}
+
+_ALL_SOLUTIONS = {
+    "vôsốnghiệm",
+    "mọix",
+    "mọigiátrịcủax",
+    "allsolutions",
+    "infinitelymanysolutions",
+}
+
+_FRAGMENT_LETTERS = set("icnbhuvmgoatd")
+
+
+@dataclass
+class VerificationResult:
+    status: str = STATUS_UNVERIFIED
+    method: str = "none"
+    detail: str = ""
+    retried: bool = False
+
+    def to_dict(self) -> dict:
+        return {
+            "status": self.status,
+            "method": self.method,
+            "detail": self.detail,
+            "retried": self.retried,
+        }
+
+
+@dataclass
+class _Equation:
+    expr: object
+    symbols: frozenset
+
+
+# ---------------------------------------------------------------------------
+# Làm sạch LaTeX -> biểu thức SymPy
+# ---------------------------------------------------------------------------
+def _strip_noise(text: str) -> str:
+    text = str(text)
+    text = text.replace("\\$", " ")
+    text = text.replace("−", "-").replace("–", "-").replace("—", "-")
+    text = text.replace("×", "*").replace("÷", "/")
+    text = text.replace("²", "^2").replace("³", "^3")
+    text = text.replace("\u00a0", " ")
+    return text
+
+
+def _remove_text_blocks(text: str) -> str:
+    return re.sub(
+        r"\\(?:text|textrm|mathrm|operatorname|mathbf|mathit|mathbb)"
+        r"\s*\{[^{}]*\}",
+        " ",
+        text,
+    )
+
+
+def _read_latex_group(text: str, start: int) -> tuple[str, int] | None:
+    """Đọc đối số LaTeX: nhóm ``{...}`` cân bằng hoặc một token đơn."""
+    index = start
+    while index < len(text) and text[index].isspace():
+        index += 1
+    if index >= len(text):
+        return None
+    if text[index] == "{":
+        depth = 0
+        for cursor in range(index, len(text)):
+            char = text[cursor]
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    return text[index + 1 : cursor], cursor + 1
+        return None
+    if text[index].isalnum():
+        return text[index], index + 1
+    return None
+
+
+def _replace_nth_root(expr: str) -> str:
+    pattern = re.compile(r"\\sqrt\s*\[([^\]]*)\]\s*")
+    while True:
+        match = pattern.search(expr)
+        if match is None:
+            return expr
+        group = _read_latex_group(expr, match.end())
+        if group is None:
+            expr = expr[: match.start()] + " " + expr[match.end() :]
+            continue
+        argument, cursor = group
+        index = match.group(1).strip()
+        expr = (
+            expr[: match.start()]
+            + f"(({argument})**(1/({index})))"
+            + expr[cursor:]
+        )
+
+
+def _replace_sqrt(expr: str) -> str:
+    pattern = re.compile(r"\\sqrt(?![A-Za-z])\s*")
+    while True:
+        match = pattern.search(expr)
+        if match is None:
+            return expr
+        group = _read_latex_group(expr, match.end())
+        if group is None:
+            expr = expr[: match.start()] + " " + expr[match.end() :]
+            continue
+        argument, cursor = group
+        expr = expr[: match.start()] + f"sqrt({argument})" + expr[cursor:]
+
+
+def _replace_frac(expr: str) -> str:
+    pattern = re.compile(r"\\(?:d|t)?frac(?![A-Za-z])\s*")
+    while True:
+        match = pattern.search(expr)
+        if match is None:
+            return expr
+        numerator = _read_latex_group(expr, match.end())
+        denominator = (
+            _read_latex_group(expr, numerator[1]) if numerator is not None else None
+        )
+        if numerator is None or denominator is None:
+            expr = expr[: match.start()] + " " + expr[match.end() :]
+            continue
+        num, _ = numerator
+        den, cursor = denominator
+        expr = expr[: match.start()] + f"(({num})/({den}))" + expr[cursor:]
+
+
+def _latex_to_expr(text: str) -> str:
+    """Chuyển một vế LaTeX thành chuỗi biểu thức an toàn cho SymPy."""
+    expr = _strip_noise(text)
+    expr = _remove_text_blocks(expr)
+    expr = re.sub(
+        r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", " ", expr
+    )
+    expr = expr.replace("\\left", "").replace("\\right", "")
+    expr = re.sub(r"\\[,;:!>]", " ", expr)
+    expr = re.sub(r"\\(?:quad|qquad)", " ", expr)
+    expr = expr.replace("&", " ")
+
+    # Xử lý lặp để đi được vào phân số / căn lồng nhau.
+    for _ in range(12):
+        before = expr
+        expr = _replace_nth_root(expr)
+        expr = _replace_sqrt(expr)
+        expr = _replace_frac(expr)
+        if expr == before:
+            break
+
+    expr = expr.replace("\\cdot", "*").replace("\\times", "*").replace("\\div", "/")
+    expr = expr.replace("\\pi", " pi ").replace("\\infty", " oo ")
+    expr = expr.replace("\\%", "/100")
+    expr = re.sub(
+        r"\\(sin|cos|tan|cot|sec|csc|log|ln|exp)\b",
+        r" \1 ",
+        expr,
+    )
+    # Bỏ mọi lệnh LaTeX còn lại (không đoán bừa).
+    expr = re.sub(r"\\[a-zA-Z]+", " ", expr)
+
+    expr = expr.replace("{", "(").replace("}", ")")
+    expr = expr.replace("^", "**")
+
+    # Bảo vệ tên hàm/const trước khi thêm phép nhân ngầm.
+    # Token có dạng "@0#": ký tự '@' cho phép chèn '*' phía trước (2\sqrt -> 2*),
+    # còn '#' ở cuối ngăn regex tách token thành "@0*@".
+    placeholders: dict[str, str] = {}
+    for index, name in enumerate(_FUNCTION_NAMES):
+        token = f"@{index}#"
+        pattern = rf"(?<![A-Za-z]){name}(?![A-Za-z])"
+        if re.search(pattern, expr):
+            expr = re.sub(pattern, token, expr)
+            placeholders[token] = name
+
+    expr = re.sub(r"(?<=[0-9)])\s*(?=[A-Za-z(@])", "*", expr)
+    expr = re.sub(r"(?<=[A-Za-z)])\s*(?=[A-Za-z(@])", "*", expr)
+
+    for token, name in placeholders.items():
+        expr = expr.replace(token, name)
+
+    expr = expr.strip()
+    if not expr or len(expr) > 400:
+        raise ValueError("biểu thức rỗng hoặc quá dài")
+    if not re.fullmatch(r"[0-9A-Za-z+\-*/(). ]+", expr):
+        raise ValueError(f"ký tự không hỗ trợ: {expr[:60]}")
+    return expr
+
+
+def _sympify_side(text: str):
+    expr = _latex_to_expr(text)
+    value = sympy.sympify(expr, locals=_SYMPY_LOCALS)
+    if any(len(str(symbol)) != 1 for symbol in value.free_symbols):
+        raise ValueError("có ký hiệu nhiều chữ cái")
+    return value
+
+
+def _parse_equation_text(raw: str) -> _Equation | None:
+    cleaned = _remove_text_blocks(_strip_noise(raw)).strip()
+    if cleaned.count("=") != 1:
+        return None
+    lhs, rhs = cleaned.split("=", 1)
+    try:
+        expr = sympy.expand(_sympify_side(lhs) - _sympify_side(rhs))
+    except Exception:  # noqa: BLE001 - cú pháp lạ: bỏ qua
+        return None
+    if not expr.free_symbols:
+        return None
+    return _Equation(expr=expr, symbols=frozenset(expr.free_symbols))
+
+
+def _remove_math_segments(text: str) -> str:
+    for pattern in (
+        r"\$\$(.+?)\$\$",
+        r"\\\[(.+?)\\\]",
+        r"\\\((.+?)\\\)",
+        r"\$(.+?)\$",
+    ):
+        text = re.sub(pattern, " ", text, flags=re.S)
+    return text
+
+
+def _remove_environments(text: str) -> str:
+    return re.sub(
+        r"\\begin\{(align\*?|aligned|cases|array|gathered)\}(.+?)"
+        r"\\end\{\1\}",
+        " ",
+        text,
+        flags=re.S,
+    )
+
+
+def _trim_ascii_words(span: str) -> str:
+    """Bỏ các mảnh chữ Việt bị cắt do dấu (ví dụ ``nh`` trong ``trình``)."""
+    tokens = span.split()
+    while tokens and re.fullmatch(r"[A-Za-z]{2,}", tokens[0]):
+        tokens.pop(0)
+    # Mảnh một chữ cái đứng trước một từ ASCII: "i x + 1 = 2".
+    while (
+        len(tokens) >= 2
+        and re.fullmatch(r"[A-Za-z]", tokens[0])
+        and re.fullmatch(r"[A-Za-z]{2,}", tokens[1])
+    ):
+        tokens.pop(0)
+    # "c hai x^2..." -> bỏ "c" rồi bỏ "hai".
+    while (
+        len(tokens) >= 2
+        and len(tokens[0]) == 1
+        and tokens[0].lower() in _FRAGMENT_LETTERS
+        and len(tokens[1]) == 1
+    ):
+        tokens.pop(0)
+    while tokens and re.fullmatch(r"[A-Za-z]{2,}", tokens[-1]):
+        tokens.pop()
+    return " ".join(tokens)
+
+
+def _extract_equations(question: str) -> list[_Equation]:
+    text = _strip_noise(question)
+    raw_candidates: list[str] = []
+
+    # Hệ phương trình trong môi trường align/cases.
+    for match in re.finditer(
+        r"\\begin\{(align\*?|aligned|cases|array|gathered)\}(.+?)"
+        r"\\end\{\1\}",
+        text,
+        flags=re.S,
+    ):
+        for row in re.split(r"\\\\", match.group(2)):
+            row = row.replace("&", " ").strip().rstrip(",")
+            if "=" in row:
+                raw_candidates.append(row)
+
+    # Đoạn công thức trong $...$, \[...\], \(...\).
+    segments: list[str] = []
+    plain = _remove_environments(text)
+    for pattern in (
+        r"\$\$(.+?)\$\$",
+        r"\\\[(.+?)\\\]",
+        r"\\\((.+?)\\\)",
+        r"\$(.+?)\$",
+    ):
+        for match in re.finditer(pattern, plain, flags=re.S):
+            segments.append(match.group(1))
+        plain = re.sub(pattern, " ", plain, flags=re.S)
+
+    for segment in segments:
+        for row in re.split(r"\\\\", segment):
+            if "=" in row and "\\begin" not in row:
+                raw_candidates.append(row)
+
+    # Fallback cho đề viết phương trình không có $...$.
+    for match in re.finditer(r"[0-9A-Za-z\\{}()\[\]+\-*/^_.=<>|, ]+", plain):
+        span = _trim_ascii_words(match.group().strip())
+        if "=" in span:
+            raw_candidates.append(span)
+
+    equations: list[_Equation] = []
+    seen: set[str] = set()
+    for candidate in raw_candidates:
+        parsed = _parse_equation_text(candidate)
+        if parsed is None and any(sep in candidate for sep in (",", ";")):
+            # Thử từng phần nếu đề viết "phương trình ..., điều kiện ...".
+            for part in re.split(r"[,;]", candidate):
+                parsed = _parse_equation_text(part)
+                if parsed is not None:
+                    break
+        if parsed is None:
+            continue
+        key = str(parsed.expr)
+        if key in seen:
+            continue
+        seen.add(key)
+        equations.append(parsed)
+    return equations
+
+
+# ---------------------------------------------------------------------------
+# Nhận diện yêu cầu và đọc đáp án
+# ---------------------------------------------------------------------------
+def _compact(text: str) -> str:
+    return normalize_answer(_strip_noise(text))
+
+
+def _is_no_solution(answer: str) -> bool:
+    return _compact(answer) in _NO_SOLUTION
+
+
+def _is_all_solutions(answer: str) -> bool:
+    return _compact(answer) in _ALL_SOLUTIONS
+
+
+def _is_system_request(question: str) -> bool:
+    text = question.lower()
+    return "giải hệ" in text or re.search(
+        r"\bcặp\s+thứ\s+tự\b.*\bhệ\b", text
+    ) is not None
+
+
+def _leftover_words(question: str) -> list[str]:
+    text = _strip_noise(question)
+    text = _remove_environments(text)
+    text = _remove_math_segments(text)
+    text = re.sub(r"\\[a-zA-Z]+", " ", text)
+    leftovers: list[str] = []
+    for word in re.findall(r"\w+", text.lower()):
+        if len(word) <= 1 or any(char.isdigit() for char in word):
+            continue
+        if word in _INSTRUCTION_WORDS:
+            continue
+        leftovers.append(word)
+    return leftovers
+
+
+def _is_derived_quantity(question: str) -> bool:
+    text = question.lower()
+    return any(re.search(pattern, text) for pattern in _DERIVED_PATTERNS)
+
+
+def _is_solve_request(question: str) -> bool:
+    if _is_derived_quantity(question):
+        return False
+    if not re.search(r"\b(?:giải|tìm|solve)\b", question.lower()):
+        return False
+    return not _leftover_words(question)
+
+
+def _split_top_level(text: str, separators: str = ",;") -> list[str]:
+    depth = 0
+    parts: list[str] = []
+    current: list[str] = []
+    for char in text:
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth = max(0, depth - 1)
+        if char in separators and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return [part for part in (item.strip() for item in parts) if part]
+
+
+def _parse_value(text: str):
+    value = _sympify_side(text)
+    if value.free_symbols:
+        raise ValueError("đáp án còn ký hiệu")
+    return value
+
+
+def _parse_values(answer: str):
+    """Trả về danh sách giá trị số, hoặc None nếu không chắc chắn."""
+    text = _remove_text_blocks(_strip_noise(answer))
+    text = text.replace("$", "")
+    text = re.sub(
+        r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", " ", text
+    )
+    text = re.sub(r"\\[,;:!]", " ", text)
+    text = re.sub(r"\b(?:hoặc|or|và|and)\b", ",", text)
+    # Bỏ tiền tố gán: x=..., (x,y)=...
+    text = re.sub(
+        r"^\(?[A-Za-z](?:\s*,\s*[A-Za-z])*\)?\s*=\s*",
+        "",
+        text.strip(),
+    )
+    text = re.sub(r"^[A-Za-z]\s*\\in\s*", "", text.strip())
+
+    if r"\pm" in text:
+        before, after = text.split(r"\pm", 1)
+        text = f"{before}+{after},{before}-{after}"
+
+    text = text.replace("\\{", "{").replace("\\}", "}")
+    text = text.strip()
+    if text.startswith("{") and text.endswith("}"):
+        text = text[1:-1]
+    if text.startswith("(") and text.endswith(")") and text.count(",") == 1:
+        # Cặp giá trị: chỉ dùng cho hệ phương trình.
+        return None
+    if not text:
+        return None
+
+    values = []
+    try:
+        for part in _split_top_level(text):
+            part = part.strip().strip("{}()")
+            if not part:
+                continue
+            values.append(_parse_value(part))
+    except Exception:  # noqa: BLE001 - đáp án chữ/LaTeX lạ
+        return None
+    return values or None
+
+
+def _parse_pair(answer: str):
+    text = _remove_text_blocks(_strip_noise(answer))
+    text = text.replace("$", "")
+    text = re.sub(
+        r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", " ", text
+    )
+    text = re.sub(r"\b(?:hoặc|or|và|and)\b", ",", text)
+    text = re.sub(
+        r"^\(?[A-Za-z](?:\s*,\s*[A-Za-z])*\)?\s*=\s*",
+        "",
+        text.strip(),
+    )
+    text = text.strip().strip("{}")
+    if text.startswith("(") and text.endswith(")"):
+        text = text[1:-1]
+    parts = _split_top_level(text)
+    if len(parts) != 2:
+        return None
+    try:
+        pair = [_parse_value(part.strip("(){} ")) for part in parts]
+    except Exception:  # noqa: BLE001
+        return None
+    if any(value.free_symbols for value in pair):
+        return None
+    return pair
+
+
+# ---------------------------------------------------------------------------
+# Kiểm tra bằng phép thế
+# ---------------------------------------------------------------------------
+def _evaluate(expr, substitutions: dict):
+    """Trả về (is_zero, detail) với is_zero ∈ {True, False, None}."""
+    try:
+        value = expr.subs(substitutions)
+        if value.free_symbols:
+            return None, "còn ký hiệu chưa biết"
+        if value.has(sympy.nan, sympy.zoo, sympy.oo, -sympy.oo):
+            return False, "mẫu số bằng 0 hoặc không xác định"
+        if value == 0:
+            return True, ""
+        if value.is_zero is True:
+            return True, ""
+        if value.is_number:
+            try:
+                numeric = complex(value.evalf(20))
+            except (TypeError, ValueError, OverflowError):
+                return None, "không tính được giá trị số"
+            if abs(numeric) < 1e-9:
+                return True, ""
+            return False, f"được {sympy.sstr(value)} ≠ 0"
+        simplified = sympy.simplify(value)
+        if simplified == 0 or simplified.is_zero is True:
+            return True, ""
+        if simplified.is_number:
+            numeric = complex(simplified.evalf(20))
+            return abs(numeric) < 1e-9, f"được {sympy.sstr(simplified)} ≠ 0"
+        return None, "không rút gọn được"
+    except Exception:  # noqa: BLE001
+        return None, "không thay được giá trị"
+
+
+def _verify_equation(equation: _Equation, values) -> VerificationResult:
+    variable = next(iter(equation.symbols))
+    satisfied = []
+    failed = []
+    inconclusive = []
+    for value in values:
+        is_zero, detail = _evaluate(equation.expr, {variable: value})
+        if is_zero is True:
+            satisfied.append(value)
+        elif is_zero is False:
+            failed.append(f"{variable}={sympy.sstr(value)} ({detail})")
+        else:
+            inconclusive.append(f"{variable}={sympy.sstr(value)}: {detail}")
+
+    if inconclusive:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "sympy_equation",
+            "Không kiểm tra chắc chắn được: " + "; ".join(inconclusive),
+        )
+    if failed:
+        return VerificationResult(
+            STATUS_FAILED,
+            "sympy_equation",
+            "Thay vào phương trình thấy không thỏa mãn: " + "; ".join(failed),
+        )
+    if satisfied:
+        rendered = ", ".join(sympy.sstr(value) for value in satisfied)
+        return VerificationResult(
+            STATUS_VERIFIED,
+            "sympy_equation",
+            f"Thay {variable} = {rendered} vào phương trình đều thỏa mãn.",
+        )
+    return VerificationResult(
+        STATUS_UNVERIFIED, "sympy_equation", "Không có giá trị nào để kiểm tra."
+    )
+
+
+def _verify_system(equations: list[_Equation], answer: str) -> VerificationResult:
+    symbols = set()
+    for equation in equations:
+        symbols |= set(equation.symbols)
+    if len(symbols) != 2:
+        return VerificationResult(
+            STATUS_UNVERIFIED, "sympy_system", "Hệ không đúng 2 ẩn."
+        )
+    if len(equations) < 2:
+        return VerificationResult(
+            STATUS_UNVERIFIED, "sympy_system", "Không trích đủ 2 phương trình."
+        )
+    pair = _parse_pair(answer)
+    if pair is None:
+        return VerificationResult(
+            STATUS_UNVERIFIED, "sympy_system", "Không đọc chắc chắn được cặp nghiệm."
+        )
+
+    first, second = sorted(symbols, key=lambda symbol: str(symbol))
+    inconclusive = False
+    any_order_ok = False
+    for order in ((pair[0], pair[1]), (pair[1], pair[0])):
+        substituted = {first: order[0], second: order[1]}
+        all_zero = True
+        for equation in equations:
+            is_zero, detail = _evaluate(equation.expr, substituted)
+            if is_zero is None:
+                inconclusive = True
+                all_zero = False
+                break
+            if is_zero is False:
+                all_zero = False
+                break
+        if all_zero:
+            any_order_ok = True
+            break
+
+    if any_order_ok:
+        return VerificationResult(
+            STATUS_VERIFIED,
+            "sympy_system",
+            f"Cặp ({sympy.sstr(pair[0])}, {sympy.sstr(pair[1])}) thỏa mãn hệ.",
+        )
+    if inconclusive:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "sympy_system",
+            "Không kiểm tra chắc chắn được cặp nghiệm.",
+        )
+    return VerificationResult(
+        STATUS_FAILED,
+        "sympy_system",
+        "Cặp giá trị không thỏa mãn ít nhất một phương trình của hệ.",
+    )
+
+
+def _verify_no_solution(equation: _Equation, all_solutions: bool) -> VerificationResult:
+    variable = next(iter(equation.symbols))
+    try:
+        solution = sympy.solveset(equation.expr, variable, domain=sympy.S.Reals)
+    except Exception:  # noqa: BLE001
+        return VerificationResult(
+            STATUS_UNVERIFIED, "sympy_solveset", "SymPy không giải được phương trình."
+        )
+
+    if all_solutions:
+        try:
+            if sympy.simplify(equation.expr) == 0:
+                return VerificationResult(
+                    STATUS_VERIFIED,
+                    "sympy_solveset",
+                    "Phương trình đúng với mọi giá trị (đồng nhất thức).",
+                )
+        except Exception:  # noqa: BLE001
+            pass
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "sympy_solveset",
+            "Chưa chắc chắn phương trình có vô số nghiệm.",
+        )
+
+    is_empty = getattr(solution, "is_empty", None)
+    if solution == sympy.S.EmptySet or is_empty is True:
+        return VerificationResult(
+            STATUS_VERIFIED, "sympy_solveset", "Phương trình vô nghiệm thực."
+        )
+    if is_empty is False:
+        return VerificationResult(
+            STATUS_FAILED,
+            "sympy_solveset",
+            f"Phương trình có nghiệm: {sympy.sstr(solution)}.",
+        )
+    return VerificationResult(
+        STATUS_UNVERIFIED,
+        "sympy_solveset",
+        "Không kết luận chắc chắn được về số nghiệm.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# API chính
+# ---------------------------------------------------------------------------
+def _verify_core(question: str, final_answer: str) -> VerificationResult:
+    answer = _strip_noise(final_answer).strip()
+    if not answer:
+        return VerificationResult(
+            STATUS_UNVERIFIED, "none", "Không trích được đáp án cuối cùng."
+        )
+
+    equations = _extract_equations(question)
+
+    if _is_no_solution(answer) or _is_all_solutions(answer):
+        if _is_derived_quantity(question) or not equations:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_solveset",
+                "Không đủ dữ kiện để kiểm chứng kết luận về nghiệm.",
+            )
+        if len(equations) != 1 or len(equations[0].symbols) != 1:
+            return VerificationResult(
+                STATUS_UNVERIFIED,
+                "sympy_solveset",
+                "Không trích được đúng một phương trình một ẩn.",
+            )
+        return _verify_no_solution(equations[0], _is_all_solutions(answer))
+
+    if _is_system_request(question):
+        return _verify_system(equations, answer)
+
+    if not _is_solve_request(question):
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            "Đề không phải dạng giải phương trình thuần túy.",
+        )
+
+    if len(equations) != 1:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            f"Trích được {len(equations)} phương trình, cần đúng 1.",
+        )
+    if len(equations[0].symbols) != 1:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            "Phương trình có nhiều hơn một ẩn/ký hiệu.",
+        )
+
+    values = _parse_values(answer)
+    if not values:
+        return VerificationResult(
+            STATUS_UNVERIFIED, "none", "Không đọc chắc chắn được đáp án số."
+        )
+    return _verify_equation(equations[0], values)
+
+
+def _run_inline(question: str, final_answer: str) -> VerificationResult:
+    return _verify_core(question, final_answer)
+
+
+def _run_child(question: str, final_answer: str) -> VerificationResult:
+    payload = json.dumps(
+        {"question": question, "final_answer": final_answer}, ensure_ascii=False
+    )
+    environment = dict(os.environ)
+    environment["MATHMIND_VERIFY_CHILD"] = "1"
+    process = subprocess.run(
+        [sys.executable, str(Path(__file__).resolve()), "--stdin"],
+        input=payload,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=VERIFY_TIMEOUT + 2,
+        cwd=str(BASE_DIR),
+        env=environment,
+    )
+    if process.returncode != 0:
+        raise RuntimeError((process.stderr or "").strip()[-500:])
+    line = (process.stdout or "").strip().splitlines()[-1]
+    data = json.loads(line)
+    return VerificationResult(
+        status=data.get("status", STATUS_UNVERIFIED),
+        method=data.get("method", "none"),
+        detail=data.get("detail", ""),
+    )
+
+
+def verify_answer(
+    question: str, solution: str, final_answer: str
+) -> VerificationResult:
+    """Kiểm chứng ``final_answer`` của lời giải bằng SymPy."""
+    del solution  # hiện chỉ kiểm tra đáp án cuối; giữ tham số cho tương lai
+    if not VERIFY_ENABLED or VERIFY_MODE == "off":
+        return VerificationResult(
+            STATUS_UNVERIFIED, "none", "Verifier đang tắt trong cấu hình."
+        )
+
+    if os.environ.get("MATHMIND_VERIFY_CHILD") == "1" or VERIFY_TIMEOUT <= 0:
+        return _run_inline(question, final_answer)
+
+    try:
+        return _run_child(question, final_answer)
+    except subprocess.TimeoutExpired:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            f"Kiểm chứng quá {VERIFY_TIMEOUT:g}s, bỏ qua để không treo CLI.",
+        )
+    except Exception as error:  # noqa: BLE001 - lỗi hạ tầng: chạy trực tiếp
+        try:
+            return _run_inline(question, final_answer)
+        except Exception:  # noqa: BLE001
+            return VerificationResult(
+                STATUS_UNVERIFIED, "none", f"Không chạy được verifier: {error}"
+            )
+
+
+def main() -> None:
+    from config import setup_utf8
+
+    setup_utf8()
+    if len(sys.argv) > 1 and sys.argv[1] == "--stdin":
+        payload = json.loads(sys.stdin.read())
+        result = _verify_core(payload["question"], payload["final_answer"])
+        print(json.dumps(result.to_dict(), ensure_ascii=False))
+        return
+
+    if len(sys.argv) < 2:
+        print('Dùng: python verifier.py "đề bài" ["đáp án"]')
+        return
+    question = sys.argv[1]
+    answer = sys.argv[2] if len(sys.argv) > 2 else ""
+    result = verify_answer(question, "", answer)
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -42,6 +42,37 @@ def build_messages(question: str, context: str = "") -> list[dict]:
     ]
 
 
+def build_repair_messages(
+    question: str,
+    previous_solution: str,
+    reason: str = "",
+    context: str = "",
+) -> list[dict]:
+    """Prompt yêu cầu LLM sửa lời giải sau khi kiểm chứng tự động thất bại."""
+    system = (
+        "Bạn là MathMind, trợ lý giải toán tiếng Việt cho học sinh phổ thông.\n"
+        "Lời giải trước đó đã bị kiểm tra tự động bằng SymPy và cho kết quả sai. "
+        "Hãy giải lại bài toán từ đầu, kiểm tra kỹ từng phép biến đổi và phép thế, "
+        "không bê nguyên lời giải cũ. Kết thúc bằng đúng một đáp án trong \\boxed{}."
+    )
+    parts = [f"Đề bài:\n{question.strip()}"]
+    if reason.strip():
+        parts.append(
+            "Kết quả kiểm tra tự động (có thể do lỗi biến đổi, hãy xem lại):\n"
+            f"{reason.strip()}"
+        )
+    parts.append(f"Lời giải trước cần sửa:\n{previous_solution.strip()}")
+    if context.strip():
+        parts.append(f"Bài tham khảo (có thể không liên quan):\n{context.strip()}")
+    parts.append(
+        "Hãy giải lại thật cẩn thận. Đáp án cuối cùng đặt trong \\boxed{}."
+    )
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": "\n\n".join(parts)},
+    ]
+
+
 def build_verifier_messages(
     question: str,
     candidate_solution: str,

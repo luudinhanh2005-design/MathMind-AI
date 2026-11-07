@@ -1,0 +1,15 @@
+{
+  "predictions": "D:\\MathMind-AI\\data\\evaluation\\rag_predictions.csv",
+  "total": 87,
+  "correct": 86,
+  "verified": 2,
+  "failed": 0,
+  "unverified": 85,
+  "verified_rate": 0.023,
+  "unverified_rate": 0.977,
+  "raw_false_negatives": 0,
+  "raw_false_negative_rate": 0.0,
+  "raw_false_negative_rate_correct": 0.0,
+  "guarded_false_negative_rate": 0.0,
+  "false_negative_cases": []
+}
