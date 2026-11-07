@@ -32,7 +32,7 @@ from config import (
     VECTOR_CONFIG_PATH,
 )
 
-CANDIDATE_K = 20
+CANDIDATE_K = 40
 CONSENSUS_THRESHOLD = 0.30
 MAX_CONSENSUS_LABELS = 3
 
@@ -60,6 +60,11 @@ class Document:
     score: float = 0.0
     cosine_score: float = 0.0
     lexical_score: float = 0.0
+    subject: str = ""
+    type: str = ""
+    level: str = ""
+    has_diagram: bool = False
+    diagram_code: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -70,6 +75,10 @@ class Document:
             "score": round(self.score, 6),
             "cosine_score": round(self.cosine_score, 6),
             "lexical_score": round(self.lexical_score, 6),
+            "subject": self.subject,
+            "type": self.type,
+            "level": self.level,
+            "has_diagram": self.has_diagram,
         }
 
 
@@ -163,10 +172,15 @@ class Retriever:
         dedupe: bool = DEDUPE,
         candidate_k: int = CANDIDATE_K,
         drop_below_min_score: bool = True,
+        subject_filter: Sequence[str] | None = None,
+        type_filter: Sequence[str] | None = None,
+        level_filter: Sequence[str] | None = None,
     ) -> list[Document]:
         """Trả về top_k tài liệu, điểm giảm dần.
 
         - label_filter: nếu truyền vào, ưu tiên tài liệu có nhãn này.
+        - subject_filter/type_filter/level_filter: chỉ giữ tài liệu khớp
+          metadata (dùng cho bài hình học hoặc bài khó).
         - min_score: ngưỡng cosine tối thiểu (mặc định lấy từ config).
         - dedupe: bỏ đề bài trùng nhau sau khi rerank.
         """
@@ -177,6 +191,8 @@ class Retriever:
 
         threshold = self.min_score if min_score is None else min_score
         candidate_k = max(candidate_k, top_k)
+        if subject_filter or type_filter or level_filter:
+            candidate_k = max(candidate_k, 120)
 
         query_vector = self._model.encode(
             [query],
@@ -200,9 +216,23 @@ class Retriever:
                     cosine_score=float(cosine),
                     score=float(cosine),
                     lexical_score=lexical_similarity(query, raw.get("problem", "")),
+                    subject=str(raw.get("subject", "") or ""),
+                    type=str(raw.get("type", "") or ""),
+                    level=str(raw.get("level", "") or ""),
+                    has_diagram=bool(raw.get("has_diagram", False)),
+                    diagram_code=str(raw.get("diagram_code", "") or ""),
                 )
             )
 
+        if not candidates:
+            return []
+
+        candidates = self._filter_metadata(
+            candidates,
+            subject_filter=subject_filter,
+            type_filter=type_filter,
+            level_filter=level_filter,
+        )
         if not candidates:
             return []
 
@@ -250,6 +280,28 @@ class Retriever:
             if count / n >= CONSENSUS_THRESHOLD
         ]
         return labels[:MAX_CONSENSUS_LABELS]
+
+    @staticmethod
+    def _filter_metadata(
+        documents: Sequence[Document],
+        subject_filter: Sequence[str] | None = None,
+        type_filter: Sequence[str] | None = None,
+        level_filter: Sequence[str] | None = None,
+    ) -> list[Document]:
+        subjects = {item.lower() for item in (subject_filter or [])}
+        types = {item.lower() for item in (type_filter or [])}
+        levels = {item.lower() for item in (level_filter or [])}
+
+        result: list[Document] = []
+        for doc in documents:
+            if subjects and doc.subject.lower() not in subjects:
+                continue
+            if types and doc.type.lower() not in types:
+                continue
+            if levels and doc.level.lower() not in levels:
+                continue
+            result.append(doc)
+        return result
 
     @staticmethod
     def _dedupe(documents: Sequence[Document]) -> list[Document]:

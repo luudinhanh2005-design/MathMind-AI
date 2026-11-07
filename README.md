@@ -120,6 +120,9 @@ QWEN_MODEL=qwen-max
 # Không dùng RAG (so sánh)
 .\.venv\Scripts\python.exe ask.py "..." --no-rag
 
+# Không tự vẽ hình (tắt vẽ mặc định)
+.\.venv\Scripts\python.exe ask.py "..." --no-draw
+
 # Chỉ tìm bài tương tự, không gọi LLM
 .\.venv\Scripts\python.exe search_rag.py "Tính diện tích hình tròn bán kính 5"
 
@@ -136,6 +139,9 @@ ollama serve
 ```
 
 Sau đó thêm `ollama` vào `LLM_FALLBACKS` (mặc định đã có).
+
+### Đọc ảnh đề bài
+Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nemotron-3.5-super-vl:free`, miễn phí trên OpenRouter). Ảnh tối đa 8 MB.
 
 ## Đánh giá
 
@@ -245,29 +251,38 @@ ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
 | File | Vai trò |
 |---|---|
 | `config.py` | Đường dẫn, model, quota, provider |
-| `retrieval.py` | FAISS retrieval, rerank theo nhãn, format context |
-| `build_vector_db.py` | Rebuild index từ CSV |
+| `retrieval.py` | FAISS retrieval, rerank theo nhãn/subject/type/level, format context |
+| `build_vector_db.py` | Rebuild FAISS index từ toàn bộ 7 nhóm bài |
 | `search_rag.py` | CLI chỉ retrieval |
 | `router.py` | Groq-first, fallback, retry, cache |
 | `llm_client.py` | Wrapper OpenAI-compatible cho 4 provider |
 | `quota.py` | Đếm request theo ngày |
 | `cache.py` | Cache phản hồi trên đĩa |
-| `prompts.py` | Prompt tiếng Việt |
-| `rag_pipeline.py` | Ghép retrieval + LLM + trích `\boxed{}` |
-| `ask.py` | CLI chính |
-| `build_eval_set.py` | Tạo eval set 100 câu |
+| `prompts.py` | Prompt tiếng Việt (giải, hình học spec, giải thích, vision) |
+| `rag_pipeline.py` | Ghép retrieval + LLM + trích `\boxed{}` + tự vẽ hình 2D |
+| `ask.py` | CLI chính (`--draw`, `--image`, `--explain`, `--no-draw`) |
+| `build_eval_set.py` | Tạo eval set 100 câu từ algebra |
+| `build_hard_eval.py` | Tạo eval set Hard (L4–5) + hình học từ MATH |
 | `evaluate_retrieval.py` | Đo retrieval |
 | `evaluate_rag.py` | Đo end-to-end |
 | `math_utils.py` | Trích/chuẩn hoá/so sánh đáp án |
 | `verifier.py` | Kiểm chứng đáp án bằng SymPy (3 trạng thái, timeout, retry) |
-| `experiments/verify_predictions.py` | Đo verifier offline trên file predictions |
+| `geometry.py` | Chuẩn hoá JSON spec, giải ràng buộc (scipy), đánh giá, render matplotlib |
+| `geometry_pipeline.py` | LLM sinh spec JSON → giải ràng buộc → đánh giá → render PNG |
+| `vision.py` | Đọc đề từ ảnh qua OpenRouter vision (nemotron/gemma VL) |
+| `explain.py` | Viết lại lời giải chi tiết (sư phạm) |
+| `prepare_math_data.py` | Tải 7 nhóm bài Vietnamese-MATH (12.500 bài) |
 
 Dữ liệu:
 
-- `data/processed/algebra_train_multilabel_v3.csv` — 1.744 bài dùng build index
-- `data/processed/algebra_test.csv` — 1.187 bài test
-- `data/evaluation/rag_eval_100.csv` — eval set
-- `data/vector_db/` — FAISS index + documents
+- `data/processed/math_all_train.csv` — 7.495 bài train (7 nhóm: algebra, prealgebra, intermediate_algebra, geometry, counting_and_probability, number_theory, precalculus)
+- `data/processed/math_all_test.csv` — 4.996 bài test
+- `data/processed/algebra_train_multilabel_v3.csv` — 1.744 bài algebra (cũ, còn giữ lại)
+- `data/evaluation/rag_eval_100.csv` — eval set algebra 100 câu
+- `data/evaluation/rag_eval_hard.csv` — eval set Hard Level 4–5 (150 câu, nhiều môn)
+- `data/evaluation/rag_eval_geometry.csv` — eval set hình học 100 câu
+- `data/vector_db/` — FAISS index 7.495 tài liệu (768 dims) + documents
+- `data/figures/` — hình vẽ 2D đầu ra (PNG)
 
 ## Cache và quota
 
@@ -279,8 +294,8 @@ Dữ liệu:
 
 ## Giới hạn cần biết
 
-- Corpus hiện tại chỉ có **1.744 bài đại số**. Bài hình học, xác suất, chứng minh có thể
-  không có bài tham khảo phù hợp.
+- Corpus hiện có **7.495 bài** (7 nhóm: đại số, tiền đại số, đại số trung gian, hình học, đếm/xác suất, số học, tiền giải tích). Hình học vẫn ít bài tham khảo (870 bài), nên bài hình học khó có thể không có ngữ cảnh gần đúng.
+- Vẽ hình 2D hiện chỉ hỗ trợ hình phẳng (tam giác, đường tròn, tứ giác...). Hình không gian (hình trụ, nón, cầu...) chưa hỗ trợ.
 - Retrieval tốt không đồng nghĩa lời giải đúng. LLM vẫn có thể sai số học hoặc logic.
 - Bài chứng minh / Olympic / bài rất khó: chỉ nên xem là gợi ý, không đảm bảo đúng.
 - Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.

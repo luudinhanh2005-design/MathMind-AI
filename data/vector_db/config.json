@@ -1,5 +1,23 @@
 {
   "model_name": "bkai-foundation-models/vietnamese-bi-encoder",
-  "num_documents": 1744,
-  "embedding_dimension": 768
+  "num_documents": 7495,
+  "embedding_dimension": 768,
+  "subjects": {
+    "algebra": 1743,
+    "intermediate_algebra": 1295,
+    "prealgebra": 1201,
+    "geometry": 870,
+    "number_theory": 869,
+    "counting_and_probability": 771,
+    "precalculus": 746
+  },
+  "levels": {
+    "Level 5": 2304,
+    "Level 4": 1688,
+    "Level 3": 1591,
+    "Level 2": 1347,
+    "Level 1": 563,
+    "Level ?": 2
+  },
+  "with_diagram": 530
 }

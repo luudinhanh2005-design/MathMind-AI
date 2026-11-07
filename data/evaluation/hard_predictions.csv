@@ -1,0 +1,650 @@
+﻿id,level,question,reference,prediction,correct,provider,model,cached,used_rag,latency,answer,error,truncated,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+3288,Level 4,Giả sử có một tam giác vuông $\triangle ABC$ sao cho các cạnh $AB$ và $BC$ có độ dài $4\sqrt{2}$ và $2$ tương ứng. Độ dài của đường trung tuyến $BM$ là bao nhiêu?,3,3,True,groq,openai/gpt-oss-120b,True,True,6.68,"**Bước 1. Xác định góc vuông và các cạnh của tam giác**
+
+Tam giác \( \triangle ABC\) được cho là **vuông** và các cạnh liền kề với góc vuông là  
+
+\[
+AB = 4\sqrt 2 ,\qquad BC = 2 .
+\]
+
+Do vậy góc vuông nằm ở đỉnh \(B\) và cạnh đối diện (cạnh huyền) là  
+
+\[
+AC .
+\]
+
+---
+
+**Bước 2. Tính độ dài cạnh huyền \(AC\) bằng Định lý Pythagore**
+
+\[
+\begin{aligned}
+AC^2 &= AB^2 + BC^2 \\
+     &= (4\sqrt 2)^2 + 2^2 \\
+     &= 4^2\cdot 2 + 4 \\
+     &= 32 + 4 = 36 .
+\end{aligned}
+\]
+
+Suy ra  
+
+\[
+AC = \sqrt{36}=6 .
+\]
+
+---
+
+**Bước 3. Định lý về trung tuyến kẻ từ đỉnh vuông**
+
+Trong một tam giác vuông, **trung tuyến** kẻ từ đỉnh vuông tới cạnh huyền bằng **nửa độ dài của cạnh huyền** (đây cũng là bán kính của đường tròn ngoại tiếp tam giác).
+
+\[
+BM = \frac{AC}{2}.
+\]
+
+---
+
+**Bước 4. Thay giá trị \(AC\) vào công thức**
+
+\[
+BM = \frac{6}{2}=3 .
+\]
+
+---
+
+\[
+\boxed{3}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+3127,Level 5,"Hãy để $G$ là tâm trọng tâm của $\triangle ABC$; tức là điểm mà các đoạn nối mỗi đỉnh đến trung điểm của cạnh đối diện đều gặp nhau. Nếu $\triangle ABG$ là tam giác đều với $AB=2$, thì tính chu vi của $\triangle ABC$.",2+4\sqrt{7},"\,2+4\sqrt7\,",True,groq,openai/gpt-oss-120b,False,True,32.34,"**Bước 1. Đặt hệ tọa độ và xác định các điểm \(A,B,G\).**  
+
+Ta đặt  
+\[
+A(0,0),\qquad B(2,0)
+\]
+vì \(\overline{AB}=2\) và lấy \(\overline{AB}\) làm trục \(x\).
+
+Tam giác \(ABG\) đều, nên độ dài các cạnh  
+
+\[
+AB=BG=AG=2 .
+\]
+
+Trong tam giác đều có độ dài cạnh \(a\), tọa độ của đỉnh thứ ba (đối với cạnh \(\overline{AB}\) nằm trên trục \(x\)) là  
+
+\[
+\Bigl(\frac{a}{2},\;\frac{\sqrt3}{2}a\Bigr)
+\]
+hoặc \(\Bigl(\frac{a}{2},\;-\frac{\sqrt3}{2}a\Bigr)\).
+
+Với \(a=2\) ta có  
+
+\[
+G\Bigl(1,\;\pm\sqrt3\Bigr).
+\]
+
+Ta xét trường hợp \(G(1,\sqrt3)\); trường hợp còn lại cho cùng một kết quả (đối xứng qua trục \(AB\)).
+
+---
+
+**Bước 2. Dùng tính chất của tâm trọng tâm.**  
+
+Tâm trọng tâm \(G\) của \(\triangle ABC\) thỏa  
+
+\[
+\vec{G}= \frac{\vec{A}+\vec{B}+\vec{C}}{3}
+\quad\Longrightarrow\quad
+\vec{C}=3\vec{G}-\vec{A}-\vec{B}.
+\]
+
+Thay các tọa độ đã biết:
+
+\[
+\vec{C}=3\,(1,\sqrt3)-(0,0)-(2,0)
+      =(3,3\sqrt3)-(2,0)
+      =(1,3\sqrt3).
+\]
+
+Vậy  
+
+\[
+C\bigl(1,\;3\sqrt3\bigr).
+\]
+
+---
+
+**Bước 3. Tính độ dài các cạnh còn lại.**  
+
+\[
+\begin{aligned}
+AC &=\sqrt{(1-0)^2+(3\sqrt3-0)^2}
+    =\sqrt{1+27}
+    =\sqrt{28}=2\sqrt7,\\[2mm]
+BC &=\sqrt{(1-2)^2+(3\sqrt3-0)^2}
+    =\sqrt{(-1)^2+27}
+    =\sqrt{28}=2\sqrt7 .
+\end{aligned}
+\]
+
+Như vậy \(\triangle ABC\) là tam giác cân với  
+
+\[
+AC=BC=2\sqrt7.
+\]
+
+---
+
+**Bước 4. Tính chu vi của \(\triangle ABC\).**  
+
+\[
+\text{Chu vi}=AB+AC+BC
+            =2+2\sqrt7+2\sqrt7
+            =2+4\sqrt7.
+\]
+
+---
+
+\[
+\boxed{\,2+4\sqrt7\,}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+4431,Level 4,"Giả sử $$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$trong đó $P$, $Q$, và $b$ biểu thị ba chữ số khác nhau từ 1-9. Nếu $Q=\frac{P}{2}$, và $P$ là hai ít hơn $b$, giá trị của chữ số $P$ là bao nhiêu?",4,,False,groq,openai/gpt-oss-120b,False,True,7.85,"We need to solve the problem: There's a multiplication problem with digits P, Q, b. The layout:
+
+```
+   _ _ _ P_b
+   ×   _ _ P_b
+   ------------
+       Q P_b
+```
+
+But need to interpret correctly. The given representation:
+
+$$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$
+
+Probably it's a multiplication of a two-digit number ""P_b"" (i.e., digit P in tens place and digit b in units?) Actually ""P_b"" maybe means a two-digit number with digits P and b, i.e., 10*P + b. The multiplication is:
+
+   (??) × (??) = something.
+
+The layout: first line: blank blank blank P_b (so maybe a two-digit number P b). Second line: & \times & & P_b (so multiply by P_b). Then line, result: & & Q & P_b. So product yields a three-digit number Q P b? Actually result shows Q and P_b (two digits). Wait: The result row shows Q and P_b (maybe Q as hundreds digit, then P as tens digit, b as units). So product of two two-digit numbers yields a three-digit number where the last two digits are P and b (same as multiplicand). So we have:
+
+(P b) × (P b) = (Q P b). That is, (10P + b)^2 = 100Q + 10P + b.
+
+Given constraints: P, Q, b are distinct digits from 1-9 (non-zero). Also Q = P/2, and P is two less than b (i.e., b = P + 2). Need to find P.
+
+Let's solve.
+
+Let P be digit 1-9, b = P+2 must also be digit 1-9 distinct, so P ≤7. Also Q = P/2 must be integer digit, so P even. So P ∈ {2,4,6}. Also b = P+2 ∈ {4,6,8}. Distinctness: P, Q, b all different. Q = P/2, so Q distinct from P (since P>0). Also need Q distinct from b.
+
+Now equation: (10P + b)^2 = 100Q + 10P + b.
+
+Let N = 10P + b. Then N^2 = 100Q + N (since N = 10P + b). So N^2 - N = 100Q. So N(N-1) = 100Q.
+
+Since Q is digit (1-9). So N(N-1) must be a multiple of 100, and equal to 100*Q, where Q ≤9, so N(N-1) ∈ {100,200,...,900}. So N(N-1) is between 100 and 900.
+
+Now N is a two-digit number between? P from 2 to 6, b = P+2, so N = 10P + (P+2) = 11P + 2. Compute for each possible P:
+
+- P=2 => b=4 => N = 11*2+2 = 24. N(N-1)=24*23=552. Not a multiple of 100.
+
+- P=4 => b=6 => N = 11*4+2 = 46. N(N-1)=46*45=2070. That's 2070, not ≤900. So too large.
+
+- P=6 => b=8 => N = 11*6+2 = 68. N(N-1)=68*67=4556. Too large.
+
+Thus maybe my interpretation wrong. Because N(N-1) must be 100Q ≤900, but we got larger values. So maybe the multiplication is not square (i.e., same number times itself). The layout maybe: first number is something like ""? P_b"" (maybe a three-digit number with unknown hundreds digit?) Actually the layout: first line has blank blank blank P_b (maybe a three-digit number where the last two digits are P and b). Second line: & \times & & P_b (maybe a two-digit number P b). So we multiply a three-digit number (unknown hundreds digit) by a two-digit number (P b) to get a three-digit product Q P b (i.e., product ends with digits P b). But the first line shows only P_b, not unknown hundreds digit. Let's parse the LaTeX:
+
+$$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$
+
+The array has 4 columns. Row1: && &P_b (so columns: empty, empty, empty, P_b). Row2: & \times & & P_b (so column1 empty, column2 is ×, column3 empty, column4 P_b). Row3: \cline{2-4} (line under columns 2-4). Row4: & & Q & P_b, (so column1 empty, column2 empty, column3 Q, column4 P_b). So the product is a three-digit number with digits Q, P, b? Actually column3 is Q, column4 is P_b (maybe two-digit). So product is Q (hundreds) then P (tens) then b (units). So product is three-digit number Q P b.
+
+Multiplicand: first number appears only as P_b (two-digit) placed in column4, but there are preceding empty columns maybe representing leading zeros? Actually there are three empty columns before P_b, meaning the first number is also two-digit placed at rightmost column, same as second number. So maybe it's just P_b × P_b = Q P_b (i.e., product is three-digit). That matches earlier.
+
+But the equation gave N(N) = 100Q + N, which gave N(N-1)=100Q. That seems plausible. Let's test with N=24 gave 552 not multiple of 100. N=46 gave 2070 >900. So no solution. Did we misinterpret Q = P/2? Q is half of P, but P is digit 1-9, so P must be even, Q integer digit. Also P is two less than b: b = P+2.
+
+Maybe the product is not N^2 but N × something else? Wait second multiplicand is also P_b (same). So indeed it's square.
+
+But maybe the product is Q P_b (i.e., a three-digit number where the last two digits are P and b, but there may be a carry from multiplication that changes tens digit? However the product of a two-digit number with itself will have last digit equal to b^2 mod 10, not necessarily b. So the condition that product ends with digit b is strong.
+
+Let's compute N^2 and see if last digit equals b. For N = 10P + b. N^2 mod 10 = b^2 mod 10 must equal b. So b^2 ≡ b (mod 10) => b(b-1) ≡ 0 mod 10. Since b is digit 1-9, possibilities: b=0,1,5,6. But b cannot be 0, and distinct from P, Q. So b could be 1,5,6. But b = P+2, so P = b-2. So possibilities: if b=5 => P=3 (odd, but P must be even for Q integer). Not allowed. b=6 => P=4 (even). Then Q = P/2 = 2. Distinct digits: P=4, Q=2, b=6 distinct. Check N = 10*4+6 = 46. Compute 46^2 = 2116. That's four digits, not three. But product is supposed to be three-digit Q P b = 2 4 6 = 246. Not equal. So not square.
+
+Thus maybe the multiplication is not N × N but something else: maybe the first number is a three-digit number where the hundreds digit is unknown (maybe something like ? P b) and the second number is P b (two-digit). The product yields Q P b (three-digit). So we have (100a + 10P + b) × (10P + b) = 100Q + 10P + b, where a is unknown digit (maybe also distinct). But the layout shows only P_b on first line, not a. So maybe the first number is a one-digit number (maybe blank indicates something else). Could be that the first number is a one-digit number (maybe something like ? ), but the representation is ambiguous.
+
+Let's think: typical cryptarithm format for multiplication: e.g.,
+
+   AB
+ × C
+ ----
+  DE
+
+But here they show:
+
+   (blank)(blank)(blank) P_b
+ × (blank) × (blank) P_b
+ ----
+   (blank)(blank) Q P_b
+
+But they used & \times & to indicate multiplication sign placed under second column? Actually they placed × in column2. So the multiplicand is placed in column4, multiplier in column4 as well, and the product occupies columns3-4 (two digits) plus maybe column2 for Q? Wait product row: column3 Q, column4 P_b (two-digit). So product is three-digit: column2 empty, column3 Q, column4 P_b (two-digit). So product is Q (hundreds) then P (tens) then b (units). So product is three-digit.
+
+Thus the multiplication is: (some one-digit number?) times (two-digit) = three-digit. But the first number appears as P_b as well, not a single digit. So it's square.
+
+Thus maybe the condition ""P là hai ít hơn b"" means ""P is two less than b"" (b = P + 2). Good.
+
+Our earlier equation gave N(N-1)=100Q. Let's compute N(N-1) for N values where N(N-1) is a multiple of 100 and ≤900. Let's find N such that N(N-1) = 100,200,...,900.
+
+We can solve N(N-1) = 100k, where k=1..9. This is quadratic: N^2 - N - 100k = 0. Solve discriminant D = 1 + 400k. Need D perfect square.
+
+Compute for k=1: D=401 not square.
+k=2: D=801 not square.
+k=3: D=1201 not square.
+k=4: D=1601 not square.
+k=5: D=2001 not square.
+k=6: D=2401 = 49^2! Indeed 49^2 = 2401. So k=6 gives D=2401. Then N = (1+49)/2 = 25. So N=25. Then N(N-1)=25*24=600 = 100*6 => Q=6. So N=25 yields product 25*25 = 625, which is Q=6, P=2, b=5? Wait N=25 digits: P=2, b=5. Indeed P=2, b=5 (b = P+3 not 2). But condition b = P+2 => 5 = 2+2? No, 5 = 4, not satisfied. So not.
+
+k=7: D=2801 not square.
+k=8: D=3201 not square.
+k=9: D=3601 not square.
+
+Thus only solution for square case is N=25, Q=6. But fails condition.
+
+Thus maybe the problem statement: ""P là hai ít hơn b"" could be ""P is two less than b"" meaning b = P - 2? Actually ""P is two less than b"" could be interpreted as P = b - 2 (i.e., P is two less than b). That's what we used: b = P + 2. That's correct.
+
+But maybe they meant ""P is two less than b"" i.e., P = b - 2, same.
+
+Thus N=25 gives P=2, b=5, indeed b - P = 3, not 2.
+
+Thus no solution.
+
+Maybe we misinterpret the layout: maybe the product is Q P_b (i.e., Q times P_b?), but they wrote comma after P_b. Actually the product row ends with a comma: ""P_b,"" maybe indicating something else.
+
+Could be that the product is Q (some digit) and then the two-digit number P_b (i.e., Q concatenated with P_b). That's what we used.
+
+Thus maybe the multiplication is not square but something like (something) × (P_b) = Q P_b, where the something is a single digit unknown (maybe also a digit). The layout shows a multiplication sign in column2, meaning the multiplier is placed under column2? Actually typical layout for multiplication of a two-digit number by a one-digit number:
+
+   AB
+ × C
+ ----
+  DE
+
+In array, AB would be in columns 3-4, C in column2, product DE in columns 3-4? Not exactly.
+
+Let's design: columns: 1 2 3 4. Row1: blank blank A B (two-digit). Row2: blank × C blank? Actually multiplier single digit placed under column3? Hmm.
+
+But they have: Row2: & \times & & P_b. So column2 has ×, column4 has P_b. That suggests multiplier is also two-digit placed in column4, not single digit.
+
+Thus I'm leaning that it's square.
+
+Maybe the condition ""P là hai ít hơn b"" means ""P is two less than b"" but maybe they",,True,,,,,False
+1572,Level 4,Chu vi của hình thang $ABCD$ là bao nhiêu?,180,"\text{Thiếu dữ kiện, không thể tính chu vi hình thang }ABCD.",False,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,20.3,"**Phân tích đề bài**
+
+Đề bài chỉ đưa ra: *""Chu vi của hình thang $ABCD$ là bao nhiêu?""*  
+Không có hình vẽ, không cung cấp độ dài các cạnh, không có góc, không có diện tích, chiều cao, hay bất kỳ điều kiện nào khác về hình thang $ABCD$.
+
+**Nhận xét**  
+Để tính chu vi của một hình thang (tổng độ dài 4 cạnh), ta cần biết độ dài của hai đáy và hai bên (hoặc đủ thông tin để suy ra chúng, ví dụ: tọa độ các đỉnh, diện tích kèm chiều cao và một đáy, các góc và một cạnh, v.v.). Với đề bài chỉ có tên hình thang mà thiếu hoàn toàn dữ liệu số, **không thể tính được chu vi**.
+
+**Hướng tiếp cận nếu có đủ dữ kiện**  
+Nếu đề bài bổ sung thông tin, ví dụ:
+- Cho $AB \parallel CD$, $AB = a$, $CD = b$, $BC = c$, $AD = d$ $\Rightarrow$ Chu vi $P = a+b+c+d$.
+- Cho đáy, chiều cao và góc đáy $\Rightarrow$ dùng tam giác vuông để tìm các bên.
+- Cho diện tích, chiều cao và một đáy $\Rightarrow$ tìm đáy còn lại, sau đó tìm các bên nếu có thêm góc.
+
+**Kết luận**  
+Vì đề bài thiếu dữ kiện cần thiết, không thể đưa ra đáp án số.
+
+\boxed{\text{Thiếu dữ kiện, không thể tính chu vi hình thang }ABCD.}",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+4277,Level 4,Tìm tổng của các chữ số của biểu thức cơ số 8 cho $8888_{10}$.,12,12,True,groq,openai/gpt-oss-120b,False,True,6.24,"**Bước 1: Xác định các lũy thừa của 8**  
+
+Ta có  
+
+\[
+8^{1}=8,\qquad 8^{2}=64,\qquad 8^{3}=512,\qquad 8^{4}=4096,\qquad 
+8^{5}=32768>8888 .
+\]
+
+Vì vậy trong biểu diễn cơ số \(8\) của \(8888_{10}\) sẽ có các chữ số tương ứng với các lũy thừa \(8^{4},8^{3},8^{2},8^{1},8^{0}\).
+
+---
+
+**Bước 2: Tìm các hệ số (các chữ số) bằng thuật toán chia**  
+
+Ta viết  
+
+\[
+8888 = a_{4}\,8^{4}+a_{3}\,8^{3}+a_{2}\,8^{2}+a_{1}\,8^{1}+a_{0}\,8^{0},
+\qquad 0\le a_i\le 7 .
+\]
+
+- **Với \(8^{4}=4096\)**  
+
+  \[
+  a_{4}= \Big\lfloor\frac{8888}{4096}\Big\rfloor =2,
+  \qquad\text{vì }2\cdot4096=8192\le 8888<3\cdot4096 .
+  \]
+
+  Phần dư:  
+
+  \[
+  r_{3}=8888-2\cdot4096=696 .
+  \]
+
+- **Với \(8^{3}=512\)**  
+
+  \[
+  a_{3}= \Big\lfloor\frac{696}{512}\Big\rfloor =1,
+  \qquad r_{2}=696-1\cdot512=184 .
+  \]
+
+- **Với \(8^{2}=64\)**  
+
+  \[
+  a_{2}= \Big\lfloor\frac{184}{64}\Big\rfloor =2,
+  \qquad r_{1}=184-2\cdot64=56 .
+  \]
+
+- **Với \(8^{1}=8\)**  
+
+  \[
+  a_{1}= \Big\lfloor\frac{56}{8}\Big\rfloor =7,
+  \qquad r_{0}=56-7\cdot8=0 .
+  \]
+
+- **Với \(8^{0}=1\)**  
+
+  \[
+  a_{0}=0 .
+  \]
+
+Do đó  
+
+\[
+8888_{10}=2\cdot8^{4}+1\cdot8^{3}+2\cdot8^{2}+7\cdot8^{1}+0\cdot8^{0}
+      =21270_{8}.
+\]
+
+---
+
+**Bước 3: Tính tổng các chữ số**  
+
+\[
+\text{Tổng}=a_{4}+a_{3}+a_{2}+a_{1}+a_{0}=2+1+2+7+0=12 .
+\]
+
+---
+
+\[
+\boxed{12}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+3392,Level 4,Tính $\cos 1050^\circ$.,\frac{\sqrt{3}}{2},\dfrac{\sqrt{3}}{2},False,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,12.54,"**Bước 1: Rút gọn góc bằng tính chất chu kỳ của hàm cosine**
+
+Hàm cosine có chu kỳ là $360^\circ$, tức là $\cos(\alpha + k \cdot 360^\circ) = \cos \alpha$ với $k \in \mathbb{Z}$.
+
+Chia $1050^\circ$ cho $360^\circ$:
+\[
+1050^\circ = 2 \times 360^\circ + 330^\circ.
+\]
+
+Do đó,
+\[
+\cos 1050^\circ = \cos(2 \times 360^\circ + 330^\circ) = \cos 330^\circ.
+\]
+
+**Bước 2: Tính $\cos 330^\circ$**
+
+Góc $330^\circ$ nằm trong góc phần tư IV (vì $270^\circ < 330^\circ < 360^\circ$). Trong góc phần tư IV, cosine dương.
+Ta có thể viết $330^\circ = 360^\circ - 30^\circ$. Sử dụng công thức giảm góc:
+\[
+\cos(360^\circ - \alpha) = \cos \alpha.
+\]
+Áp dụng với $\alpha = 30^\circ$:
+\[
+\cos 330^\circ = \cos(360^\circ - 30^\circ) = \cos 30^\circ.
+\]
+
+Giá trị biết: $\cos 30^\circ = \dfrac{\sqrt{3}}{2}$.
+
+**Kết luận**
+\[
+\cos 1050^\circ = \frac{\sqrt{3}}{2}.
+\]
+
+\boxed{\dfrac{\sqrt{3}}{2}}",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+1428,Level 4,Một nửa giá trị của $3x-9$ là $x+37$. Giá trị của $x$ là gì?,83,83,True,groq,openai/gpt-oss-120b,False,True,5.4,"**Bước 1: Đặt phương trình**  
+
+“Một nửa giá trị của \(3x-9\) bằng \(x+37\)” được viết dưới dạng  
+
+\[
+\frac12\,(3x-9)=x+37 .
+\]
+
+**Bước 2: Nhân cả hai vế với 2**  (để loại bỏ mẫu số)
+
+\[
+2\cdot\frac12\,(3x-9)=2\,(x+37)\quad\Longrightarrow\quad 3x-9=2x+74 .
+\]
+
+**Bước 3: Đưa các hạng tử chứa \(x\) về một phía**  
+
+\[
+3x-2x = 74+9 \qquad\text{(trừ }2x\text{ và cộng }9\text{ cho cả hai vế)}.
+\]
+
+\[
+x = 83 .
+\]
+
+**Bước 4: Kiểm tra**  
+
+Thay \(x=83\) vào biểu thức gốc:
+
+\[
+\frac12\,(3\cdot83-9)=\frac12\,(249-9)=\frac12\cdot240=120,
+\]
+\[
+x+37 = 83+37 = 120.
+\]
+
+Hai vế bằng nhau, nên \(x=83\) thỏa mãn.
+
+\[
+\boxed{83}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+4777,Level 4,Một phép quay $120^\circ$ xung quanh gốc tọa độ theo chiều kim đồng hồ được áp dụng cho $4 - \sqrt{3} + (-1 - 4 \sqrt{3})i.$ Số phức kết quả là gì?,-8 + 2i,-8+2i,True,groq,openai/gpt-oss-120b,False,True,5.81,"**Bước 1.  Viết số phức cần quay**  
+
+\[
+z=4-\sqrt3+(-1-4\sqrt3)i
+   =(4-\sqrt3)+(-1-4\sqrt3)i .
+\]
+
+Ký hiệu \(\displaystyle s=\sqrt3\) để tính gọn hơn:  
+
+\[
+a=4-s,\qquad b=-1-4s\quad\Longrightarrow\quad z=a+bi .
+\]
+
+---
+
+**Bước 2.  Quy tắc quay quanh gốc tọa độ**  
+
+Quay một góc \(\theta\) theo chiều kim đồng hồ tương đương với nhân số phức bởi  
+
+\[
+\operatorname{cis}(-\theta)=\cos\theta-i\sin\theta .
+\]
+
+Với \(\theta =120^{\circ}\),
+
+\[
+\cos120^{\circ}=-\frac12,\qquad 
+\sin120^{\circ}= \frac{\sqrt3}{2}= \frac{s}{2},
+\]
+
+nên  
+
+\[
+\operatorname{cis}(-120^{\circ})=
+-\frac12-\frac{s}{2}\,i .
+\]
+
+---
+
+**Bước 3.  Nhân \(z\) với \(\operatorname{cis}(-120^{\circ})\)**  
+
+\[
+\begin{aligned}
+w &= (a+bi)\Bigl(-\frac12-\frac{s}{2}i\Bigr)\\[2mm]
+  &= a\!\left(-\frac12\right)+a\!\left(-\frac{s}{2}i\right)
+     +b i\!\left(-\frac12\right)+b i\!\left(-\frac{s}{2}i\right) .
+\end{aligned}
+\]
+
+Vì \(i^{2}=-1\),
+
+\[
+\begin{aligned}
+\text{phần thực}&=a\!\left(-\frac12\right)+b\!\left(\frac{s}{2}\right),\\[1mm]
+\text{phần ảo}&=a\!\left(-\frac{s}{2}\right)+b\!\left(-\frac12\right).
+\end{aligned}
+\]
+
+Thay \(a=4-s,\;b=-1-4s\):
+
+\[
+\begin{aligned}
+\text{phần thực}&=
+-\frac12(4-s)+\frac{s}{2}(-1-4s)\\
+&= -2+\frac{s}{2}-\frac{s}{2}-2s^{2}\\
+&= -2-2\cdot3 = -8,\\[2mm]
+\text{phần ảo}&=
+-\frac{s}{2}(4-s)-\frac12(-1-4s)\\
+&= -2s+\frac{s^{2}}{2}+\frac12+2s\\
+&= \frac{3}{2}+\frac12 =2 .
+\end{aligned}
+\]
+
+Vì \(s^{2}=3\).
+
+---
+
+**Bước 4.  Kết quả**  
+
+\[
+w = -8 + 2i .
+\]
+
+\[
+\boxed{-8+2i}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+245,Level 4,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,3,3,True,openrouter,nvidia/nemotron-3-ultra-550b-a55b:free,False,True,27.1,"Để phương trình \((x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0\) đúng với **tất cả** \(x\), biểu thức đa thức ở vế trái phải đồng nhất bằng 0. Ta khai triển và so sánh hệ số.
+
+**Bước 1: Khai triển từng tích.**
+
+\[
+\begin{aligned}
+(x^2-4x+3)(x+5) &= x^3 + 5x^2 - 4x^2 - 20x + 3x + 15 \\
+&= x^3 + x^2 - 17x + 15.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+(x^2+4x-5)(x-c) &= x^3 - cx^2 + 4x^2 - 4cx - 5x + 5c \\
+&= x^3 + (4-c)x^2 + (-4c-5)x + 5c.
+\end{aligned}
+\]
+
+**Bước 2: Trừ hai đa thức.**
+
+\[
+\begin{aligned}
+&\bigl(x^3 + x^2 - 17x + 15\bigr) - \bigl[x^3 + (4-c)x^2 + (-4c-5)x + 5c\bigr] \\
+&= \cancel{x^3} + \bigl[1 - (4-c)\bigr]x^2 + \bigl[-17 - (-4c-5)\bigr]x + (15 - 5c) \\
+&= (c-3)x^2 + (4c-12)x + (15-5c).
+\end{aligned}
+\]
+
+**Bước 3: Đặt các hệ số bằng 0.**
+
+Để đa thức đồng nhất bằng 0, mọi hệ số đều phải bằng 0:
+\[
+\begin{cases}
+c - 3 = 0 \\
+4c - 12 = 0 \\
+15 - 5c = 0
+\end{cases}
+\implies
+\begin{cases}
+c = 3 \\
+c = 3 \\
+c = 3
+\end{cases}
+\]
+
+Ba điều kiện đều cho \(c = 3\).
+
+**Kiểm tra:** Thay \(c=3\) vào biểu thức gốc:
+\((x^2-4x+3)(x+5) - (x^2+4x-5)(x-3)\).
+Nhận thấy \(x^2-4x+3 = (x-1)(x-3)\) và \(x^2+4x-5 = (x-1)(x+5)\).
+Biểu thức thành \((x-1)(x-3)(x+5) - (x-1)(x+5)(x-3) = 0\), đúng với mọi \(x\).
+
+\[
+\boxed{3}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False
+1178,Level 4,Mở rộng $(x+3)(2x-4)(x-6)$.,2 x^3-10x^2-24x+72,2x^{3}-10x^{2}-24x+72,True,groq,openai/gpt-oss-120b,False,True,4.68,"**Bước 1: Nhân hai thừa số đầu tiên**  
+
+\[
+(x+3)(2x-4)=x\cdot(2x-4)+3\cdot(2x-4)
+\]
+
+Áp dụng tính chất phân phối:
+
+\[
+\begin{aligned}
+x\cdot(2x-4) &= 2x^{2}-4x,\\
+3\cdot(2x-4) &= 6x-12.
+\end{aligned}
+\]
+
+Cộng các hạng tử tương tự:
+
+\[
+(x+3)(2x-4)=2x^{2}+(-4x+6x)-12=2x^{2}+2x-12.
+\]
+
+---
+
+**Bước 2: Nhân kết quả ở Bước 1 với thừa số còn lại \((x-6)\)**  
+
+\[
+(2x^{2}+2x-12)(x-6)=2x^{2}\cdot(x-6)+2x\cdot(x-6)-12\cdot(x-6).
+\]
+
+Tiếp tục dùng tính chất phân phối:
+
+\[
+\begin{aligned}
+2x^{2}\cdot(x-6) &= 2x^{3}-12x^{2},\\
+2x\cdot(x-6)   &= 2x^{2}-12x,\\
+-12\cdot(x-6)  &= -12x+72.
+\end{aligned}
+\]
+
+---
+
+**Bước 3: Gom nhóm các hạng tử cùng bậc**  
+
+\[
+\begin{aligned}
+2x^{3} &\text{ (có bậc 3)}\\
+-12x^{2}+2x^{2} &= -10x^{2}\quad\text{(bậc 2)}\\
+-12x-12x &= -24x\quad\text{(bậc 1)}\\
++72 &\text{ (hằng số)}.
+\end{aligned}
+\]
+
+Do đó
+
+\[
+(2x^{2}+2x-12)(x-6)=2x^{3}-10x^{2}-24x+72.
+\]
+
+---
+
+\[
+\boxed{2x^{3}-10x^{2}-24x+72}
+\]",,False,unverified,unverified,none,Đề không phải dạng giải phương trình thuần túy.,False

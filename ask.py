@@ -49,6 +49,24 @@ def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
                 f"\n[?] Chưa kiểm chứng được: {v.detail}"
             )
 
+    if result.figure:
+        figure = result.figure
+        assessment = figure.get("assessment") or {}
+        lines.append(f"\n[Hình] {figure.get('path')}")
+        if assessment.get("confidence"):
+            lines.append(
+                f"       Độ tin cậy hình: {assessment['confidence']}"
+                f" (sai số {assessment.get('max_residual')})"
+            )
+        if assessment.get("issues"):
+            lines.append("       Lưu ý: " + "; ".join(assessment["issues"]))
+
+    if result.explanation:
+        lines.append("\n" + "-" * 64)
+        lines.append("GIẢI THÍCH CHI TIẾT")
+        lines.append("-" * 64)
+        lines.append(result.explanation.strip())
+
     if show_sources:
         lines.append("\nNguồn tham khảo:")
         if not result.sources:
@@ -56,9 +74,13 @@ def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
         for index, source in enumerate(result.sources, start=1):
             labels = ", ".join(source.labels) or "không nhãn"
             problem = source.problem.replace("\n", " ")[:150]
+            meta = "/".join(
+                item for item in (source.subject, source.type, source.level) if item
+            )
             lines.append(
-                f"  [{index}] score={source.cosine_score:.3f} | {labels}\n"
-                f"      {problem}"
+                f"  [{index}] score={source.cosine_score:.3f} | {labels}"
+                + (f" | {meta}" if meta else "")
+                + f"\n      {problem}"
             )
     return "\n".join(lines)
 
@@ -77,6 +99,25 @@ def main() -> None:
     parser.add_argument("--max-tokens", type=int, default=None)
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--json", action="store_true", help="Xuất JSON")
+    parser.add_argument(
+        "--no-draw", action="store_true", help="Không tự động vẽ hình minh hoạ 2D"
+    )
+    parser.add_argument(
+        "--image", type=str, default="", help="Ảnh đề bài (PNG/JPG/WEBP)"
+    )
+    parser.add_argument(
+        "--image-hint", type=str, default="", help="Gợi ý thêm khi đọc ảnh"
+    )
+    parser.add_argument(
+        "--draw", action="store_true", help="Vẽ hình minh hoạ 2D (PNG)"
+    )
+    parser.add_argument(
+        "--figure-out", type=str, default="", help="Đường dẫn file hình đầu ra"
+    )
+    parser.add_argument("--open", action="store_true", help="Mở hình sau khi vẽ")
+    parser.add_argument(
+        "--explain", action="store_true", help="Viết lại lời giải chi tiết cho học sinh"
+    )
     args = parser.parse_args()
 
     pipeline = RAGPipeline()
@@ -94,6 +135,7 @@ def main() -> None:
                 model=args.model,
                 temperature=args.temperature,
                 max_tokens=args.max_tokens,
+                draw=not args.no_draw,
             )
         except AllProvidersFailed as error:
             print(f"LỖI: {error}")
@@ -103,10 +145,81 @@ def main() -> None:
             print(f"LỖI: {error}")
             return
 
+        if args.explain:
+            try:
+                from explain import explain_solution
+
+                explanation = explain_solution(
+                    question,
+                    result.answer,
+                    providers=providers,
+                    model=args.model,
+                    use_cache=not args.no_cache,
+                    max_tokens=args.max_tokens or 3000,
+                )
+                result.explanation = explanation["text"]
+            except AllProvidersFailed as error:
+                print(f"[!] Không tạo được phần giải thích: {error}")
+
+        if args.draw or args.figure_out:
+            # Pipeline đã tự vẽ nếu đây là hình học 2D và draw=bật.
+            # Chỉ vẽ lại khi người dùng chỉ định --figure-out hoặc pipeline
+            # chưa vẽ (ví dụ tắt tự động hoặc không phải hình học).
+            if result.figure and not args.figure_out:
+                pass  # đã có hình từ pipeline
+            else:
+                try:
+                    from geometry import is_3d_geometry_problem
+                    from geometry_pipeline import create_figure
+
+                    if is_3d_geometry_problem(question):
+                        print("[i] Bỏ qua vẽ hình: bài có yếu tố 3D, hiện chỉ hỗ trợ hình phẳng 2D.")
+                    else:
+                        result.figure = create_figure(
+                            question,
+                            result.answer,
+                            output_path=args.figure_out or None,
+                            providers=providers,
+                            model=args.model,
+                            use_cache=not args.no_cache,
+                        )
+                except Exception as error:  # noqa: BLE001 - không làm hỏng câu trả lời
+                    print(f"[!] Không vẽ được hình: {error}")
+
+        if args.open and result.figure:
+            try:
+                import os
+
+                os.startfile(result.figure["path"])  # type: ignore[attr-defined]
+            except OSError:
+                pass
+
         if args.json:
             print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         else:
             print(format_answer(result, show_sources=args.sources))
+
+    if args.image:
+        from vision import VisionError, extract_problem_from_image
+
+        try:
+            image_info = extract_problem_from_image(
+                args.image,
+                hint=args.image_hint,
+                use_cache=not args.no_cache,
+            )
+        except (VisionError, AllProvidersFailed) as error:
+            print(f"LỖI đọc ảnh: {error}")
+            print(
+                "Gợi ý: đặt OPENROUTER_API_KEY trong .env và kiểm tra "
+                "VISION_MODEL (model phải hỗ trợ ảnh)."
+            )
+            return
+        question = image_info["text"]
+        if args.question:
+            question = f"{args.question.strip()}\n\n[Đề bài trong ảnh]\n{question}"
+        solve(question)
+        return
 
     if args.question:
         solve(args.question)

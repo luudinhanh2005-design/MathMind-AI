@@ -1,0 +1,48 @@
+{
+  "eval_csv": "data/evaluation/rag_eval_hard.csv",
+  "num_questions": 10,
+  "num_evaluated": 10,
+  "num_errors": 0,
+  "use_rag": true,
+  "top_k": 4,
+  "accuracy": 0.7,
+  "mean_latency": 12.89,
+  "cache_hit_rate": 0.1,
+  "rag_rate": 1.0,
+  "truncated": 1,
+  "verification": {
+    "verified": 0,
+    "failed": 0,
+    "unverified": 9,
+    "verified_rate": 0.0,
+    "failed_rate": 0.0,
+    "unverified_rate": 0.9,
+    "retried": 0,
+    "raw_false_negatives": 0,
+    "raw_false_negative_rate": 0.0,
+    "raw_false_negative_rate_correct": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "by_level": {
+    "Level 4": {
+      "n": 9,
+      "accuracy": 0.6667,
+      "mean_latency": 10.73
+    },
+    "Level 5": {
+      "n": 1,
+      "accuracy": 1.0,
+      "mean_latency": 32.34
+    }
+  },
+  "by_provider": {
+    "groq": {
+      "n": 7,
+      "accuracy": 0.8571
+    },
+    "openrouter": {
+      "n": 3,
+      "accuracy": 0.3333
+    }
+  }
+}

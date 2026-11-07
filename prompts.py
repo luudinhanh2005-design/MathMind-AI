@@ -6,13 +6,16 @@ SYSTEM_PROMPT = """Bạn là MathMind, trợ lý giải toán tiếng Việt cho
 
 Nguyên tắc:
 1. Trình bày lời giải theo từng bước rõ ràng, dùng ký hiệu toán học chuẩn LaTeX.
+   Mỗi bước quan trọng phải nêu lý do: định lý, tính chất hoặc phép biến đổi đã dùng.
 2. Nếu có "Bài tham khảo", chỉ dùng khi thật sự liên quan. Không bê nguyên lời giải
    của bài khác nếu đề bài khác.
 3. Không bịa dữ kiện. Nếu đề thiếu thông tin hoặc không thể giải chắc chắn, nói rõ
    điều đó và đưa hướng tiếp cận thay vì đoán bừa.
 4. Đáp án cuối cùng phải đặt trong \\boxed{...}, chỉ một lần, ở cuối lời giải.
 5. Nếu là trắc nghiệm, ghi rõ phương án chọn trong \\boxed{}.
-6. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác."""
+6. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác.
+7. Với bài hình học, nêu rõ giả thiết, kết luận, các điểm phụ (nếu có) và lý do
+   dựng điểm phụ. Không khẳng định điều chưa chứng minh."""
 
 NO_CONTEXT_NOTE = (
     "Không tìm thấy bài toán tham khảo phù hợp trong kho dữ liệu. "
@@ -93,4 +96,124 @@ def build_verifier_messages(
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": user},
+    ]
+
+GEOMETRY_SPEC_SYSTEM = """Bạn là bộ biên dịch hình học 2D. Nhiệm vụ: đọc đề bài (và lời giải nếu có), trả về DUY NHẤT một JSON mô tả hình vẽ chính xác.
+
+Quy tắc:
+- Chỉ dùng hình học phẳng 2D. Không dùng tọa độ 3D.
+- Chọn tọa độ đơn giản (số nguyên hoặc số thập phân ngắn) sao cho hình dễ nhìn.
+- Mọi điều kiện trong đề phải có trong "constraints": độ dài, góc, trung điểm, song song, vuông góc, thẳng hàng, nằm trên đường tròn, tiếp xúc.
+- Không bịa thêm điểm hoặc điều kiện không có trong đề. Điểm phụ chỉ thêm khi lời giải dựng chúng.
+- Tên điểm dùng chữ Latin ngắn: A, B, C, M, N, O, H...
+- Trả về JSON hợp lệ, không markdown, không giải thích ngoài JSON.
+- Nếu đề không phải hình học phẳng, trả về {"error": "not_geometry"}.
+
+Schema:
+{
+  "title": "mô tả ngắn",
+  "points": {"A": [0, 0], "B": [4, 0]},
+  "segments": [{"points": ["A", "B"], "style": "solid"}],
+  "lines": [{"points": ["A", "B"], "style": "dashed"}],
+  "circles": [{"center": "O", "radius": 2.5}],
+  "arcs": [{"center": "O", "radius": 2.5, "start_angle": 0, "end_angle": 90}],
+  "polygons": [{"points": ["A", "B", "C"], "fill": false}],
+  "marks": [
+    {"type": "right_angle", "vertex": "A", "rays": ["AB", "AC"]},
+    {"type": "equal_ticks", "segment": ["A", "B"], "count": 1},
+    {"type": "angle_arc", "vertex": "B", "rays": ["BA", "BC"], "count": 1}
+  ],
+  "constraints": [
+    {"type": "distance", "a": "A", "b": "B", "value": 4},
+    {"type": "angle", "vertex": "A", "arms": ["AB", "AC"], "value": 90},
+    {"type": "midpoint", "point": "M", "of": ["B", "C"]},
+    {"type": "parallel", "segments": [["A", "B"], ["C", "D"]]},
+    {"type": "perpendicular", "segments": [["A", "B"], ["C", "D"]]},
+    {"type": "collinear", "points": ["A", "M", "B"]},
+    {"type": "on_circle", "point": "C", "center": "O", "radius": 2.5},
+    {"type": "equal_length", "segments": [["A", "B"], ["C", "D"]]}
+  ]
+}"""
+
+
+def build_geometry_spec_messages(question: str, solution: str = "") -> list[dict]:
+    parts = [f"Đề bài:\n{question.strip()}"]
+    if solution.strip():
+        parts.append(f"Lời giải tham khảo (chỉ để biết điểm phụ):\n{solution.strip()[:4000]}")
+    parts.append("Hãy trả về JSON mô tả hình. Chỉ JSON, không thêm chữ.")
+    return [
+        {"role": "system", "content": GEOMETRY_SPEC_SYSTEM},
+        {"role": "user", "content": "\n\n".join(parts)},
+    ]
+
+
+def build_geometry_spec_repair_messages(
+    question: str,
+    previous_json: str,
+    issues: list[str],
+    solution: str = "",
+) -> list[dict]:
+    parts = [f"Đề bài:\n{question.strip()}"]
+    if solution.strip():
+        parts.append(f"Lời giải tham khảo:\n{solution.strip()[:3000]}")
+    parts.append(f"JSON trước:\n{previous_json.strip()[:6000]}")
+    parts.append(
+        "Hình này chưa thoả ràng buộc:\n- " + "\n- ".join(issues)
+        + "\nHãy sửa toạ độ/ràng buộc và trả về JSON đầy đủ. Chỉ JSON."
+    )
+    return [
+        {"role": "system", "content": GEOMETRY_SPEC_SYSTEM},
+        {"role": "user", "content": "\n\n".join(parts)},
+    ]
+
+
+EXPLANATION_SYSTEM = """Bạn là giáo viên toán THPT giàu kinh nghiệm. Hãy viết lại lời giải cho học sinh dễ hiểu.
+
+Yêu cầu:
+- Giữ nguyên đáp án đúng; không đổi kết quả.
+- Chia thành các bước đánh số.
+- Mỗi bước nêu: làm gì, vì sao làm, định lý/tính chất nào được dùng.
+- Chỉ ra lỗi sai thường gặp (nếu có).
+- Dùng tiếng Việt tự nhiên, công thức LaTeX khi cần.
+- Kết thúc bằng đáp án trong \\boxed{}.
+- Không thêm dữ kiện không có trong đề."""
+
+
+def build_explanation_messages(question: str, solution: str) -> list[dict]:
+    return [
+        {"role": "system", "content": EXPLANATION_SYSTEM},
+        {
+            "role": "user",
+            "content": (
+                f"Đề bài:\n{question.strip()}\n\n"
+                f"Lời giải gốc:\n{solution.strip()}\n\n"
+                "Hãy giải thích chi tiết cho học sinh."
+            ),
+        },
+    ]
+
+
+VISION_SYSTEM_PROMPT = """Bạn là công cụ chép đề toán từ ảnh. Hãy đọc ảnh và trả về DUY NHẤT nội dung đề bài bằng tiếng Việt.
+
+Quy tắc:
+- Giữ nguyên số liệu, ký hiệu, đơn vị và ký hiệu hình học trong ảnh.
+- Chép cả phần chữ và công thức; dùng LaTeX cho công thức.
+- Nếu ảnh có hình vẽ, mô tả ngắn các điểm/đường cần thiết bằng một dòng "[Hình: ...]".
+- Không giải bài, không thêm nhận xét, không thêm đáp án.
+- Nếu ảnh mờ/không đọc được, trả về "KHÔNG ĐỌC ĐƯỢC ẢNH"."""
+
+
+def build_vision_messages(data_url: str, hint: str = "") -> list[dict]:
+    text = "Hãy chép đề bài trong ảnh này."
+    if hint.strip():
+        text += f"\nGợi ý ngữ cảnh: {hint.strip()}"
+    return [
+        {"role": "system", "content": VISION_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": text},
+                {"type": "image_url", "image_url": {"url": data_url}},
+            ],
+        },
     ]

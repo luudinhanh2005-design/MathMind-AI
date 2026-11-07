@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 import router
 from config import (
+    GEOMETRY_ENABLED,
     MIN_SCORE,
     TOP_K,
     VERIFY_ENABLED,
@@ -26,6 +27,10 @@ class Source:
     score: float
     cosine_score: float
     labels: list[str] = field(default_factory=list)
+    subject: str = ""
+    type: str = ""
+    level: str = ""
+    has_diagram: bool = False
 
 
 @dataclass
@@ -41,6 +46,8 @@ class RAGAnswer:
     truncated: bool = False
     verification: VerificationResult | None = None
     attempts: list[dict] = field(default_factory=list)
+    figure: dict | None = None
+    explanation: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -60,6 +67,10 @@ class RAGAnswer:
                     "score": round(source.score, 4),
                     "cosine_score": round(source.cosine_score, 4),
                     "labels": source.labels,
+                    "subject": source.subject,
+                    "type": source.type,
+                    "level": source.level,
+                    "has_diagram": source.has_diagram,
                 }
                 for source in self.sources
             ],
@@ -71,6 +82,8 @@ class RAGAnswer:
             }
             if self.verification
             else None,
+            "figure": self.figure,
+            "explanation": self.explanation,
             "attempts": self.attempts,
         }
 
@@ -91,6 +104,7 @@ class RAGPipeline:
         model: str | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
+        draw: bool = True,
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
@@ -127,6 +141,10 @@ class RAGPipeline:
                 score=doc.score,
                 cosine_score=doc.cosine_score,
                 labels=list(doc.labels),
+                subject=doc.subject,
+                type=doc.type,
+                level=doc.level,
+                has_diagram=doc.has_diagram,
             )
             for doc in documents
         ]
@@ -164,6 +182,28 @@ class RAGPipeline:
                     verification = repaired_verification
         # -------------------------------------
 
+        # --- TỰ ĐỘNG VẼ HÌNH 2D (HSG THPT) ---
+        figure = None
+        if draw and GEOMETRY_ENABLED:
+            try:
+                from geometry import is_3d_geometry_problem
+                from geometry_pipeline import create_figure
+
+                if not is_3d_geometry_problem(question) and is_geometry_problem(
+                    question
+                ):
+                    figure = create_figure(
+                        question,
+                        result.text,
+                        output_path=None,
+                        providers=providers,
+                        model=model,
+                        use_cache=use_cache,
+                    )
+            except Exception:  # noqa: BLE001 - không làm hỏng câu trả lời chính
+                figure = None
+        # ------------------------------------
+
         return RAGAnswer(
             question=question,
             answer=result.text,
@@ -175,5 +215,6 @@ class RAGPipeline:
             used_rag=bool(documents),
             truncated=getattr(result, "truncated", False),
             verification=verification,
+            figure=figure,
             attempts=getattr(result, "attempts", []),
         )

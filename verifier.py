@@ -590,12 +590,20 @@ def _parse_value(text: str):
 
 def _parse_values(answer: str):
     """Trả về danh sách giá trị số, hoặc None nếu không chắc chắn."""
-    text = _remove_text_blocks(_strip_noise(answer))
+    text = _strip_noise(answer)
+    # "x=2 \text{hoặc} x=3" -> "x=2 , x=3" TRƯỚC khi xoá text block.
+    text = re.sub(
+        r"\\text\s*\{\s*(?:hoặc|hoac|or|và|va|and)\s*\}",
+        ",",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = _remove_text_blocks(text)
     text = text.replace("$", "")
     text = re.sub(
         r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", " ", text
     )
-    text = re.sub(r"\\[,;:!]", " ", text)
+    text = re.sub(r"\\[,;:! ]", " ", text)
     text = re.sub(r"\b(?:hoặc|or|và|and)\b", ",", text)
     # Bỏ tiền tố gán: x=..., (x,y)=...
     text = re.sub(
@@ -623,6 +631,12 @@ def _parse_values(answer: str):
     try:
         for part in _split_top_level(text):
             part = part.strip().strip("{}()")
+            # Mỗi nghiệm có thể lặp tiền tố: "x=2, x=3".
+            part = re.sub(
+                r"^\(?[A-Za-z](?:\s*,\s*[A-Za-z])*\)?\s*=\s*",
+                "",
+                part,
+            )
             if not part:
                 continue
             values.append(_parse_value(part))
@@ -632,7 +646,14 @@ def _parse_values(answer: str):
 
 
 def _parse_pair(answer: str):
-    text = _remove_text_blocks(_strip_noise(answer))
+    text = _strip_noise(answer)
+    text = re.sub(
+        r"\\text\s*\{\s*(?:hoặc|hoac|or|và|va|and)\s*\}",
+        ",",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = _remove_text_blocks(text)
     text = text.replace("$", "")
     text = re.sub(
         r"\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)", " ", text

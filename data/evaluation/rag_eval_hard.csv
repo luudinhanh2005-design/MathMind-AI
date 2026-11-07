@@ -1,0 +1,2053 @@
+﻿id,problem_vi,problem_original,solution_vi,reference_answer,labels,level,subject,type,has_diagram,diagram_code
+3288,Giả sử có một tam giác vuông $\triangle ABC$ sao cho các cạnh $AB$ và $BC$ có độ dài $4\sqrt{2}$ và $2$ tương ứng. Độ dài của đường trung tuyến $BM$ là bao nhiêu?,Giả sử có một tam giác vuông $\triangle ABC$ sao cho các cạnh $AB$ và $BC$ có độ dài $4\sqrt{2}$ và $2$ tương ứng. Độ dài của đường trung tuyến $BM$ là bao nhiêu?,"Trước tiên, có lẽ đây là một ý tưởng hay khi vẽ tam giác của chúng ta: [asy]
+pair A, B, C, M;
+A = (0, 5.657);
+B = (0, 0);
+C = (2, 0);
+M = 0.5 * A + 0.5 * C;
+draw(A--B--C--cycle);
+draw(B--M);
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$M$"", M, NE);
+label(""$4\sqrt{2}$"", A--B, W);
+label(""$2$"", B--C, S);
+draw(rightanglemark(A,B,C,10));
+[/asy] Sử dụng Định lý Pythagorean, chúng ta có thể tìm $AC^2 = AB^2 + BC^2 = 32 + 4 = 36,$ nên $AC = 6.$ Vì $\triangle ABC$ là một tam giác vuông, $BM = \frac{1}{2} \cdot AC = \boxed{3}.$",3,,Level 4,geometry,Geometry,False,nan
+3127,"Hãy để $G$ là tâm trọng tâm của $\triangle ABC$; tức là điểm mà các đoạn nối mỗi đỉnh đến trung điểm của cạnh đối diện đều gặp nhau. Nếu $\triangle ABG$ là tam giác đều với $AB=2$, thì tính chu vi của $\triangle ABC$.","Hãy để $G$ là tâm trọng tâm của $\triangle ABC$; tức là điểm mà các đoạn nối mỗi đỉnh đến trung điểm của cạnh đối diện đều gặp nhau. Nếu $\triangle ABG$ là tam giác đều với $AB=2$, thì tính chu vi của $\triangle ABC$.","[asy]
+import olympiad; import olympiad; defaultpen(linewidth(0.8)); dotfactor=4;
+draw((0,0)--(2,0)--(1,sqrt(27))--cycle);
+draw((0,0)--(2,0)--(1,sqrt(3))--cycle,linewidth(1.3));
+draw((1,sqrt(27))--(1,sqrt(3)));
+dot(""$A$"",(0,0),W);dot(""$B$"",(2,0),E);dot(""$C$"",(1,sqrt(27)),N);dot(""$G$"",(1,sqrt(3)),NE);dot(""$M$"",(1,0),S);
+[/asy] Hãy để $M$ là trung điểm của $\overline{AB}$, do đó đoạn từ $C$ đến $M$ đi qua $G$, theo định nghĩa.  Người ta nghi ngờ rằng $\overline{CM}\perp\overline{AB}$, điều này  có thể được xác nhận bằng cách lưu ý rằng $\triangle AMG\cong\triangle BMG$ vì tất cả các cạnh tương ứng đều đồng nhất.  Vì $AG=AB=2$ và $AM=\frac{1}{2}AB=1$, chúng ta có thể tính $MG=\sqrt{3}$ sử dụng định lý Pythagorean.  Bây giờ chúng ta nhớ lại một tính chất quan trọng của trọng tâm: nó nằm trên tất cả三个 trung tuyến và chia mỗi trung tuyến thành tỷ lệ 2 đến 1.  Nói cách khác, $CG=2(MG)=2\sqrt{3}$.  Chúng ta suy ra rằng $CM=3\sqrt{3}$, vì vậy chúng ta cuối cùng có thể tính chiều dài $AC$ bằng cách sử dụng định lý Pythagorean trong $\triangle AMC$ để tìm \[ AC = \sqrt{1^2+(3\sqrt{3})^2} = \sqrt{28} = 2\sqrt{7}. \]Theo cùng cách $BC=2\sqrt{7}$, điều này cho chu vi là $\boxed{2+4\sqrt{7}}$.",2+4\sqrt{7},,Level 5,geometry,Geometry,False,nan
+4431,"Giả sử $$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$trong đó $P$, $Q$, và $b$ biểu thị ba chữ số khác nhau từ 1-9. Nếu $Q=\frac{P}{2}$, và $P$ là hai ít hơn $b$, giá trị của chữ số $P$ là bao nhiêu?","Giả sử $$\begin{array}{@{}c@{\;}c@{}c@{}c} && &P_b \\ & \times & & P_b \\ \cline{2-4} & & Q & P_b, \\ \end{array} $$trong đó $P$, $Q$, và $b$ biểu thị ba chữ số khác nhau từ 1-9. Nếu $Q=\frac{P}{2}$, và $P$ là hai ít hơn $b$, giá trị của chữ số $P$ là bao nhiêu?","Chúng ta có thể viết lại $QP_b$ dưới dạng $Q\cdot b+P$, hoặc $\left(\frac{P}{2}\right)b+P$ trong hệ cơ số 10. Vì vậy, chúng ta có $P\cdot P=\left(\frac{P}{2}\right)b+P$. Giá trị của $P$ là hai nhỏ hơn $b$, vì vậy chúng ta thay $(P+2)$ cho $b$ và nhận được \begin{align*}
+P^2&=\frac{P(P+2)}{2}+P\quad\Rightarrow\\
+P^2&=\frac{P^2+2P+2P}{2}\quad\Rightarrow\\
+2P^2&=P^2+4P\quad\Rightarrow\\
+P^2-4P&=0\quad\Rightarrow\\
+P(P-4)&=0.
+\end{align*}Điều đó có nghĩa là $P=0$ hoặc $P=4$, nhưng vấn đề cho biết $P$ là một chữ số từ 1 đến 9. Vì vậy, giá trị của $P$ là $\boxed{4}$.",4,,Level 4,number_theory,Number Theory,False,nan
+1572,Chu vi của hình thang $ABCD$ là bao nhiêu?,"Chu vi của hình thang $ABCD$ là bao nhiêu? [asy]
+size(3inch, 1.5inch);
+pair a=(0,0), b=(18,24), c=(68,24), d=(75,0), f=(68,0), e=(18,0);
+draw(a--b--c--d--cycle);
+draw(b--e);
+draw(shift(0,2)*e--shift(2,2)*e--shift(2,0)*e);
+label(""30"", (9,12), W);
+label(""50"", (43,24), N);
+label(""25"", (71.5, 12), E);
+label(""24"", (18, 12), E);
+label(""$A$"", a, SW);
+label(""$B$"", b, N);
+label(""$C$"", c, N);
+label(""$D$"", d, SE);
+label(""$E$"", e, S);
+[/asy]","Chúng ta có thể thêm nhãn vào hình thang để giúp chúng ta tìm chu vi. [asy]
+size(3inch, 1.5inch);
+pair a=(0,0), b=(18,24), c=(68,24), d=(75,0), f=(68,0), e=(18,0);
+draw(a--b--c--d--cycle);
+draw(b--e);
+draw(shift(0,2)*e--shift(2,2)*e--shift(2,0)*e);
+label(""30"", (9,12), W);
+label(""50"", (43,24), N);
+label(""25"", (71.5, 12), E);
+label(""24"", (18, 12), E);
+label(""$A$"", a, SW);
+label(""$B$"", b, N);
+label(""$C$"", c, N);
+label(""$D$"", d, SE);
+label(""$E$"", e, S);
+label(""$F$"", f, S, red);
+label(""7"", (72.5,0), S, red);
+label(""18"", (9,0), S, red);
+label(""24"", (68, 12), W, red);
+draw(c--f, red);
+[/asy] Theo Định lý Pythagorean, $AE=\sqrt{30^2-24^2}=\sqrt{324}=18$. (Hoặc lưu ý rằng tam giác $AEB$ tương tự như tam giác 3-4-5, nên $AE=3\times 6=18$.)
+
+Ngoài ra $CF=24$ và $FD=\sqrt{25^2-24^2}=\sqrt{49}=7$. Chu vi của hình thang là $50+30+18+50+7+25=\boxed{180}$.",180,,Level 4,prealgebra,Prealgebra,True,"[asy]
+size(3inch, 1.5inch);
+pair a=(0,0), b=(18,24), c=(68,24), d=(75,0), f=(68,0), e=(18,0);
+draw(a--b--c--d--cycle);
+draw(b--e);
+draw(shift(0,2)*e--shift(2,2)*e--shift(2,0)*e);
+label(""30"", (9,12), W);
+label(""50"", (43,24), N);
+label(""25"", (71.5, 12), E);
+label(""24"", (18, 12), E);
+label(""$A$"", a, SW);
+label(""$B$"", b, N);
+label(""$C$"", c, N);
+label(""$D$"", d, SE);
+label(""$E$"", e, S);
+[/asy]"
+4277,Tìm tổng của các chữ số của biểu thức cơ số 8 cho $8888_{10}$.,Tìm tổng của các chữ số của biểu thức cơ số 8 cho $8888_{10}$.,"Chúng ta thấy rằng $8^4=4096$ là lũy thừa lớn nhất của 8 nhỏ hơn 8888, và nó có thể chia cho số đã cho 2 lần, để lại cho chúng ta $8888-(2)(4096)=696$. Lũy thừa lớn tiếp theo của 8, $8^3=512$, chỉ có thể chia cho 696 một lần, đưa lại cho chúng ta số dư $696-512=184$. Vì bội lớn nhất của $8^2=64$ nhỏ hơn 184 là $2\cdot64=128$, chúng ta sẽ còn lại $184-128=56$. $8^1=8$ chia cho 56 chính xác 7 lần, để lại cho chúng ta số dư $56-56=0$ và hệ số 0 cho thuật ngữ $8^0$. Vậy $8888_{10}=2\cdot8^4+1\cdot8^3+2\cdot8^2+7\cdot{8^1}+0\cdot8^0=21270_8$, và tổng của các chữ số là $2+1+2+7+0=\boxed{12}$.",12,,Level 4,number_theory,Number Theory,False,nan
+3392,Tính $\cos 1050^\circ$.,Tính $\cos 1050^\circ$.,"Xoay $360^\circ$ giống như không làm gì, vì vậy xoay $1050^\circ$ giống như xoay $1050^\circ - 2\cdot 360^\circ = 330^\circ$.  Do đó, chúng ta có $\cos 1050^\circ = \cos (1050^\circ - 2\cdot 360^\circ) = \cos 330^\circ$.
+
+Hãy để $P$ là điểm trên đường tròn đơn vị mà là $330^\circ$ ngược chiều kim đồng hồ từ $(1,0)$, và hãy để $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây.
+
+[asy]
+pair A,C,P,O,D;
+draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm));
+draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(0.15cm));
+A = (1,0);
+O= (0,0);
+label(""$x$"",(1.2,0),SE);
+label(""$y$"",(0,1.2),NE);
+
+P = rotate(330)*A;
+D = foot(P,A,-A);
+draw(O--P--D);
+draw(rightanglemark(O,D,P,2));
+draw(Circle(O,1));
+label(""$O$"",O,NW);
+label(""$P$"",P,SE);
+//label(""$A$"",A,SE);
+label(""$D$"",D,N);
+[/asy]
+
+Tam giác $POD$ là một tam giác 30-60-90, vì vậy $DO = \frac{\sqrt{3}}{2}$ và $DP = \frac{1}{2}$.  Do đó, tọa độ của $P$ là $\left(\frac{\sqrt{3}}{2},-\frac{1}{2}\right)$, vì vậy $\cos 1050^\circ = \cos 330^\circ = \boxed{\frac{\sqrt{3}}{2}}$.",\frac{\sqrt{3}}{2},,Level 4,geometry,Geometry,False,nan
+1428,Một nửa giá trị của $3x-9$ là $x+37$. Giá trị của $x$ là gì?,Một nửa giá trị của $3x-9$ là $x+37$. Giá trị của $x$ là gì?,Chúng ta dịch vấn đề thành phương trình $\frac{1}{2}(3x-9) = x+37$. Nhân cả hai vế với 2 cho $3x-9 = 2x+74$. Trừ $2x$ từ cả hai vế cho kết quả $x-9 = 74$. Cộng $9$ vào cả hai vế cho $ x = \boxed{83}$.,83,,Level 4,prealgebra,Prealgebra,False,nan
+4777,Một phép quay $120^\circ$ xung quanh gốc tọa độ theo chiều kim đồng hồ được áp dụng cho $4 - \sqrt{3} + (-1 - 4 \sqrt{3})i.$ Số phức kết quả là gì?,Một phép quay $120^\circ$ xung quanh gốc tọa độ theo chiều kim đồng hồ được áp dụng cho $4 - \sqrt{3} + (-1 - 4 \sqrt{3})i.$  Số phức kết quả là gì?,"Một vòng quay $120^\circ$ quanh gốc tọa độ theo chiều kim đồng hồ tương ứng với phép nhân bởi $\operatorname{cis} (-120)^\circ = -\frac{1}{2} + \frac{\sqrt{3}}{2} i.$
+
+[asy]
+unitsize(0.5 cm);
+
+pair A = (4 - sqrt(3),-1 - 4*sqrt(3)), B = (-8,2);
+
+draw((-8,0)--(8,0));
+draw((0,-8)--(0,3));
+draw((0,0)--A,dashed);
+draw((0,0)--B,dashed);
+
+dot(""$4 - \sqrt{3} + (-1 - 4 \sqrt{3})i$"", A, S);
+dot(""$-8 + 2i$"", B, W);
+[/asy]
+
+Do đó, ảnh của $4 - \sqrt{3} + (-1 - 4 \sqrt{3})i$ là
+\[(4 - \sqrt{3} + (-1 - 4 \sqrt{3})i) \left( -\frac{1}{2} - \frac{\sqrt{3}}{2} i \right) = \boxed{-8 + 2i}.\]",-8 + 2i,,Level 4,precalculus,Precalculus,False,nan
+245,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,Áp dụng tính chất phân phối hai lần ở vế trái cho \[x(x^2-4x+3) +5(x^2-4x+3) - x(x^2+4x-5) + c(x^2+4x-5) = 0 .\] Giản hóa bằng cách mở rộng từng tích và thu thập các lực giống nhau của $x$ cho chúng ta \[(c-3)x^2 +(4c-12)x +(15-5c) =0.\] Giá trị duy nhất của $c$ để phương trình này luôn đúng với tất cả $x$ là $c=\boxed{3}$.,3,,Level 4,algebra,Algebra,False,nan
+1178,Mở rộng $(x+3)(2x-4)(x-6)$.,Mở rộng $(x+3)(2x-4)(x-6)$.,"Chúng tôi nhân mỗi hạng tử của biểu thức đầu tiên với mỗi hạng tử của biểu thức thứ hai, nhận được $(2x^2+2x-12)(x-6)$. Sau đó, chúng tôi nhân phần còn lại và nhận được $ \boxed{2 x^3-10x^2-24x+72}$.",2 x^3-10x^2-24x+72,,Level 4,algebra,Algebra,False,nan
+982,Giá trị tối thiểu của $a^2+6a-7$ là gì?,Giá trị tối thiểu của $a^2+6a-7$ là gì?,"Bắt đầu bằng cách hoàn thiện phương trình квадрат cho $a^2 + 6a - 7.$ Chúng ta biết rằng nhị thức để được lập phương sẽ ở dạng $a+b$ vì số mũ của $a^2$ là 1.
+
+Bằng cách khai triển $(a+b)^2$, chúng ta có $a^2+2ba+b^2$. Chúng ta thấy rằng $2ba=6a$, nên $b=3$, và từ đó $(a+3)^2=a^2+6a+9$.
+
+Do đó, $a^2+6a-7=a^2+6a+9-16=(a+3)^2-16$. Vì số квадrat của một số thực luôn lớn hơn hoặc bằng không, giá trị tối thiểu của $a^2+6a-7$ là $0-16=\boxed{-16}$.",-16,,Level 4,algebra,Algebra,False,nan
+313,"Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.","Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.","Từ phương trình đầu tiên, chúng ta có thể thấy rằng $x = \frac{5}{2}y$. Thay thế $x$ trong phương trình thứ hai, chúng ta nhận được $3\left(\frac{5}{2}y\right) - 4y = 7$, điều này giảm xuống $y = 2$. Giải cho $x$, chúng ta thấy rằng $x = 5$. Do đó, $Z = (5, 2)$ và câu trả lời của chúng ta là $5 + 2 = \boxed{7}$.",7,,Level 4,algebra,Algebra,False,nan
+1337,Có bao nhiêu số nguyên giữa 200 và 300 có tổng các chữ số của chúng bằng 15?,Có bao nhiêu số nguyên giữa 200 và 300 có tổng các chữ số của chúng bằng 15?,"Bởi vì các số nguyên nằm giữa 200 và 300, chúng ta biết rằng chữ số hàng trăm là 2. Do đó, chúng ta đang tìm hai chữ số mà tổng của chúng là $15 - 2 = 13$. Có ba cặp chữ số như vậy: 6 và 7, 5 và 8, và 4 và 9. Mỗi cặp cho ra hai khả năng để tạo ra một số nguyên ba chữ số, vì thứ tự quan trọng. Do đó, có $3 \cdot 2 = \boxed{6}$ số nguyên như vậy.",6,,Level 4,prealgebra,Prealgebra,False,nan
+1319,"Bekah có chính xác ba chữ số nhà bằng đồng: 2, 3 và 5. Bekah có thể tạo thành bao nhiêu số khác nhau bằng cách sử dụng một hoặc nhiều chữ số?","Bekah có chính xác ba chữ số nhà bằng đồng: 2, 3 và 5. Bekah có thể tạo thành bao nhiêu số khác nhau bằng cách sử dụng một hoặc nhiều chữ số?","Nếu Bekah chỉ sử dụng một chữ số, cô ấy có thể tạo thành ba số. Nếu cô ấy sử dụng hai chữ số, cô ấy có ba lựa chọn cho hàng chục và hai cho hàng đơn vị, vì vậy cô ấy có thể tạo thành sáu số. Cuối cùng, nếu Bekah sử dụng tất cả ba chữ số, cô ấy có ba lựa chọn cho hàng trăm, hai cho hàng chục và một cho hàng đơn vị, vì vậy cô ấy có thể tạo thành sáu số. Do đó, Bekah có thể tạo thành $3 + 6 + 6 = \boxed{15}$ số khác nhau.",15,,Level 5,prealgebra,Prealgebra,False,nan
+4986,"Hãy cho $x_1,$ $x_2,$ $x_3,$ $y_1,$ $y_2,$ và $y_3$ là các số thực sao cho
+\begin{align*}
+(x_1 - x_2)^2 + (y_1 - y_2)^2 &= 9, \\
+(x_1 - x_3)^2 + (y_1 - y_3)^2 &= 16, \\
+(x_2 - x_3)^2 + (y_2 - y_3)^2 &= 25.
+\end{align*}Tìm $\begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}^2.$","Hãy cho $x_1,$ $x_2,$ $x_3,$ $y_1,$ $y_2,$ và $y_3$ là các số thực sao cho
+\begin{align*}
+(x_1 - x_2)^2 + (y_1 - y_2)^2 &= 9, \\
+(x_1 - x_3)^2 + (y_1 - y_3)^2 &= 16, \\
+(x_2 - x_3)^2 + (y_2 - y_3)^2 &= 25.
+\end{align*}Tìm $\begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}^2.$","Nhìn chung, 
+\[\frac{1}{2} \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}\]là diện tích có dấu của tam giác có đỉnh tại $(x_1,y_1),$ $(x_2,y_2),$ và $(x_3,y_3).$  (Diện tích có dấu, tức là nó có thể là dương hoặc âm, tùy thuộc vào hướng của tam giác.)  Ở đây, các cạnh của tam giác là 3, 4 và 5, đó là một tam giác vuông.  Do đó, diện tích của nó là $\frac{1}{2} \cdot 3 \cdot 4 = 6.$  Sau đó
+\[\begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix} = \pm 12,\]nên
+\[\begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}^2 = \boxed{144}.\]",144,,Level 5,precalculus,Precalculus,False,nan
+3901,"Nếu chúng ta tung 6 đồng tiền, xác suất để có ít nhất 2 mặt ngửa là gì?","Nếu chúng ta tung 6 đồng tiền, xác suất để có ít nhất 2 mặt ngửa là gì?","Có $2^6 = 64$ kết quả có thể xảy ra, vì mỗi trong 6 đồng tiền có 2 khả năng.  Nếu chúng ta không nhận được ít nhất 2 mặt ngửa, thì chúng ta nhận được không mặt ngửa hoặc một mặt ngửa.  Chỉ có 1 cách để nhận được 0 mặt ngửa, và $\binom{6}{1} = 6$ cách để nhận được 1 mặt ngửa, vì vậy xác suất nhận được nhiều nhất một mặt ngửa là $\dfrac{7}{64}$.  Do đó, xác suất nhận được ít nhất 2 mặt ngửa là $1-\dfrac{7}{64}=\boxed{\frac{57}{64}}$.",\frac{57}{64},,Level 4,counting_and_probability,Counting & Probability,False,nan
+4447,"Số lớn nhất $k$ nhỏ hơn 1000 sao cho phần dư là 1 khi $k$ được chia cho từng số trong 3, 4, 5, 6 và 7?","Số lớn nhất $k$ nhỏ hơn 1000 sao cho phần dư là 1 khi $k$ được chia cho từng số trong 3, 4, 5, 6 và 7?","Chúng ta có thể viết lại các yêu cầu của vấn đề này dưới dạng: \begin{align*}k &\equiv1\pmod{3}\\
+k &\equiv1\pmod{4},\\
+k &\equiv1\pmod{5},\\
+k &\equiv1\pmod{6},\\
+k &\equiv1\pmod{7}.
+\end{align*}Nói cách khác, $k-1$ là bội số của 3, 4, 5, 6 và 7. Chúng ta có  \begin{align*}
+\text{lcm}[3,4,5,6,7] &= \text{lcm}[3,4,5,7] \\
+&= 3\cdot 4\cdot 5\cdot 7 \\&= 420,
+\end{align*}và như vậy $k-1$ phải là bội số của $420$. Chỉ có hai bội số của $420$ nhỏ hơn $1000$ là $420$ và $840$, vì vậy giá trị lớn nhất có thể của $k$ là $840+1 = \boxed{841}$.",841,,Level 4,number_theory,Number Theory,False,nan
+189,"Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.","Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.","Bằng công thức квадrat, $x = \frac{-b + \sqrt{b^2 - 4c}}{2}, \frac{-b - \sqrt{b^2 - 4c}}{2}$. Sự khác biệt giữa các giá trị này là $\frac{2\sqrt{b^2 - 4c}}{2} = \sqrt{b^2 - 4c}$. Đặt giá trị này bằng $|b - 2c|$, ta có (sau khi bình phương) $b^2 - 4c = (b-2c)^2 = b^2 + 4c^2 - 4bc$. Do đó $$0 = 4c^2 + 4c - 4bc = 4c(c - b + 1).$$Vì $c \neq 0$, ta có $c = \boxed{b - 1}$.",b - 1,,Level 5,algebra,Algebra,False,nan
+277,"Charlize vô tình bỏ qua hai số nguyên liên tiếp khi thêm các phần tử của dãy số học, $\{1, 2, 3, \ldots, n\}$. Nếu tổng mà cô ấy thu được là $241$, giá trị nhỏ nhất có thể của $n$ là gì?","Charlize vô tình bỏ qua hai số nguyên liên tiếp khi thêm các phần tử của dãy số học, $\{1, 2, 3, \ldots, n\}$. Nếu tổng mà cô ấy thu được là $241$, giá trị nhỏ nhất có thể của $n$ là gì?","Tổng của chuỗi số học $1+2+3+ \cdots + n$ bằng $\frac{n(n+1)}{2}$. Hãy để $k$ và $k+1$ là hai số nguyên liên tiếp bị loại bỏ, sao cho tổng của chúng là $2k+1$. Từ đó ta có \[\frac{n(n + 1)}{2} - (2k+1) = 241.\]
+
+Các số nhỏ nhất mà Charlize có thể đã bỏ qua là 1 và 2, do đó \[241 = \frac{n(n+1)}{2} - (2k+1) \le \frac{n(n + 1)}{2} - 3,\] điều này cho chúng ta bất đẳng thức $n(n + 1) \ge 488$.  Nếu $n = 21$, thì $n(n + 1) = 462$, và nếu $n = 22$, thì $n(n + 1) = 506$, vì vậy $n$ phải ít nhất là 22.
+
+Các số lớn nhất mà Charlize có thể đã bỏ qua là $n$ và $n - 1$, do đó \[241 = \frac{n(n+1)}{2} - (2k+1) \ge \frac{n(n + 1)}{2} - n - (n - 1) = \frac{(n - 1)(n - 2)}{2},\] điều này cho chúng ta bất đẳng thức $(n - 1)(n - 2) \le 482$.  Nếu $n = 23$, thì $(n - 1)(n - 2) = 462$, và nếu $n = 24$, thì $(n - 1)(n - 2) = 506$, vì vậy $n$ phải nhiều nhất là 23.
+
+Từ các giới hạn trên, chúng ta thấy rằng chỉ có hai giá trị có thể của $n$ là 22 và 23.
+
+Nếu $n = 22$, thì phương trình \[\frac{n(n + 1)}{2} - (2k+1) = 241\] trở thành $253 - (2k + 1) = 241$, do đó $2k + 1 = 12$.  Điều này là không thể, vì $2k + 1$ phải là một số nguyên lẻ.
+
+Do đó, $n = \boxed{23}$.  Lưu ý rằng $n = 23$ là có thể, vì Charlize có thể bỏ qua các số 17 và 18 để có tổng $23 \cdot 24/2 - 17 - 18 = 241$.",23,,Level 5,algebra,Algebra,False,nan
+4076,Thêm $1_2 + 11_2 + 111_2 + 1111_2.$ Hãy biểu thị câu trả lời của bạn trong cơ số 2.,Thêm $1_2 + 11_2 + 111_2 + 1111_2.$  Hãy biểu thị câu trả lời của bạn trong cơ số 2.,"Chúng ta có thể sắp xếp các số và cộng giống như chúng ta làm trong cơ số 10.  Ví dụ, khi chúng ta tổng các chữ số ở cột bên phải nhất, chúng ta nhận được một tổng là 4. Vì 4 chia cho 2 cho thương là 2 và phần dư là 0, chúng ta để 0 là chữ số bên phải nhất của tổng và chuyển 2 sang cột tiếp theo. Tiếp tục như vậy, chúng ta tìm thấy $$\begin{array}{c@{}c@{}c@{}c@{}c@{}c}
+& & 1 & 1 & 1 & 1_2 \\
+& & & 1 & 1 & 1_2 \\
+& & & & 1 & 1_2 \\
+& + & & & & 1_2 \\
+\cline{2-6}
+& 1 & 1 & 0 & 1 & 0_2, \\
+\end{array}$$vậy tổng là $\boxed{11010_2}$.",11010_2,,Level 4,number_theory,Number Theory,False,nan
+4884,"Tìm phương trình của mặt phẳng chứa các điểm $(2,0,0),$ $(0,-5,0),$ và $(0,0,-4).$ Đưa câu trả lời của bạn vào dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Tìm phương trình của mặt phẳng chứa các điểm $(2,0,0),$ $(0,-5,0),$ và $(0,0,-4).$  Đưa câu trả lời của bạn vào dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Phương trình của mặt phẳng chứa các điểm $(2,0,0),$ $(0,-5,0),$ và $(0,0,-4)$ là 
+\[\frac{x}{2} - \frac{y}{5} - \frac{z}{4} = 1.\]Then $10x - 4y - 5z = 20,$ nên phương trình của mặt phẳng là $\boxed{10x - 4y - 5z - 20 = 0}.$",10x - 4y - 5z - 20 = 0,,Level 4,precalculus,Precalculus,False,nan
+4912,"Tìm giá trị nhỏ nhất có thể của
+\[\sqrt{58 - 42x} + \sqrt{149 - 140 \sqrt{1 - x^2}}\]trong đó $-1 \le x \le 1.$","Tìm giá trị nhỏ nhất có thể của
+\[\sqrt{58 - 42x} + \sqrt{149 - 140 \sqrt{1 - x^2}}\]trong đó $-1 \le x \le 1.$","Vì $-1 \le x \le 1,$ tồn tại một góc $\theta,$ $0^\circ \le \theta \le 180^\circ,$ sao cho $\cos \theta = x.$  thì $\sqrt{1 - x^2} = \sin \theta.$
+
+[asy]
+unitsize(1 cm);
+
+pair O, X, Y, Z;
+
+O = (0,0);
+X = (10,0);
+Y = (0,3);
+Z = 7*dir(40);
+
+draw(O--X--Z--Y--cycle);
+draw(O--Z);
+
+label(""$O$"", O, SW);
+label(""$X$"", X, E);
+label(""$Y$"", Y, NW);
+label(""$Z$"", Z, N);
+label(""$10$"", (O + X)/2, S);
+label(""$3$"", (O + Y)/2, W);
+label(""$7$"",(O + Z)/2, SE);
+label(""$90^\circ - \theta$"", (1.5,0.4));
+label(""$\theta$"", (0.3,0.6));
+[/asy]
+
+Xây dựng các tam giác $OXZ$ và $OYZ$ sao cho $OX = 10,$ $OY = 3,$ $OZ = 7,$ $\angle YOZ = \theta$ và $\angle XOZ = 90^\circ - \theta.$  thì $\angle XOY = 90^\circ.$
+
+Ngoài ra, theo Định lý Cosin trên tam giác $YOZ,$
+\[YZ = \sqrt{3^2 + 7^2 - 2 \cdot 3 \cdot 7 \cos \theta} = \sqrt{58 - 42x}.\]Theo Định lý Cosin trên tam giác $XOZ,$
+\begin{align*}
+XZ &= \sqrt{7^2 + 10^2 - 2 \cdot 7 \cdot 10 \cos (90^\circ - \theta)} \\
+&= \sqrt{149 - 140 \sin \theta} \\
+&= \sqrt{149 - 140 \sqrt{1 - x^2}}.
+\end{align*}Do đó, biểu thức mà chúng ta muốn tối thiểu hóa là $YZ + XZ.$  Theo Bất đẳng thức Tam giác, $YZ + XZ \ge XY = \sqrt{109}.$  Sự bằng nhau xảy ra khi $Z$ là điểm trên $\overline{XY}$ sao cho $OZ = 7,$ vì vậy giá trị tối thiểu là $\boxed{\sqrt{109}}.$",\sqrt{109},,Level 4,precalculus,Precalculus,False,nan
+944,"Tại điểm nào thì các đường $s=9-2t$ và $t=3s+1$ cắt nhau? Hãy đưa ra câu trả lời của bạn dưới dạng một cặp thứ tự theo dạng $(s, t).$","Tại điểm nào thì các đường $s=9-2t$ và $t=3s+1$ cắt nhau? Hãy đưa ra câu trả lời của bạn dưới dạng một cặp thứ tự theo dạng $(s, t).$","Chúng ta có thể thay thế phương trình thứ hai vào phương trình thứ nhất để được $$s=9-2(3s+1)=9-6s-2.$$Di chuyển các thuật ngữ biến đến phía bên trái và các hằng số đến phía bên phải, chúng ta tìm thấy $$s+6s=7.$$Điều này cho $s=1$ mà chúng ta có thể cắm vào bất kỳ phương trình nào để được $t$. Ví dụ, $$t=3(1)+1=4.$$Vậy các đường thẳng cắt nhau tại điểm $\boxed{(1,4)}$.","(1,4)",,Level 4,algebra,Algebra,False,nan
+3893,"Ryan có 3 đèn lava màu đỏ và 3 đèn lava màu xanh lam. Anh sắp xếp chúng thành một hàng trên kệ một cách ngẫu nhiên, sau đó bật 3 đèn ngẫu nhiên. Xác suất đèn bên trái nhất trên kệ là màu đỏ và đèn bên trái nhất được bật cũng là màu đỏ là bao nhiêu?","Ryan có 3 đèn lava màu đỏ và 3 đèn lava màu xanh lam. Anh sắp xếp chúng thành một hàng trên kệ một cách ngẫu nhiên, sau đó bật 3 đèn ngẫu nhiên. Xác suất đèn bên trái nhất trên kệ là màu đỏ và đèn bên trái nhất được bật cũng là màu đỏ là bao nhiêu?","Có $\binom{6}{3}=20$ cách để Ryan sắp xếp các đèn, và $\binom{6}{3}=20$ cách để anh ta chọn đèn nào bật, cho $20\cdot20=400$ kết quả có thể xảy ra tổng thể. Có hai trường hợp cho kết quả mong muốn: hoặc đèn bên trái bật, hoặc nó không bật. Nếu đèn bên trái bật, có $\binom{5}{2}=10$ cách để chọn đèn nào khác bật, và $\binom{5}{2}=10$ cách để chọn đèn nào khác màu đỏ. Điều này cho $10\cdot10=100$ khả năng. Nếu đèn đầu tiên không bật, có $\binom{5}{3}=10$ cách để chọn đèn nào bật, và vì cả đèn bên trái nhất và đèn bật bên trái nhất phải màu đỏ, có $\binom{4}{1}=4$ cách để chọn đèn nào khác màu đỏ. Trường hợp này cho 40 khả năng hợp lệ, với tổng 140 sắp xếp hợp lệ trong 400. Do đó, xác suất là $\dfrac{140}{400}=\boxed{\dfrac{7}{20}}$.",\dfrac{7}{20},,Level 5,counting_and_probability,Counting & Probability,False,nan
+4868,"Tìm phương trình của mặt phẳng chia đôi góc giữa hai mặt phẳng $3x - 6y + 2z + 5 = 0$ và $4x - 12y + 3z - 3 = 0,$ và chứa điểm $(-5,-1,-5).$ Đưa đáp án của bạn vào dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Tìm phương trình của mặt phẳng chia đôi góc giữa hai mặt phẳng $3x - 6y + 2z + 5 = 0$ và $4x - 12y + 3z - 3 = 0,$ và chứa điểm $(-5,-1,-5).$  Đưa đáp án của bạn vào dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Giả sử $P = (x,y,z)$ là một điểm nằm trên một mặt phẳng bisect góc giữa các mặt phẳng $3x - 6y + 2z + 5 = 0$ và $4x - 12y + 3z - 3 = 0.$  (Lưu ý rằng có hai mặt phẳng bisect như vậy.)  Sau đó, khoảng cách từ $P$ đến cả hai mặt phẳng phải bằng nhau, vì vậy
+\[\frac{|3x - 6y + 2z + 5|}{\sqrt{3^2 + (-6)^2 + 2^2}} = \frac{|4x - 12y + 3z - 3|}{\sqrt{4^2 + (-12)^2 + 3^2}}.\]Sau đó
+\[\frac{|3x - 6y + 2z + 5|}{7} = \frac{|4x - 12y + 3z - 3|}{13}.\]Chúng tôi muốn loại bỏ dấu giá trị tuyệt đối, để có được phương trình của một mặt phẳng.  Kiểm tra dấu của cả hai bên khi $(x,y,z) = (-5,-1,-5)$ dẫn chúng tôi đến
+\[\frac{3x - 6y + 2z + 5}{7} = \frac{4x - 12y + 3z - 3}{13}.\]Điều này được đơn giản hóa thành $\boxed{11x + 6y + 5z + 86 = 0}.$",11x + 6y + 5z + 86 = 0,,Level 5,precalculus,Precalculus,False,nan
+4573,"Cho rằng 
+\[\cos 2 \theta = \frac{1 + \sqrt{5}}{4},\]tìm $\tan^2 \theta \tan^2 3 \theta.$","Cho rằng 
+\[\cos 2 \theta = \frac{1 + \sqrt{5}}{4},\]tìm $\tan^2 \theta \tan^2 3 \theta.$","Chúng ta có
+\[\cos^2 \theta - \sin^2 \theta = \frac{1 + \sqrt{5}}{4}.\]Sau đó
+\[\frac{\cos^2 \theta - \sin^2 \theta}{\cos^2 \theta + \sin^2 \theta} = \frac{1 + \sqrt{5}}{4},\]do đó
+\[\frac{1 - \tan^2 \theta}{1 + \tan^2 \theta} = \frac{1 + \sqrt{5}}{4}.\]Cô lập $\tan^2 \theta,$ chúng ta tìm thấy
+\[\tan^2 \theta = \frac{\sqrt{5} - 2}{\sqrt{5}}.\]Sau đó
+\begin{align*}
+\tan^2 3 \theta &= (\tan 3 \theta)^2 \\
+&= \left( \frac{3 \tan \theta - \tan^3 \theta}{1 - 3 \tan^2 \theta} \right)^2 \\
+&= \tan^2 \theta \cdot \left( \frac{3 - \tan^2 \theta}{1 - 3 \tan^2 \theta} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot \left( \frac{3 - \frac{\sqrt{5} - 2}{\sqrt{5}}}{1 - 3 \cdot \frac{\sqrt{5} - 2}{\sqrt{5}}} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot \left( \frac{2 \sqrt{5} + 2}{-2 \sqrt{5} + 6} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot \left( \frac{\sqrt{5} + 1}{-\sqrt{5} + 3} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot \left( \frac{(\sqrt{5} + 1)(3 + \sqrt{5})}{(3 - \sqrt{5})(3 + \sqrt{5})} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot \left( \frac{8 + 4 \sqrt{5}}{4} \right)^2 \\
+&= \frac{\sqrt{5} - 2}{\sqrt{5}} \cdot (2 + \sqrt{5})^2,
+\end{align*}do đó
+\begin{align*}
+\tan^2 \theta \tan^2 3 \theta &= \left( \frac{\sqrt{5} - 2}{\sqrt{5}} \right)^2 (2 + \sqrt{5})^2 \\
+&= \left( \frac{(2 + \sqrt{5})(2 - \sqrt{5})}{\sqrt{5}} \right)^2 \\
+&= \boxed{\frac{1}{5}}.
+\end{align*}",\frac{1}{5},,Level 5,precalculus,Precalculus,False,nan
+2586,"Một đa thức có hệ số nguyên có dạng
+\[3x^3 + a_2 x^2 + a_1 x - 6 = 0.\]Nhập tất cả các根 nguyên có thể của đa thức này, ngăn cách bởi dấu phẩy.","Một đa thức có hệ số nguyên có dạng
+\[3x^3 + a_2 x^2 + a_1 x - 6 = 0.\]Nhập tất cả các根 nguyên có thể của đa thức này, ngăn cách bởi dấu phẩy.","Theo Định lý Căn Nguyên, các căn nguyên nguyên có thể là tất cả các ước của 6 (bao gồm cả ước âm), vì vậy chúng là $\boxed{-6, -3, -2, -1, 1, 2, 3, 6}.$","-6, -3, -2, -1, 1, 2, 3, 6",,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+2988,"Một lăng trụ lục giác chính xác có chiều cao là 3 feet và mỗi cạnh của đáy lục giác là 6 inch. Tìm tổng diện tích của các mặt không phải lục giác của lăng trụ, tính bằng feet vuông?","Một lăng trụ lục giác chính xác có chiều cao là 3 feet và mỗi cạnh của đáy lục giác là 6 inch. Tìm tổng diện tích của các mặt không phải lục giác của lăng trụ, tính bằng feet vuông?
+
+[asy]import three;
+
+currentprojection=orthographic(1/2,-1,1/2);
+
+draw((0,0,0)--(1,0,0)--(1.5,0.86,0)--(1,1.72,0)--(0,1.72,0)--(-0.5,0.86,0)--cycle);
+
+draw((0,0,6)--(1,0,6)--(1.5,0.86,6)--(1,1.72,6)--(0,1.72,6)--(-0.5,0.86,6)--cycle);
+
+draw((0,0,0)--(0,0,6));
+
+draw((1,0,0)--(1,0,6));
+
+draw((1.5,0.86,0)--(1.5,0.86,6));
+
+draw((1,1.72,0)--(1,1.72,6));
+
+draw((0,1.72,0)--(0,1.72,6));
+
+draw((-0.5,0.86,0)--(-0.5,0.86,6));
+
+[/asy]","Vì mỗi mặt không hình lục giác là một hình chữ nhật với chiều rộng 6 inch và chiều cao 3 feet, mỗi mặt có diện tích $6$ inch $\times 3$ feet $= .5$ feet $\times 3$ feet $= 1.5$ feet vuông trên mỗi mặt.  Vì có 6 mặt (6 cạnh của một hình lục giác), điều đó tạo ra một diện tích tổng cộng là $\boxed{9}$ feet vuông.",9,,Level 4,geometry,Geometry,True,"[asy]import three;
+
+currentprojection=orthographic(1/2,-1,1/2);
+
+draw((0,0,0)--(1,0,0)--(1.5,0.86,0)--(1,1.72,0)--(0,1.72,0)--(-0.5,0.86,0)--cycle);
+
+draw((0,0,6)--(1,0,6)--(1.5,0.86,6)--(1,1.72,6)--(0,1.72,6)--(-0.5,0.86,6)--cycle);
+
+draw((0,0,0)--(0,0,6));
+
+draw((1,0,0)--(1,0,6));
+
+draw((1.5,0.86,0)--(1.5,0.86,6));
+
+draw((1,1.72,0)--(1,1.72,6));
+
+draw((0,1.72,0)--(0,1.72,6));
+
+draw((-0.5,0.86,0)--(-0.5,0.86,6));
+
+[/asy]"
+3115,"Tập hợp tất cả các giải pháp của hệ \[ \begin{cases}& 2x+y \le 4 \\& x+y \ge 1 \\& x \ge 0 \\& y \ge 0 \end{cases} \] là một vùng hình thang. Nếu số đơn vị trong độ dài của cạnh dài nhất là $a\sqrt{b}$ (biểu thị dưới dạng đơn giản nhất), tìm $a+b$.","Tập hợp tất cả các giải pháp của hệ \[ \begin{cases}& 2x+y \le 4 \\& x+y \ge 1 \\& x \ge 0 \\& y \ge 0 \end{cases} \] là một vùng hình thang. Nếu số đơn vị trong độ dài của cạnh dài nhất là $a\sqrt{b}$ (biểu thị dưới dạng đơn giản nhất), tìm $a+b$.","[asy]
+Label f;
+
+f.p=fontsize(6);
+
+xaxis(0,3,Ticks(f, 1.0));
+
+yaxis(0,5,Ticks(f, 1.0));
+
+fill((0,1)--(0,4)--(2,0)--(1,0)--cycle, grey);
+draw((-.5,5)--(2.5,-1), dashed, Arrows);
+draw((-1,2)--(2,-1), dashed, Arrows);
+[/asy]
+
+Đường chéo trên cùng là đồ thị của $2x+y=4$. Đường chéo dưới cùng là đồ thị của $x+y=1$. Trục y là đồ thị của $x=0$ và trục x là đồ thị của $y=0$. Vùng bóng bao gồm các giải pháp cho hệ thống. Đoạn thẳng dài nhất là cạnh chéo trên cùng. Độ dài của cạnh này là $\sqrt{4^2+2^2}=2\sqrt{5}.$ Do đó $a+b=2+5=\boxed{7}$.",7,,Level 4,geometry,Geometry,False,nan
+3865,"Có bao nhiêu số nguyên dương khác nhau chia hết cho 4 có thể được tạo thành bằng cách sử dụng mỗi một trong các chữ số 1, 2, 3 và 4 nhiều nhất một lần, và không sử dụng chữ số nào khác? Ví dụ, 12 được tính, nhưng 512 thì không.","Có bao nhiêu số nguyên dương khác nhau chia hết cho 4 có thể được tạo thành bằng cách sử dụng mỗi một trong các chữ số 1, 2, 3 và 4 nhiều nhất một lần, và không sử dụng chữ số nào khác? Ví dụ, 12 được tính, nhưng 512 thì không.","Chỉ có một số nguyên một chữ số có thể chia hết cho $4$ mà chúng ta có thể xây dựng là $4$.
+
+Chúng ta có thể xây dựng $3$ số nguyên hai chữ số chia hết cho $4$: $12$, $32$, và $24$.
+
+Một số nguyên chia hết cho $4$ nếu hai chữ số tận cùng của nó chia hết cho $4$.  Vì vậy, chúng ta có thể thêm một hoặc cả hai chữ số còn lại vào bất kỳ số nguyên hai chữ số nào trong số này và bảo toàn tính chia hết cho $4$.  Đối với mỗi số, có $2$ cách để chọn một chữ số để thêm và $2$ cách để sắp xếp các chữ số nếu chúng ta thêm cả hai.  Vì vậy, chúng ta có thêm $4$ số nguyên cho mỗi số, hoặc tổng cộng $12$.
+
+Tổng số đầy đủ là $12+3+1=\boxed{16}$ số nguyên.",16,,Level 5,counting_and_probability,Counting & Probability,False,nan
+1369,Có bao nhiêu đường chéo khác nhau của một lục giác lồi có thể được vẽ?,Có bao nhiêu đường chéo khác nhau của một lục giác lồi có thể được vẽ?,"Từ mỗi đỉnh $V$, chúng ta có thể vẽ 3 đường chéo: một đến mỗi đỉnh không phải là $V$ và không chia sẻ cạnh với $V$.  Có 6 đỉnh trong một lục giác, vì vậy chúng ta có thể bị cám dỗ khi nói rằng câu trả lời là $6\times 3 = 18$.  Tuy nhiên, hãy lưu ý rằng điều này đếm mỗi đường chéo hai lần, một lần cho mỗi đỉnh.  Do đó, có $\frac{18}{2} = \boxed{9}$ đường chéo riêng biệt trong một lục giác lồi.",9,,Level 4,prealgebra,Prealgebra,False,nan
+4658,Một mặt phẳng chứa vector $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ và có vector pháp tuyến $\begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix}.$ Một đường thẳng chứa vector $\begin{pmatrix} -1 \\ 0 \\ 5 \end{pmatrix}$ và có vector hướng $\begin{pmatrix} -1 \\ -1 \\ 2 \end{pmatrix}.$ Tìm điểm giao của mặt phẳng và đường thẳng.,Một mặt phẳng chứa vector $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ và có vector pháp tuyến $\begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix}.$ Một đường thẳng chứa vector $\begin{pmatrix} -1 \\ 0 \\ 5 \end{pmatrix}$ và có vector hướng $\begin{pmatrix} -1 \\ -1 \\ 2 \end{pmatrix}.$ Tìm điểm giao của mặt phẳng và đường thẳng.,"Đường được tham số hóa bởi 
+\[\begin{pmatrix} -1 - t \\ -t \\ 5 + 2t \end{pmatrix}.\]Nếu vector này thuộc về mặt phẳng, thì sự khác biệt của nó với $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ phải là trực giao với $\begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix}.$  Do đó,
+\[\begin{pmatrix} -2 - t \\ -2 - t \\ 2 + 2t \end{pmatrix} \cdot \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} = 0.\]Sau đó $(-2 - t)(4) + (-2 - t)(5) + (2 + 2t)(6) = 0.$  Giải, chúng tôi tìm thấy $t = 2.$  Do đó, điểm giao nhau là $\boxed{\begin{pmatrix} -3 \\ -2 \\ 9 \end{pmatrix}}.$",\begin{pmatrix} -3 \\ -2 \\ 9 \end{pmatrix},,Level 4,precalculus,Precalculus,False,nan
+1273,"Biểu thức $2\cdot 3 \cdot 4\cdot 5+1$ bằng 121, vì phép nhân được thực hiện trước phép cộng. Tuy nhiên, chúng ta có thể thu được các giá trị khác với 121 cho biểu thức này nếu chúng ta được phép thay đổi nó bằng cách chèn dấu ngoặc. Ví dụ, chúng ta có thể thu được 144 bằng cách viết \[
+(2\cdot (3\cdot 4)) \cdot (5+1) = 144.
+\]Tổng cộng, có bao nhiêu giá trị có thể được thu từ biểu thức $2\cdot 3\cdot 4 \cdot 5 + 1$ bằng cách chèn dấu ngoặc? (Lưu ý rằng việc sắp xếp lại các thuật ngữ không được phép, chỉ chèn dấu ngoặc).","Biểu thức $2\cdot 3 \cdot 4\cdot 5+1$ bằng 121, vì phép nhân được thực hiện trước phép cộng. Tuy nhiên, chúng ta có thể thu được các giá trị khác với 121 cho biểu thức này nếu chúng ta được phép thay đổi nó bằng cách chèn dấu ngoặc. Ví dụ, chúng ta có thể thu được 144 bằng cách viết \[
+(2\cdot (3\cdot 4)) \cdot (5+1) = 144.
+\]Tổng cộng, có bao nhiêu giá trị có thể được thu từ biểu thức $2\cdot 3\cdot 4 \cdot 5 + 1$ bằng cách chèn dấu ngoặc? (Lưu ý rằng việc sắp xếp lại các thuật ngữ không được phép, chỉ chèn dấu ngoặc).","Bằng tính chất kết hợp của phép nhân, việc chèn dấu ngoặc để chỉ định thứ tự nhân không giúp ích. Ví dụ, tính chất kết hợp cho chúng ta biết rằng $(2\cdot(3\cdot 4))\cdot (5+1)$ giống như $2\cdot3\cdot4\cdot (5+1)$. Vì vậy, cách duy nhất để có được các giá trị khác nhau là nhóm +1 với một số yếu tố khác nhau. Chúng ta có \begin{align*}
+2\cdot 3 \cdot 4 \cdot (5 + 1) &= 144, \\
+2\cdot 3 \cdot (4 \cdot 5 + 1) &= 126,\\
+2\cdot (3 \cdot 4 \cdot 5 + 1) &= 122, \\
+(2\cdot 3 \cdot 4 \cdot 5) + 1 \hphantom{)} &= 121.
+\end{align*}Tổng cộng có $\boxed{4}$ giá trị có thể cho biểu thức.",4,,Level 5,prealgebra,Prealgebra,False,nan
+2414,"Tồn tại các số nguyên khác không $a$ và $b$ sao cho phương trình bậc hai
+\[(ax - b)^2 + (bx - a)^2 = x\]có một nghiệm nguyên và một nghiệm không nguyên. Tìm nghiệm không nguyên.","Tồn tại các số nguyên khác không $a$ và $b$ sao cho phương trình bậc hai
+\[(ax - b)^2 + (bx - a)^2 = x\]có một nghiệm nguyên và một nghiệm không nguyên. Tìm nghiệm không nguyên.","Phương trình đã cho mở rộng thành 
+\[(a^2 + b^2) x^2 - (4ab + 1) x + a^2 + b^2 = 0.\]Vì phương trình bậc hai có một nghiệm nguyên, nên biệt số của nó không âm:
+\[(4ab + 1)^2 - 4(a^2 + b^2)^2 \ge 0.\]Điều này có thể phân tích thành
+\[(4ab + 1 + 2a^2 + 2b^2)(4ab + 1 - 2a^2 - 2b^2) \ge 0.\]Chúng ta có thể viết điều này dưới dạng
+\[[1 + 2(a + b)^2][1 - 2(a - b)^2] \ge 0.\]Vì $1 + 2(a + b)^2$ luôn không âm,
+\[1 - 2(a - b)^2 \ge 0,\]nên $(a - b)^2 \le \frac{1}{2}.$
+
+Nhớ lại rằng $a$ và $b$ là các số nguyên.  Nếu $a$ và $b$ khác nhau, thì $(a - b)^2 \ge 1,$ nên chúng ta phải có $a = b.$  Sau đó phương trình đã cho trở thành
+\[2a^2 x^2 - (4a^2 + 1) x + 2a^2 = 0.\]Đặt $r$ và $s$ là các nghiệm, với $r$ là số nguyên.  Sau đó theo các công thức của Vieta,
+\[r + s = \frac{4a^2 + 1}{2a^2} = 2 + \frac{1}{2a^2},\]và $rs = 1.$
+
+Vì $rs = 1,$ nên либо cả $r$ và $s$ đều dương, hoặc cả $r$ và $s$ đều âm.  Vì $r + s$ dương, nên $r$ và $s$ đều dương.  Vì $a$ là một số nguyên,
+\[r + s = 2 + \frac{1}{2a^2} < 3,\]nên số nguyên $r$ phải là 1 hoặc 2.  Nếu $r = 1,$ thì $s = 1,$ nên cả hai nghiệm đều là số nguyên, mâu thuẫn.  Do đó, $r = 2,$ và $s = \boxed{\frac{1}{2}}.$  (Với các giá trị này, chúng ta có thể lấy $a = 1.$)",\frac{1}{2},,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+3557,Một tập hợp ba điểm được chọn ngẫu nhiên từ lưới được hiển thị. Mỗi tập hợp ba điểm có cùng khả năng được chọn. Xác suất những điểm nằm trên cùng một đường thẳng là bao nhiêu?,"Một tập hợp ba điểm được chọn ngẫu nhiên từ lưới được hiển thị. Mỗi tập hợp ba điểm có cùng khả năng được chọn. Xác suất những điểm nằm trên cùng một đường thẳng là bao nhiêu?
+
+[asy]
+size(50);
+for (int i=0; i<3; ++i) {
+for (int j=0; j<3; ++j) {
+dot((i,j));};}
+[/asy]","Số lượng tập hợp ba điểm có thể được chọn từ chín điểm lưới là \[
+\binom{9}{3} = \frac{9!}{3!\cdot 6!} = 84.
+\]Tám trong số các tập hợp này bao gồm ba điểm thẳng hàng: 3 tập hợp điểm nằm trên các đường thẳng đứng, 3 trên các đường thẳng ngang và 2 trên các đường chéo. Do đó, xác suất là $8/84 = \boxed{\frac{2}{21}}$.",\frac{2}{21},,Level 4,counting_and_probability,Counting & Probability,True,"[asy]
+size(50);
+for (int i=0; i<3; ++i) {
+for (int j=0; j<3; ++j) {
+dot((i,j));};}
+[/asy]"
+4116,Tìm giá trị trung bình nhân của tất cả các số nguyên dương hai chữ số có tính chất số nguyên bằng tổng của chữ số đầu tiên cộng với chữ số thứ hai cộng với tích của hai chữ số của nó?,Tìm giá trị trung bình nhân của tất cả các số nguyên dương hai chữ số có tính chất số nguyên bằng tổng của chữ số đầu tiên cộng với chữ số thứ hai cộng với tích của hai chữ số của nó?,"Hãy để $AB$ là một số nguyên hai chữ số có tính chất $AB$ bằng tổng của chữ số đầu tiên cộng với chữ số thứ hai cộng với tích của hai chữ số của nó. Như vậy, chúng ta có $10A+B=A+B+AB\Leftrightarrow9A=AB$. Bây giờ, vì $AB$ là một số nguyên hai chữ số, $A\ne0$, nên chúng ta có thể chia cả hai bên bằng $A$ để được $9=B$. Do đó, 19, 29, 39, 49, 59, 69, 79, 89, và 99 đều có tính chất này. Trung bình số học của chúng là $\frac{\frac{9(19+99)}{2}}{9}=\frac{19+99}{2}=\boxed{59}$.",59,,Level 4,number_theory,Number Theory,False,nan
+1648,"Diện tích, tính bằng đơn vị vuông, của một tam giác vuông cân có cạnh гипотenuz dài 20 đơn vị là bao nhiêu?","Diện tích, tính bằng đơn vị vuông, của một tam giác vuông cân có cạnh гипотenuz dài 20 đơn vị là bao nhiêu?",Mỗi chân của một tam giác 45-45-90 với đường hypotenuse là 20 đơn vị đo được $\frac{20}{\sqrt{2}}$ đơn vị. Diện tích là $\frac{1}{2}(\text{base})(\text{height})=\frac{1}{2}\left(\frac{20}{\sqrt{2}}\right)\left(\frac{20}{\sqrt{2}}\right)=\frac{400}{2\cdot 2}=\boxed{100\text{ đơn vị vuông}}$.,100\text{ đơn vị vuông},,Level 5,prealgebra,Prealgebra,False,nan
+257,Một hình vuông được vẽ sao cho một trong các cạnh của nó trùng với đường $y = 7$ và các điểm cuối của cạnh này nằm trên parabol $y = 2x^2 + 8x + 4$. Diện tích của hình vuông là bao nhiêu?,Một hình vuông được vẽ sao cho một trong các cạnh của nó trùng với đường $y = 7$ và các điểm cuối của cạnh này nằm trên parabol $y = 2x^2 + 8x + 4$. Diện tích của hình vuông là bao nhiêu?,"Các điểm giao nhau của đường $y = 7$ và $y = 2x^2 + 8x + 4$, bằng phương pháp thế, được tìm thấy khi $2x^2 + 8x + 4 = 7 \Longrightarrow 2x^2 + 8x - 3 = 0$. Bằng công thức bậc hai, $$x = \frac{-8 \pm \sqrt{8^2 - 4 \cdot 2 \cdot (-3)}}{2 \cdot 2}.$$Chúng ta muốn tìm sự khác biệt của các nghiệm này để tìm sự khác biệt của tọa độ x của điểm giao nhau, điều này sẽ cho một độ dài cạnh của hình vuông. Sự khác biệt được cho bởi $\frac{\sqrt{8^2 - 4 \cdot 2 \cdot (-3)}}2 = \frac{\sqrt{88}}{2} = \sqrt{22}$. Do đó, diện tích của hình vuông là $\boxed{22}$.",22,,Level 5,algebra,Algebra,False,nan
+3060,"Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$. Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng. Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.","Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$.  Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng.  Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.","Vì $E$ là trung điểm của $AC$, diện tích của tam giác $BCE$ là một nửa diện tích của tam giác $ABC$, hoặc $144/2 = 72$.
+
+[asy]
+import geometry;
+
+unitsize(1 cm);
+
+pair A, B, C, D, E, F, G, M, N;
+
+A = (1,3);
+B = (0,0);
+C = (4,0);
+D = (B + C)/2;
+E = (C + A)/2;
+F = (A + B)/2;
+G = (A + B + C)/3;
+M = extension(G, G + B - C, A, B);
+N = extension(G, G + B - C, A, C);
+
+draw(A--B--C--cycle);
+draw(A--D);
+draw(B--E);
+draw(C--F);
+draw(M--N);
+
+label(""$A$"", A, dir(90));
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, S);
+label(""$E$"", E, NE);
+label(""$F$"", F, NW);
+label(""$G$"", G, SSW);
+label(""$M$"", M, NW);
+label(""$N$"", N, NE);
+[/asy]
+
+Vì $GN$ song song với $BC$, các tam giác $ENG$ và $ECB$ là tương tự.  Hơn nữa, $G$ là trọng tâm của tam giác $ABC$, vì vậy tỷ lệ tương tự là $EG/EB = 1/3$.  Do đó, diện tích của tam giác $ENG$ là $72 \cdot (1/3)^2 = \boxed{8}$.",8,,Level 5,geometry,Geometry,False,nan
+3160,"Trong tam giác $ABC$, $AB = 13$, $AC = 15$, và $BC = 14$. Hãy để $I$ là tâm đường nội tiếp. Đường nội tiếp của tam giác $ABC$ chạm các cạnh $BC$, $AC$, và $AB$ tại $D$, $E$, và $F$, tương ứng. Tìm diện tích của tứ giác $AEIF$.","Trong tam giác $ABC$, $AB = 13$, $AC = 15$, và $BC = 14$.  Hãy để $I$ là tâm đường nội tiếp.  Đường nội tiếp của tam giác $ABC$ chạm các cạnh $BC$, $AC$, và $AB$ tại $D$, $E$, và $F$, tương ứng.  Tìm diện tích của tứ giác $AEIF$.","Vì $AE$ và $AF$ là các tiếp tuyến từ cùng một điểm đến cùng một đường tròn, $AE = AF$.  Hãy để $x = AE = AF$.  Tương tự, hãy để $y = BD = BF$ và $z = CD = CE$.
+
+[asy]
+import geometry;
+
+unitsize(2 cm);
+
+pair A, B, C, D, E, F, I;
+
+A = (1,2);
+B = (0,0);
+C = (3,0);
+I = incenter(A,B,C);
+D = (I + reflect(B,C)*(I))/2;
+E = (I + reflect(C,A)*(I))/2;
+F = (I + reflect(A,B)*(I))/2;
+
+draw(A--B--C--cycle);
+draw(incircle(A,B,C));
+
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, S);
+label(""$E$"", E, NE);
+label(""$F$"", F, NW);
+label(""$x$"", (A + E)/2, NE);
+label(""$x$"", (A + F)/2, NW);
+label(""$y$"", (B + F)/2, NW);
+label(""$y$"", (B + D)/2, S);
+label(""$z$"", (C + D)/2, S);
+label(""$z$"", (C + E)/2, NE);
+[/asy]
+
+Sau đó $x + y = AB = 13$, $x + z = AC = 15$, và $y + z = BC = 14$.  Thêm tất cả các phương trình này, chúng ta có $2x + 2y + 2z = 42$, vì vậy $x + y + z = 21$.  Trừ phương trình $y + z = 14$, chúng ta có $x = 7$.
+
+Theo công thức Heron, diện tích của tam giác $ABC$ là \[K = \sqrt{21(21 - 14)(21 - 15)(21 - 13)} = 84,\]vì vậy nội bán kính là $r = K/s = 84/21 = 4$.
+
+Chúng ta có thể chia tứ giác $AEIF$ thành hai tam giác vuông $AEI$ và $AFI$.
+
+[asy]
+import geometry;
+
+unitsize(2 cm);
+
+pair A, B, C, D, E, F, I;
+
+A = (1,2);
+B = (0,0);
+C = (3,0);
+I = incenter(A,B,C);
+D = (I + reflect(B,C)*(I))/2;
+E = (I + reflect(C,A)*(I))/2;
+F = (I + reflect(A,B)*(I))/2;
+
+draw(A--B--C--cycle);
+draw(incircle(A,B,C));
+draw(E--I--F);
+draw(A--I);
+
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, S);
+label(""$E$"", E, NE);
+label(""$F$"", F, NW);
+label(""$I$"", I, S);
+[/asy]
+
+Diện tích của tam giác $AEI$ là \[\frac{1}{2} \cdot AE \cdot IE = \frac{1}{2} \cdot x \cdot r = \frac{1}{2} \cdot 7 \cdot 4 = 14,\]và diện tích của tam giác $AFI$ cũng là 14.  Do đó, diện tích của tứ giác $AEIF$ là $14 + 14 = \boxed{28}$.",28,,Level 5,geometry,Geometry,False,nan
+3736,"Hai con xúc xắc tám mặt mỗi con có mặt được đánh số từ 1 đến 8. Khi xúc xắc được lăn, mỗi mặt có khả năng xuất hiện ở trên với xác suất như nhau. Tìm xác suất mà tích của hai số trên cùng lớn hơn tổng của chúng. Biểu thị câu trả lời của bạn dưới dạng phân số thông thường.","Hai con xúc xắc tám mặt mỗi con có mặt được đánh số từ 1 đến 8. Khi xúc xắc được lăn, mỗi mặt có khả năng xuất hiện ở trên với xác suất như nhau. Tìm xác suất mà tích của hai số trên cùng lớn hơn tổng của chúng. Biểu thị câu trả lời của bạn dưới dạng phân số thông thường.","Có $8\cdot 8 = 64$ cặp thứ tự có thể đại diện cho các số trên đầu của hai con xúc xắc. Hãy để $m$ và $n$ đại diện cho các số trên đầu của các con xúc xắc.  Sau đó $mn > m+n$ ngụ ý rằng $mn - m - n > 0$, tức là $$1 < mn - m - n + 1 = (m-1)(n-1).$$ Bất đẳng thức này được thỏa mãn ngoại trừ khi $m=1$, $n=1$, hoặc khi $m=n=2$. Có 16 cặp thứ tự $(m,n)$ bị loại bỏ bởi các điều kiện này, vì vậy xác suất mà tích lớn hơn tổng là \[
+\frac{64-16}{64} = \frac{48}{64} = \boxed{\frac{3}{4}}.
+\]",\frac{3}{4},,Level 5,counting_and_probability,Counting & Probability,False,nan
+4768,"Nếu 
+\[\frac{\sin^2 3A}{\sin^2 A} - \frac{\cos^2 3A}{\cos^2 A} = 2,\]thì tìm $\cos 2A.$","Nếu 
+\[\frac{\sin^2 3A}{\sin^2 A} - \frac{\cos^2 3A}{\cos^2 A} = 2,\]thì tìm $\cos 2A.$","Từ các công thức góc ba lần, $\cos 3A = 4 \cos^3 A - 3 \cos A$ và $\sin 3A = 3 \sin A - 4 \sin^3 A,$ nên
+\begin{align*}
+\frac{\sin^2 3A}{\sin^2 A} - \frac{\cos^2 3A}{\cos^2 A} &= (3 - 4 \sin^2 A)^2 - (4 \cos^2 A - 3)^2 \\
+&= (3 - 4(1 - \cos^2 A))^2 - (4 \cos^2 A - 3)^2 \\
+&= (4 \cos^2 A - 1)^2 - (4 \cos^2 A - 3)^2 \\
+&= [(4 \cos^2 A - 1) + (4 \cos^2 A - 3)][(4 \cos^2 A - 1) - (4 \cos^2 A - 3)] \\
+&= (8 \cos^2 A - 4)(2) \\
+&= 16 \cos^2 A - 8 = 2.
+\end{align*}Sau đó $\cos^2 A = \frac{10}{16} = \frac{5}{8},$ nên
+\[\cos 2A = 2 \cos^2 A - 1 = 2 \cdot \frac{5}{8} - 1 = \boxed{\frac{1}{4}}.\]",\frac{1}{4},,Level 4,precalculus,Precalculus,False,nan
+3650,Phillip lật một đồng tiền không công bằng tám lần. Đồng tiền này có khả năng xuất hiện mặt ngửa gấp đôi so với mặt sấp. Phillip có khả năng nào để có chính xác ba mặt ngửa hơn là chính xác hai mặt ngửa?,Phillip lật một đồng tiền không công bằng tám lần. Đồng tiền này có khả năng xuất hiện mặt ngửa gấp đôi so với mặt sấp. Phillip có khả năng nào để có chính xác ba mặt ngửa hơn là chính xác hai mặt ngửa?,"Xác suất mà Phillip lật $k$ mặt ngửa là $$\binom8k\left(\frac23\right)^k\left(\frac13\right)^{8-k}=\frac1{3^8}\binom8k2^k,$$  vì có $\binom{8}{k}$ cách mà $k$ trong số $8$ đồng xu sẽ xuất hiện mặt ngửa, và mỗi một trong những sắp xếp $k$ mặt ngửa trong số $8$ đồng xu này xảy ra với xác suất $\left(\frac23\right)^k\left(\frac13\right)^{8-k}$.   Do đó, tỷ lệ của hai xác suất trong vấn đề này bằng $$\frac{\binom832^3}{\binom822^2}=\frac{8\cdot7\cdot6}{3\cdot2\cdot1}\cdot\frac{2\cdot1}{8\cdot7}\cdot\frac{2^3}{2^2}=\frac{6}{3}\cdot2=\boxed{4}.$$",4,,Level 5,counting_and_probability,Counting & Probability,False,nan
+3729,"Có bao nhiêu cách để trả lời một bài kiểm tra true/false $10$ câu, nơi ít nhất $3$ câu hỏi đã được trả lời với một đáp án sai?","Có bao nhiêu cách để trả lời một bài kiểm tra true/false $10$ câu, nơi ít nhất $3$ câu hỏi đã được trả lời với một đáp án sai?","Có $2^{10} = 1024$ cách trả lời các câu hỏi trong bài kiểm tra đúng/sai. Tuy nhiên, chúng ta cũng có thể tính số cách trả lời các câu hỏi trong bài kiểm tra đúng/sai bằng cách sử dụng tổ hợp; có $\binom{10}{k}$ cách trả lời $k$ câu hỏi trong bài kiểm tra với câu trả lời sai, vì vậy chúng ta có: $$\binom{10}{0} + \binom{10}{1} + \cdots + \binom{10}{9} + \binom{10}{10} = 2^{10}.$$ Antwort mong muốn là \begin{align*}
+&\binom{10}{3} + \binom{10}{4} + \cdots + \binom{10}{9} + \binom{10}{10} \\
+=\text{ }&2^{10} - \binom{10}{0} - \binom{10}{1} - \binom{10}{2} = 1024 - 1 - 10 - 45 \\
+=\text{ }&\boxed{968}.
+\end{align*}",968,,Level 5,counting_and_probability,Counting & Probability,False,nan
+2143,Tìm số lượng các số nguyên dương $n$ nhỏ hơn $1000$ để tồn tại một số thực dương $x$ sao cho $n=x\lfloor x \rfloor$.,Tìm số lượng các số nguyên dương $n$ nhỏ hơn $1000$ để tồn tại một số thực dương $x$ sao cho $n=x\lfloor x \rfloor$.,"Lưu ý rằng $x \lfloor x\rfloor$ là một hàm tăng nghiêm ngặt theo $x.$ Hãy để $a$ là một số nguyên. Cho trước $\lfloor x\rfloor = a,$ chúng ta có $a \le x < a+1,$ vì vậy \[a^2 \le x\lfloor x\rfloor < a^2+a.\]Do đó, $x \lfloor x\rfloor$ nhận \[(a^2+a-1) - a^2 + 1 = a\]giá trị nguyên trên tất cả $x$ sao cho $\lfloor x\rfloor = a.$
+
+Lưu ý rằng $x \lfloor x\rfloor = 1$ khi $x = 1,$ và nếu $x\lfloor x\rfloor < 1000,$ thì $\lfloor x\rfloor^2 < 1000,$ vì vậy $a \le 31.$ Đối với $a = 1, 2, \ldots, 31,$ chúng ta có \[1 + 2 + \dots + 31 = \frac{31\cdot32}{2} = 496\]giá trị nguyên của $x\lfloor x\rfloor.$ Đối với $a \ge 32,$ chúng ta có $x \lfloor x\rfloor \ge a^2 = 1024 > 1000,$ vì vậy chúng ta không nhận được giá trị nào nữa của $n.$ Đáp án là $\boxed{496}.$",496,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+2528,"Hãy cho $a,$ $b,$ $c$ là các số phức thỏa mãn
+\begin{align*}
+(a + 1)(b + 1)(c + 1) &= 1, \\
+(a + 2)(b + 2)(c + 2) &= 2, \\
+(a + 3)(b + 3)(c + 3) &= 3.
+\end{align*}Tìm $(a + 4)(b + 4)(c + 4).$","Hãy cho $a,$ $b,$ $c$ là các số phức thỏa mãn
+\begin{align*}
+(a + 1)(b + 1)(c + 1) &= 1, \\
+(a + 2)(b + 2)(c + 2) &= 2, \\
+(a + 3)(b + 3)(c + 3) &= 3.
+\end{align*}Tìm $(a + 4)(b + 4)(c + 4).$","Hàm $p(x) = (a + x)(b + x)(c + x),$ là một đa thức một ngôi, bậc ba theo $x.$  Hàm $q(x) = p(x) - x,$ vì vậy $q(1) = q(2) = q(3) = 0.$  Ngoài ra, $q(x)$ là một hàm bậc ba và một ngôi, vì vậy
+\[q(x) = (x - 1)(x - 2)(x - 3).\]Do đó, $p(x) = (x - 1)(x - 2)(x - 3) + x.$  Đặc biệt, $p(4) = (3)(2)(1) + 4 = \boxed{10}.$",10,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+4227,"Có bao nhiêu lập phương dương chia $3!\cdot 5!\cdot 7!\,$?","Có bao nhiêu lập phương dương chia $3!\cdot 5!\cdot 7!\,$?","Viết dưới dạng tích của các số nguyên tố, chúng ta có \[
+3!\cdot 5!\cdot 7!=2^8\cdot 3^4\cdot 5^2\cdot 7.
+\]Một khối lập phương là một yếu tố có phân tích nguyên tố của dạng $2^p\cdot 3^q\cdot 5^r\cdot 7^s$, nơi $p$, $q$, $r$, và $s$ đều là bội số của 3. Có 3 giá trị có thể cho $p$, đó là  0, 3, và 6. Có 2 giá trị có thể cho $q$, đó là $0$ và $3$. Giá trị duy nhất  cho $r$ và cho $s$ là 0. Do đó, có $\boxed{6} = 3\cdot 2\cdot1\cdot1$ lập phương phân biệt chia $3!\cdot 5!\cdot 7!$. Chúng là
+
+\begin{align*}
+1 &= 2^03^05^07^0, \quad 8 = 2^33^05^07^0,\quad 27 = 2^03^35^07^0,\\
+64 &= 2^63^05^07^0,\quad 216 = 2^33^35^07^0,\quad\text{và}\quad 1728 = 2^63^35^07^0.
+\end{align*}",6,,Level 5,number_theory,Number Theory,False,nan
+2125,"Hãy cho $(a_1, b_1),$ $(a_2, b_2),$ $\dots,$ $(a_n, b_n)$ là các giải thực của 
+\begin{align*}
+a + \frac{17a + 6b}{a^2 + b^2} &= 6, \\
+b + \frac{6a - 17b}{a^2 + b^2} &= 0.
+\end{align*}Tìm $a_1 + b_1 + a_2 + b_2 + \dots + a_n + b_n.$
+
+Gợi ý: Sử dụng số phức.","Hãy cho $(a_1, b_1),$ $(a_2, b_2),$ $\dots,$ $(a_n, b_n)$ là các giải thực của 
+\begin{align*}
+a + \frac{17a + 6b}{a^2 + b^2} &= 6, \\
+b + \frac{6a - 17b}{a^2 + b^2} &= 0.
+\end{align*}Tìm $a_1 + b_1 + a_2 + b_2 + \dots + a_n + b_n.$
+
+Gợi ý: Sử dụng số phức.","Nhân phương trình thứ hai với $i$ và thêm phương trình thứ nhất, chúng ta có
+\[a + bi + \frac{17a + 6b + 6ai - 17bi}{a^2 + b^2} = 6.\]Chúng ta có thể viết
+\begin{align*}
+17a + 6b + 6ai - 17bi &= (17 + 6i)a + (6 - 17i)b \\
+&= (17 + 6i)a - (17 + 6i)bi \\
+&= (17 + 6i)(a - bi).
+\end{align*}Ngoài ra, $a^2 + b^2 = (a + bi)(a - bi),$ vì vậy
+\[a + bi + \frac{(17 + 6i)(a - bi)}{(a + bi)(a - bi)} = 6.\]Điều này được đơn giản hóa thành
+\[a + bi + \frac{17 + 6i}{a + bi} = 6.\]Đặt $z = a + bi,$ vì vậy
+\[z + \frac{17 + 6i}{z} = 6.\]Điều này trở thành $z^2 - 6z + (17 + 6i) = 0.$  Theo công thức bậc hai,
+\[z = \frac{6 \pm \sqrt{36 - 4(17 + 6i)}}{2} = \frac{6 \pm \sqrt{-32 - 24i}}{2} = 3 \pm \sqrt{-8 - 6i}.\]Chúng ta muốn tìm căn bậc hai của $-8 - 6i,$ vì vậy hãy đặt
+\[-8 - 6i = (u + vi)^2 = u^2 + 2uvi + v^2 i^2 = u^2 + 2uvi - v^2.\]Bằng cách đặt các phần thực và ảo bằng nhau, chúng ta có $u^2 - v^2 = -8$ và $2uv = -6,$ vì vậy $uv = -3.$  Sau đó $v = -\frac{3}{u}.$  Thay thế, chúng ta có
+\[u^2 - \frac{9}{u^2} = -8.\]Sau đó $u^4 + 8u^2 - 9 = 0,$ điều này được phân tích thành $(u^2 - 1)(u^2 + 9) = 0.$  Do đó, $u = 1$ hoặc $u = -1.$  Nếu $u = 1,$ thì $v = -3.$  Nếu $u = -1,$ thì $v = 3.$  Vì vậy, các căn bậc hai của $-8 - 6i$ là $1 - 3i$ và $-1 + 3i.$
+
+Đối với căn bậc hai $1 - 3i,$
+\[z = 3 + 1 - 3i = 4 - 3i.\]Điều này cho giải pháp $(a,b) = (4,-3).$
+
+Đối với căn bậc hai $-1 + 3i,$
+\[z = 3 - 1 + 3i = 2 + 3i.\]Điều này cho giải pháp $(a,b) = (2,3).$
+
+Đáp án cuối cùng là $4 + (-3) + 2 + 3 = \boxed{6}.$",6,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+4500,"Trong một hệ tọa độ 3 chiều với các trục $x$-, $y$- và $z$-, $P$ là một điểm trên đường thẳng $y = -x + 1$ trong mặt phẳng $xy$ và $Q$ là một điểm trên đường thẳng $z = -2x + 1$ trong mặt phẳng $xz$. Tính giá trị nhỏ nhất có thể cho $PQ.$","Trong một hệ tọa độ 3 chiều với các trục $x$-, $y$- và $z$-, $P$ là một điểm trên đường thẳng $y = -x + 1$ trong mặt phẳng $xy$ và $Q$ là một điểm trên đường thẳng $z = -2x + 1$ trong mặt phẳng $xz$. Tính giá trị nhỏ nhất có thể cho $PQ.$","Hãy để $P = (a, -a + 1, 0)$ là một điểm trên đường thẳng thứ nhất, và hãy để $Q = (b, 0, -2b + 1)$ là một điểm trên đường thẳng thứ hai.
+
+[asy]
+import three;
+
+size(250);
+currentprojection = perspective(6,3,2);
+
+draw((-1,2,0)--(2,-1,0),red);
+draw((3/2,0,-2)--(-1/2,0,2),blue);
+draw((-2,0,0)--(2,0,0));
+draw((0,-2,0)--(0,2,0));
+draw((0,0,-2)--(0,0,2));
+
+label(""$x$"", (2.2,0,0));
+label(""$y$"", (0,2.2,0));
+label(""$z$"", (0,0,2.2));
+label(""$y = -x + 1$"", (-1,2,0), E, red);
+label(""$z = -2x + 1$"", (3/2,0,-2), S, blue);
+[/asy]
+
+Sau đó
+\begin{align*}
+PQ^2 &= (a - b)^2 + (-a + 1)^2 + (-2b + 1)^2 \\
+&= 2a^2 - 2ab + 5b^2 - 2a - 4b + 2 \\
+&= 2a^2 - (2b + 2) a + 5b^2 - 4b + 2.
+\end{align*}Nếu $b$ được cố định, thì phương trình bậc hai này trong $a$ được giảm thiểu khi $a = \frac{2b + 2}{4} = \frac{b + 1}{2}.$  Sau đó
+\begin{align*}
+PQ^2 &= 2 \left( \frac{b + 1}{2} \right)^2 - (2b + 2) \cdot \frac{b + 1}{2} + 5b^2 - 4b + 2 \\
+&= \frac{9}{2} b^2 - 5b + \frac{3}{2}.
+\end{align*}Điều này được giảm thiểu khi $b = \frac{5}{9}.$  Khi $b = \frac{5}{9},$
+\[PQ^2 = \frac{9}{2} \left( \frac{5}{9} \right)^2 - 5 \cdot \frac{5}{9} + \frac{3}{2} = \frac{1}{9},\]nên giá trị tối thiểu của $PQ$ là $\boxed{\frac{1}{3}}.$",\frac{1}{3},,Level 5,precalculus,Precalculus,False,nan
+2594,"Hãy cho $a_1,$ $a_2,$ $a_3,$ $\dots$ là một dãy cấp số cộng, và hãy cho $b_1,$ $b_2,$ $b_3,$ $\dots$ là một dãy cấp số nhân. Dãy $c_1,$ $c_2,$ $c_3,$ $\dots$ có $c_n = a_n + b_n$ với mỗi số nguyên dương $n.$ Nếu $c_1 = 1,$ $c_2 = 4,$ $c_3 = 15,$ và $c_4 = 2,$ tính $c_5.$","Hãy cho $a_1,$ $a_2,$ $a_3,$ $\dots$ là một dãy cấp số cộng, và hãy cho $b_1,$ $b_2,$ $b_3,$ $\dots$ là một dãy cấp số nhân.  Dãy $c_1,$ $c_2,$ $c_3,$ $\dots$ có $c_n = a_n + b_n$ với mỗi số nguyên dương $n.$  Nếu $c_1 = 1,$ $c_2 = 4,$ $c_3 = 15,$ và $c_4 = 2,$ tính $c_5.$","Hãy để dãy số cấp số cộng là $a_n = a + (n - 1)d,$ và hãy để dãy số cấp số nhân là $b_n = br^{n-1}.$  Khi đó
+\begin{align*}
+a + b &= 1, \\
+a + d + br &= 4, \\
+a + 2d + br^2 &= 15, \\
+a + 3d + br^3 &= 2.
+\end{align*}Trừ từng đôi các phương trình, chúng ta có
+\begin{align*}
+d + br - b &= 3, \\
+d + br^2 - br &= 11, \\
+d + br^3 - br^2 &= -13.
+\end{align*}Lại trừ từng đôi các phương trình, chúng ta có
+\begin{align*}
+br^2 - 2br + b &= 8, \\
+br^3 - 2br^2 + br &= -24.
+\end{align*}Chúng ta có thể viết những phương trình này dưới dạng
+\begin{align*}
+b(r - 1)^2 &= 8, \\
+br(r - 1)^2 &= -24.
+\end{align*}Chia các phương trình này, chúng ta có $r = -3.$  Khi đó $16b = 8,$ nên $b = \frac{1}{2}.$  Sau đó
+\begin{align*}
+a + \frac{1}{2} &= 1, \\
+a + d - \frac{3}{2} &= 4.
+\end{align*}Giải cho $a$ và $d,$ chúng ta tìm thấy $a = \frac{1}{2}$ và $d = 5.$
+
+Do đó,
+\begin{align*}
+c_5 &= a_5 + b_5 \\
+&= a + 4d + br^4 \\
+&= \frac{1}{2} + 4 \cdot 5 + \frac{1}{2} \cdot (-3)^4 \\
+&= \boxed{61}.
+\end{align*}",61,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+540,"Nếu $x-y=1$ và $x^2+y^2=7$, hãy tìm $x^3-y^3$.","Nếu $x-y=1$ và $x^2+y^2=7$, hãy tìm $x^3-y^3$.","Chúng ta có $7=x^2+y^2=x^2-2xy+y^2+2xy=(x-y)^2+2xy=1+2xy$, do đó $xy=\frac{7-1}{2}=3$. Vì $x^3-y^3=(x-y)(x^2+xy+y^2)=(x-y)(x^2+y^2+xy)$, chúng ta có thể thay trực tiếp các giá trị số vào mỗi biểu thức đại số. Điều này cho chúng ta $x^3-y^3=(1)(7+3)=\boxed{10}$.",10,,Level 4,algebra,Algebra,False,nan
+4383,"Cho $n > 1$, hãy tìm số nguyên dương nhỏ nhất $n$ mà tích của các ước dương của nó bằng $n^6$?","Cho $n > 1$, hãy tìm số nguyên dương nhỏ nhất $n$ mà tích của các ước dương của nó bằng $n^6$?","Hãy nhân các ước số của một số nguyên dương, chẳng hạn như $12$.  Các ước số của $12$ là $1,2,3,4,6,$ và $12$.  Tích của các ước số của $12$ là $1\cdot2\cdot3\cdot4\cdot6\cdot12=(1\cdot12)(2\cdot 6)(3\cdot4)=12^3$.  Các yếu tố có thể được nhóm lại theo cách này cho bất kỳ số nguyên dương nào có số ước số chẵn. Chúng tôi đã tìm thấy rằng nếu số $d$ của ước số là chẵn, thì tích của các ước số của $n$ là $n^{d/2}$.  Giải $n^6=n^{d/2}$, chúng tôi tìm thấy $d=12$.
+
+Nhớ lại rằng chúng ta có thể xác định số lượng yếu tố của $n$ bằng cách thêm $1$ vào mỗi số mũ trong phân tích nguyên tố của $n$ và nhân các kết quả.  Chúng tôi làm việc ngược lại để tìm số nguyên dương nhỏ nhất có $12$ yếu tố.  Mười hai có thể được viết dưới dạng sản phẩm của các số nguyên lớn hơn $1$ theo bốn cách: $12$, $2\cdot 6$, $3\cdot 4$, và $2\cdot2\cdot3$.  Các phân tích nguyên tố tạo ra các sản phẩm này có tập hợp các số mũ $\{11\}$, $\{5,1\}$, $\{3,2\}$, và $\{2,1,1\}$.  Trong mỗi trường hợp, chúng tôi tối thiểu hóa $n$ bằng cách gán các số mũ theo thứ tự giảm dần cho các số nguyên tố $2,3,5,\ldots$.  Do đó, số nguyên dương nhỏ nhất có $12$ yếu tố phải nằm trong danh sách $2^{11}=2048$, $2^5\cdot3=96$, ${2^3\cdot3^2}=72$, và $2^2\cdot3\cdot5=60$.  Số nhỏ nhất trong số này là $\boxed{60}$.",60,,Level 5,number_theory,Number Theory,False,nan
+2883,"Các phương trình $x^3 + 5x^2 + px + q = 0$ và $x^3 + 7x^2 + px + r = 0$ có hai根 chung. Nếu根 thứ ba của mỗi phương trình được biểu diễn bởi $x_1$ và $x_2$ tương ứng, tính cặp thứ tự $(x_1,x_2).$","Các phương trình $x^3 + 5x^2 + px + q = 0$ và $x^3 + 7x^2 + px + r = 0$ có hai根 chung. Nếu根 thứ ba của mỗi phương trình được biểu diễn bởi $x_1$ và $x_2$ tương ứng, tính cặp thứ tự $(x_1,x_2).$","Nếu $a$ là một根 của cả hai đa thức, thì $a$ cũng là một根 của hiệu của các đa thức, đó là
+\[(x^3 + 7x^2 + px + r) - (x^3 + 5x^2 + px + q) = 2x^2 + (r - q) = 0.\]Và nếu $a$ là một根 của đa thức này, thì $-a$ cũng là một根, và tổng của chúng là 0.
+
+Theo các công thức của Vieta, tổng của các根 của $x^3 + 5x^2 + px + q = 0$ là $-5,$ nên根 thứ ba là $-5.$ Tương tự,根 thứ ba của $x^3 + 7x^2 + px + r = 0$ là $-7,$ nên $(x_1,x_2) = \boxed{(-5,-7)}.$","(-5,-7)",,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+3796,"Một chiếc máy bay màu xanh, một chiếc máy bay màu đỏ và một chiếc máy bay màu trắng đang chờ cất cánh từ một sân bay có hai đường băng. Máy bay phải cất cánh từ sân bay một cách tuần tự, nhưng có thể cất cánh từ bất kỳ đường băng nào. Có bao nhiêu cách để lên lịch cho ba lần cất cánh? (Một cách như vậy là máy bay màu xanh trên đường băng A, tiếp theo là máy bay màu đỏ trên đường băng B, sau đó là máy bay màu trắng trên đường băng B.)","Một chiếc máy bay màu xanh, một chiếc máy bay màu đỏ và một chiếc máy bay màu trắng đang chờ cất cánh từ một sân bay có hai đường băng. Máy bay phải cất cánh từ sân bay một cách tuần tự, nhưng có thể cất cánh từ bất kỳ đường băng nào. Có bao nhiêu cách để lên lịch cho ba lần cất cánh? (Một cách như vậy là máy bay màu xanh trên đường băng A, tiếp theo là máy bay màu đỏ trên đường băng B, sau đó là máy bay màu trắng trên đường băng B.)","Có 3 cách để chọn máy bay đầu tiên và 2 cách để chọn nơi nó cất cánh. Tương tự, có 2 cách để chọn máy bay thứ hai sau khi máy bay đầu tiên đã cất cánh và 2 cách để chọn nơi nó cất cánh, cũng như 1 cách để chọn máy bay cuối cùng và 2 cách để chọn đường băng của nó. Những điều này nhân với nhau để tạo ra tổng cộng $3\cdot2\cdot2\cdot2\cdot1\cdot2=3\cdot2^4=\boxed{48}$.",48,,Level 4,counting_and_probability,Counting & Probability,False,nan
+2734,"Nếu $a,$ $b,$ và $c$ là các số thực sao cho $a + b + c = 4$ và $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = 5,$ tìm giá trị của
+\[\frac{a}{b} + \frac{b}{a} + \frac{a}{c} + \frac{c}{a} + \frac{b}{c} + \frac{c}{b}.\]","Nếu $a,$ $b,$ và $c$ là các số thực sao cho $a + b + c = 4$ và $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = 5,$ tìm giá trị của
+\[\frac{a}{b} + \frac{b}{a} + \frac{a}{c} + \frac{c}{a} + \frac{b}{c} + \frac{c}{b}.\]","Nhân các phương trình $a + b + c = 4$ và $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = \frac{1}{5},$ chúng ta có
+\[1 + \frac{a}{b} + \frac{a}{c} + \frac{b}{a} + 1 + \frac{b}{c} + \frac{c}{a} + \frac{c}{b} + 1 = 20.\]Do đó,
+\[\frac{a}{b} + \frac{b}{a} + \frac{a}{c} + \frac{c}{a} + \frac{b}{c} + \frac{c}{b} = \boxed{17}.\]",17,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+2643,"Cho $a,$ $b,$ $c$ là các số thực dương sao cho
+\[\log_a b + \log_b c + \log_c a = 0.\]Tìm
+\[(\log_a b)^3 + (\log_b c)^3 + (\log_c a)^3.\]","Cho $a,$ $b,$ $c$ là các số thực dương sao cho
+\[\log_a b + \log_b c + \log_c a = 0.\]Tìm
+\[(\log_a b)^3 + (\log_b c)^3 + (\log_c a)^3.\]","Cho $x = \log_a b,$ $y = \log_b c,$ và $z = \log_c a.$  Then $x + y + z = 0,$ nên
+\[x^3 + y^3 + z^3 - 3xyz = (x + y + z)(x^2 + y^2 + z^2 - xy - xz - yz) = 0.\]Do đó,
+\[x^3 + y^3 + z^3 = 3xyz = 3 (\log_a b)(\log_b c)(\log_c a) = 3 \cdot \frac{\log b}{\log a} \cdot \frac{\log c}{\log b} \cdot \frac{\log a}{\log c} = \boxed{3}.\]",3,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+3712,"Túi A chứa $3$ quả bóng trắng và $2$ quả bóng đỏ. Túi B chứa $6$ quả bóng trắng và $3$ quả bóng đỏ. Một trong hai túi sẽ được chọn ngẫu nhiên, và sau đó hai quả bóng sẽ được rút từ túi đó ngẫu nhiên mà không thay thế. Xác suất nào mà hai quả bóng rút ra sẽ có cùng màu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.","Túi A chứa $3$ quả bóng trắng và $2$ quả bóng đỏ. Túi B chứa $6$ quả bóng trắng và $3$ quả bóng đỏ. Một trong hai túi sẽ được chọn ngẫu nhiên, và sau đó hai quả bóng sẽ được rút từ túi đó ngẫu nhiên mà không thay thế. Xác suất nào mà hai quả bóng rút ra sẽ có cùng màu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường. [asy] size(140); defaultpen(linewidth(0.7)); pen darkness = linewidth(1.2);
+real r = 0.642;
+filldraw(circle((-0.931,2.701),r),gray(0.5));
+
+filldraw(circle((1.534,2.633),r),white,darkness);
+
+filldraw(circle((0.356,2.842),r),white,darkness);
+
+filldraw(circle((1.026,2.385),r),gray(0.5));
+
+filldraw(circle((-0.184,2.502),r),white,darkness);
+
+[/asy]","Chúng ta cần sử dụng các trường hợp. Giả sử trước tiên rằng túi A được chọn: có một cơ hội $1/2$ để điều này xảy ra. Có ${5 \choose 2} = \frac{5 \cdot 4}{2} = 10$ cách tổng thể để chọn hai quả bóng từ túi A. Nếu hai quả bóng có cùng màu, thì chúng phải là cả trắng hoặc cả đỏ. Nếu cả hai đều trắng, thì có ${3\choose 2} = 3$ cách để chọn hai quả bóng trắng, và nếu cả hai đều đỏ, thì có $1$ cách để chọn hai quả bóng đỏ. Do đó, xác suất chọn hai quả bóng có cùng màu từ túi A là $\frac{1+3}{10} = \frac{2}{5}$.
+
+Tiếp theo, giả sử rằng túi B được chọn, lại với cơ hội $1/2$. Có ${9 \choose 2} = \frac{9 \cdot 8}{2} = 36$ cách để chọn hai quả bóng. Có ${6 \choose 2} = \frac{6 \cdot 5}{2} = 15$ cách để chọn hai quả bóng trắng, và ${3 \choose 2} = 3$ cách để chọn hai quả bóng đỏ. Do đó, xác suất rằng hai quả bóng được rút từ túi B có cùng màu bằng $\frac{15+3}{36} = \frac 12$.
+
+Do đó, xác suất rằng các quả bóng có cùng màu là $\frac 12 \cdot \frac 25 + \frac 12 \cdot \frac 12 = \boxed{\frac 9{20}}$.",\frac 9{20},,Level 4,counting_and_probability,Counting & Probability,True,"[asy] size(140); defaultpen(linewidth(0.7)); pen darkness = linewidth(1.2);
+real r = 0.642;
+filldraw(circle((-0.931,2.701),r),gray(0.5));
+
+filldraw(circle((1.534,2.633),r),white,darkness);
+
+filldraw(circle((0.356,2.842),r),white,darkness);
+
+filldraw(circle((1.026,2.385),r),gray(0.5));
+
+filldraw(circle((-0.184,2.502),r),white,darkness);
+
+[/asy]"
+135,"Một đường thẳng song song với $3x-7y = 65$ đi qua điểm $(7,4)$ và $(0,K)$. Giá trị của K là bao nhiêu?","Một đường thẳng song song với $3x-7y = 65$ đi qua điểm $(7,4)$ và $(0,K)$. Giá trị của K là bao nhiêu?","Chúng ta đưa phương trình của đường thẳng vào dạng điểm cắt đoạn bằng cách giải cho $y$: $y=\frac{65-3x}{-7}$. Điều đó có nghĩa là độ dốc của đường thẳng là $\frac{3}{7}$, và độ dốc của một đường thẳng song song cũng phải là $\frac{3}{7}$. Độ dốc của đường thẳng đi qua $(7,4)$ và $(0,K)$ là $\frac{4-K}{7-0}$, mà chúng ta đặt bằng $\frac{3}{7}$ và giải cho $K$. $$\frac{4-K}{7}=\frac{3}{7}\qquad\Rightarrow 4-K=3 \qquad\Rightarrow 1=K$$ Vì vậy giá trị của K là $\boxed{1}$.",1,,Level 4,algebra,Algebra,False,nan
+3441,"Bà của Amy đã đưa cho cô 3 chiếc bánh quy chocolate chip giống hệt nhau và 4 chiếc bánh quy đường giống hệt nhau. Có bao nhiêu thứ tự khác nhau mà Amy có thể ăn bánh quy sao cho либо cô ăn một chiếc bánh quy chocolate chip đầu tiên, cô ăn một chiếc bánh quy chocolate chip cuối cùng, hoặc cả hai?","Bà của Amy đã đưa cho cô 3 chiếc bánh quy chocolate chip giống hệt nhau và 4 chiếc bánh quy đường giống hệt nhau.  Có bao nhiêu thứ tự khác nhau mà Amy có thể ăn bánh quy sao cho либо cô ăn một chiếc bánh quy chocolate chip đầu tiên, cô ăn một chiếc bánh quy chocolate chip cuối cùng, hoặc cả hai?","Chúng ta có thể giải quyết vấn đề này bằng cách sử dụng phương pháp đếm bổ sung bằng cách tìm số cách Amy có thể ăn cookie mà không ăn một chiếc cookie sô cô la đầu tiên hoặc cuối cùng, và trừ giá trị đó khỏi tổng số cách Amy có thể ăn cookie. Vì tất cả các cookie sô cô la đều giống nhau và tất cả các cookie đường đều giống nhau, có $$\dbinom{7}{3} = \frac{7!}{3!4!}=35$$ cách tổng thể để Amy ăn cookie. Nếu Amy không ăn một chiếc cookie sô cô la đầu tiên hoặc cuối cùng, có $$\dbinom{5}{3} = \frac{5!}{3!2!}=10$$ cách để cô ấy ăn cookie. Vậy, có $35-10=\boxed{25}$ cách mà Amy có thể ăn cookie sao cho либо cô ấy ăn một chiếc cookie sô cô la đầu tiên, cô ấy ăn một chiếc cookie sô cô la cuối cùng, hoặc cả hai.",25,,Level 5,counting_and_probability,Counting & Probability,False,nan
+3065,"Một lục giác được inscribed trong một vòng tròn: Độ đo của $\alpha$ là bao nhiêu, tính bằng độ?","Một lục giác được inscribed trong một vòng tròn: [asy]
+pair pA, pB, pC, pD, pE, pF, pO;
+pO = (0, 0);
+pA = pO + dir(-10);
+pB = pO + dir(60);
+pC = pO + dir(130);
+pD = pO + dir(170);
+pE = pO + dir(-160);
+pF = pO + dir(-80);
+draw(pA--pB--pC--pD--pE--pF--pA);
+label(""$105^\circ$"", pF, N * 2);
+label(""$110^\circ$"", pB, SW * 1.5);
+label(""$\alpha$"", pD, E);
+draw(circle(pO, 1));
+[/asy] Độ đo của $\alpha$ là bao nhiêu, tính bằng độ?","Gán nhãn cho các đỉnh của chúng sẽ giúp rất nhiều, cũng như vẽ một vài bán kính: [asy]
+pair pA, pB, pC, pD, pE, pF, pO;
+pO = (0, 0);
+pA = pO + dir(-10);
+pB = pO + dir(60);
+pC = pO + dir(130);
+pD = pO + dir(170);
+pE = pO + dir(-160);
+pF = pO + dir(-80);
+draw(pA--pB--pC--pD--pE--pF--pA);
+draw(pA--pO--pC--pO--pE--pO, red);
+draw(circle(pO, 1));
+label(""$O$"", pO, NE);
+label(""$A$"", pA, E);
+label(""$B$"", pB, NE);
+label(""$C$"", pC, NW);
+label(""$D$"", pD, W);
+label(""$E$"", pE, SW);
+label(""$F$"", pF, S);
+label(""$105^\circ$"", pF, N * 2);
+label(""$110^\circ$"", pB, SW * 1.5);
+label(""$\alpha$"", pD, E);
+[/asy] Trước hết, chúng ta thấy rằng $\angle ABC = 110^\circ$ phải là nửa của cung lớn ${AEC},$ do đó cung ${AEC} = 2 \cdot \angle ABC.$ Sau đó, cung nhỏ ${AC}$ phải là $360^\circ - 2 \cdot \angle ABC = 360^\circ - 2 \cdot 110^\circ = 140^\circ.$
+
+Tương tự, cung nhỏ ${EA}$ phải là $360^\circ - 2 \cdot \angle EFA = 360^\circ - 2 \cdot 105^\circ = 150^\circ,$ và cung nhỏ ${CE}$ là $360^\circ - 2 \alpha.$ Bây giờ, cung ${AC},$ ${CE},$ và ${EA}$ phải cộng lại thành $360^\circ,$ điều này có nghĩa là \begin{align*}
+360^\circ &= (360^\circ - 2 \alpha) + 140^\circ + 150^\circ\\
+360^\circ &= 650^\circ - 2\alpha\\
+2\alpha &= 290^\circ\\
+\alpha &= \boxed{145^\circ}.
+\end{align*}",145^\circ,,Level 5,geometry,Geometry,True,"[asy]
+pair pA, pB, pC, pD, pE, pF, pO;
+pO = (0, 0);
+pA = pO + dir(-10);
+pB = pO + dir(60);
+pC = pO + dir(130);
+pD = pO + dir(170);
+pE = pO + dir(-160);
+pF = pO + dir(-80);
+draw(pA--pB--pC--pD--pE--pF--pA);
+label(""$105^\circ$"", pF, N * 2);
+label(""$110^\circ$"", pB, SW * 1.5);
+label(""$\alpha$"", pD, E);
+draw(circle(pO, 1));
+[/asy]"
+2548,"Với $x \ge 1,$ hãy để $f$ là hàm được định nghĩa như sau:
+\[f(x) = \left\{
+\begin{array}{cl}
+\lfloor x \rfloor \left| x - \lfloor x \rfloor - \dfrac{1}{2 \lfloor x \rfloor} \right| & \text{if $x < \lfloor x \rfloor + \dfrac{1}{\lfloor x \rfloor}$}, \\
+f \left( x - \dfrac{1}{\lfloor x \rfloor} \right) & \text{trường hợp khác}.
+\end{array}
+\right.\]Let $g(x) = 2^{x - 2007}.$ Tính số điểm mà đồ thị của $f$ và $g$ cắt nhau.","Với $x \ge 1,$ hãy để $f$ là hàm được định nghĩa như sau:
+\[f(x) = \left\{
+\begin{array}{cl}
+\lfloor x \rfloor \left| x - \lfloor x \rfloor - \dfrac{1}{2 \lfloor x \rfloor} \right| & \text{if $x < \lfloor x \rfloor + \dfrac{1}{\lfloor x \rfloor}$}, \\
+f \left( x - \dfrac{1}{\lfloor x \rfloor} \right) & \text{trường hợp khác}.
+\end{array}
+\right.\]Let $g(x) = 2^{x - 2007}.$ Tính số điểm mà đồ thị của $f$ và $g$ cắt nhau.","Hãy để $n$ là một số nguyên, và hãy để $n \le x < n + \frac{1}{n}.$  Sau đó
+\[f(x) = n \left| x - n - \frac{1}{2n} \right|.\]Phần đồ thị này được hiển thị dưới đây.
+
+[asy]
+unitsize(1.5 cm);
+
+draw((-1,0)--(-1,3.2));
+draw((-1,0)--(-2/3,0));
+draw((-1/3,0)--(2 + 0.2,0));
+draw((-1.1,3)--(-0.9,3));
+draw((0,-0.1)--(0,0.1));
+draw((1,-0.1)--(1,0.1));
+draw((2,-0.1)--(2,0.1));
+draw((0,3)--(1,0)--(2,3));
+
+label(""$\frac{1}{2}$"", (-1.1,3), W);
+label(""$n$"", (0,-0.1), S);
+label(""$n + \frac{1}{2n}$"", (1,-0.1), S);
+label(""$n + \frac{1}{n}$"", (2,-0.1), S);
+[/asy]
+
+Sau đó với $n + \frac{1}{n} < x < n + 1,$
+\[f(x) = f \left( x - \frac{1}{n} \right),\]nên phần đồ thị cho $n \le x < n + \frac{1}{n}$ sẽ lặp lại:
+
+[asy]
+unitsize(1.5 cm);
+
+draw((-0.2,0)--(4 + 0.2,0));
+draw((5.8,0)--(8.2,0));
+draw((0,-0.1)--(0,0.1));
+draw((2,-0.1)--(2,0.1));
+draw((4,-0.1)--(4,0.1));
+draw((6,-0.1)--(6,0.1));
+draw((8,-0.1)--(8,0.1));
+draw((0,3)--(1,0)--(2,3)--(3,0)--(4,3));
+draw((6,3)--(7,0)--(8,3));
+
+label(""$n$"", (0,-0.1), S);
+label(""$n + \frac{1}{n}$"", (2,-0.1), S);
+label(""$n + \frac{2}{n}$"", (4,-0.1), S);
+label(""$n + \frac{n - 1}{n}$"", (6,-0.1), S);
+label(""$n + 1$"", (8,-0.1), S);
+label(""$\dots$"", (5,0));
+[/asy]
+
+Lưu ý rằng $g(2006) = \frac{1}{2},$ nên $x = 2006$ là giá trị $x$ lớn nhất mà tại đó hai đồ thị giao nhau.  Hơn nữa, với $1 \le n \le 2005,$ trên khoảng $[n, n + 1),$ đồ thị của $g(x) = 2^x$ giao với đồ thị của $f(x)$ hai lần trên mỗi khoảng con có độ dài $\frac{1}{n},$ nên tổng số điểm giao là
+\[2 \cdot 1 + 2 \cdot 2 + \dots + 2 \cdot 2005 = 2005 \cdot 2006 = \boxed{4022030}.\]",4022030,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+2571,"Đa thức bậc hai $x^2 + \frac{3}{2} x - 1$ có tính chất sau: các nghiệm, mà là $\frac{1}{2}$ và $-2,$ là một ít hơn hai hệ số cuối cùng. Tìm một đa thức bậc hai với hạng tử chính $x^2$ sao cho hai hệ số cuối cùng đều khác không, và các nghiệm là một nhiều hơn các hệ số này. Nhập các nghiệm của đa thức bậc hai này.","Đa thức bậc hai $x^2 + \frac{3}{2} x - 1$ có tính chất sau: các nghiệm, mà là $\frac{1}{2}$ và $-2,$ là một ít hơn hai hệ số cuối cùng. Tìm một đa thức bậc hai với hạng tử chính $x^2$ sao cho hai hệ số cuối cùng đều khác không, và các nghiệm là một nhiều hơn các hệ số này. Nhập các nghiệm của đa thức bậc hai này.","Hàm số bậc hai được cho là 
+\[x^2 + ax + b.\]Then các nghiệm là $a + 1$ và $b + 1.$  Theo công thức Vieta,
+\begin{align*}
+(a + 1) + (b + 1) &= -a, \\
+(a + 1)(b + 1) &= b.
+\end{align*}Từ phương trình đầu tiên, $a + 1 = -\frac{b}{2}.$  Thay vào phương trình thứ hai, chúng ta có
+\[-\frac{b}{2} (b + 1) = b.\]Vì $b$ khác không, chúng ta có thể chia cả hai vế cho $b,$ để được $-\frac{1}{2} (b + 1) = 1.$  Điều này dẫn đến $b = -3.$  Sau đó $a = \frac{1}{2},$ vì vậy các nghiệm là $\boxed{-2,\frac{3}{2}}.$","-2,\frac{3}{2}",,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+2687,"Cho $a_1,$ $a_2,$ $\dots,$ $a_{4001}$ là một dãy số cấp số cộng sao cho $a_1 + a_{4001} = 50$ và
+\[\frac{1}{a_1 a_2} + \frac{1}{a_2 a_3} + \dots + \frac{1}{a_{4000} a_{4001}} = 10.\]Tìm $|a_1 - a_{4001}|.$","Cho $a_1,$ $a_2,$ $\dots,$ $a_{4001}$ là một dãy số cấp số cộng sao cho $a_1 + a_{4001} = 50$ và
+\[\frac{1}{a_1 a_2} + \frac{1}{a_2 a_3} + \dots + \frac{1}{a_{4000} a_{4001}} = 10.\]Tìm $|a_1 - a_{4001}|.$","Hãy để $d$ là hiệu số chung.  Sau đó
+\begin{align*}
+\frac{1}{a_n a_{n + 1}} &= \frac{1}{a_n (a_n + d)} \\
+&= \frac{1}{d} \cdot \frac{d}{a_n (a_n + d)} \\
+&= \frac{1}{d} \cdot \frac{(a_n + d) - a_n}{a_n (a_n + d)} \\
+&= \frac{1}{d} \left( \frac{1}{a_n} - \frac{1}{a_n + d} \right) \\
+&= \frac{1}{d} \left( \frac{1}{a_n} - \frac{1}{a_{n + 1}} \right).
+\end{align*}Do đó,
+\begin{align*}
+\frac{1}{a_1 a_2} + \frac{1}{a_2 a_3} + \dots + \frac{1}{a_{4000} a_{4001}} &= \frac{1}{d} \left( \frac{1}{a_1} - \frac{1}{a_2} \right) + \frac{1}{d} \left( \frac{1}{a_2} - \frac{1}{a_3} \right) + \dots + \frac{1}{d} \left( \frac{1}{a_{4000}} - \frac{1}{a_{4001}} \right) \\
+&= \frac{1}{d} \left( \frac{1}{a_1} - \frac{1}{a_{4001}} \right) \\
+&= \frac{1}{d} \cdot \frac{a_{4001} - a_1}{a_1 a_{4001}}.
+\end{align*}Vì chúng ta có một dãy số cộng, $a_{4001} - a_1 = 4000d,$ nên
+\[\frac{1}{d} \cdot \frac{a_{4001} - a_1}{a_1 a_{4001}} = \frac{4000}{a_1 a_{4001}} = 10.\]Do đó, $a_1 a_{4001} = \frac{4000}{10} = 400.$
+
+Sau đó
+\[|a_1 - a_{4001}|^2 = a_1^2 - 2a_1 a_{4001} + a_{4001}^2 = (a_1 + a_{4001})^2 - 4a_1 a_{4001} = 50^2 - 4 \cdot 400 = 900,\]nên $|a_1 - a_{4001}| = \boxed{30}.$",30,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+1732,Giá trị của $x$ trong sơ đồ là gì?,Giá trị của $x$ trong sơ đồ là gì?,"Trước tiên, chúng ta ghi nhãn vào sơ đồ:
+
+[asy]
+import olympiad;
+draw((0,0)--(sqrt(3),0)--(0,sqrt(3))--cycle);
+draw((0,0)--(-3,0)--(0,sqrt(3))--cycle);
+label(""$2\sqrt{3}$"",(-3/2,sqrt(3)/2),NW);
+label(""$x$"",(sqrt(3)/2,sqrt(3)/2),NE);
+draw(""$45^{\circ}$"",(1.4,0),NW);
+draw(""$30^{\circ}$"",(-2.4,0),NE);
+draw(rightanglemark((0,sqrt(3)),(0,0),(sqrt(3),0),5));
+label(""$A$"",(0,0),S);
+label(""$B$"",(0,0),W);
+label(""$C$"",(sqrt(3),0),E);
+label(""$D$"",(0,sqrt(3)),N);
+[/asy]
+
+Tam giác $ABD$ là một tam giác 30-60-90, vì vậy $AD = BD/2 = \sqrt{3}$.
+
+Tam giác $ACD$ là một tam giác 45-45-90, vì vậy $CD = AC \sqrt{2} = \sqrt{3}\cdot \sqrt{2} =\boxed{\sqrt{6}}$.",\sqrt{6},,Level 5,prealgebra,Prealgebra,False,nan
+2368,"Hai dãy số không giảm của các số nguyên không âm có các số hạng đầu khác nhau. Mỗi dãy có tính chất mà mỗi số hạng bắt đầu từ số hạng thứ ba là tổng của hai số hạng trước đó, và số hạng thứ bảy của mỗi dãy là $N$. Giá trị nhỏ nhất có thể của $N$ là gì?","Hai dãy số không giảm của các số nguyên không âm có các số hạng đầu khác nhau. Mỗi dãy có tính chất mà mỗi số hạng bắt đầu từ số hạng thứ ba là tổng của hai số hạng trước đó, và số hạng thứ bảy của mỗi dãy là $N$. Giá trị nhỏ nhất có thể của $N$ là gì?","Hãy để hai dãy số là $a_1,$ $a_2,$ $a_3,$ $\dots,$ và $b_1,$ $b_2,$ $b_3,$ $\dots.$  Then
+\begin{align*}
+a_3 &= a_1 + a_2, \\
+a_4 &= a_2 + a_3 = a_1 + 2a_2, \\
+a_5 &= a_3 + a_4 = 2a_1 + 3a_2, \\
+a_6 &= a_4 + a_5 = 3a_1 + 5a_2, \\
+a_7 &= a_5 + a_6 = 5a_1 + 8a_2 = N.
+\end{align*}Tương tự, $N = b_7 = 5b_1 + 8b_2.$  Do đó, $N = 5a_1 + 8a_2 = 5b_1 + 8b_2.$
+
+Không mất tính tổng quát, giả sử rằng $a_1 < b_1.$  Then
+\[5b_1 - 5a_1 = 8a_2 - 8b_2,\]hoặc $5(b_1 - a_1) = 8(a_2 - b_2).$  Điều này ngụ ý $b_1 - a_1$ phải là một bội số dương của 8, và $a_2 - b_2$ phải là một bội số dương của 5.  Then $b_1 - a_1 \ge 8$ và $a_2 - b_2 \ge 5,$ nên
+\[a_2 \ge b_2 + 5 \ge b_1 + 5 \ge a_1 + 13 \ge 13.\]Do đó, $N = 5a_1 + 8a_2 \ge 8 \cdot 13 = 104.$
+
+Đẳng thức xảy ra khi $a_1 = 0,$ $a_2 = 13,$ và $b_1 = b_2 =8,$ nên giá trị nhỏ nhất có thể của $N$ là $\boxed{104}.$",104,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+2654,"Hãy để $\mathbb{R}$ là tập hợp các số thực. Hãy để $f : \mathbb{R} \to \mathbb{R}$ là một hàm số sao cho với tất cả các số thực $x$ và $y,$
+\[f(x^2) + f(y^2) = f(x + y)^2 - 2xy.\]Hãy để
+\[S = \sum_{n = -2019}^{2019} f(n).\]Xác định số giá trị có thể của $S.$","Hãy để $\mathbb{R}$ là tập hợp các số thực. Hãy để $f : \mathbb{R} \to \mathbb{R}$ là một hàm số sao cho với tất cả các số thực $x$ và $y,$
+\[f(x^2) + f(y^2) = f(x + y)^2 - 2xy.\]Hãy để
+\[S = \sum_{n = -2019}^{2019} f(n).\]Xác định số giá trị có thể của $S.$","Đặt $y = -x,$ chúng ta có
+\[2f(x^2) = f(0)^2 + 2x^2\]với tất cả $x.$  Đặt $x = 0$ trong phương trình này, chúng ta có $2f(0) = f(0)^2,$ vì vậy $f(0) = 0$ hoặc $f(0) = 2.$
+
+Giả sử $f(0) = 2.$  Sau đó
+\[2f(x^2) = 4 + 2x^2,\]nên $f(x^2) = x^2 + 2$ với tất cả $x.$  Nói cách khác, $f(a) = a + 2$ với tất cả $a \ge 0.$
+
+Đặt $x = y = 1$ trong $f(x^2) + f(y^2) = f(x + y)^2 - 2xy,$ chúng ta có
+\[1^2 + 2 + 1^2 + 2 = (2 + 2)^2 - 2 \cdot 1 \cdot 1,\]điều này được đơn giản hóa thành $6 = 14,$ mâu thuẫn.
+
+Ngược lại, $f(0) = 0.$  Sau đó $2f(x^2) = 2x^2,$ nên $f(x^2) = x^2$ với tất cả $x.$  Nói cách khác, $f(a) = a$ với tất cả $a \ge 0.$
+
+Đặt $y = 0$ trong $f(x^2) + f(y^2) = f(x + y)^2 - 2xy,$ chúng ta có
+\[f(x^2) = f(x)^2.\]Nhưng $f(x^2) = x^2,$ nên $f(x)^2 = x^2.$  Do đó, $f(x) = \pm x$ với tất cả $x.$
+
+Sau đó phương trình hàm cho trước trở thành
+\[x^2 + y^2 = f(x + y)^2 - 2xy,\]hoặc
+\[f(x + y)^2 = x^2 + 2xy + y^2 = (x + y)^2.\]Chúng ta đã suy dẫn điều này, vì vậy miễn là phương trình hàm cho trước liên quan, hàm $f(x)$ chỉ cần đáp ứng hai yêu cầu sau: (1) $f(x) = x$ với tất cả $x \ge 0,$ và $f(x) = \pm x$ với tất cả $x < 0.$
+
+Sau đó chúng ta có thể viết
+\begin{align*}
+S &= f(0) + (f(1) + f(-1)) + (f(2) + f(-2)) + (f(3) + f(-3)) + \dots + (f(2019) + f(-2019)) \\
+&= 2(c_1 + 2c_2 + 3c_3 + \dots + 2019c_{2019}),
+\end{align*}trong đó $c_i \in \{0,1\}.$  Chúng ta có thể kiểm tra rằng $c_1 + 2c_2 + 3c_3 + \dots + 2019c_{2019}$ có thể nhận bất kỳ giá trị nào từ 0 đến $\frac{2019 \cdot 2020}{2} = 2039190,$ cho chúng ta $\boxed{2039191}$ giá trị có thể của $S.$",2039191,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+2236,"Giả sử $a,$ $b,$ $c,$ $d,$ và $e$ là các根 riêng biệt của phương trình $x^5 + 7x^4 - 2 = 0.$ Tìm
+\begin{align*}
+&\frac{a^3}{(a - b)(a - c)(a - d)(a - e)} + \frac{b^3}{(b - a)(b - c)(b - d)(b - e)} \\
+&\quad + \frac{c^3}{(c - a)(c - b)(c - d)(c - e)} + \frac{d^3}{(d - a)(d - b)(d - c)(d - e)} \\
+&\quad + \frac{e^3}{(e - a)(e - b)(e - c)(e - d)}.
+\end{align*}","Giả sử $a,$ $b,$ $c,$ $d,$ và $e$ là các根 riêng biệt của phương trình $x^5 + 7x^4 - 2 = 0.$ Tìm
+\begin{align*}
+&\frac{a^3}{(a - b)(a - c)(a - d)(a - e)} + \frac{b^3}{(b - a)(b - c)(b - d)(b - e)} \\
+&\quad + \frac{c^3}{(c - a)(c - b)(c - d)(c - e)} + \frac{d^3}{(d - a)(d - b)(d - c)(d - e)} \\
+&\quad + \frac{e^3}{(e - a)(e - b)(e - c)(e - d)}.
+\end{align*}","Xét đa thức
+\begin{align*}
+p(x) &= \frac{a^3 (x - b)(x - c)(x - d)(x - e)}{(a - b)(a - c)(a - d)(a - e)} + \frac{b^3 (x - a)(x - c)(x - d)(x - e)}{(b - a)(b - c)(b - d)(b - e)} \\
+&\quad + \frac{c^3 (x - a)(x - b)(x - d)(x - e)}{(c - a)(c - b)(c - d)(c - e)} + \frac{d^3 (x - a)(x - b)(x - c)(x - e)}{(d - a)(d - b)(d - c)(d - e)} \\
+&\quad + \frac{e^3 (x - a)(x - b)(x - c)(x - d)}{(e - a)(e - b)(e - c)(e - d)}.
+\end{align*}Lưu ý rằng $p(x)$ là một đa thức có bậc nhiều nhất là 4.  Ngoài ra, $p(a) = a^3,$ $p(b) = b^3,$ $p(c) = c^3,$ $p(d) = d^3,$ và $p(e) = e^3.$  Vì đa thức $p(x)$ và $x^3$ đồng nhất tại năm giá trị khác nhau, theo Định lý Đồng nhất, chúng là cùng một đa thức.
+
+Biểu thức cho trong vấn đề là hệ số của $x^4$ trong $p(x),$ mà là $\boxed{0}.$",0,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+4667,"Cho $\mathbf{a},$ $\mathbf{b},$ và $\mathbf{c}$ là ba vecto đơn vị, sao cho góc giữa bất kỳ vecto nào trong số chúng là góc nhọn $\theta.$ Thể tích của tứ diện tạo bởi ba vecto này là $\frac{1}{\sqrt{360}}.$ Tìm
+\[3 \cos^2 \theta - 2 \cos^3 \theta.\]","Cho $\mathbf{a},$ $\mathbf{b},$ và $\mathbf{c}$ là ba vecto đơn vị, sao cho góc giữa bất kỳ vecto nào trong số chúng là góc nhọn $\theta.$  Thể tích của tứ diện tạo bởi ba vecto này là $\frac{1}{\sqrt{360}}.$  Tìm
+\[3 \cos^2 \theta - 2 \cos^3 \theta.\]","Hãy để $\mathbf{p}$ là hình chiếu của $\mathbf{c}$ lên mặt phẳng chứa $\mathbf{a}$ và $\mathbf{b}.$
+
+[asy]
+import three;
+
+size(140);
+currentprojection = perspective(6,3,2);
+
+real t = 40, k = Cos(t);
+
+triple A, B, C, O, P, Q;
+
+A = (Cos(t/2),Sin(t/2),0);
+B = (Cos(t/2),-Sin(t/2),0);
+C = (k/Cos(t/2),0,sqrt(1 - k^2/Cos(t/2)^2));
+O = (0,0,0);
+P = (k/Cos(t/2),0,0);
+Q = k/(k + 1)*A + k/(k + 1)*B;
+
+draw(O--A,Arrow3(6));
+draw(O--B,Arrow3(6));
+draw(O--C,Arrow3(6));
+draw(O--P,Arrow3(6));
+draw(C--P,dashed);
+
+label(""$\mathbf{a}$"", A, S, fontsize(10));
+label(""$\mathbf{b}$"", B, W, fontsize(10));
+label(""$\mathbf{c}$"", C, NW, fontsize(10));
+label(""$\mathbf{p}$"", P, SW, fontsize(10));
+[/asy]
+
+Sau đó
+\[\mathbf{p} = s \mathbf{a} + t \mathbf{b}\]với một số скаляр $s$ và $t.$  Hãy để $\mathbf{n}$ là vectơ pháp tuyến của mặt phẳng chứa $\mathbf{a}$ và $\mathbf{b},$ vì vậy
+\[\mathbf{c} = \mathbf{p} + u \mathbf{n} = s \mathbf{a} + t \mathbf{b} + u \mathbf{n}\]với một số скаляr $u.$
+
+Lấy tích vô hướng với $\mathbf{a},$ chúng ta có
+\[\mathbf{a} \cdot \mathbf{c} = s \mathbf{a} \cdot \mathbf{a} + t \mathbf{a} \cdot \mathbf{b} + u \mathbf{a} \cdot \mathbf{n}.\]Lưu ý rằng $\mathbf{a} \cdot \mathbf{a} = \|\mathbf{a}\|^2 = 1$ và $\mathbf{a} \cdot \mathbf{b} = \mathbf{a} \cdot \mathbf{c} = \cos \theta.$  Hãy để $k = \cos \theta,$ vì vậy $\mathbf{a} \cdot \mathbf{b} = \mathbf{a} \cdot \mathbf{c} = k.$  Cũng, $\mathbf{a} \cdot \mathbf{n} = 0,$ vì vậy
+\[k = s + tk.\]Tương tự, lấy tích vô hướng với $\mathbf{b},$ chúng ta có
+\[\mathbf{b} \cdot \mathbf{c} = s \mathbf{a} \cdot \mathbf{b} + t \mathbf{b} \cdot \mathbf{b} + u \mathbf{b} \cdot \mathbf{n}.\]Điều này giảm xuống $k = sk + t.$
+
+Giải cho $s$ và $t$ trong hệ thống $k = s + tk,$ $k = sk + t,$ chúng ta có $s = t = \frac{k}{k + 1}.$  Do đó,
+\[\mathbf{p} = \frac{k}{k + 1} (\mathbf{a} + \mathbf{b}).\]Sau đó
+\begin{align*}
+\|\mathbf{p}\|^2 &= \frac{k^2}{(k + 1)^2} (\mathbf{a} \cdot \mathbf{a} + 2 \mathbf{a} \cdot \mathbf{b} + \mathbf{b} \cdot \mathbf{b}) \\
+&= \frac{k^2}{(k + 1)^2} (1 + 2k + 2) \\
+&= \frac{k^2}{(k + 1)^2} \cdot 2(k + 1) \\
+&= \frac{2k^2}{k + 1}.
+\end{align*}Bằng Pythagoras, chiều cao của hình bình hành là sau đó được đưa ra bởi
+\[\sqrt{1 - \|\mathbf{p}\|^2} = \sqrt{1 - \frac{2k^2}{k + 1}} =  \sqrt{\frac{-2k^2 + k + 1}{k + 1}} = \sqrt{\frac{(2k + 1)(1 - k)}{1 + k}}.\]Đáy của hình bình hành có diện tích $\sin \theta = \sqrt{1 - k^2} = \sqrt{(1 + k)(1 - k)},$ vì vậy thể tích của hình bình hành là
+\[\sqrt{\frac{(2k + 1)(1 - k)}{1 + k}} \cdot \sqrt{(1 - k)(1 + k)} = (1 - k) \sqrt{2k + 1}.\]Thể tích của tetrahedron tương ứng là sau đó $\frac{1}{6} (1 - k) \sqrt{2k + 1}.$
+
+Do đó,
+\[\frac{1}{6} (1 - k) \sqrt{2k + 1} = \frac{1}{\sqrt{360}},\]nên $(1 - k) \sqrt{2k + 1} = \frac{6}{\sqrt{360}}.$  Bình phương cả hai bên, chúng ta có
+\[(1 - k)^2 (2k + 1) = \frac{36}{360} = \frac{1}{10}.\]Điều này mở rộng như
+\[2k^3 - 3k^2 + 1 = \frac{1}{10}.\]Do đó,
+\[3 \cos^2 \theta - 2 \cos^3 \theta = 3k^2 - 2k^3 = \boxed{\frac{9}{10}}.\]",\frac{9}{10},,Level 5,precalculus,Precalculus,False,nan
+4924,"Giả sử hàm $\psi$ thỏa mãn $\psi(1) = \sqrt{2 + \sqrt{2 + \sqrt{2}}}$ và 
+\[\psi(3x) + 3 \psi(x) = \psi^3(x)\]cho tất cả $x$ thực. Xác định $\prod_{n = 1}^{100} \psi(3^n).$","Giả sử hàm $\psi$ thỏa mãn $\psi(1) = \sqrt{2 + \sqrt{2 + \sqrt{2}}}$ và 
+\[\psi(3x) + 3 \psi(x) = \psi^3(x)\]cho tất cả $x$ thực.  Xác định $\prod_{n = 1}^{100} \psi(3^n).$","Chúng ta có thể viết $\sqrt{2} = 2 \cos \frac{\pi}{4}.$  Theo công thức góc đôi,
+\[\sqrt{2 + \sqrt{2}} = \sqrt{2 + 2 \cos \frac{\pi}{4}} = 2 \cos \frac{\pi}{8},\]và
+\[\psi(1) = \sqrt{2 + \sqrt{2 + \sqrt{2}}} = \sqrt{2 + 2 \cos \frac{\pi}{8}} = 2 \cos \frac{\pi}{16}.\]Giả sử $\psi(x) = 2 \cos \theta$ với một góc $\theta.$  Then
+\begin{align*}
+\psi(3x) &= \psi^3(x) - 3 \psi(x) \\
+&= 8 \cos^3 \theta - 6 \cos \theta \\
+&= 2 \cos 3 \theta.
+\end{align*}Vì $\psi(1) = 2 \cos \frac{\pi}{16},$ nên
+\[\psi(3^n) = 2 \cos \frac{3^n \cdot \pi}{16}\]với tất cả các số nguyên dương $n.$  Sau đó
+\begin{align*}
+\psi(3) &= 2 \cos \frac{3 \pi}{16}, \\
+\psi(3^2) &= 2 \cos \frac{9 \pi}{16}, \\
+\psi(3^3) &= 2 \cos \frac{27 \pi}{16} = -2 \cos \frac{11 \pi}{16}, \\
+\psi(3^4) &= 2 \cos \frac{81 \pi}{16} = -2 \cos \frac{\pi}{16},  \\
+\psi(3^5) &= 2 \cos \frac{243 \pi}{16} = -2 \cos \frac{3 \pi}{16},  \\
+\psi(3^6) &= 2 \cos \frac{729 \pi}{16} = -2 \cos \frac{9 \pi}{16},  \\
+\psi(3^7) &= 2 \cos \frac{2187 \pi}{16} = 2 \cos \frac{11 \pi}{16},  \\
+\psi(3^8) &= 2 \cos \frac{6561 \pi}{16} = 2 \cos \frac{\pi}{16}.
+\end{align*}Do đó,
+\begin{align*}
+\psi(3) \psi(3^2) \psi(3^3) \psi(3^4) &= \left( 2 \cos \frac{3 \pi}{16} \right) \left( 2 \cos \frac{9 \pi}{16} \right) \left( 2 \cos \frac{11 \pi}{16} \right) \left( 2 \cos \frac{\pi}{16} \right) \\
+&= \left( 2 \cos \frac{3 \pi}{16} \right) \left( -2 \sin \frac{\pi}{16} \right) \left( -2 \sin \frac{3 \pi}{16} \right) \left( 2 \cos \frac{\pi}{16} \right) \\
+&= 4 \cdot 2 \sin \frac{\pi}{16} \cos \frac{\pi}{16} \cdot 2 \sin \frac{3 \pi}{16} \cos \frac{3 \pi}{16} \\
+&= 4 \sin \frac{\pi}{8} \sin \frac{3 \pi}{8} \\
+&= 4 \sin \frac{\pi}{8} \cos \frac{\pi}{8} \\
+&= 2 \sin \frac{\pi}{4} = \sqrt{2}.
+\end{align*}Tương tự, $\psi(3^5) \psi(3^6) \psi(3^7) \psi(3^8) = \sqrt{2}.$  Hơn nữa, $\psi(3^4) = -\psi(1),$ nên $\psi(3^n) \psi(3^{n + 1}) \psi(3^{n + 2}) \psi(3^{n + 3}) = \sqrt{2}$ với tất cả các số nguyên dương $n.$  Do đó,
+\[\prod_{n = 1}^{100} \psi(3^n) = (\sqrt{2})^{25} = \boxed{4096 \sqrt{2}}.\]",4096 \sqrt{2},,Level 5,precalculus,Precalculus,False,nan
+1157,"Giả sử chúng ta định nghĩa $\ell(n)$ như sau: Nếu $n$ là một số nguyên từ $0$ đến $20,$ bao gồm, thì $\ell(n)$ là số chữ cái trong cách viết tiếng Anh của số $n;$ nếu không, $\ell(n)$ không được định nghĩa. Ví dụ, $\ell(11)=6,$ vì ""eleven"" có sáu chữ cái, nhưng $\ell(23)$ không được định nghĩa, vì $23$ không phải là một số nguyên từ $0$ đến $20.$
+
+Có bao nhiêu số nằm trong miền xác định của $\ell(n)$ nhưng không nằm trong phạm vi của $\ell(n)$?","Giả sử chúng ta định nghĩa $\ell(n)$ như sau: Nếu $n$ là một số nguyên từ $0$ đến $20,$ bao gồm, thì $\ell(n)$ là số chữ cái trong cách viết tiếng Anh của số $n;$ nếu không, $\ell(n)$ không được định nghĩa. Ví dụ, $\ell(11)=6,$ vì ""eleven"" có sáu chữ cái, nhưng $\ell(23)$ không được định nghĩa, vì $23$ không phải là một số nguyên từ $0$ đến $20.$
+
+Có bao nhiêu số nằm trong miền xác định của $\ell(n)$ nhưng không nằm trong phạm vi của $\ell(n)$?","Chúng ta có thể tạo một bảng hiển thị các giá trị của $\ell(n):$ $$\begin{array}{c | c | c || c | c | c || c | c | c}
+n & \text{phát âm} & \ell(n) & n & \text{phát âm} & \ell(n) & n & \text{phát âm} & \ell(n) \\
+\hline
+0 & \text{không} & 4 & 7 & \text{bảy} & 5 & 14 & \text{mười bốn} & 8 \\
+1 & \text{một} & 3 & 8 & \text{tám} & 5 & 15 & \text{mười lăm} & 7 \\
+2 & \text{hai} & 3 & 9 & \text{chín} & 4 & 16 & \text{mười sáu} & 7 \\
+3 & \text{ba} & 5 & 10 & \text{mười} & 3 & 17 & \text{mười bảy} & 9 \\
+4 & \text{bốn} & 4 & 11 & \text{mười một} & 6 & 18 & \text{mười tám} & 8 \\
+5 & \text{năm} & 4 & 12 & \text{mười hai} & 6 & 19 & \text{mười chín} & 8 \\
+6 & \text{sáu} & 3 & 13 & \text{mười ba} & 8 & 20 & \text{hai mươi} & 6
+\end{array}$$ Như vậy, $\ell(n)$ có thể nhận mọi giá trị nguyên từ $3$ đến $9.$ Các số nằm trong miền xác định của $\ell(n)$ nhưng không nằm trong phạm vi là $$0,1,2,10,11,12,13,14,15,16,17,18,19,20,$$ và có $\boxed{14}$ số trong danh sách này.",14,,Level 5,algebra,Algebra,False,nan
+4601,"Hãy cho $a,$ $b,$ $c,$ $p,$ $q,$ và $r$ là các số thực sao cho
+\[\begin{vmatrix} p & b & c \\ a & q & c \\ a & b & r \end{vmatrix} = 0.\]Giả sử rằng $a \neq p,$ $b \neq q,$ và $c \neq r,$ tìm giá trị của $\frac{p}{p - a} + \frac{q}{q - b} + \frac{r}{r - c}.$","Hãy cho $a,$ $b,$ $c,$ $p,$ $q,$ và $r$ là các số thực sao cho
+\[\begin{vmatrix} p & b & c \\ a & q & c \\ a & b & r \end{vmatrix} = 0.\]Giả sử rằng $a \neq p,$ $b \neq q,$ và $c \neq r,$ tìm giá trị của $\frac{p}{p - a} + \frac{q}{q - b} + \frac{r}{r - c}.$","Khi mở rộng định thức, chúng ta có
+\begin{align*}
+\begin{vmatrix} p & b & c \\ a & q & c \\ a & b & r \end{vmatrix} &= p \begin{vmatrix} q & c \\ b & r \end{vmatrix} - b \begin{vmatrix} a & c \\ a & r \end{vmatrix} + c \begin{vmatrix} a & q \\ a & b \end{vmatrix} \\
+&= p(qr - bc) - b(ar - ac) + c(ab - aq) \\
+&= pqr - bpc - abr + abc + abc - acq \\
+&= 2abc - abr - acq - bcp + pqr.
+\end{align*}Đặt $x = p - a,$ $y = q - b,$ và $z = r - c.$  Khi đó $p = a + x,$ $q = b + y,$ và $r = c + z.$  Thay thế, chúng ta có
+\[2abc - ab(c + z) - ac(b + y) - bc(a + x) + (a + x)(b + y)(c + z) = 0.\]Điều này đơn giản hóa thành $ayz + bxz + cxy + xyz = 0.$
+
+Sau đó
+\begin{align*}
+\frac{p}{p - a} + \frac{q}{q - b} + \frac{r}{r - c} &= \frac{a + x}{x} + \frac{b + y}{y} + \frac{c + z}{z} \\
+&= \frac{a}{x} + 1 + \frac{b}{y} + 1 + \frac{c}{z} + 1 \\
+&= \frac{a}{x} + \frac{b}{y} + \frac{c}{z} + 3 \\
+&= \frac{ayz + bxz + cxy}{xyz} +  3 \\
+&= \frac{-xyz}{xyz} + 3 = \boxed{2}.
+\end{align*}",2,,Level 4,precalculus,Precalculus,False,nan
+4806,"Hãy cho đường thẳng $L$ là giao của hai mặt phẳng $x + y + z - 6 = 0$ và $2x + 3y + 4z + 5 = 0.$ Tìm phương trình của mặt phẳng chứa đường thẳng $L$ và điểm $(1,1,1).$ Hãy nhập câu trả lời dưới dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Hãy cho đường thẳng $L$ là giao của hai mặt phẳng $x + y + z - 6 = 0$ và $2x + 3y + 4z + 5 = 0.$  Tìm phương trình của mặt phẳng chứa đường thẳng $L$ và điểm $(1,1,1).$  Hãy nhập câu trả lời dưới dạng
+\[Ax + By + Cz + D = 0,\]trong đó $A,$ $B,$ $C,$ $D$ là các số nguyên sao cho $A > 0$ và $\gcd(|A|,|B|,|C|,|D|) = 1.$","Xét phương trình 
+\[a(x + y + z - 6) + b(2x + 3y + 4z + 5) = 0,\]trong đó $a$ và $b$ là một số hằng số thực.  Vì $L$ nằm trong cả hai mặt phẳng, $L$ thỏa mãn cả hai phương trình $x + y + z - 6 = 0$ và $2x + 3y + 4z + 5 = 0,$ nên $L$ thỏa mãn phương trình trên.
+
+Chúng tôi cũng muốn $(1,1,1)$ thỏa mãn phương trình, vì vậy chúng tôi插 giá trị này vào, để được
+\[-3a + 14b = 0.\]Chúng tôi có thể lấy $a = 14$ và $b = 3.$  Điều này mang lại cho chúng tôi
+\[14(x + y + z - 6) + 3(2x + 3y + 4z + 5) = 0,\]nào đơn giản hóa thành $\boxed{20x + 23y + 26z - 69 = 0}.$",20x + 23y + 26z - 69 = 0,,Level 5,precalculus,Precalculus,False,nan
+424,"Đường $a$ song song với đường $b$ và đi qua điểm $(1,2)$. Đường $b$ đi qua điểm $(3,1)$ và vuông góc với đường $c$ có phương trình là $y=-2x+3$. Tìm điểm cắt trục $y$ của đường $a$.","Đường $a$ song song với đường $b$ và đi qua điểm $(1,2)$. Đường $b$ đi qua điểm $(3,1)$ và vuông góc với đường $c$ có phương trình là $y=-2x+3$. Tìm điểm cắt trục $y$ của đường $a$.","Độ dốc của các đường thẳng vuông góc là các số đối nhau và có giá trị tuyệt đối là nghịch đảo của nhau. Do đó, độ dốc của đường thẳng $b$ là số đối của $-2$, tức là $\frac12$. Độ dốc của các đường thẳng song song là như nhau, do đó độ dốc của đường thẳng $a$ cũng là $\frac12$. Sử dụng công thức điểm-độ dốc, phương trình của đường thẳng $a$ là $y-2=\frac12(x-1)$. Chuyển đổi sang dạng độ dốc-chặn, chúng ta có phương trình $y=\frac{x}{2}+\frac32$. Do đó, hoành độ cắt là $\boxed{\frac32}$.",\frac32,,Level 4,algebra,Algebra,False,nan
+3365,"Điểm $(-3,2)$ được quay $90^{\circ}$ theo chiều kim đồng hồ quanh gốc tọa độ đến điểm $B$. Điểm $B$ sau đó được phản xạ qua đường thẳng $y=x$ đến điểm $C$. Tọa độ của $C$ là gì?","Điểm $(-3,2)$ được quay $90^{\circ}$ theo chiều kim đồng hồ quanh gốc tọa độ đến điểm $B$.  Điểm $B$ sau đó được phản xạ qua đường thẳng $y=x$ đến điểm $C$. Tọa độ của $C$ là gì?","Sự quay đưa $(-3,2)$ vào $B=(2,3)$, và sự phản chiếu đưa $B$ vào $C=\boxed{(3,2)}$. 
+
+[asy]
+unitsize(0.5cm);
+draw((-4,0)--(4,0),linewidth(0.7));
+draw((0,-2)--(0,5),linewidth(0.7));
+draw((-3,2)--(0,0)--(2,3),linewidth(0.7));
+dot((-3,2));
+dot((2,3));
+dot((3,2));
+draw((0,0)--(4,4));
+draw((2,3)--(3,2),dashed);
+label(""$A$"",(-3,2),NW);
+label(""$(-3,2)$"",(-3,2),SW);
+label(""$B$"",(2,3),N);
+label(""$(2,3)$"",(2,3),W);
+label(""$C$"",(3,2),NE);
+label(""$(3,2)$"",(3,2),SE);
+[/asy]","(3,2)",,Level 4,geometry,Geometry,False,nan
+4064,Tôi tìm số nguyên dương $N$ nhỏ nhất sao cho giá trị $7 + (30 \times N)$ không phải là một số nguyên tố?,Tôi tìm số nguyên dương $N$ nhỏ nhất sao cho giá trị $7 + (30 \times N)$ không phải là một số nguyên tố?,"Vì 2, 3 và 5 chia hết $30N$ nhưng không chia hết $7$, chúng không chia hết $30N + 7$.  Tương tự, 7 chỉ chia hết $30N + 7$ nếu 7 chia hết $30N$, điều này có nghĩa $N$ phải là bội số của 7 để 7 chia hết nó.  Vì không có số nào nhỏ hơn 11 chia hết $30N + 7$ trong khi $N < 7$, chúng ta chỉ cần kiểm tra khi $30N + 7 \ge 11^2$.  Khi $N = 4$, $30N + 7 = 127$ là số nguyên tố.  Khi $N = 5$, $30N + 7 = 157$ là số nguyên tố.  Tuy nhiên, khi $N = \boxed{6}$, $30N + 7 = 187 = 11 \cdot 17$ là hợp số.",6,,Level 4,number_theory,Number Theory,False,nan
+3437,$n$ con xúc xắc công bằng 6 mặt được quay đồng thời. Xác suất mà chính xác hai trong số chúng hiển thị một số khác với 1 là $\frac{25}{216}$. Tìm $n$.,$n$ con xúc xắc công bằng 6 mặt được quay đồng thời. Xác suất mà chính xác hai trong số chúng hiển thị một số khác với 1 là $\frac{25}{216}$. Tìm $n$.,"Với $n$ con xúc xắc, có $\binom{n}{2}=\frac{n(n-1)}{2}$ cách chọn hai con xúc xắc trong số đó. Đối với mỗi cách này, có một xác suất $\left( \frac{5}{6} \right)^2 \left( \frac{1}{6} \right)^{n-2}$ để tất cả các con xúc xắc trừ hai con được chọn sẽ tung ra số 1. Do đó, chúng ta cần tìm giá trị của $n$ để $\frac{25n(n-1)}{2 \cdot 6^n}=\frac{25}{216}$, hoặc $108n(n-1)=6^n$. Thay các giá trị vào $n$, chúng ta có thể thấy rằng $n=\boxed{4}$ hoạt động và không có giá trị $n$ nào nhỏ hơn 4 hoạt động. Bây giờ chúng ta chỉ cần chứng minh rằng không có giá trị $n$ nào lớn hơn 4 hoạt động. Lưu ý rằng nếu $n \geq 5$, thì $n < 3^{n-3}$ và $n-1 < 2\cdot 2^{n-3}$. Chúng ta có thể nhân các bất đẳng thức này để thấy rằng khi $n \geq 5$, chúng ta có $n(n-1) < 2\cdot 6^{n-3}$, hoặc $108n(n-1)<6^n$.",4,,Level 4,counting_and_probability,Counting & Probability,False,nan
+1275,"Bạn có thể nhận được bất cứ thứ gì bạn muốn tại nhà hàng của Alberto, miễn là những gì bạn muốn là một chiếc bánh mì với hai loại nhân khác nhau. Có chín loại nhân để lựa chọn (thịt gà tây, thịt muối, thịt bò nướng, phô mai, cà chua, ớt, mầm, cam và kẹo lạc). Có bao nhiêu chiếc bánh mì khác nhau bạn có thể đặt hàng (bao gồm cả những chiếc bánh mì mà không ai trong tâm trí đúng đắn sẽ đặt hàng)?","Bạn có thể nhận được bất cứ thứ gì bạn muốn tại nhà hàng của Alberto, miễn là những gì bạn muốn là một chiếc bánh mì với hai loại nhân khác nhau. Có chín loại nhân để lựa chọn (thịt gà tây, thịt muối, thịt bò nướng, phô mai, cà chua, ớt, mầm, cam và kẹo lạc). Có bao nhiêu chiếc bánh mì khác nhau bạn có thể đặt hàng (bao gồm cả những chiếc bánh mì mà không ai trong tâm trí đúng đắn sẽ đặt hàng)?","Có 9 lựa chọn cho lần điền đầu tiên và 8 lựa chọn còn lại cho lần điền thứ hai cho một số đếm sơ bộ là $9\cdot8=72$ lựa chọn. Tuy nhiên, thứ tự của các lần điền không quan trọng, vì vậy chúng ta đã đếm mỗi tổ hợp hai lần, điều này có nghĩa là câu trả lời cuối cùng của chúng ta là $\dfrac{9\cdot8}{2}=\boxed{36}$ tổ hợp.",36,,Level 4,prealgebra,Prealgebra,False,nan
+2239,"Hãy cho $z$ là một số phức sao cho
+\[z + \frac{1}{z} = \frac{1 + \sqrt{5}}{2}.\]Tìm
+\[z^{85} + \frac{1}{z^{85}}.\]","Hãy cho $z$ là một số phức sao cho
+\[z + \frac{1}{z} = \frac{1 + \sqrt{5}}{2}.\]Tìm
+\[z^{85} + \frac{1}{z^{85}}.\]","Từ $z + \frac{1}{z} = \frac{1 + \sqrt{5}}{2},$
+\[z + \frac{1}{z} - \frac{1}{2} = \frac{\sqrt{5}}{2}.\]Lấy bình phương cả hai bên, chúng ta kết thúc với
+\[z^2 - z + \frac{9}{4} - \frac{1}{z} + \frac{1}{z^2} = \frac{5}{4}.\]Sau đó
+\[z^2 - z + 1 - \frac{1}{z} + \frac{1}{z^2} = 0.\]Do đó, $z^4 - z^3 + z^2 - z + 1 = 0.$  Sau đó
+\[(z + 1)(z^4 - z^3 + z^2 - z + 1) = 0,\]mở rộng thành $z^5 + 1 = 0.$  Điều này cho chúng ta $z^5 = -1.$
+
+Do đó,
+\[z^{85} + \frac{1}{z^{85}} = (z^5)^{17} + \frac{1}{(z^5)^{17}} = (-1)^{17} + \frac{1}{(-1)^{17}} = \boxed{-2}.\]",-2,,Level 5,intermediate_algebra,Intermediate Algebra,False,nan
+4490,"Ma trận 
+\[\mathbf{A} = \begin{pmatrix} 4 & 7 \\ c & d \end{pmatrix}\]có tính chất là nếu bạn biết giá trị của $\|\mathbf{v}\|,$ thì bạn có thể suy ra giá trị của $\|\mathbf{A} \mathbf{v}\|.$ Tính $|c - d|,$ với giả định rằng $c$ và $d$ là số thực.","Ma trận 
+\[\mathbf{A} = \begin{pmatrix} 4 & 7 \\ c & d \end{pmatrix}\]có tính chất là nếu bạn biết giá trị của $\|\mathbf{v}\|,$ thì bạn có thể suy ra giá trị của $\|\mathbf{A} \mathbf{v}\|.$  Tính $|c - d|,$ với giả định rằng $c$ và $d$ là số thực.","Chúng ta đặt $\mathbf{v} = \begin{pmatrix} x \\ y \end{pmatrix}.$  Sau đó
+\begin{align*}
+\|\mathbf{A} \mathbf{v}\| &= \left\| \begin{pmatrix} 4 & 7 \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \right\| \\
+&= \left\| \begin{pmatrix} 4x + 7y \\ cx + dy \end{pmatrix} \right\| \\
+&= \sqrt{(4x + 7y)^2 + (cx + dy)^2} \\
+&= \sqrt{16x^2 + 56y + 49y^2 + c^2 x^2 + 2cd xy + d^2 y^2} \\
+&= \sqrt{(c^2 + 16) x^2 + (2cd + 56) xy + (d^2 + 49) y^2}.
+\end{align*}Chúng ta biết rằng chúng ta có thể tìm giá trị này với giá trị của $\|\mathbf{v}\| = \sqrt{x^2 + y^2}.$  Điều này đúng nếu và chỉ nếu $c^2 + 16 = d^2 + 49$ và $2cd + 56 = 0.$  Điều này cho chúng ta $c^2 - d^2 = 33$ và $cd = -28.$  Bình phương $c^2 - d^2 = 33,$ chúng ta có
+\[c^4 - 2c^2 d^2 + d^4 = 1089.\]Sau đó
+\[c^4 + 2c^2 d^2 + d^4 = 1089 + 4c^2 d^2 = 1089 + 4 \cdot (-28)^2 = 4225.\]Do đó, $(c^2 + d^2)^2 = 4225.$  Vì $c^2 + d^2$ phải không âm, $c^2 + d^2 = \sqrt{4225} = 65.$
+
+Sau đó
+\[c^2 - 2cd + d^2 = 65 - 2(-28) = 121,\]nên $|c - d| = \boxed{11}.$
+
+Với một số công việc nữa, chúng ta có thể chứng minh rằng $(c,d)$ là $(7,-4)$ hoặc $(-7,4).$",11,,Level 5,precalculus,Precalculus,False,nan
+1306,"Một hình thang có một đáy bằng với chiều cao của nó, $x$, và đáy kia có chiều dài gấp đôi. Viết biểu thức cho diện tích của hình thang dưới dạng phân số thông thường theo $x$.","Một hình thang có một đáy bằng với chiều cao của nó, $x$, và đáy kia có chiều dài gấp đôi. Viết biểu thức cho diện tích của hình thang dưới dạng phân số thông thường theo $x$.","Diện tích của một hình thang bằng tích của chiều cao và giá trị trung bình của chiều dài của các đáy. Trong trường hợp này, vì chiều dài của hai đáy là $x$ và $2x$ và chiều dài của chiều cao là $x$, diện tích bằng $\frac{x+2x}{2} \cdot x=\frac{3x}{2}\cdot x=\boxed{\frac{3x^2}{2}}$.",\frac{3x^2}{2},,Level 5,prealgebra,Prealgebra,False,nan
+415,"Giả sử $f(x)$ là một hàm có thể đảo ngược, và giả sử rằng $f(2)=f^{-1}(2)=4$.
+
+What là giá trị của $f(f(2))$?","Giả sử $f(x)$ là một hàm có thể đảo ngược, và giả sử rằng $f(2)=f^{-1}(2)=4$.
+
+What là giá trị của $f(f(2))$?","Vì $f(2)=f^{-1}(2)$, chúng ta có thể thay thế $f^{-1}(2)$ một cách tự do cho $f(2)$. Do đó, $f(f(2)) = f(f^{-1}(2))$, điều này là $\boxed{2}$ (vì $f(f^{-1}(x))=x$ theo định nghĩa).
+
+Lưu ý rằng chúng ta thực sự không cần giá trị $4$ đã cho trong vấn đề.",2,,Level 5,algebra,Algebra,False,nan
+4174,Tổng của tất cả các số nguyên dương có số chữ số gấp đôi khi viết ở cơ số $2$ so với khi viết ở cơ số $3$ là gì? Hãy biểu thị câu trả lời của bạn ở cơ số $10$.,Tổng của tất cả các số nguyên dương có số chữ số gấp đôi khi viết ở cơ số $2$ so với khi viết ở cơ số $3$ là gì? Hãy biểu thị câu trả lời của bạn ở cơ số $10$.,"Trước tiên chúng ta xem xét các số nguyên có $2$ chữ số trong cơ số $2$ và $1$ chữ số trong cơ số $3$. Một số nguyên như vậy phải lớn hơn hoặc bằng $10_2 = 2$, nhưng nghiêm ngặt nhỏ hơn $10_3 = 3$. Số nguyên duy nhất như vậy là $2$.
+
+Tiếp theo, chúng ta xem xét các số nguyên có $4$ chữ số trong cơ số $2$ và $2$ chữ số trong cơ số $3$. Một số nguyên như vậy phải lớn hơn hoặc bằng $1000_2 = 2^3$, nhưng nghiêm ngặt nhỏ hơn $100_3 = 3^2$. Số nguyên duy nhất như vậy là $8$.
+
+Tiếp theo, chúng ta xem xét các số nguyên có $6$ chữ số trong cơ số $2$ và $3$ chữ số trong cơ số $3$. Một số nguyên như vậy phải lớn hơn hoặc bằng $100000_2 = 2^5$, nhưng nghiêm ngặt nhỏ hơn $1000_3 = 3^3$. Không có số nguyên nào như vậy, vì $2^5 > 3^3$.
+
+Nếu chúng ta tiếp tục như vậy, chúng ta có thể nghi ngờ rằng không có giải pháp nào nữa với bất kỳ độ dài nào. Hãy chứng minh điều này. Nếu một số nguyên $N$ có $2d$ chữ số trong cơ số $2$, thì $N\ge 2^{2d-1}$. Nhưng nếu $N$ chỉ có $d$ chữ số trong cơ số $3$, thì $N<3^d$. Một giải pháp chung chỉ có thể xảy ra nếu $$2^{2d-1}<3^d.$$Chúng ta có thể sắp xếp lại bất đẳng thức này thành $$\left(\frac 43\right)^d < 2.$$Bằng cách kiểm tra, bất đẳng thức này là hợp lệ cho $d=1,2$ nhưng không hợp lệ cho $d=3$, và cũng không hợp lệ cho bất kỳ $d$ lớn hơn nào vì phía bên trái tăng khi $d$ tăng. Điều này cho thấy không có giải pháp $N$ ngoài những giải pháp chúng ta đã tìm thấy: $2$ và $8$, tổng của chúng là $\boxed{10}$.",10,,Level 5,number_theory,Number Theory,False,nan
+4243,"Cho một số nguyên dương nhất định là một số palindrome bốn chữ số, xác suất mà nó là một bội của $99$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng một phân số thông thường.","Cho một số nguyên dương nhất định là một số palindrome bốn chữ số, xác suất mà nó là một bội của $99$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng một phân số thông thường.","Trước tiên chúng ta tìm số lượng palindrome 4 chữ số. Có mười palindrome cho mỗi chữ số nghìn khác nhau từ 1 đến 9 vì có 10 số từ 0 đến 9 mà chúng ta có thể chọn cho chữ số thứ hai và thứ ba. Điều này mang lại cho chúng ta tổng cộng $9 \cdot 10$ palindrome.
+
+Tiếp theo, chúng ta có thể thấy rằng tất cả các palindrome đều là bội của $11$. Quy tắc chia hết cho $11$ cho chúng ta biết rằng đối với một số $abcd$ để chia hết cho $11$, thì $a-b+c-d$ phải chia hết cho $11$. Vì $a=d$ và $b=c$, $a-b+c-d$ luôn chia hết cho $11$ nên tất cả các palindrome 4 chữ số đều chia hết cho $11$.
+
+Bây giờ chúng ta muốn tìm số palindrome trong số này chia hết cho $9$. Để một số chia hết cho $9$, tổng các chữ số phải chia hết cho $9.$ Không thể tổng các chữ số bằng $9$ hoặc $27$ vì nó phải là một số chẵn (tổng là $a+b+c+d=2(a+b)$). Chúng ta tìm số palindrome mà tổng các chữ số bằng $18.$ Vì $a+b+c+d=2(a+b)=18,$ chúng ta được $a+b=9.$ Có $9$ câu trả lời có thể, nơi $a$ đi từ $1$ đến $9$ và $b=9-a$. Sau đó, chúng ta tìm số palindrome mà tổng các chữ số bằng $36.$ Chỉ có một số 4 chữ số làm như vậy, $9999.$
+
+Do đó, chúng ta có rằng có $9+1=10$ palindrome 4 chữ số chia hết cho $99.$
+
+Vì có tổng cộng $90$ palindrome, xác suất mà nó chia hết cho $99$ là $\frac{10}{90}=\boxed{\frac19}$.",\frac19,,Level 5,number_theory,Number Theory,False,nan
+2887,"Có bao nhiêu bộ ba thứ tự $(a,b,c)$ của các số hữu tỷ mà $a,b,c$ là các根 của $x^3 + ax^2 + bx + c = 0?$","Có bao nhiêu bộ ba thứ tự $(a,b,c)$ của các số hữu tỷ mà $a,b,c$ là các根 của $x^3 + ax^2 + bx + c = 0?$","Vì $a,b,c$ là các根 của đa thức bậc ba, các công thức của Vieta cho chúng ta:
+
+\begin{align*}
+-(a+b+c) &= a \tag{1}\\
+ab+bc+ca &= b \tag{2}\\
+-abc &= c\tag{3}
+\end{align*}Hãy làm điều này với các trường hợp.  Giả sử $c = 0.$  Điều này thỏa mãn phương trình (3).  Phương trình (1) trở thành $2a + b = 0,$ và phương trình (2) trở thành $ab = b.$  Nếu $b = 0,$ thì $a = 0.$  Nếu $b \neq 0,$ thì $a = 1$ và $b = -2.$
+
+Bây giờ giả sử $c \neq 0.$  Phương trình (3) thì yêu cầu
+
+\begin{align*}
+ab = -1. \tag{4}
+\end{align*}Phương trình (2) thì trở thành $-1 + c(a+b) = b.$
+
+Hãy để $a + b = 0.$  Then (2) cho $b = -1, a = 1,$ và (1) thì cho $c = -1.$  Đây là giải pháp thứ ba của chúng ta.
+
+Nếu $c \neq 0$ và $a + b \neq 0,$ thì từ phương trình $-1 + c(a + b) = b$,
+
+$$c = \frac{b+1}{a+b} = \frac{a(b+1)}{a(a+b)}$$Sử dụng (4) để đơn giản hóa:
+
+$$c = \frac{-1 + a}{a^2 - 1} = \frac{1}{a+1}$$Bây giờ (1) cho
+
+$$-\left( a - \frac{1}{a} + \frac{1}{a+1} \right) = a.$$Hoặc $2a^3 + 2a^2 - 1 = 0.$  Tuy nhiên, điều này không có根 hữu tỷ (chúng ta có thể kiểm tra $a = \pm 1, \pm 1/2$).  Do đó chúng ta có $\boxed{3}$ giải pháp: $(0,0,0)$, $(1,-2,0)$, và $(1,-1,-1)$.",3,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+4409,"Nếu $k = \frac{1}{1+2x}$, với $x$ là một số nguyên lớn hơn $1$ và $k$ có thể được biểu diễn dưới dạng thập phân kết thúc, tìm tổng tất cả các giá trị có thể của $k$.","Nếu $k = \frac{1}{1+2x}$, với $x$ là một số nguyên lớn hơn $1$ và $k$ có thể được biểu diễn dưới dạng thập phân kết thúc, tìm tổng tất cả các giá trị có thể của $k$.","Nhớ lại rằng một thập phân kết thúc có thể được viết dưới dạng $\frac{a}{10^b} = \frac{a}{2^b\cdot5^b}$ nơi $a$ và $b$ là các số nguyên. Vì $k$ có thể được biểu thị dưới dạng thập phân kết thúc, thì $1+2x = 5^b$, vì $1+2x$ là số lẻ với tất cả $x$ và, do đó, không thể bằng $2^b$ hoặc $10^b$. Do đó, tổng của chúng bằng $\frac{1}{5}+\frac{1}{25}+\frac{1}{125}+\cdots = \frac{\frac{1}{5}}{1-\frac{1}{5}} = \boxed{\frac{1}{4}}$, theo công thức $a/(1-r)$ cho tổng của một loạt hình học vô hạn với tỷ lệ chung $r$ (giữa $-1$ và 1) và số hạng đầu tiên $a$.",\frac{1}{4},,Level 5,number_theory,Number Theory,False,nan
+4288,Có bao nhiêu ước dương của 252 là số chẵn?,Có bao nhiêu ước dương của 252 là số chẵn?,"$$ 252 = 2^2 \cdot 3^2 \cdot 7^1 $$Một số chẵn chứa ít nhất một quyền lực của 2 trong phân tích nguyên tố của nó. Điều này có nghĩa là một ước chẵn của 252 phải ở dạng $2^a \cdot 3^b \cdot 7^c$, trong đó có 2 lựa chọn cho $a$ (1 hoặc 2), có 3 lựa chọn cho $b$ (0, 1 hoặc 2) và 2 lựa chọn cho $c$ (0 hoặc 1). Điều này có nghĩa là $2 \cdot 3 \cdot 2 = \boxed{12}$ trong số các ước dương của 252 là chẵn. Bây giờ, hãy xem nếu bạn có thể tìm ra một cách tiếp cận đếm bổ sung.",12,,Level 4,number_theory,Number Theory,False,nan
+3817,"Một lục giác lớn, đều được vẽ trên mặt đất, và một người đàn ông đứng tại một trong các đỉnh. Người đàn ông lật một đồng xu. Nếu đồng xu đổ về mặt ngửa, anh ta đi theo chiều kim đồng hồ dọc theo cạnh của lục giác cho đến khi đạt đến đỉnh gần nhất tiếp theo. Nếu đồng xu đổ về mặt sấp, anh ta đi ngược chiều kim đồng hồ xung quanh lục giác cho đến khi đạt đến một đỉnh khác. Một khi ở đó, anh ta lặp lại quá trình. Người đàn ông lật đồng xu tổng cộng sáu lần. Xác suất nào mà người đàn ông đang đứng nơi anh ta bắt đầu khi anh ta xong là gì?","Một lục giác lớn, đều được vẽ trên mặt đất, và một người đàn ông đứng tại một trong các đỉnh. Người đàn ông lật một đồng xu. Nếu đồng xu đổ về mặt ngửa, anh ta đi theo chiều kim đồng hồ dọc theo cạnh của lục giác cho đến khi đạt đến đỉnh gần nhất tiếp theo. Nếu đồng xu đổ về mặt sấp, anh ta đi ngược chiều kim đồng hồ xung quanh lục giác cho đến khi đạt đến một đỉnh khác. Một khi ở đó, anh ta lặp lại quá trình. Người đàn ông lật đồng xu tổng cộng sáu lần. Xác suất nào mà người đàn ông đang đứng nơi anh ta bắt đầu khi anh ta xong là gì?","Có tổng cộng $2^6=64$ chuỗi đồng khả năng của các lần tung đồng xu heads và tails.  Mỗi lần tung tương ứng với một chuyển động theo chiều kim đồng hồ hoặc ngược chiều kim đồng hồ, vì vậy mỗi chuỗi các lần tung đồng xu tương ứng với một chuỗi sáu chuyển động, $L$ hoặc $R$.  Nếu người đàn ông nhận được sáu heads hoặc tails liên tiếp, tương ứng với $RRRRRR$ hoặc $LLLLLL$, thì anh ta sẽ trở lại điểm xuất phát.  Nhưng, người đàn ông cũng có thể lật ba heads và ba tails theo một thứ tự nhất định, tương ứng với một chuỗi như $RRLRLL$.  Có tổng cộng $\binom{6}{3}=20$ chuỗi di chuyển bao gồm ba chuyển động ngược chiều kim đồng hồ, và ba chuyển động theo chiều kim đồng hồ.  Xác suất mà người đàn ông kết thúc ở nơi anh ta bắt đầu là: $$\frac{20+1+1}{64}=\boxed{\frac{11}{32}}$$",\frac{11}{32},,Level 5,counting_and_probability,Counting & Probability,False,nan
+4387,"Hai dãy $A=\{a_0, a_1, a_2,\ldots\}$ và $B=\{b_0,b_1,b_2,\ldots\}$ được định nghĩa như sau: \[a_0=0, ~a_1=1, ~a_n= a_{n-1} +b_{n-2} \hspace{2mm}\text{for}\hspace{2mm} n\ge2\] \[b_0=1, ~b_1=2, ~b_n=a_{n-2} +b_{n-1}\hspace{2mm}\text{for}\hspace{2mm} n\ge2\] Số dư của $a_{50}+b_{50}$ khi chia cho $5$ là gì?","Hai dãy $A=\{a_0, a_1, a_2,\ldots\}$ và $B=\{b_0,b_1,b_2,\ldots\}$ được định nghĩa như sau: \[a_0=0, ~a_1=1, ~a_n= a_{n-1} +b_{n-2} \hspace{2mm}\text{for}\hspace{2mm} n\ge2\] \[b_0=1, ~b_1=2, ~b_n=a_{n-2} +b_{n-1}\hspace{2mm}\text{for}\hspace{2mm} n\ge2\] Số dư của $a_{50}+b_{50}$ khi chia cho $5$ là gì?","Vấn đề được đơn giản hóa rất nhiều bằng cách định nghĩa dãy $C=\{c_0,c_1,c_2,\ldots\}$ là $c_n=a_n+b_n$ với tất cả các số nguyên không âm $n$. Sau đó $c_0=a_0+b_0=0+1=1$ và $c_1=a_1+b_1=1+2=3$. Ngoài ra, với các số nguyên $n>1$ chúng ta có \begin{align*}
+c_n&=a_n+b_n\\
+&=(a_{n-1} +b_{n-2})+(a_{n-2} +b_{n-1})\\
+&=(a_{n-2}+b_{n-2})+(a_{n-1}+b_{n-1})\\
+&=c_{n-2}+c_{n-1}.
+\end{align*} Điều này tiện lợi vì chúng ta muốn xác định phần dư của $a_{50}+b_{50}=c_{50}$. Do đó, chúng ta không cần phải nghĩ về các dãy $A$ và $B$ nữa, mà chỉ cần nghĩ về $C$.
+
+Một số thuật ngữ đầu tiên của $C$ là $1,3,4,7,11,18,29$. Khi giảm modulo $5$, các thuật ngữ này là $1,3,4,2,1,3,4$. Bốn thuật ngữ đầu tiên là $1,3,4,2$. Những thứ này tiếp tục lặp lại $\pmod 5$ vì hai thuật ngữ tiếp theo là $1,3$ và tất cả các thuật ngữ được định nghĩa là tổng của hai thuật ngữ trước đó. Vì chu kỳ có độ dài $4$ và $50\equiv 2\pmod 4$, chúng ta có $$c_{50} \equiv c_2 \pmod 5,$$ và do đó $c_{50}\equiv \boxed{4}\pmod 5$.",4,,Level 5,number_theory,Number Theory,False,nan
+4812,"Cho $a = \frac{\pi}{2008}$. Tìm số nguyên dương nhỏ nhất $n$ sao cho 
+\[\sum_{k = 1}^n 2 \cos (k^2 a) \sin (ka)\]là một số nguyên.","Cho $a = \frac{\pi}{2008}$. Tìm số nguyên dương nhỏ nhất $n$ sao cho 
+\[\sum_{k = 1}^n 2 \cos (k^2 a) \sin (ka)\]là một số nguyên.","Bằng cách sử dụng các恒 tính tích-hệt, chúng ta có $2\cos a \sin b = \sin (a+b) - \sin (a-b)$. Do đó, điều này giảm xuống một chuỗi hình thang: \begin{align*}
+\sum_{k=1}^{n} 2\cos(k^2a)\sin(ka) &= \sum_{k=1}^{n} [\sin(k(k+1)a) - \sin((k-1)ka)]\\
+&= -\sin(0) + \sin(2a)- \sin(2a) + \sin(6a) - \cdots - \sin((n-1)na) + \sin(n(n+1)a)\\
+&= -\sin(0) + \sin(n(n+1)a)\\
+&= \sin(n(n+1)a).
+\end{align*}Do đó, chúng ta cần $\sin \left(\frac{n(n+1)\pi}{2008}\right)$ là một số nguyên; số nguyên này chỉ có thể là $\{-1,0,1\}$, xảy ra khi $2 \cdot \frac{n(n+1)}{2008}$ là một số nguyên. Do đó $1004 = 2^2 \cdot 251$ chia $n(n+1)$. Vì 251 là số nguyên tố, 251 phải chia $n$ hoặc $n + 1.$
+
+Số $n$ nhỏ nhất như vậy là 250, nhưng 1004 không chia $250 \cdot 251.$ Số $n$ nhỏ nhất tiếp theo như vậy là 251, và 1004 chia $251 \cdot 252.$ Do đó, số $n$ nhỏ nhất như vậy là $\boxed{251}.$",251,,Level 4,precalculus,Precalculus,False,nan
+3500,Tìm hạng tử hằng trong khai triển của $$\left(10x^3-\frac{1}{2x^2}\right)^{5}$$,Tìm hạng tử hằng trong khai triển của $$\left(10x^3-\frac{1}{2x^2}\right)^{5}$$,"Để có một hạng tử hằng, các số mũ của $x$ phải hủy bỏ.  Nếu chúng ta lấy hạng tử có 2 $x^3$ và 3 $\frac{1}{x^2}$, thì chúng sẽ hủy bỏ.  Theo Định lý Nhị thức, hạng tử này là $$\binom52 (10x^3)^2\left(-\frac{1}{2x^2}\right)^3=10\cdot100\cdot-\frac{1}{8}\cdot x^6\cdot\frac{1}{x^6}$$$$\Rightarrow \frac{1000}{-8}=\boxed{-125}$$",-125,,Level 4,counting_and_probability,Counting & Probability,False,nan
+3831,Tìm hệ số của $a^4b^2$ trong khai triển của $\left(2a-\frac{b}{3}\right)^6$. Biểu thị câu trả lời của bạn dưới dạng phân số thường.,Tìm hệ số của $a^4b^2$ trong khai triển của $\left(2a-\frac{b}{3}\right)^6$.  Biểu thị câu trả lời của bạn dưới dạng phân số thường.,"Theo định lý nhị thức, thuật ngữ này là: $$\binom64 (2a)^4\left(-\frac{b}{3}\right)^2=15\cdot16\cdot\frac{1}{9}a^4b^2=\boxed{\frac{80}{3}}a^4b^2$$",\frac{80}{3},,Level 4,counting_and_probability,Counting & Probability,False,nan
+1434,"Chúng ta được đưa ra các số sau: 13, 14, 22, 52, 63, 74. Tính $a$ bằng cách cộng các số và sau đó làm tròn tổng đến hàng chục gần nhất. Tính $b$ bằng cách làm tròn mỗi số đến hàng chục gần nhất và sau đó cộng các số đã làm tròn. Vậy $a-b$ là gì?","Chúng ta được đưa ra các số sau: 13, 14, 22, 52, 63, 74. Tính $a$ bằng cách cộng các số và sau đó làm tròn tổng đến hàng chục gần nhất. Tính $b$ bằng cách làm tròn mỗi số đến hàng chục gần nhất và sau đó cộng các số đã làm tròn. Vậy $a-b$ là gì?","Trước tiên hãy tính $a$. Tổng của các số là $13+14+22+52+63+74=238$. $238$ làm tròn đến hàng chục gần nhất cho chúng ta $a=240$.
+
+Bây giờ hãy tính $b$. Làm tròn $13, 14, 22, 52, 63, 74$ mỗi số đến hàng chục gần nhất, chúng ta得到 $10, 10, 20, 50, 60, 70$ tương ứng. Điều này có nghĩa là $b=10+10+20+50+60+70=220$. Do đó, $$a-b=240-220=\boxed{20}.$$",20,,Level 4,prealgebra,Prealgebra,False,nan
+1142,"Một ban nhạc đang diễu hành trong một hình chữ nhật với kích thước $n-2$ và $n + 8$ (thành viên). Trong giai đoạn thứ hai của buổi biểu diễn, họ sắp xếp lại để tạo thành một hình chữ nhật khác với kích thước $n$ và $2n - 3$, loại trừ tất cả các tay trống. Nếu có ít nhất 4 tay trống, thì tìm tổng tất cả các giá trị có thể của $n$.","Một ban nhạc đang diễu hành trong một hình chữ nhật với kích thước $n-2$ và $n + 8$ (thành viên). Trong giai đoạn thứ hai của buổi biểu diễn, họ sắp xếp lại để tạo thành một hình chữ nhật khác với kích thước $n$ và $2n - 3$, loại trừ tất cả các tay trống. Nếu có ít nhất 4 tay trống, thì tìm tổng tất cả các giá trị có thể của $n$.","Ban đầu, có $(n-2)(n+8) = n^2 + 6n - 16$ thành viên trong ban nhạc. Trong sự hình thành thứ hai, có ít nhất $4$ thành viên hơn $(n)(2n-3) = 2n^2 - 3n$ trong ban nhạc. Do đó, $n^2 + 6n - 16 \ge 2n^2 - 3n + 4$, hoặc đơn giản hóa, $$0 \ge n^2 - 9n + 20.$$ Biểu thức bậc hai phân解 thành $0 \ge (n-4)(n-5)$. Do đó $4 \le n \le 5$, và $n = 4,5$. Chúng ta có thể xác minh rằng cả hai giá trị đều hoạt động, từ đó suy ra rằng câu trả lời là $4+5 = \boxed{9}$.",9,,Level 5,algebra,Algebra,False,nan
+1470,"Tại trường Trung học cơ sở Annville, $30\%$ số học sinh trong Câu lạc bộ Toán học đang ở trong Câu lạc bộ Khoa học, và $80\%$ số học sinh trong Câu lạc bộ Khoa học đang ở trong Câu lạc bộ Toán học. Có 15 học sinh trong Câu lạc bộ Khoa học. Số học sinh trong Câu lạc bộ Toán học là bao nhiêu?","Tại trường Trung học cơ sở Annville, $30\%$ số học sinh trong Câu lạc bộ Toán học đang ở trong Câu lạc bộ Khoa học, và $80\%$ số học sinh trong Câu lạc bộ Khoa học đang ở trong Câu lạc bộ Toán học. Có 15 học sinh trong Câu lạc bộ Khoa học. Số học sinh trong Câu lạc bộ Toán học là bao nhiêu?","Vì $80\%$ các thành viên của Câu lạc bộ Khoa học cũng thuộc Câu lạc bộ Toán, nên có $0.8(15)=12$ học sinh chung cho cả hai câu lạc bộ. Vì $30\%$ học sinh trong Câu lạc bộ Toán cũng thuộc Câu lạc bộ Khoa học, nên có $12\div 0.3=\boxed{40}$ học sinh trong Câu lạc bộ Toán. [asy]
+/* AMC8 1998 #14S */
+label(""Toán"", (0,72), SE);
+label(""Khoa học"", (60, 72), SE);
+label(""$28+12=40$"", (46, 10), N);
+draw(Circle((30,45), 20));
+draw(Circle((57, 45), 17));
+label(""28"", (30,45));
+label(""3"", (57,45));
+label(""12"", (44.5, 45));
+[/asy]",40,,Level 4,prealgebra,Prealgebra,False,nan
+1991,Số lượng ước nguyên tố của $7$ là bao nhiêu?,Số lượng ước nguyên tố của $7$ là bao nhiêu?,"Các yếu tố của $7$ là $-7, -1, 1,$ và $7$, với tổng cộng $\boxed{4}$ yếu tố.",4,,Level 5,prealgebra,Prealgebra,False,nan
+4962,"Nếu $\sin (\pi \cos x) = \cos (\pi \sin x),$ hãy nhập tất cả các giá trị có thể của $\sin 2x,$ ngăn cách bởi dấu phẩy.","Nếu $\sin (\pi \cos x) = \cos (\pi \sin x),$ hãy nhập tất cả các giá trị có thể của $\sin 2x,$ ngăn cách bởi dấu phẩy.","Từ phương trình đã cho, 
+\[\cos (\pi \sin x) = \sin (\pi \cos x) = \cos \left( \frac{\pi}{2} - \pi \cos x \right).\]Điều này có nghĩa $\pi \sin x$ và $\frac{\pi}{2} - \pi \cos x$ hoặc cộng lại là một bội của $2 \pi,$ hoặc khác nhau bởi một bội của $2 \pi.$
+
+Trong trường hợp đầu tiên, 
+\[\pi \sin x + \frac{\pi}{2} - \pi \cos x = 2 \pi n\]với một số nguyên $n.$  Sau đó 
+\[\sin x - \cos x = 2n - \frac{1}{2}.\]Vì 
+\[(\sin x - \cos x)^2 = \sin^2 x - 2 \sin x \cos x + \cos^2 x = 1 - \sin 2x \le 2,\]thế thì $|\sin x - \cos x| \le \sqrt{2}.$  Do đó, giá trị duy nhất có thể của $n$ là 0, trong trường hợp đó 
+\[\sin x - \cos x = -\frac{1}{2}.\]Lập phương, chúng ta có 
+\[\sin^2 x - 2 \sin x \cos x + \cos^2 x = \frac{1}{4}.\]Sau đó $1 - \sin 2x = \frac{1}{4},$ vì vậy $\sin 2x = \frac{3}{4}.$
+
+Trong trường hợp thứ hai, 
+\[\pi \sin x + \pi \cos x - \frac{\pi}{2} = 2 \pi n\]với một số nguyên $n.$  Sau đó 
+\[\sin x + \cos x = 2n + \frac{1}{2}.\]Bằng cách lý luận tương tự như trên, giá trị duy nhất có thể của $n$ là 0, trong trường hợp đó 
+\[\sin x + \cos x = \frac{1}{2}.\]Lập phương, chúng ta có 
+\[\sin^2 x + 2 \sin x \cos x + \cos^2 x = \frac{1}{4}.\]Sau đó $1 + \sin 2x = \frac{1}{4},$ vì vậy $\sin 2x = -\frac{3}{4}.$
+
+Vậy, các giá trị có thể của $\sin 2x$ là $\boxed{\frac{3}{4}, -\frac{3}{4}}.$","\frac{3}{4}, -\frac{3}{4}",,Level 5,precalculus,Precalculus,False,nan
+1667,"Một $\textit{emirp}$ là một số nguyên mà khi các chữ số của nó được viết theo thứ tự ngược lại, là một số nguyên tố. Ví dụ, 73 là một emirp vì 37 là nguyên tố. Số nguyên tố có hai chữ số nhỏ nhất mà KHÔNG phải là một emirp là gì?","Một $\textit{emirp}$ là một số nguyên mà khi các chữ số của nó được viết theo thứ tự ngược lại, là một số nguyên tố. Ví dụ, 73 là một emirp vì 37 là nguyên tố. Số nguyên tố có hai chữ số nhỏ nhất mà KHÔNG phải là một emirp là gì?","Ngay lập tức chúng ta lưu ý rằng nếu một số nguyên tố bắt đầu bằng 2, thì nó không phải là một emirp vì số thu được bằng cách đảo ngược chữ số của nó là số chẵn. Vì vậy, chúng ta biết 23 không phải là một emirp. Hãy kiểm tra các số nguyên tố hai chữ số nhỏ hơn: 11, 13, 17, 19. 11 rõ ràng là một emirp. Vì 31 và 71 là số nguyên tố, 13 và 17 cũng là emirps. $\boxed{19}$, tuy nhiên, không phải là một emirp vì $91=7\cdot13$. Do đó, 19 là số nguyên tố hai chữ số nhỏ nhất không phải là một emirp.",19,,Level 4,prealgebra,Prealgebra,False,nan
+1125,"Hàm số $f(x)$ được định nghĩa như sau \[f(x) =
+\begin{cases}
+k(x) &\text{nếu }x>2, \\
+2+(x-2)^2&\text{nếu }x\leq2.
+\end{cases}
+\]Tìm hàm số $k(x)$ sao cho $f$ là nghịch đảo của chính nó.","Hàm số $f(x)$ được định nghĩa như sau \[f(x) =
+\begin{cases}
+k(x) &\text{nếu }x>2, \\
+2+(x-2)^2&\text{nếu }x\leq2.
+\end{cases}
+\]Tìm hàm số $k(x)$ sao cho $f$ là nghịch đảo của chính nó.","Chúng tôi muốn có $f(f(x))=x$ với mọi $x.$ Vì $f(f(2))=2,$ chúng tôi biết $f$ là nghịch đảo của chính nó tại $x=2,$ vì vậy chúng tôi có thể hạn chế sự chú ý của mình vào $x\neq 2.$
+
+Vì $f$ áp dụng cho bất kỳ số nào nhỏ hơn $2$ trả về một số lớn hơn $2,$ và chúng tôi có thể có tất cả các số lớn hơn $2$ theo cách này, áp dụng $f$ cho bất kỳ số nào lớn hơn $2$ phải cho một số nhỏ hơn $2.$ Do đó $k(x)<2$ với bất kỳ $x>2.$
+
+Nếu $x>2$ và $f$ là nghịch đảo của chính nó thì \[x=f(f(x))=f(k(x))=2+\left(k(x)-2\right)^2,\]trong đó ở bước cuối cùng chúng tôi sử dụng rằng $k(x)<2.$ Lấy $2$ từ cả hai bên cho \[\left(k(x) - 2\right)^2 = x-2.\]Tiếp theo, chúng tôi nhớ lại rằng chúng tôi phải có $k(x) < 2,$ vì vậy $k(x) - 2$ phải là số âm mà bình phương là $x-2.$  Đó là, chúng tôi có $k(x) - 2 = -\sqrt{x-2}.$
+
+Giải phương trình này cho $k(x)$ cho  \[k(x)=\boxed{-\sqrt{x-2}+2}.\]",-\sqrt{x-2}+2,,Level 5,algebra,Algebra,False,nan
+4349,"Trong câu lệnh dưới đây, hai khoảng trống có thể được điền bởi các số nguyên dương một chữ số theo cách mà câu lệnh luôn đúng:
+
+$$\text{Nếu }2x\equiv y+5\ (\bmod\ 9)\text{, thì }x\equiv \underline{\ \ \ }\,y+\underline{\ \ \ }\ (\bmod\ 9).$$Tìm tích của hai chữ số đi vào khoảng trống.","Trong câu lệnh dưới đây, hai khoảng trống có thể được điền bởi các số nguyên dương một chữ số theo cách mà câu lệnh luôn đúng:
+
+$$\text{Nếu }2x\equiv y+5\ (\bmod\ 9)\text{, thì }x\equiv \underline{\ \ \ }\,y+\underline{\ \ \ }\ (\bmod\ 9).$$Tìm tích của hai chữ số đi vào khoảng trống.","Nhân cả hai vế của đồng dư $$2x\equiv y+5\pmod 9$$ bởi $5$ cho $$10x \equiv 5y+25\pmod 9,$$ sau đó giảm cả hai vế modulo $9$ cho $$x\equiv 5y+7\pmod 9.$$Do đó, tích của các khoảng trống là $5\cdot 7=\boxed{35}$.",35,,Level 5,number_theory,Number Theory,False,nan
+284,"Nếu chúng ta biểu thị $-2x^2 + 4x + 5$ dưới dạng $a(x - h)^2 + k$, thì $k$ là gì?","Nếu chúng ta biểu thị $-2x^2 + 4x + 5$ dưới dạng $a(x - h)^2 + k$, thì $k$ là gì?","Chúng tôi hoàn thành hình vuông. Đầu tiên, chúng tôi nhân tử $-2$ ra khỏi các thuật ngữ $-2x^2 + 4x$ để được $-2(x^2 - 2x)$. Chúng tôi có thể lấy平方 của $x - 1$ để được $x^2 - 2x + 1$, vì vậy $-2(x^2 - 2x) = -2[(x - 1)^2 - 1] = -2(x - 1)^2 + 2$, và \[-2(x^2 - 2x) + 5 = -2(x - 1)^2 + 2 + 5 = -2(x - 1)^2 + 7.\]Chúng tôi thấy rằng $k = \boxed{7}$.",7,,Level 5,algebra,Algebra,False,nan
+2960,"Chúng ta có tam giác $\triangle ABC$ trong đó $AB = AC$ và $AD$ là một độ cao. Trong khi đó, $E$ là một điểm trên $AC$ sao cho $AB \parallel DE.$ Nếu $BC = 12$ và diện tích của $\triangle ABC$ là $180,$ thì diện tích của $ABDE$ là bao nhiêu?","Chúng ta có tam giác $\triangle ABC$ trong đó $AB = AC$ và $AD$ là một độ cao. Trong khi đó, $E$ là một điểm trên $AC$ sao cho $AB \parallel DE.$ Nếu $BC = 12$  và diện tích của $\triangle ABC$ là $180,$ thì diện tích của $ABDE$ là bao nhiêu?","Trước tiên, chúng ta vẽ một sơ đồ: [asy]
+pair A, B, C, D, E;
+A = (0, 30);
+B = (-12, 0);
+C = (12, 0);
+D = 0,5 * B + 0,5 * C;
+E = 0,5 * A + 0,5 * C;
+draw(A--B--C--cycle);
+draw(A--D);
+draw(D--E);
+draw(D+(-1, 0)--D+(-1, 1)--D+(0, 1));
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, S);
+label(""$E$"", E, NE);
+[/asy] Vì $\triangle ABC$ là tam giác cân, $AD$ là một đường trung tuyến cũng như một đường cao. Sau đó, chúng ta thấy rằng $\triangle DEC \sim \triangle BAC$ và vì $D$ là trung điểm của $BC,$ diện tích của $\triangle DEC$ là $\frac{1}{4}$ diện tích của $\triangle ABC,$ hay 45. Diện tích của $ABDE$ là, do đó, $180 - 45 = \boxed{135}.$",135,,Level 4,geometry,Geometry,False,nan
+3407,"Hình thoi $ABCD$ tương tự với hình thoi $BFDE$. Diện tích của hình thoi $ABCD$ là 24, và $\angle BAD=60^\circ$. Diện tích của hình thoi $BFDE$ là bao nhiêu?","Hình thoi $ABCD$ tương tự với hình thoi $BFDE$. Diện tích của hình thoi $ABCD$ là 24, và $\angle BAD=60^\circ$. Diện tích của hình thoi $BFDE$ là bao nhiêu?
+
+[asy]
+pair A,B,C,D,I,F;
+A=(0,0);
+B=(10,0);
+C=(15,8.7);
+D=(5,8.7);
+I=(5,2.88);
+F=(10,5.82);
+draw(A--B--C--D--cycle,linewidth(0.7));
+draw(D--I--B--F--cycle,linewidth(0.7));
+label(""$A$"",A,SW);
+label(""$B$"",B,SE);
+label(""$C$"",C,NE);
+label(""$D$"",D,NW);
+label(""$E$"",I,W);
+label(""$F$"",F,E);
+[/asy]","Vì $\angle BAD = 60^{\circ}$, tam giác $\triangle BAD$ đều cạnh cũng là tam giác đều. Kết quả là, $\triangle AEB$, $\triangle AED$, $\triangle BED$, $\triangle BFD$, $\triangle BFC$, và $\triangle CFD$ là đồng dạng. Sáu tam giác này có diện tích bằng nhau và hợp lại tạo thành hình thoi $ABCD$, vì vậy mỗi tam giác có diện tích $24/6 = 4$. Hình thoi $BFDE$ là hợp của $\triangle BED$ và $\triangle BFD$, vì vậy diện tích của nó là $\boxed{8}.$",8,,Level 4,geometry,Geometry,True,"[asy]
+pair A,B,C,D,I,F;
+A=(0,0);
+B=(10,0);
+C=(15,8.7);
+D=(5,8.7);
+I=(5,2.88);
+F=(10,5.82);
+draw(A--B--C--D--cycle,linewidth(0.7));
+draw(D--I--B--F--cycle,linewidth(0.7));
+label(""$A$"",A,SW);
+label(""$B$"",B,SE);
+label(""$C$"",C,NE);
+label(""$D$"",D,NW);
+label(""$E$"",I,W);
+label(""$F$"",F,E);
+[/asy]"
+2237,"Một tam giác đều được inscribed trong parabol $x^2 = 8y,$ sao cho một trong các đỉnh của tam giác trùng với đỉnh của parabol. Tìm độ dài cạnh của tam giác đều này.","Một tam giác đều được inscribed trong parabol $x^2 = 8y,$ sao cho một trong các đỉnh của tam giác trùng với đỉnh của parabol. Tìm độ dài cạnh của tam giác đều này.","Đỉnh của parabol là gốc tọa độ.  Hãy để $A = \left( a, \frac{a^2}{8} \right)$ là một đỉnh của tam giác.  Sau đó, bằng đối xứng, $B = \left( -a, \frac{a^2}{8} \right)$ là một đỉnh khác của tam giác.
+
+[asy]
+unitsize(0.2 cm);
+
+real parab (real x) {
+  return(x^2/8);
+}
+
+pair A, B, O;
+
+A = (8*sqrt(3),24);
+B = (-8*sqrt(3),24);
+O = (0,0);
+
+draw(O--A--B--cycle);
+draw(graph(parab,-15,15));
+
+dot(""$A = (a,\frac{a^2}{8})$"", A, E);
+dot(""$B = (-a,\frac{a^2}{8})$"", B, W);
+dot(""$O = (0,0)$"", O, S);
+[/asy]
+
+Sau đó $AB^2 = (a + a)^2 = 4a^2,$ và
+\[OA^2 = a^2 + \frac{a^4}{64}.\]Do đó, $4a^2 = a^2 + \frac{a^4}{64}.$  Sau đó $3a^2 = \frac{a^4}{64},$ vì vậy $a^2 = 3 \cdot 64,$ điều này có nghĩa $a = 8 \sqrt{3}.$
+
+Do đó, độ dài cạnh của tam giác là $2a = \boxed{16 \sqrt{3}}.$",16 \sqrt{3},,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+3533,"Giả sử $*(n) = \left\{ n-2, n+2, 2n, \frac{n}{2} \right\}$. Ví dụ, $*(6) = \{4, 8, 12, 3\}$. Có bao nhiêu số nguyên phân biệt $n$ mà $*(n)$ có chính xác ba phần tử phân biệt?","Giả sử $*(n) = \left\{ n-2, n+2, 2n, \frac{n}{2} \right\}$. Ví dụ, $*(6) = \{4, 8, 12, 3\}$. Có bao nhiêu số nguyên phân biệt $n$ mà $*(n)$ có chính xác ba phần tử phân biệt?","Để có ba phần tử khác nhau, hai trong số $n-2$, $n+2$, $2n$, và $\frac{n}{2}$ phải bằng nhau. Điều rõ ràng là $n-2$ không bao giờ bằng $n+2$. Tuy nhiên, bất kỳ sự ghép bằng nhau nào khác trong số bốn là có thể, vì vậy chúng tôi chỉ cần kiểm tra sự khác biệt. Nếu $2n = \frac{n}{2}$, giải pháp là $n= 0$. Nếu $n+ 2 = 2n$, $n = 2$. Nếu $n - 2 = 2n$, $n = -2$. Nếu $\frac{n}{2} = n - 2$, $n = 4$. Cuối cùng, nếu $\frac{n}{2} = n+ 2$, $n = -4$. Vì vậy, có $\boxed{5}$ giá trị $n$ như vậy.",5,,Level 5,counting_and_probability,Counting & Probability,False,nan
+2558,"Tìm giá trị duy nhất của $a$ để đa thức $x^3 - 12x^2 + ax - 64$ có tất cả các根 thực, không âm.","Tìm giá trị duy nhất của $a$ để đa thức $x^3 - 12x^2 + ax - 64$ có tất cả các根 thực, không âm.","Giả sử các căn thực không âm là $u,$ $v,$ $w.$  Khi đó theo các công thức của Vieta, $u + v + w = 12$ và $uvw = 64.$  Theo AM-GM, 
+\[\frac{u + v + w}{3} \ge \sqrt[3]{uvw},\]trở thành $4 \ge 4.$  Điều này có nghĩa là chúng ta có sự bình đẳng trong bất đẳng thức AM-GM.  Cách duy nhất điều này có thể xảy ra là nếu $u = v = w,$ điều này có nghĩa là $u = v = w = 4.$  Do đó, đa thức là $(x - 4)^3 = x^3 - 12x^2 + 48x - 64,$ vì vậy $a = \boxed{48}.$",48,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+4228,"Hãy nhớ lại rằng nếu $b$ là một dư $\pmod{m}$, thì nghịch đảo mô-đun của $b$ là dư $c$ mà tại đó $bc \equiv 1\pmod{m}$. Bảng dưới đây hiển thị các nghịch đảo của 9 dư dương đầu tiên mô-đun 47. \begin{tabular}{c|ccccccccc}
+$b$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+nghịch đảo của $\,b$ & 1 & 24 & 16 & 12 & 19 & 8 & 27 & 6 & 21
+\end{tabular}Tìm nghịch đảo mô-đun của $35\pmod{47}$.
+
+Biểu thị câu trả lời của bạn dưới dạng một số nguyên từ $0$ đến $46$, bao gồm.","Hãy nhớ lại rằng nếu $b$ là một dư $\pmod{m}$, thì nghịch đảo mô-đun của $b$ là dư $c$ mà tại đó $bc \equiv 1\pmod{m}$. Bảng dưới đây hiển thị các nghịch đảo của 9 dư dương đầu tiên mô-đun 47. \begin{tabular}{c|ccccccccc}
+$b$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+nghịch đảo của $\,b$ & 1 & 24 & 16 & 12 & 19 & 8 & 27 & 6 & 21
+\end{tabular}Tìm nghịch đảo mô-đun của $35\pmod{47}$.
+
+Biểu thị câu trả lời của bạn dưới dạng một số nguyên từ $0$ đến $46$, bao gồm.","Chúng tôi muốn tìm phần dư $c$ sao cho $35c \equiv 1 \pmod{47}$. Hãy nhớ rằng, vì 35 là tương đối nguyên tố với 47, nghịch đảo này tồn tại và là duy nhất. Để sử dụng bảng chúng tôi được đưa ra, chúng tôi nhận thấy rằng $35 = 5\cdot 7$. Chúng tôi có thể nhân cả hai bên của $35c \equiv 1\pmod{47}$ bằng nghịch đảo của 5 để thu được 
+\begin{align*}
+19\cdot 5 \cdot 7 \cdot c &\equiv 19\cdot 1 \pmod{47} \implies \\
+(19\cdot 5) \cdot 7 \cdot c &\equiv 19 \pmod{47} \implies \\
+1 \cdot 7 \cdot c &\equiv 19 \pmod{47}. \\
+\end{align*}Bây giờ chúng tôi có thể nhân cả hai bên bằng 27, nghịch đảo của 7, để tìm 
+\begin{align*}
+27\cdot 7 \cdot c &\equiv 27\cdot 19 \pmod{47} \implies \\
+c &\equiv 513 \pmod{47}.
+\end{align*}Lấy 470 từ 513 không thay đổi phần dư (mod 47), vì vậy chúng tôi có $c\equiv 43\pmod{47}$. Vì $0\leq 43 < 47$, $\boxed{43}$ là phần dư mong muốn.
+
+Lưu ý: Nói chung hơn, cách tiếp cận trên cho thấy rằng $(ab)^{-1}=b^{-1}a^{-1}$, nơi $b^{-1}$ biểu thị nghịch đảo mô-đun của $b$.",43,,Level 4,number_theory,Number Theory,False,nan
+3655,"Một điểm với tọa độ $(x,\ y)$ được chọn ngẫu nhiên sao cho $0\leq x \leq10$ và $0\leq y \leq10$. Xác suất nào mà tọa độ của điểm sẽ thỏa mãn $2x+5y \geq 20$? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.","Một điểm với tọa độ $(x,\ y)$ được chọn ngẫu nhiên sao cho $0\leq x \leq10$ và $0\leq y \leq10$. Xác suất nào mà tọa độ của điểm sẽ thỏa mãn $2x+5y \geq 20$? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.
+
+[asy]
+
+size(5cm,5cm);
+
+draw((-2,0)--(12,0),Arrows);
+
+draw((0,-2)--(0,12),Arrows);
+
+pair a,b,x;
+
+x=(0,0);
+
+a=(10,0);
+
+b=(0,10);
+
+add(pathticks(x--a,2,0.1,0,25));
+
+add(pathticks(x--a,2,0.2,0,25));
+
+add(pathticks(x--a,2,0.3,0,25));
+
+add(pathticks(x--a,2,0.4,0,25));
+
+add(pathticks(x--a,2,0.5,0,25));
+
+add(pathticks(x--a,2,0.6,0,25));
+
+add(pathticks(x--a,2,0.7,0,25));
+
+add(pathticks(x--a,2,0.8,0,25));
+
+add(pathticks(x--a,2,0.9,0,25));
+
+add(pathticks(x--a,2,1,0,25));
+
+add(pathticks(x--b,2,0.1,0,25));
+
+add(pathticks(x--b,2,0.2,0,25));
+
+add(pathticks(x--b,2,0.3,0,25));
+
+add(pathticks(x--b,2,0.4,0,25));
+
+add(pathticks(x--b,2,0.5,0,25));
+
+add(pathticks(x--b,2,0.6,0,25));
+
+add(pathticks(x--b,2,0.7,0,25));
+
+add(pathticks(x--b,2,0.8,0,25));
+
+add(pathticks(x--b,2,0.9,0,25));
+
+add(pathticks(x--b,2,1,0,25));
+
+[/asy]","Điểm có thể được chọn ngẫu nhiên ở bất kỳ nơi nào bên trong hình vuông màu cam, có diện tích $10\cdot10=100$. Điểm thỏa mãn bất đẳng thức cho trước nếu nó nằm trong vùng bóng (đường chéo của vùng bóng là một đoạn của đường $2x+5y=20$). Chúng tôi sẽ tìm diện tích của nó bằng cách trừ diện tích của vùng không bóng ra khỏi diện tích của hình vuông. Vùng không bóng là một tam giác có độ dài đáy là 10 và chiều cao là 4, vì vậy diện tích của nó là $\frac{10\cdot4}{2}=20$. Diện tích của vùng bóng là $100-20=80$. Vậy xác suất điểm rơi vào vùng bóng là $80/100=\boxed{\frac{4}{5}}$.",\frac{4}{5},,Level 4,counting_and_probability,Counting & Probability,True,"[asy]
+
+size(5cm,5cm);
+
+draw((-2,0)--(12,0),Arrows);
+
+draw((0,-2)--(0,12),Arrows);
+
+pair a,b,x;
+
+x=(0,0);
+
+a=(10,0);
+
+b=(0,10);
+
+add(pathticks(x--a,2,0.1,0,25));
+
+add(pathticks(x--a,2,0.2,0,25));
+
+add(pathticks(x--a,2,0.3,0,25));
+
+add(pathticks(x--a,2,0.4,0,25));
+
+add(pathticks(x--a,2,0.5,0,25));
+
+add(pathticks(x--a,2,0.6,0,25));
+
+add(pathticks(x--a,2,0.7,0,25));
+
+add(pathticks(x--a,2,0.8,0,25));
+
+add(pathticks(x--a,2,0.9,0,25));
+
+add(pathticks(x--a,2,1,0,25));
+
+add(pathticks(x--b,2,0.1,0,25));
+
+add(pathticks(x--b,2,0.2,0,25));
+
+add(pathticks(x--b,2,0.3,0,25));
+
+add(pathticks(x--b,2,0.4,0,25));
+
+add(pathticks(x--b,2,0.5,0,25));
+
+add(pathticks(x--b,2,0.6,0,25));
+
+add(pathticks(x--b,2,0.7,0,25));
+
+add(pathticks(x--b,2,0.8,0,25));
+
+add(pathticks(x--b,2,0.9,0,25));
+
+add(pathticks(x--b,2,1,0,25));
+
+[/asy]"
+3585,"Có bao nhiêu cách để đặt 8 viên珠 khác màu trên các đỉnh của một khối lập phương, nếu các vòng quay của khối lập phương (nhưng không phải phản xạ) được coi là giống nhau?","Có bao nhiêu cách để đặt 8 viên珠 khác màu trên các đỉnh của một khối lập phương, nếu các vòng quay của khối lập phương (nhưng không phải phản xạ) được coi là giống nhau?","Hãy xem xét một đỉnh của khối lập phương. Khi khối lập phương được quay, có 8 đỉnh mà đỉnh đó có thể kết thúc. Tại mỗi một trong những đỉnh đó, có 3 cách để quay khối lập phương lên chính nó với đỉnh đó cố định. Vậy, có tổng cộng $8\cdot3=24$ cách để quay một khối lập phương. Có $8!$ cách để sắp xếp các hạt, không tính đến việc quay. Vì các sắp xếp đến trong các nhóm gồm 24 sắp xếp tương đương, số cách thực sự để sắp xếp các hạt là $8!/24=\boxed{1680}$.",1680,,Level 5,counting_and_probability,Counting & Probability,False,nan
+3523,Hai số khác nhau có 2 chữ số được chọn ngẫu nhiên và nhân với nhau. Xác suất nào mà tích thu được là số chẵn?,Hai số khác nhau có 2 chữ số được chọn ngẫu nhiên và nhân với nhau. Xác suất nào mà tích thu được là số chẵn?,"Tại đây, một ""kết quả"" là chọn hai số khác nhau có 2 chữ số, không kể thứ tự.  Có 90 số có 2 chữ số, vì vậy điều này có thể được thực hiện theo 4005 cách $\binom{90}{2} = 4005$.
+
+Bây giờ chúng ta cần đếm các kết quả thành công.  Hai số nhân với nhau để cho ra một số chẵn nếu ít nhất một trong các số ban đầu là chẵn.  Để đếm điều này sẽ yêu cầu một số trường hợp.  Tuy nhiên, việc phân chia trường hợp khiến chúng ta nghĩ về việc sử dụng đếm bổ sung ở đây.  Chúng ta thấy rằng dễ dàng hơn khi đếm sản phẩm của hai số là số lẻ: điều này xảy ra khi cả hai số ban đầu đều là số lẻ.
+
+Có 45 số lẻ có 2 chữ số, vì vậy hai số trong số đó có thể được chọn theo $\binom{45}{2}= 990$ cách.  Đây là những kết quả không thành công, vì vậy có $4005-990 = 3015$ kết quả thành công.  Do đó, xác suất là $\frac{3015}{4005} = \boxed{\frac{67}{89}}$.",\frac{67}{89},,Level 5,counting_and_probability,Counting & Probability,False,nan
+4325,Ước số chung lớn nhất của các số nguyên dương $m$ và $n$ là 8. Bội số chung nhỏ nhất của $m$ và $n$ là 112. Giá trị nhỏ nhất có thể của $m+n$ là gì?,Ước số chung lớn nhất của các số nguyên dương $m$ và $n$ là 8. Bội số chung nhỏ nhất của $m$ và $n$ là 112. Giá trị nhỏ nhất có thể của $m+n$ là gì?,"Vì GCD của $m$ và $n$ là 8, $m = 8x$ và $n = 8y$ với một số nguyên $x$ và $y$.  Lưu ý rằng việc tối thiểu hóa $m + n = 8x + 8y = 8(x + y)$ tương đương với việc tối thiểu hóa $x + y$.
+
+BCNN của $m$ và $n$ là $112 = 2^4 \cdot 7 = 8 \cdot 2 \cdot 7$, vì vậy một trong $x$ và $y$ phải chia hết cho 2 và một trong số đó phải chia hết cho 7.  Sau đó, chúng ta có thể tối thiểu hóa $x + y$ bằng cách đặt $x$ và $y$ là 2 và 7 theo một thứ tự nào đó.  Do đó, giá trị nhỏ nhất có thể của $m+n$ là $8(2 + 7) = \boxed{72}$.",72,,Level 5,number_theory,Number Theory,False,nan
+63,Tìm tích của các bình phương của nghiệm của $2x^2 + 13x + 6 = 0$?,Tìm tích của các bình phương của nghiệm của $2x^2 + 13x + 6 = 0$?,"Theo công thức Vieta, tích của các nghiệm là $6/2 = 3,$ nên tích của các bình phương của chúng là $3^2 = \boxed{9}.$",9,,Level 4,algebra,Algebra,False,nan
+3788,"Markov chơi một trò chơi trong ba lượt. Trong mỗi lượt, anh ta có thể tung một con xúc xắc công bằng sáu mặt hoặc tung một đồng xu công bằng. Nếu anh ta tung ra 1 hoặc 2 trên xúc xắc, anh ta sẽ chuyển sang đồng xu ở lượt tiếp theo, và nếu anh ta tung ra mặt ngửa trên đồng xu, anh ta sẽ chuyển sang xúc xắc ở lượt tiếp theo. Nếu Markov bắt đầu bằng cách tung xúc xắc, xác suất anh ta sẽ tung đồng xu ở lượt thứ ba là gì?","Markov chơi một trò chơi trong ba lượt. Trong mỗi lượt, anh ta có thể tung một con xúc xắc công bằng sáu mặt hoặc tung một đồng xu công bằng. Nếu anh ta tung ra 1 hoặc 2 trên xúc xắc, anh ta sẽ chuyển sang đồng xu ở lượt tiếp theo, và nếu anh ta tung ra mặt ngửa trên đồng xu, anh ta sẽ chuyển sang xúc xắc ở lượt tiếp theo. Nếu Markov bắt đầu bằng cách tung xúc xắc, xác suất anh ta sẽ tung đồng xu ở lượt thứ ba là gì?","Chúng ta có thể giải quyết vấn đề này bằng cách chia nó thành các trường hợp. Nếu Markov quay số 1 hoặc 2 ở lượt đầu, anh ta sẽ tung đồng xu ở lượt thứ hai. Anh ta phải tung được mặt ngửa để tung đồng xu ở lượt thứ ba. Có khả năng $\frac{2}{6}\cdot \frac{1}{2}=\frac{1}{6}$ trường hợp này xảy ra. Nếu Markov không quay số 1 hoặc 2 ở lượt đầu, anh ta sẽ quay xí ngầu ở lượt thứ hai. Anh ta phải quay số 1 hoặc 2 ở lượt thứ hai để tung đồng xu ở lượt thứ ba. Có khả năng $\frac{4}{6}\cdot \frac{2}{6}=\frac{2}{9}$ trường hợp này xảy ra. Xác suất tổng thể mà Markov sẽ tung đồng xu ở lượt thứ ba là thì $\frac{1}{6}+\frac{2}{9}=\boxed{\frac{7}{18}}$.",\frac{7}{18},,Level 4,counting_and_probability,Counting & Probability,False,nan
+1354,Tổng của tất cả các số nguyên dương hai chữ số mà một trong các chữ số là ba lần chữ số kia là gì?,Tổng của tất cả các số nguyên dương hai chữ số mà một trong các chữ số là ba lần chữ số kia là gì?,"Chúng ta có hai trường hợp:
+
+$\bullet$  Trường hợp 1: Chữ số chục là ba lần chữ số đơn vị. Trong trường hợp này, chúng ta có $31,$ $62,$ và $93.$
+
+$\bullet$  Trường hợp 2: Chữ số đơn vị là ba lần chữ số chục. Trong trường hợp này, chúng ta có $13,$ $26,$ và $39.$
+
+Tổng hợp hai trường hợp: chúng ta có $31+62+93+13+26+39 = \boxed{264}.$",264,,Level 4,prealgebra,Prealgebra,False,nan
+2991,"Trong hình chữ nhật $ABCD$, ta có $AB=8$, $BC=9$, $H$ nằm trên $\overline{BC}$ với $BH=6$, $E$ nằm trên $AD$ với $DE=4$, đường thẳng $EC$ cắt đường thẳng $AH$ tại $G$, và $F$ nằm trên đường thẳng $AD$ với $\overline{GF}\perp \overline{AF}$. Tìm độ dài $\overline{GF}$.","Trong hình chữ nhật $ABCD$, ta có $AB=8$, $BC=9$, $H$ nằm trên $\overline{BC}$ với $BH=6$, $E$ nằm trên $AD$ với $DE=4$, đường thẳng $EC$ cắt đường thẳng $AH$ tại $G$, và $F$ nằm trên đường thẳng $AD$ với $\overline{GF}\perp \overline{AF}$. Tìm độ dài $\overline{GF}$.","Vì $BC=9$ và $ABCD$ là một hình chữ nhật, chúng ta có $EA=AD - 4 = 5$. Ngoài ra, chúng ta có $CH=BC - 6 =3$. Các tam giác $GCH$ và $GEA$ tương tự, nên \[
+\frac{GC}{GE}= \frac{3}{5}\quad\text{và}\quad \frac{CE}{GE} =
+\frac{GE - GC}{GE}= 1 - \frac{3}{5} = \frac{2}{5}.
+\] Các tam giác $GFE$ và $CDE$ tương tự, nên \[
+\frac{GF}{8} = \frac{GE}{CE} = \frac{5}{2}
+\] và $FG = 20$.
+
+HOẶC
+
+Đặt hình trong hệ tọa độ với gốc tại $D$, $\overline{DA}$ trên trục $x$ dương, và $\overline{DC}$ trên trục $y$ dương. Chúng ta biết rằng $BC= 9$, nên $H = (3, 8)$ và $A = (9, 0)$, và đường $AG$ có phương trình \[
+y = -\frac{4}{3}x + 12.
+\] Ngoài ra, $C = (0, 8)$ và $E = (4, 0)$, nên đường $EG$ có phương trình \[
+y = -2x + 8.
+\] Các đường thẳng giao nhau tại $(-6,20)$, nên $FG = \boxed{20}$.",20,,Level 4,geometry,Geometry,False,nan
+3298,"Hình chữ nhật $ABCD$ là đáy của khối chóp $PABCD$. Nếu $AB = 3$, $BC = 2$, $\overline{PA}\perp \overline{AD}$, $\overline{PA}\perp \overline{AB}$, và $PC = 5$, thì thể tích của $PABCD$ là gì?","Hình chữ nhật $ABCD$ là đáy của khối chóp $PABCD$. Nếu $AB = 3$, $BC = 2$, $\overline{PA}\perp \overline{AD}$, $\overline{PA}\perp \overline{AB}$, và $PC = 5$, thì thể tích của $PABCD$ là gì?","[asy]
+import three;
+triple A = (4,8,0);
+triple B= (4,0,0);
+triple C = (0,0,0);
+triple D = (0,8,0);
+triple P = (4,8,6);
+draw(B--P--D--A--B);
+draw(A--P);
+draw(A--C--P, dashed);
+draw(B--C--D,dashed);
+label(""$A$"",A,S);
+label(""$B$"",B,W);
+label(""$C$"",C,S);
+label(""$D$"",D,E);
+label(""$P$"",P,N);
+[/asy]
+
+Vì $\overline{PA}$ vuông góc với cả $\overline{AB}$ và $\overline{AD}$, đoạn $\overline{PA}$ là độ cao từ đỉnh đến đế của kim tự tháp.   Áp dụng Định lý Pythagorean cho tam giác $ABC$ cho chúng ta $AC = \sqrt{13}$.  Áp dụng Định lý Pythagorean cho tam giác $PAC$ cho chúng ta $PA = \sqrt{PC^2 - AC^2} = \sqrt{12} = 2\sqrt{3}$.
+
+Diện tích của đế của kim tự tháp là $[ABCD] = (AB)(BC) = 6$, vì vậy thể tích của kim tự tháp là $\frac13(6)(2\sqrt{3}) = \boxed{4\sqrt{3}}$ đơn vị khối.",4\sqrt{3},,Level 5,geometry,Geometry,False,nan
+437,"Trong đồ thị dưới đây, mỗi đường lưới tính là một đơn vị. Đường được hiển thị dưới đây đi qua điểm $(1001,n)$ (không hiển thị trên đồ thị). Tìm $n$.","Trong đồ thị dưới đây, mỗi đường lưới tính là một đơn vị. Đường được hiển thị dưới đây đi qua điểm $(1001,n)$ (không hiển thị trên đồ thị). Tìm $n$.
+[asy]size(250,0);
+add(shift(-10,-10)*grid(20,20));
+draw((-10,0)--(10,0),linewidth(2));
+draw((0,-10)--(0,10),linewidth(2));
+label(""x"",(10,0),E);
+label(""y"",(0,10),N);
+draw((-10,-2.71) -- (10,8.71),blue,Arrows);[/asy]","Nhìn vào đồ thị, đường thẳng có điểm cắt $y$ là 3. Ngoài ra, đếm cẩn thận, chúng ta có thể thấy rằng khi đường thẳng di chuyển chính xác 7 đơn vị theo chiều ngang, nó di chuyển 4 đơn vị theo chiều dọc. Do đó, độ dốc của đường thẳng là $4/7$. Vì vậy, phương trình của đường thẳng dưới dạng điểm cắt đoạn là $y=\frac{4}{7}x+3$. Thay 1001 cho $x$ và $n$ cho $y$, chúng ta có thể tìm $n$: \begin{align*}
+n&=\frac{4}{7}\cdot 1001 +3\\
+\Rightarrow\qquad n&=4\cdot 143 +3\\
+\Rightarrow\qquad n&=572+3=\boxed{575}.
+\end{align*}",575,,Level 5,algebra,Algebra,True,"[asy]size(250,0);
+add(shift(-10,-10)*grid(20,20));
+draw((-10,0)--(10,0),linewidth(2));
+draw((0,-10)--(0,10),linewidth(2));
+label(""x"",(10,0),E);
+label(""y"",(0,10),N);
+draw((-10,-2.71) -- (10,8.71),blue,Arrows);[/asy]"
+4801,"Cho tam giác $ABC,$ tồn tại một điểm duy nhất $P$ sao cho
+\[AB^2 + AP^2 + BP^2 = AC^2 + AP^2 + CP^2 = BC^2 + BP^2 + CP^2.\]Biểu thị giá trị chung ở trên theo độ dài cạnh $a,$ $b,$ và $c,$ và bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC.$","Cho tam giác $ABC,$ tồn tại một điểm duy nhất $P$ sao cho
+\[AB^2 + AP^2 + BP^2 = AC^2 + AP^2 + CP^2 = BC^2 + BP^2 + CP^2.\]Biểu thị giá trị chung ở trên theo độ dài cạnh $a,$ $b,$ và $c,$ và bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC.$","Từ phương trình $AB^2 + AP^2 + BP^2 = AC^2 + AP^2 + CP^2,$
+\[AB^2 + BP^2 = AC^2 + CP^2.\]Sau đó
+\[\|\overrightarrow{A} - \overrightarrow{B}\|^2 + \|\overrightarrow{B} - \overrightarrow{P}\|^2 = \|\overrightarrow{A} - \overrightarrow{C}\|^2 + \|\overrightarrow{C} - \overrightarrow{P}\|^2,\]điều này được mở rộng như
+\begin{align*}
+&\overrightarrow{A} \cdot \overrightarrow{A} - 2 \overrightarrow{A} \cdot \overrightarrow{B} + \overrightarrow{B} \cdot \overrightarrow{B} + \overrightarrow{B} \cdot \overrightarrow{B} - 2 \overrightarrow{B} \cdot \overrightarrow{P} + \overrightarrow{P} \cdot \overrightarrow{P} \\
+&= \overrightarrow{A} \cdot \overrightarrow{A} - 2 \overrightarrow{A} \cdot \overrightarrow{C} + \overrightarrow{C} \cdot \overrightarrow{C} + \overrightarrow{C} \cdot \overrightarrow{C} - \overrightarrow{C} \cdot \overrightarrow{P} + \overrightarrow{P} \cdot \overrightarrow{P}.
+\end{align*}Điều này được đơn giản hóa thành
+\[ \overrightarrow{B} \cdot \overrightarrow{P} - \overrightarrow{C} \cdot \overrightarrow{P} + \overrightarrow{A} \cdot \overrightarrow{B} - \overrightarrow{A} \cdot \overrightarrow{C} + \overrightarrow{C} \cdot \overrightarrow{C} - \overrightarrow{B} \cdot \overrightarrow{B} = 0.\]Chúng ta có thể nhân yếu tố này như
+\[(\overrightarrow{B} - \overrightarrow{C}) \cdot (\overrightarrow{P} + \overrightarrow{A} - \overrightarrow{B} - \overrightarrow{C}) = 0.\]Hãy để $D$ trở thành điểm như vậy $\overrightarrow{D} = \overrightarrow{B} + \overrightarrow{C} - \overrightarrow{A},$ vì vậy phương trình trên trở thành
+\[(\overrightarrow{B} - \overrightarrow{C}) \cdot (\overrightarrow{P} - \overrightarrow{D}) = 0.\]Điều này có nghĩa là các dòng $BC$ và $PD$ là vuông góc.  Nói cách khác, $P$ nằm trên dòng qua $D$ mà là vuông góc với dòng $BC.$
+
+Từ $\overrightarrow{D} = \overrightarrow{B} + \overrightarrow{C} - \overrightarrow{A},$
+\[\frac{\overrightarrow{A} + \overrightarrow{D}}{2} = \frac{\overrightarrow{B} + \overrightarrow{C}}{2}.\]Nói cách khác, trung điểm của $\overline{AD}$ và $\overline{BC}$ trùng hợp, vì vậy $ABDC$ là một hình bình hành.
+
+Tương tự như vậy, nếu $E$ là điểm như vậy $AECB$ là một hình bình hành, thì chúng ta có thể chỉ ra rằng $P$ nằm trên dòng đi qua $E$ mà là vuông góc với dòng $AC.$  Do đó, vị trí của điểm $P$ được xác định duy nhất.
+
+[asy]
+unitsize(0.5 cm);
+
+pair A, B, C, D, E, F, H, O, P;
+
+A = (2,5);
+B = (0,0);
+C = (7,0);
+D = -A + B + C;
+E = A - B + C;
+F = A + B - C;
+H = orthocenter(A,B,C);
+O = circumcenter(A,B,C);
+P = 2*O - H;
+
+draw(A--B--C--cycle);
+draw(B--D--E--A);
+draw(interp(P,D,-0.2)--interp(P,D,1.2),dashed);
+draw(interp(P,E,-0.2)--interp(P,E,1.2),dashed);
+
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, W);
+label(""$E$"", E, SE);
+dot(""$P$"", P, NW);
+[/asy]
+
+Lấy tâm đường tròn của tam giác $ABC$ là gốc, chúng ta có thể viết
+\[\overrightarrow{H} = \overrightarrow{A} + \overrightarrow{B} + \overrightarrow{C},\]trong đó $H$ là trực tâm của tam giác $ABC.$  Lưu ý dòng $AH$ cũng là vuông góc với dòng $BC,$ vì vậy
+\[\overrightarrow{P} - \overrightarrow{D} = t(\overrightarrow{H} - \overrightarrow{A}) = t (\overrightarrow{B} + \overrightarrow{C})\]cho một số vô hướng $t.$  Sau đó
+\begin{align*}
+\overrightarrow{P} &= \overrightarrow{D} + t (\overrightarrow{B} + \overrightarrow{C}) \\
+&= \overrightarrow{B} + \overrightarrow{C} - \overrightarrow{A} + t (\overrightarrow{B} + \overrightarrow{C}).
+\end{align*}Tương tự như vậy,
+\[\overrightarrow{P} = \overrightarrow{A} + \overrightarrow{C} - \overrightarrow{B} + u (\overrightarrow{A} + \overrightarrow{C})\]cho một số vô hướng $u.$  Lưu ý rằng chúng ta có thể lấy $t = u = -2,$ điều này cho chúng ta
+\[\overrightarrow{P} = -\overrightarrow{A} - \overrightarrow{B} - \overrightarrow{C}.\]Do đó, giá trị chung là
+\begin{align*}
+AB^2 + AP^2 + BP^2 &= \|\overrightarrow{A} - \overrightarrow{B}\|^2 + \|\overrightarrow{A} - \overrightarrow{P}\|^2 + \|\overrightarrow{B} - \overrightarrow{P}\|^2 \\
+&= \|\overrightarrow{A} - \overrightarrow{B}\|^2 + \|2 \overrightarrow{A} + \overrightarrow{B} + \overrightarrow{C}\|^2 + \|\overrightarrow{A} + 2 \overrightarrow{B} + \overrightarrow{C}\|^2 \\
+&= \overrightarrow{A} \cdot \overrightarrow{A} - 2 \overrightarrow{A} \cdot \overrightarrow{B} + \overrightarrow{B} \cdot \overrightarrow{B} \\
+&\quad + 4 \overrightarrow{A} \cdot \overrightarrow{A} + \overrightarrow{B} \cdot \overrightarrow{B} + \overrightarrow{C} \cdot \overrightarrow{C} + 4 \overrightarrow{A} \cdot \overrightarrow{B} + 4 \overrightarrow{A} \cdot \overrightarrow{C} + 2 \overrightarrow{B} \cdot \overrightarrow{C} \\
+&\quad + \overrightarrow{A} \cdot \overrightarrow{A} + 4 \overrightarrow{B} \cdot \overrightarrow{B} + \overrightarrow{C} \cdot \overrightarrow{C} + 4 \overrightarrow{A} \cdot \overrightarrow{B} + 2 \overrightarrow{A} \cdot \overrightarrow{C} + 4 \overrightarrow{B} \cdot \overrightarrow{C} \\
+&= 6 \overrightarrow{A} \cdot \overrightarrow{A} + 6 \overrightarrow{B} \cdot \overrightarrow{B} + 2 \overrightarrow{C} \cdot \overrightarrow{C} + 6 \overrightarrow{A} \cdot \overrightarrow{B} + 6 \overrightarrow{A} \cdot \overrightarrow{C} + 6 \overrightarrow{B} \cdot \overrightarrow{C} \\
+&= 6R^2 + 6R^2 + 2R^2 + 6 \left( R^2 - \frac{c^2}{2} \right) + 6 \left( R^2 - \frac{b^2}{2} \right) + 6 \left( R^2 - \frac{a^2}{2} \right) \\
+&= \boxed{32R^2 - 3(a^2 + b^2 + c^2)}.",32R^2 - 3(a^2 + b^2 + c^2),,Level 5,precalculus,Precalculus,False,nan
+4142,"Đối với bao nhiêu cặp thứ tự $(A,B)$ trong đó $A$ và $B$ là số nguyên dương thì $AAA_7+BBB_7=666_7?$","Đối với bao nhiêu cặp thứ tự $(A,B)$ trong đó $A$ và $B$ là số nguyên dương thì $AAA_7+BBB_7=666_7?$","Với $AAA_7+BBB_7=666_7$, không được phép có việc mượn nào xảy ra. Do đó, $A+B=6$. Có $\boxed{5}$ cặp thứ tự mà điều này là có thể, nơi $A$ có thể nằm trong khoảng từ $1$ đến $5$ và $B$ là $6-A$.",5,,Level 5,number_theory,Number Theory,False,nan
+1851,"Trong một tam giác vuông cân nhất định, độ cao đến cạnh đối diện có độ dài $6$. Diện tích của tam giác là bao nhiêu?","Trong một tam giác vuông cân nhất định, độ cao đến cạnh đối diện có độ dài $6$.  Diện tích của tam giác là bao nhiêu?","Trong tam giác vuông cân $\triangle ABC$ dưới đây, $\overline{AD}$ là độ cao đến cạnh hypotenuse.
+
+[asy]
+import olympiad;
+unitsize(0.8inch);
+pair A,B,C,D;
+A = (0,1);
+B= (1,0);
+C = -B;
+D = (0,0);
+draw(A--B--C--A,linewidth(1));
+draw(A--D,linewidth(0.8));
+draw(rightanglemark(C,A,B,s=5));
+draw(rightanglemark(C,D,A,s=5));
+label(""$A$"",A,N);
+label(""$B$"",B,S);
+label(""$C$"",C,S);
+label(""$D$"",D,S);
+[/asy]
+
+Bởi vì $\triangle ABC$ là một tam giác vuông cân, $\angle ABC = 45^\circ$.  Vì $\angle ADB = 90^\circ$, chúng ta biết rằng $\angle DAB = 45^\circ$, nên $\triangle ABD$ cũng là một tam giác 45-45-90.  Tương tự, $\triangle ACD$ là một tam giác 45-45-90.  Do đó, $DB=DC = DA = 6$, nên $BC = BD+DC = 12$, và  \[[ABC] = \frac{(AD)(BC)}{2} = \frac{(6)({12})}{2} = \boxed{36}.\]",36,,Level 5,prealgebra,Prealgebra,False,nan
+2992,Một kim tự tháp đặc biệt có nền hình vuông có thể tích là 63.960 mét khối và chiều cao là 30 mét. Số mét trong chiều dài của chiều cao bên ($\overline{AB}$) của kim tự tháp là bao nhiêu? Hãy biểu thị câu trả lời của bạn đến số nguyên gần nhất.,"Một kim tự tháp đặc biệt có nền hình vuông có thể tích là 63.960 mét khối và chiều cao là 30 mét. Số mét trong chiều dài của chiều cao bên ($\overline{AB}$) của kim tự tháp là bao nhiêu? Hãy biểu thị câu trả lời của bạn đến số nguyên gần nhất.
+
+[asy]
+draw((-8,0)--(0,20)--(8,0)--cycle);
+draw((8,0)--(11,4.5)--(0,20));
+draw((9.5,2.3)--(0,20));
+//draw((9,3.3)--(9.7,4.3)--(10.6,3.1));
+dot((9.5,2.3));
+label(""$B$"",(9.5,2.3),SE);
+label(""$A$"",(0,20),N);
+draw(rightanglemark((0,20),(9.5,2.3),(11,4.5),25));
+dot((0,20));
+[/asy]","Thể tích của kim tự tháp là $\frac{1}{3}s^2h$, nơi $s$ là độ dài cạnh của đáy và $h$ là chiều cao của kim tự tháp.  Do đó, diện tích của đáy là $s^2=(63,\!960\text{ m}^3)/\left(\frac{1}{3}\cdot 30\text{ m}\right)=6396$ mét vuông.  Gọi tâm của đáy là $D$, chúng ta áp dụng định lý Pythagorean cho tam giác $ABD$ để có \[AB=\sqrt{h^2+(s/2)^2}=\sqrt{h^2+s^2/4}=\sqrt{30^2+6396/4}=\sqrt{2499},\] điều này gần hơn với $\sqrt{2500}=\boxed{50}$ mét so với $\sqrt{2401}=49$ mét, vì $49.5^2=2450.25$.",50,,Level 4,geometry,Geometry,True,"[asy]
+draw((-8,0)--(0,20)--(8,0)--cycle);
+draw((8,0)--(11,4.5)--(0,20));
+draw((9.5,2.3)--(0,20));
+//draw((9,3.3)--(9.7,4.3)--(10.6,3.1));
+dot((9.5,2.3));
+label(""$B$"",(9.5,2.3),SE);
+label(""$A$"",(0,20),N);
+draw(rightanglemark((0,20),(9.5,2.3),(11,4.5),25));
+dot((0,20));
+[/asy]"
+3999,Có bao nhiêu yếu tố của $2^5\cdot3^6$ là các số chính phương?,Có bao nhiêu yếu tố của $2^5\cdot3^6$ là các số chính phương?,"Tất cả các yếu tố của $2^5\cdot 3^6$ mà là các số chính phương phải ở dạng $(2^m\cdot 3^n)^2=2^{2m}\cdot 3^{2n}$, trong đó $0\le2m\le5$ và $0\le2n\le6$ cho các số nguyên $m$ và $n$. Do đó, $0\le m\le2$ và $0\le n\le3$, với tổng cộng $3\cdot4=\boxed{12}$ yếu tố là các số chính phương.",12,,Level 5,number_theory,Number Theory,False,nan
+734,"Number nào là số ba chữ số lớn nhất ""abc'' sao cho $4,a,b$ tạo thành một dãy cấp số nhân và $b,c,5$ tạo thành một dãy cấp số cộng?","Number nào là số ba chữ số lớn nhất ""abc'' sao cho $4,a,b$ tạo thành một dãy cấp số nhân và $b,c,5$ tạo thành một dãy cấp số cộng?","Số ba chữ số $abc$ được tối đa hóa khi $a$ được tối đa hóa, và $a$ được tối đa hóa khi $b$ được tối đa hóa, vì 4, $a$, $b$ là một dãy cấp số nhân.  Chữ số lớn nhất là 9, vì vậy chúng ta muốn tìm một chữ số $a$ sao cho 4, $a$, 9 là một dãy cấp số nhân.  Điều kiện mà 4, $a$, 9 là một dãy cấp số nhân tương đương với $\frac{9}{a}=\frac{a}{4}$, điều này sau khi xóa phân số là tương đương với $36=a^2$, điều này có giải pháp $a=\pm 6$.  Một trong những giải pháp này là một chữ số, vì vậy $a=6$ và $b=9$ là giá trị tối đa của $a$ và $b$.  Nếu $b$, $c$, 5 là một dãy cấp số cộng, thì $c$ bằng giá trị trung bình của $b$ và $5$, đó là $(9+5)/2=7$.  Vì vậy, $abc=\boxed{697}$.",697,,Level 5,algebra,Algebra,False,nan
+3783,"Cho rằng $a$ và $b$ là các số thực sao cho $-3\leq a\leq1$ và $-2\leq b\leq 4$, và các giá trị cho $a$ và $b$ được chọn một cách ngẫu nhiên, xác suất mà tích $a\cdot b$ là dương là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.","Cho rằng $a$ và $b$ là các số thực sao cho $-3\leq a\leq1$ và $-2\leq b\leq 4$, và các giá trị cho $a$ và $b$ được chọn một cách ngẫu nhiên, xác suất mà tích $a\cdot b$ là dương là bao nhiêu?  Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.","Xác suất mà cả $a$ và $b$ đều dương là $\left(\frac{1}{4}\right)\left(\frac{2}{3}\right)=\frac{1}{6}$. Xác suất mà $a$ và $b$ đều âm là $\left(\frac{3}{4}\right)\left(\frac{1}{3}\right)=\frac{1}{4}$.  Vì $ab$ dương nếu và chỉ nếu một trong hai sự kiện này xảy ra, xác suất mà $ab$ dương là $\dfrac{1}{6}+\dfrac{1}{4}=\boxed{\dfrac{5}{12}}$.  Về mặt đồ họa, chúng ta có thể hình dung các kết quả có thể cho $(a,b)$ như một hình chữ nhật trong một mặt phẳng Cartesian.  Các hình chữ nhật màu xám là các vùng mà $ab>0$. [asy]
+size(5cm);
+import graph;
+defaultpen(linewidth(0.7)+fontsize(10));
+dotfactor=5;
+pair A=(-3,-2), B=(1,-2), C=(1,4), D=(-3,4);
+fill((0,0)--(1,0)--(1,4)--(0,4)--cycle,gray);
+fill((0,0)--(-3,0)--(-3,-2)--(0,-2)--cycle,gray);
+draw(A--B--C--D--cycle,dashed);
+
+draw((-5,0)--(2,0),Arrows(4));
+draw((0,-4)--(0,6),Arrows(4));
+
+int i;
+for(i=-4;i<=1;++i)
+
+{
+
+draw((i,-0.3)--(i,0.3));
+
+}
+for(i=-3;i<=5;++i)
+
+{
+
+draw((-0.3,i)--(0.3,i));
+
+}
+
+label(""$a$"",(2.5,0));
+label(""$b$"",(0,6.5));[/asy]",\dfrac{5}{12},,Level 5,counting_and_probability,Counting & Probability,False,nan
+4219,"Một số palindrome là một số đọc giống nhau cả về phía trước và phía sau. Tổng của một tập hợp đặc biệt gồm ba số nguyên dương liên tiếp là một số palindrome ba chữ số. Nếu tổng nhỏ hơn 220, giá trị lớn nhất có thể cho số nguyên lớn nhất trong tập hợp là gì?","Một số palindrome là một số đọc giống nhau cả về phía trước và phía sau. Tổng của một tập hợp đặc biệt gồm ba số nguyên dương liên tiếp là một số palindrome ba chữ số. Nếu tổng nhỏ hơn 220, giá trị lớn nhất có thể cho số nguyên lớn nhất trong tập hợp là gì?","Tổng của tập $\{n-1, n, n+1\}$ của ba số nguyên liên tiếp là $3n$. Do đó, chúng tôi đang tìm kiếm số lớn nhất là số palindrome ba chữ số và là bội của $3$ nhỏ hơn $220$. Kiểm tra qua $212, 202, 191, 181$ và $171$, chúng tôi thấy rằng $171$ là palindrome lớn nhất cũng là bội của $3$. Giải $3n=171$ cho $n$ chúng tôi tìm thấy $n=57$. Ba số nguyên là $56,57,58$, và số lớn nhất là $\boxed{58}$.",58,,Level 4,number_theory,Number Theory,False,nan
+4390,"Một thiếu niên là người từ 13, 14, 15, 16, 17, 18 hoặc 19 tuổi. Tích của tuổi của một nhóm thiếu niên nhất định là 705,600. Trung bình của tuổi của họ tính bằng năm là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất.","Một thiếu niên là người từ 13, 14, 15, 16, 17, 18 hoặc 19 tuổi. Tích của tuổi của một nhóm thiếu niên nhất định là 705,600. Trung bình của tuổi của họ tính bằng năm là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất.","Trong số các độ tuổi của thanh thiếu niên, 13, 17 và 19 là số nguyên tố; $14=2\cdot7$, $15=3\cdot5$, $16=2^4$, và $18=2\cdot3^2$. Phân tích nguyên tố của 705,600 là $2^6\cdot3^2\cdot5^2\cdot7^2$. Vì $7^2|705600$, 2 người phải 14 tuổi (điều này giải quyết $2^2\cdot7^2$). Tương tự, vì $5^2|705600$, 2 người phải 15 tuổi (điều này giải quyết $3^2\cdot5^2$). $2^4$ còn lại, điều này có nghĩa là 1 người 16 tuổi. Do đó, độ tuổi trung bình là $\frac{2\cdot14+2\cdot15+16}{5}=\frac{74}{5}=\boxed{14.8}$ năm.",14.8,,Level 4,number_theory,Number Theory,False,nan
+3400,"Trong tam giác vuông $ABC$, chúng ta có $\angle BAC = 90^\circ$ và $D$ là trung điểm của $\overline{AC}$. Nếu $AB = 7$ và $BC = 25$, thì $\tan \angle BDC$ là gì?","Trong tam giác vuông $ABC$, chúng ta có $\angle BAC = 90^\circ$ và $D$ là trung điểm của $\overline{AC}$.  Nếu $AB = 7$ và $BC = 25$, thì $\tan \angle BDC$ là gì?","[asy]
+pair A,B,C,D;
+A = (0,0);
+B = (0,7);
+C = (24,0);
+D = C/2;
+draw(D--B--C--A--B);
+draw(rightanglemark(D,A,B,40));
+label(""$A$"",A,SW);
+label(""$B$"",B,N);
+label(""$D$"",D,S);
+label(""$C$"",C,SE);
+[/asy]
+
+Vì $\sin (180^\circ - x) =\sin x$ và $\cos (180^\circ - x) = -\cos x$ với bất kỳ góc nào, chúng ta có $$\tan(180^\circ - x) =
+\frac{\sin(180^\circ - x)}{\cos(180^\circ - x)} = \frac{\sin x}{-\cos x} = -\tan x$$ với bất kỳ góc nào mà $\tan x$ được định nghĩa.  Do đó, $\tan\angle BDC = -\tan\angle BDA$.
+
+Từ Định lý Pythagorean, chúng ta có $AC = \sqrt{BC^2 - BA^2} = 24$.  Vì $D$ là trung điểm của $\overline{AC}$, chúng ta có $AD = AC/2 =12$.  Do đó, chúng ta có $\tan \angle BDC = -\tan \angle BDA = -\frac{BA}{AD} = \boxed{-\frac{7}{12}}$.",-\frac{7}{12},,Level 5,geometry,Geometry,False,nan
+1515,"Tất cả 50 tiểu bang cũng như Đặc khu Columbia và Puerto Rico, đều có các viết tắt bưu chính hai chữ cái riêng biệt. Nếu một dãy hai chữ cái (như CO hoặc EE) được chọn ngẫu nhiên, thì xác suất của nó là viết tắt bưu chính cho một trong 50 tiểu bang, Đặc khu Columbia hoặc Puerto Rico là bao nhiêu? Biểu thị câu trả lời của bạn dưới dạng một phân số thông thường.","Tất cả 50 tiểu bang cũng như Đặc khu Columbia và Puerto Rico, đều có các viết tắt bưu chính hai chữ cái riêng biệt. Nếu một dãy hai chữ cái (như CO hoặc EE) được chọn ngẫu nhiên, thì xác suất của nó là viết tắt bưu chính cho một trong 50 tiểu bang, Đặc khu Columbia hoặc Puerto Rico là bao nhiêu? Biểu thị câu trả lời của bạn dưới dạng một phân số thông thường.","Có $26\cdot 26$ trình tự chữ cái hai chữ cái có thể xảy ra, vì chúng ta có 26 lựa chọn cho chữ cái đầu tiên và sau đó là 26 lựa chọn cho chữ cái thứ hai. Nhưng chỉ có 52 trong số các khả năng này là hợp lệ, vì vậy câu trả lời của chúng ta là $\frac{52}{26\cdot 26} =\boxed{ \frac{1}{13}}$.",\frac{1}{13},,Level 5,prealgebra,Prealgebra,False,nan
+679,"Hai hạng mục thứ hai và thứ chín của một dãy số học là 2 và 30, tương ứng. Hạng mục thứ năm mươi là gì?","Hai hạng mục thứ hai và thứ chín của một dãy số học là 2 và 30, tương ứng. Hạng mục thứ năm mươi là gì?","Hãy để $a$ là số hạng đầu tiên và $d$ là hiệu số chung.  Sau đó số hạng thứ $n$ là $a + (n - 1)d$.  Đặc biệt, số hạng thứ hai là $a + d = 2$ và số hạng thứ chín là $a + 8d = 30$.  Trừ các phương trình này, chúng ta có $7d = 28$, nên $d = 4$.  Thay thế điều này vào phương trình $a + d = 2$, chúng ta có $a + 4 = 2$, nên $a = -2$.
+
+Sau đó số hạng thứ năm mươi là $a + 49d = -2 + 49 \cdot 4 = \boxed{194}$.",194,,Level 4,algebra,Algebra,False,nan
+3988,"Có bao nhiêu số nguyên $m$ sao cho $0<m<100$ và $\gcd(m,100)$ là một số có một chữ số?","Có bao nhiêu số nguyên $m$ sao cho $0<m<100$ và $\gcd(m,100)$ là một số có một chữ số?","Nếu $m$ là bất kỳ số nguyên nào, thì $\gcd(m,100)$ là một trong những ước dương của $100$: $$1, 2, 4, 5, 10, 20, 25, 50, 100.$$Chúng ta lưu ý rằng các số trên danh sách này có hơn một chữ số đều là bội của $10$, ngoại trừ $25$. Do đó, $m$ có $\gcd$ một chữ số với $100$ nếu và chỉ nếu $m$ không phải là bội của $10$ hoặc $25$. Do đó, chúng ta chỉ cần đếm các số nguyên $m$ giữa $0$ và $100$ mà không phải là bội của $10$ hoặc $25$.
+
+Có $99$ số nguyên $m$ sao cho $0<m<100$. Những số này bao gồm chín bội của $10$ ($10,20,30,\ldots,80,90$) và hai bội nữa của $25$ ($25$ và $75$; chúng ta không đếm $50$ vì đã đếm nó trước đó). Vậy, còn lại $99-9-2=\boxed{88}$ số nguyên có ước số chung lớn nhất với $100$ là một chữ số.",88,,Level 5,number_theory,Number Theory,False,nan
+4497,Tìm phương trình của đường tiệm cận của đồ thị $r = \cos 2 \theta \sec \theta.$,Tìm phương trình của đường tiệm cận của đồ thị $r = \cos 2 \theta \sec \theta.$,"Với $r = \cos 2 \theta \sec \theta,$
+\[x = r \cos \theta = \cos 2 \theta\]và
+\[y = r \sin \theta = \frac{\cos 2 \theta \sin \theta}{\cos \theta}.\][asy]
+unitsize(1.5 cm);
+
+real r, t, x, y;
+
+t = -0.4*pi;
+r = cos(2*t)/cos(t);
+x = r*cos(t);
+y = r*sin(t);
+path foo = (x,y);
+
+for (t = -0.4*pi; t <= 0.4*pi; t = t + 0.01) {
+  r = cos(2*t)/cos(t);
+  x = r*cos(t);
+  y = r*sin(t);
+  foo = foo--(x,y);
+}
+
+draw(foo,red);
+draw((-1,-2.5)--(-1,2.5),blue + dashed);
+draw((-1.5,0)--(1.5,0));
+draw((0,-2.5)--(0,2.5));
+[/asy]
+
+Khi $\theta$ tiếp cận $\frac{\pi}{2}$ từ dưới, $x = \cos 2 \theta$ tiếp cận $-1$ và $y = \frac{\cos 2 \theta \sin \theta}{\cos \theta}$ tiếp cận $-\infty.$  Vì vậy, phương trình của đường tiệm cận là $\boxed{x = -1}.$",x = -1,,Level 4,precalculus,Precalculus,False,nan
+2977,"Trong biểu đồ, các điểm $X$, $Y$ và $Z$ nằm trên các cạnh của $\triangle UVW$, như hình dưới. Các đoạn thẳng $UY$, $VZ$ và $WX$ giao nhau tại $P$. Điểm $Y$ nằm trên $VW$ sao cho $VY:YW=4:3$. Nếu $\triangle PYW$ có diện tích 30 và $\triangle PZW$ có diện tích 35, hãy xác định diện tích của $\triangle UXP$.","Trong biểu đồ, các điểm $X$, $Y$ và $Z$ nằm trên các cạnh của $\triangle UVW$, như hình dưới. Các đoạn thẳng $UY$, $VZ$ và $WX$ giao nhau tại $P$. Điểm $Y$ nằm trên $VW$ sao cho $VY:YW=4:3$. Nếu $\triangle PYW$ có diện tích 30 và $\triangle PZW$ có diện tích 35, hãy xác định diện tích của $\triangle UXP$. [asy]
+size(6cm);
+pair v = (0, 0); pair w = (10, 0); pair u = (3.5, 7);
+pair y = 4 * w / 7;
+pair x = 56 * u / 140;
+pair p = IP(w--x, u--y);
+pair z = IP(v--(10 * p), u--w);
+draw(u--v--w--cycle);
+draw(u--y);draw(x--w);draw(z--v);
+
+label(""$U$"", u, N);
+label(""$X$"", x, NW);
+label(""$P$"", p, NE + 0.2 * W);
+label(""$Z$"", z, NE);
+label(""$V$"", v, SW);
+label(""$Y$"", y, S);
+label(""$W$"", w, SE);/*
+label(""$a$"", centroid(p, v, y), fontsize(10));
+label(""$b$"", centroid(p, z, u), fontsize(10));
+label(""$c$"", centroid(p, u, x), fontsize(10));
+label(""$d$"", centroid(p, x, v), fontsize(10));
+label(""$30$"", centroid(p, y, w) + 0.2 * W, fontsize(10));
+label(""$35$"", centroid(p, z, w), fontsize(10));*/
+[/asy]","Hãy nhớ lại rằng nếu hai tam giác có đáy của chúng nằm trên cùng một đường thẳng và chúng chia sẻ một đỉnh chung không nằm trên đường thẳng này, thì tỷ lệ diện tích của chúng bằng tỷ lệ độ dài của đáy của chúng. Chúng tôi sẽ sử dụng sự thật này rộng rãi trong suốt quá trình chứng minh.
+
+Gọi diện tích của $\triangle PYV$, $\triangle PZU$, $\triangle UXP$, và $\triangle XVP$ lần lượt là $a$, $b$, $c$, và $d$. [asy]
+size(6cm);
+pair v = (0, 0); pair w = (10, 0); pair u = (3.5, 7);
+pair y = 4 * w / 7;
+pair x = 56 * u / 140;
+pair p = IP(w--x, u--y);
+pair z = IP(v--(10 * p), u--w);
+draw(u--v--w--cycle);
+draw(u--y);draw(x--w);draw(z--v);
+
+label(""$U$"", u, N);
+label(""$X$"", x, NW);
+label(""$P$"", p, NE + 0.2 * W);
+label(""$Z$"", z, NE);
+label(""$V$"", v, SW);
+label(""$Y$"", y, S);
+label(""$W$"", w, SE);
+label(""$a$"", centroid(p, v, y), fontsize(10));
+label(""$b$"", centroid(p, z, u), fontsize(10));
+label(""$c$"", centroid(p, u, x), fontsize(10));
+label(""$d$"", centroid(p, x, v), fontsize(10));
+label(""$30$"", centroid(p, y, w) + 0.2 * W, fontsize(10));
+label(""$35$"", centroid(p, z, w), fontsize(10));
+[/asy] Vì $$\frac{|\triangle PYV|}{|\triangle PYW|}=\frac{VY}{YW}=\frac{4}{3},$$thì $$a = |\triangle PYV|=\frac{4}{3}\times |\triangle PYW|=\frac{4}{3}(30)=40.$$Hơn nữa, $\frac{|\triangle VZW|}{|\triangle VZU|}=\frac{ZW}{ZU}=\frac{|\triangle PZW|}{|\triangle PZU|}$ hoặc $|\triangle VZW|\times |\triangle PZU| = |\triangle PZW| \times |\triangle VZU|$. Do đó, $$\frac{|\triangle VZU|}{|\triangle PZU|}=\frac{|\triangle VZW|}{|\triangle PZW|}=\frac{35+30+40}{35}=\frac{105}{35}=\frac{3}{1}.$$Vì vậy,  $\frac{|\triangle VZU|}{|\triangle PZU|}=\frac{3}{1}$, hoặc $\frac{b+c+d}{b}=\frac{3}{1}$ hoặc $b+c+d=3b$ và $c+d=2b$.
+
+Tiếp theo, $$\frac{|\triangle UVY|}{|\triangle UYW|}=\frac{VY}{YW}=\frac{4}{3},$$nên $$\frac{40+c+d}{30+35+b}=\frac{4}{3}.$$Vì $c+d=2b$, chúng ta có $3(40+2b)=4(65+b)$, nên $120+6b=260+4b$, rồi $2b=140$ và $b=70$.
+
+Tiếp theo, $$\frac{|\triangle UXW|}{|\triangle XVW|}=\frac{UX}{XV}=\frac{|\triangle UXP|}{|\triangle XVP|},$$hoặc $$\frac{35+b+c}{30+a+d}=\frac{c}{d}.$$Vì $b=70$ và $a=40$, $\frac{105+c}{70+d}=\frac{c}{d}$, hoặc $d(105+c)=c(70+d)$. Do đó, $105d+cd=70c+cd$ hoặc $105d=70c$, và $\frac{d}{c}=\frac{70}{105}=\frac{2}{3}$ hoặc $d=\frac{2}{3}c$.
+
+Vì $c+d=2b=2(70)=140$, chúng ta có $$c+d=c+\frac{2}{3}c=\frac{5}{3}c=140,$$hoặc $c=\frac{3}{5}(140)=84$. Do đó, diện tích của $\triangle UXP$ là $\boxed{84}$.",84,,Level 5,geometry,Geometry,True,"[asy]
+size(6cm);
+pair v = (0, 0); pair w = (10, 0); pair u = (3.5, 7);
+pair y = 4 * w / 7;
+pair x = 56 * u / 140;
+pair p = IP(w--x, u--y);
+pair z = IP(v--(10 * p), u--w);
+draw(u--v--w--cycle);
+draw(u--y);draw(x--w);draw(z--v);
+
+label(""$U$"", u, N);
+label(""$X$"", x, NW);
+label(""$P$"", p, NE + 0.2 * W);
+label(""$Z$"", z, NE);
+label(""$V$"", v, SW);
+label(""$Y$"", y, S);
+label(""$W$"", w, SE);/*
+label(""$a$"", centroid(p, v, y), fontsize(10));
+label(""$b$"", centroid(p, z, u), fontsize(10));
+label(""$c$"", centroid(p, u, x), fontsize(10));
+label(""$d$"", centroid(p, x, v), fontsize(10));
+label(""$30$"", centroid(p, y, w) + 0.2 * W, fontsize(10));
+label(""$35$"", centroid(p, z, w), fontsize(10));*/
+[/asy]"
+3417,Tính $\cos (-150^\circ)$.,Tính $\cos (-150^\circ)$.,"Xoay $150^\circ$ theo chiều kim đồng hồ giống như xoay $360^\circ - 150^\circ = 210^\circ$ ngược chiều kim đồng hồ, vì vậy $\cos(-150^\circ) = \cos (360^\circ - 150^\circ) = \cos 210^\circ$.
+
+Cho $P$ là điểm trên vòng tròn đơn vị cách $(1,0)$ một góc $210^\circ$ ngược chiều kim đồng hồ, và cho $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây.
+
+[asy]
+pair A,C,P,O,D;
+draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm));
+draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(0.15cm));
+A = (1,0);
+O= (0,0);
+label(""$x$"",(1.2,0),SE);
+label(""$y$"",(0,1.2),NE);
+
+P = rotate(210)*A;
+D = foot(P,A,-A);
+draw(O--P--D);
+draw(rightanglemark(O,D,P,2));
+draw(Circle(O,1));
+label(""$O$"",O,SE);
+label(""$P$"",P,SW);
+//label(""$A$"",A,SE);
+label(""$D$"",D,N);
+[/asy]
+
+Tam giác $POD$ là một tam giác 30-60-90, vì vậy $DO = \frac{\sqrt{3}}{2}$ và $DP = \frac12$.  Do đó, tọa độ của $P$ là $\left(-\frac{\sqrt{3}}{2}, -\frac12\right)$, vì vậy chúng ta có $\cos(-150^\circ) = \cos 210^\circ = \boxed{-\frac{\sqrt{3}}{2}}$.",-\frac{\sqrt{3}}{2},,Level 4,geometry,Geometry,False,nan
+1507,Bao nhiêu số nguyên $n$ thỏa mãn cả hai bất phương trình $4n + 3 < 25$ và $-7n + 5 < 24$?,Bao nhiêu số nguyên $n$ thỏa mãn cả hai bất phương trình $4n + 3 < 25$ và $-7n + 5 < 24$?,"Trừ 3 và chia cho 4 trên cả hai bên của bất đẳng thức đầu tiên để thu được \begin{align*}
+4n + 3 &< 25 \\
+\Rightarrow\qquad 4n &< 22 \\
+\Rightarrow\qquad n &< 5.5.
+\end{align*}Tương tự, bất đẳng thức thứ hai cho \begin{align*}
+-7n + 5 &< 24 \\
+\Rightarrow\qquad -7n &< 19 \\
+\Rightarrow\qquad n &> -\frac{19}{7}.
+\end{align*}Do đó, chúng ta đang tìm tất cả các số nguyên giữa $-\frac{19}{7}$ và $5.5$. Vì $-\frac{19}{7}$ nằm giữa $-3$ và $-2$ và số nguyên lớn nhất nhỏ hơn $5.5$ là 5, chúng ta cần đếm số lượng số nguyên giữa $-2$ và $5$, bao gồm. Có $5$ số nguyên dương, $2$ số nguyên âm và không, vì vậy có $\boxed{8}$ số nguyên thỏa mãn cả $4n + 3 < 25$ và $-7n + 5 < 24$.",8,,Level 5,prealgebra,Prealgebra,False,nan
+3734,5 quả bóng trắng và $k$ quả bóng đen được đặt vào một thùng. Hai quả bóng được rút ra một cách ngẫu nhiên. Xác suất mà một trong những quả bóng được rút là trắng và quả còn lại là đen là $\frac{10}{21}$. Tìm giá trị nhỏ nhất có thể của $k$.,5 quả bóng trắng và $k$ quả bóng đen được đặt vào một thùng.  Hai quả bóng được rút ra một cách ngẫu nhiên.  Xác suất mà một trong những quả bóng được rút là trắng và quả còn lại là đen là $\frac{10}{21}$.  Tìm giá trị nhỏ nhất có thể của $k$.,"Số cách chọn một quả bóng trắng và một quả bóng đen là $5k$, vì có 5 lựa chọn cho quả bóng trắng và $k$ lựa chọn cho quả bóng đen. Số cách chọn 2 quả bóng bất kỳ trong số $(k+5)$ quả bóng là $\dbinom{k+5}{2}=\dfrac{(k+5)(k+4)}{2}$. Vì vậy, chúng ta phải giải cho $k$ trong phương trình \[\frac{5k}{\frac{(k+5)(k+4)}{2}}=\frac{10}{21}.\]Sau khi xóa các mẫu phân số, chúng ta có thể đơn giản hóa thành $210k = 10(k+5)(k+4)$, cho phương trình bậc hai $10k^2 - 120k + 200 = 0$. Điều này tương tự như $k^2 - 12k + 20 = 0$, có thể phân tích thành $(k-2)(k-10)=0$, vì vậy các nghiệm của nó là $k={2}$ hoặc $k={10}$. Vì vấn đề đang yêu cầu giá trị nhỏ nhất, $\boxed{2}$ là câu trả lời chính xác.",2,,Level 4,counting_and_probability,Counting & Probability,False,nan
+4515,"Với bao nhiêu giá trị của $x$ trong $[0,\pi]$ thì $\sin^{ - 1}(\sin 6x) = \cos^{ - 1}(\cos x)$?","Với bao nhiêu giá trị của $x$ trong $[0,\pi]$ thì $\sin^{ - 1}(\sin 6x) = \cos^{ - 1}(\cos x)$?","Hàm $f(x) = \sin^{-1} (\sin 6x)$ và $g(x) = \cos^{-1} (\cos x).$
+
+Nếu $0 \le x \le \pi,$ thì $g(x) = x.$
+
+Nếu $0 \le x \le \frac{\pi}{12},$ thì $f(x) = 6x.$  Lưu ý rằng
+\[\sin \left( 6 \left( \frac{\pi}{6} - x \right) \right) = \sin (\pi - 6x) = \sin 6x.\]Cũng thế,
+\[\sin \left( 6 \left( \frac{\pi}{3} - x \right) \right) = \sin (2 \pi - 6x) = -\sin 6x,\]và
+\[\sin \left( 6 \left( \frac{\pi}{3} + x \right) \right) = \sin (2 \pi + 6x) = \sin 6x.\]Từ đó suy ra
+\begin{align*}
+f \left( \frac{\pi}{6} - x \right) &= f(x), \\
+f \left( \frac{\pi}{3} - x \right) &= -f(x), \\
+f \left( \frac{\pi}{3} + x \right) &= f(x).
+\end{align*}Kết hợp mọi thứ lại với nhau, chúng ta có thể biểu diễn đồ thị $f(x)$ và $g(x).$
+
+[asy]
+unitsize(1 cm);
+
+int i;
+
+draw((0,0)--(1,3)--(3,-3)--(5,3)--(7,-3)--(8,0),red);
+draw((0,0)--(6,3),blue);
+draw((0,0)--(8,0));
+draw((0,-3)--(0,3));
+
+for (i = 1; i <= 8; ++i) {
+  draw((i,-0.1)--(i,0.1));
+}
+
+draw((-0.1,3)--(0.1,3));
+draw((-0.1,-3)--(0.1,-3));
+
+label(""$y = f(x)$"", (8.5,-2), red);
+label(""$y = g(x)$"", (6,3), E, blue);
+label(""$\frac{\pi}{12}$"", (1,-0.1), S);
+label(""$\frac{2 \pi}{12}$"", (2,-0.1), S);
+label(""$\frac{3 \pi}{12}$"", (3,-0.1), S);
+label(""$\frac{4 \pi}{12}$"", (4,-0.1), S);
+label(""$\frac{5 \pi}{12}$"", (5,-0.1), S);
+label(""$\frac{6 \pi}{12}$"", (6,-0.1), S);
+label(""$\frac{7 \pi}{12}$"", (7,-0.1), S);
+label(""$\frac{8 \pi}{12}$"", (8,-0.1), S);
+label(""$\frac{\pi}{2}$"", (-0.1,3), W);
+label(""$-\frac{\pi}{2}$"", (-0.1,-3), W);
+[/asy]
+
+Chúng ta thấy có $\boxed{4}$ điểm cắt.",4,,Level 4,precalculus,Precalculus,False,nan
+2279,"Với bất kỳ dãy số thực $A=(a_1,a_2,a_3,\ldots)$, định nghĩa $\Delta A$ là dãy $(a_2-a_1,a_3-a_2,a_4-a_3,\ldots)$, với số hạng thứ $n$ là $a_{n+1}-a_n$. Giả sử rằng tất cả các số hạng của dãy $\Delta(\Delta A)$ đều là $1$, và $a_{19}=a_{92}=0$. Tìm $a_1$.","Với bất kỳ dãy số thực $A=(a_1,a_2,a_3,\ldots)$, định nghĩa $\Delta A$ là dãy $(a_2-a_1,a_3-a_2,a_4-a_3,\ldots)$, với số hạng thứ $n$ là $a_{n+1}-a_n$. Giả sử rằng tất cả các số hạng của dãy $\Delta(\Delta A)$ đều là $1$, và $a_{19}=a_{92}=0$. Tìm $a_1$.","Thuật ngữ thứ $n$ của $\Delta(\Delta A)$ là $(a_{n+2} - a_{n+1}) - (a_{n+1} - a_n) = a_{n+2} - 2a_{n+1} + a_n,$ vì vậy chúng ta có $a_{n+2} - 2a_{n+1} + a_n = 1$ đối với tất cả $n.$
+
+Đối với một $k$ riêng biệt, tổng hợp các phương trình \[\begin{aligned} {a_3}-2a_2+a_1&=1\\ a_4-{2a_3}+a_2&=1\\ a_5 - 2a_4 + {a_3} &= 1 \\ &\;\vdots\\ {a_{k-1}} - 2a_{k-2} + a_{k-3} &= 1 \\ a_k- {2a_{k-1}} + a_{k-2}  &=1\\ a_{k+1} - 2a_k + {a_{k-1}} &= 1\\ \end{aligned}\]cho \[a_{k+1} - a_k - a_2 + a_1 = k-1\](với việc hủy bỏ theo đường chéo). Viết phương trình này từ $k=1$ đến $k=m-1,$ chúng ta có \[\begin{aligned} a_2 - a_1 - a_2 + a_1 &= 0\\ a_3 - a_2 - a_2 + a_1 &= 1 \\ & \; \vdots \\ a_{m} - a_{m-1} -  a_2 + a_1 &= m-2 \end{aligned}\]Tổng hợp những điều này lên thì cho \[\begin{aligned} a_{m} - a_1 - (m-1)(a_2 - a_1) &= 0 + 1 + 2 + \dots + (m-2) \\ &= \tfrac12(m-2)(m-1). \end{aligned}\]Tức là, $a_m = \tfrac12(m-2)(m-1) + a_1 + m(a_2-a_1),$ có dạng \[a_m = \tfrac{1}{2} m^2 + Bm + C,\]trong đó $B$ và $C$ là hằng số.
+
+Chúng ta biết rằng $a_{19} = a_{92} = 0,$ điều này có nghĩa là $\tfrac{1}{2}m^2 + Bm + C$ có根 là $19$ và $92.$ Vì vậy, nó phải là trường hợp \[a_m = \tfrac{1}{2}(m-19)(m-92)\]đối với tất cả $m.$ Do đó, \[a_1 = \tfrac{1}{2}(1-19)(1-92) = \tfrac{1}{2} (-18)  (-91) = \boxed{819}.\]",819,,Level 4,intermediate_algebra,Intermediate Algebra,False,nan
+3044,Một bát giác đều $ABCDEFGH$ có diện tích một đơn vị vuông. Diện tích của hình chữ nhật $ABEF$ là bao nhiêu?,Một bát giác đều $ABCDEFGH$ có diện tích một đơn vị vuông. Diện tích của hình chữ nhật $ABEF$ là bao nhiêu?,"Hãy để $O$ là giao điểm của các đường chéo của $ABEF$. Vì bát giác là đều, $\triangle AOB$ có diện tích $1/8$. Vì $O$ là trung điểm của $\overline{AE}$, $\triangle OAB$ và $\triangle BOE$ có cùng diện tích. Do đó, $\triangle ABE$ có diện tích $1/4$, vì vậy $ABEF$ có diện tích $\boxed{\frac{1}{2}}$. [asy] pair A,B,C,D,I,F,G,H; A=(-1,1); B=(1,1); H=(-2.41,-0.41); C=(2.41,-0.41); G=(-2.41,-2.41); D=(2.41,-2.41); F=(-1,-3.82); I=(1,-3.82); draw(A--B--C--D--I--F--G--H--cycle,linewidth(0.7)); label(""$A$"",A,N); label(""$B$"",B,N); label(""$C$"",C,E); label(""$D$"",D,E); label(""$E$"",I,S); label(""$F$"",F,S); label(""$G$"",G,W); label(""$H$"",H,W); draw(A--F); draw(B--I); draw(A--I,dashed); draw(B--F,dashed); label(""$o$"",(0,-1.42),E); [/asy]",\frac{1}{2},,Level 5,geometry,Geometry,False,nan
+4640,Tìm số giải pháp của $\cos \frac{x}{4} = \cos x$ trong khoảng $0 < x < 24 \pi.$,Tìm số giải pháp của $\cos \frac{x}{4} = \cos x$ trong khoảng $0 < x < 24 \pi.$,"Từ phương trình $\cos \frac{x}{4} = \cos x,$ $\cos x - \cos \frac{x}{4} = 0.$  Từ công thức tổng-sản phẩm, chúng ta có thể viết điều này dưới dạng
+\[-2 \sin \frac{5x}{8} \sin \frac{3x}{8} = 0.\]Do đó, $\sin \frac{5x}{8} = 0$ hoặc $\sin \frac{3x}{8} = 0.$
+
+Nếu $\sin \frac{5x}{8} = 0,$ thì $x = \frac{8m \pi}{5}$ với một số nguyên $m,$ $1 \le m \le 14.$  Nếu $\sin \frac{3x}{8} = 0,$ thì $x = \frac{8m \pi}{3}$ với một số nguyên $n,$ $1 \le n \le 8.$  Lưu ý rằng $m = 5$ và $n = 3$ cho cùng một nghiệm $x = 8 \pi,$ và $m = 10$ và $n = 6$ cho cùng một nghiệm $x = 16 \pi.$  Do đó, số lượng nghiệm là $14 + 8 - 2 = \boxed{20}.$",20,,Level 5,precalculus,Precalculus,False,nan
+4946,"Hãy để $t$ là số thực dương nhỏ nhất sao cho $\cos t = \cos t^{\circ}$. (Chúng ta đang lấy cosine của $t$ radian ở bên trái và của $t$ độ ở bên phải.) Tính $\lfloor t\rfloor$, số nguyên lớn nhất nhỏ hơn $t$.","Hãy để $t$ là số thực dương nhỏ nhất sao cho $\cos t = \cos t^{\circ}$. (Chúng ta đang lấy cosine của $t$ radian ở bên trái và của $t$ độ ở bên phải.) Tính $\lfloor t\rfloor$, số nguyên lớn nhất nhỏ hơn $t$.","Hãy tưởng tượng hai kim đồng hồ giống hệt nhau, mỗi kim quay theo chiều kim đồng hồ và cả hai ban đầu chỉ trực tiếp vào bên phải. Nếu một trong số chúng quay với tốc độ 1 radian mỗi giây trong khi kim còn lại quay với tốc độ $1^{\circ}$ mỗi giây, thì kim nhanh hơn sẽ quét một góc $t$ radian vào cùng thời điểm kim chậm hơn di chuyển qua $t$ độ. Chúng tôi muốn biết xấp xỉ khi nào các cosine của các góc tương ứng sẽ bằng nhau, tức là khi tọa độ $x$ của các đỉnh của kim đồng hồ sẽ giống nhau.
+
+Rõ ràng điều này sẽ xảy ra khi kim nhanh hơn đã quay gần hết vòng tròn. Sau sáu giây, tay chậm sẽ đã quay chỉ $6^{\circ}$, trong khi tay nhanh sẽ đã di chuyển khoảng 6 radian, vẫn còn xa hơn $6^{\circ}$ so với điểm xuất phát của nó. (Nhớ lại rằng 1 radian bằng $\frac{180^{\circ}}{\pi}$, ít hơn một vài độ so với $60^{\circ}$.) Do đó, tọa độ $x$ sẽ không yet bằng nhau lần đầu tiên, nhưng sẽ rất gần. Chúng tôi kết luận rằng $\lfloor t\rfloor=\boxed{6}$. Người đọc quan tâm có thể muốn tính toán giá trị chính xác của $t$ để điều này xảy ra. Bạn nên tìm thấy rằng $t= \frac{360\pi}{\pi+180}\approx 6.1754$.",6,,Level 4,precalculus,Precalculus,False,nan
+3327,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.","Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$.  Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$.  Tìm $\angle OBC$ theo độ.","Vì $O$ là tâm của đường tròn đi qua $A$, $B$ và $C$, $\angle BOC = 2 \angle BAC = 2 \cdot 68^\circ = 136^\circ$.
+
+[asy]
+unitsize(1.5 cm);
+
+pair A, B, C, O;
+
+A = (1,2);
+B = (0,0);
+C = (3,0);
+O = circumcenter(A,B,C);
+
+draw(A--B--C--cycle);
+draw(circumcircle(A,B,C));
+draw(B--O--C);
+
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+dot(""$O$"", O, N);
+[/asy]
+
+Vì $BO = CO$ (cả hai đều bằng bán kính của đường tròn ngoại tiếp tam giác $ABC$), tam giác $BOC$ là tam giác cân. Do đó, $\angle OBC = (180^\circ - \angle BOC)/2 = (180^\circ - 136^\circ)/2 = \boxed{22^\circ}$.",22^\circ,,Level 5,geometry,Geometry,False,nan
+3034,"Các tam giác $ABC$ và $ABD$ là tam giác cân với $AB=AC=BD$, và $\overline{BD}$ cắt $\overline{AC}$ tại $E$. Nếu $\overline{BD}\perp\overline{AC}$, thì giá trị của $\angle C+\angle D$ là bao nhiêu?","Các tam giác $ABC$ và $ABD$ là tam giác cân với $AB=AC=BD$, và $\overline{BD}$ cắt $\overline{AC}$ tại $E$. Nếu $\overline{BD}\perp\overline{AC}$, thì giá trị của $\angle C+\angle D$ là bao nhiêu? [asy]
+import olympiad; import geometry; size(150); defaultpen(linewidth(0.8));
+draw(origin--(dir(70))--(2*Cos(70),0)--cycle);
+draw(origin--(dir(20))--(dir(70))--cycle);
+pair E = intersectionpoint(origin--dir(20),dir(70)--(2*Cos(70),0));
+dot(""$E$"",E);
+pair A = dir(70);
+pair B = origin;
+pair C = (2*Cos(70),0);
+pair D = dir(20);
+dot(""$A$"",A,N);
+dot(""$B$"",B,SW);
+dot(""$C$"",C,SE);
+dot(""$D$"",D,E);
+draw(rightanglemark(B,E,A,1.5));
+[/asy]","Hãy để $\angle ABD=x$ và $\angle BAC=y$. Vì các tam giác $ABC$ và $ABD$ là tam giác cân, $\angle C=(180^\circ-y)/2$ và $\angle D=(180^\circ-x)/2$.  Sau đó, lưu ý rằng $x+y=90^\circ$, chúng ta có $$\angle C+\angle D=(360^\circ-(x+y))/2=\boxed{135^\circ}.$$ [asy] import olympiad; import geometry; size(150); defaultpen(linewidth(0.8)); draw(origin--(dir(70))--(2*Cos(70),0)--cycle); draw(origin--(dir(20))--(dir(70))--cycle); pair E = intersectionpoint(origin--dir(20),dir(70)--(2*Cos(70),0)); dot(""$E$"",E); pair A = dir(70); pair B = origin; pair C = (2*Cos(70),0); pair D = dir(20); dot(""$A$"",A,N); dot(""$B$"",B,SW); dot(""$C$"",C,SE); dot(""$D$"",D,E); draw(rightanglemark(B,E,A,1.5));
+label(""$x$"",B+(0.06,0.07),NE);label(""$y$"",A-(0,.1),S); [/asy]",135^\circ,,Level 4,geometry,Geometry,True,"[asy]
+import olympiad; import geometry; size(150); defaultpen(linewidth(0.8));
+draw(origin--(dir(70))--(2*Cos(70),0)--cycle);
+draw(origin--(dir(20))--(dir(70))--cycle);
+pair E = intersectionpoint(origin--dir(20),dir(70)--(2*Cos(70),0));
+dot(""$E$"",E);
+pair A = dir(70);
+pair B = origin;
+pair C = (2*Cos(70),0);
+pair D = dir(20);
+dot(""$A$"",A,N);
+dot(""$B$"",B,SW);
+dot(""$C$"",C,SE);
+dot(""$D$"",D,E);
+draw(rightanglemark(B,E,A,1.5));
+[/asy]"
+3223,"Hai đường tròn cắt nhau có một dây chung có độ dài 16 ft, và tâm của chúng nằm ở hai phía đối diện của dây chung. Bán kính của các đường tròn là 10 ft và 17 ft tương ứng. Biểu thị khoảng cách giữa tâm của các đường tròn bằng feet.","Hai đường tròn cắt nhau có một dây chung có độ dài 16 ft, và tâm của chúng nằm ở hai phía đối diện của dây chung. Bán kính của các đường tròn là 10 ft và 17 ft tương ứng. Biểu thị khoảng cách giữa tâm của các đường tròn bằng feet.","Trước tiên, chúng ta vẽ hình được mô tả trong vấn đề này và ghi nhãn các điểm quan trọng với vòng tròn $A$ có bán kính $10$ ft và vòng tròn $B$ có bán kính $17$ feet: [asy]
+size(150);
+defaultpen(linewidth(.7pt));
+
+draw(Circle((10,17),10));
+draw(Circle((31,17),17));
+draw((16,25)--(16,9));
+draw((10,17)--(31,17)--(16,9)--cycle);
+draw((14.5,17)--(14.5,15.5)--(17.5,15.5)--(17.5,17),linewidth(.7));
+dot((10,17),linewidth(3));
+dot((16,25),linewidth(3));
+dot((31,17),linewidth(3));
+dot((16,9),linewidth(3));
+dot((16,17),linewidth(3));
+label(""A"",(10,17),NW);
+label(""D"",(16,25),N);
+label(""B"",(31,17),NE);
+label(""C"",(16,9),S);
+label(""E"",(16,17),NE);
+[/asy] Vì $\overline{AC}$ là bán kính của vòng tròn $A$ và $\overline{BC}$ là bán kính của vòng tròn $B$, chúng ta có $AC=10$ và $BC=17$. Ngoài ra, vì $\overline{DC}$ là một dây chung của hai vòng tròn, đoạn thẳng $\overline{AB}$, nối các tâm của hai vòng tròn, phải đồng thời bisect $\overline{DC}$ và vuông góc với nó. Chúng ta sẽ gọi điểm giao của hai đường thẳng này là điểm $E$ và vì $DC=16$, $\overline{EC}$ phải có độ dài $8$.
+
+Bây giờ chúng ta nhận thấy rằng chúng ta có hai tam giác vuông $\triangle AEC$ và $\triangle BEC$. Vì chúng ta biết độ dài của $\overline{AC}$ và $\overline{EC}$, chúng ta có thể tìm độ dài của $\overline{AE}$ sử dụng Định lý Pythagorean: \begin{align*}
+& AE^2 + EC^2 = AC^2 \\
+\Rightarrow \qquad & AE = \sqrt{10^2-8^2}=6
+\end{align*} Tương tự, chúng ta có thể sử dụng Định lý Pythagorean để tìm rằng độ dài của $\overline{EB}$ là $\sqrt{17^2-8^2}=15$. Độ dài của $\overline{AB}$, khoảng cách giữa hai tâm của các vòng tròn, phải là tổng của độ dài của $\overline{AE}$ và $\overline{EB}$, là $6+15=\boxed{21}$ feet.",21,,Level 5,geometry,Geometry,False,nan
+1404,"Mỗi tam giác là một tam giác 30-60-90, và cạnh đối của một tam giác là cạnh dài hơn của một tam giác liền kề. Cạnh đối của tam giác lớn hơn là 16 centimet. Số centimet trong độ dài của cạnh dài hơn của tam giác nhỏ hơn là bao nhiêu?","Mỗi tam giác là một tam giác 30-60-90, và cạnh đối của một tam giác là cạnh dài hơn của một tam giác liền kề. Cạnh đối của tam giác lớn hơn là 16 centimet. Số centimet trong độ dài của cạnh dài hơn của tam giác nhỏ hơn là bao nhiêu?
+
+[asy]size(150); pair O; for(int i = 2; i < 5; ++i){
+draw(O--((2/sqrt(3))^i)*dir(30*i));
+}
+for(int g = 2; g < 4; ++g){
+draw( ((2/sqrt(3))^g)*dir(30*g)-- ((2/sqrt(3))^(g+1))*dir(30*g+30));
+}
+label(""16 cm"", O--(16/9)*dir(120), W);
+//label(""$30^{\circ}$"",.4*dir(0),dir(90));
+//label(""$30^{\circ}$"",.4*dir(25),dir(115));
+label(""$30^{\circ}$"",.4*dir(50),dir(140));
+label(""$30^{\circ}$"",.4*dir(85),dir(175));
+real t = (2/(sqrt(3)));
+//draw(rightanglemark((1,.1),(1,0),(.9,0),s=3));
+draw(rightanglemark(rotate(30)*(0,t**4),rotate(0)*(0,t**3),O,s=3));
+draw(rightanglemark(rotate(0)*(0,t**3),rotate(-30)*(0,t**2),O,s=3));
+//draw(rightanglemark(rotate(-30)*(0,t**2),rotate(-60)*(0,t**1),O,s=3));
+[/asy]","Trước tiên, chúng ta đánh dấu sơ đồ như dưới đây:
+
+[asy] size(170);
+pair O; for(int i = 2; i < 5; ++i){
+draw(O--((2/sqrt(3))^i)*dir(30*i));
+}
+for(int g = 2; g < 4; ++g){
+draw( ((2/sqrt(3))^g)*dir(30*g)-- ((2/sqrt(3))^(g+1))*dir(30*g+30));
+}
+label(""16 cm"", O--(16/9)*dir(120), W);
+//label(""$30^{\circ}$"",.4*dir(0),dir(90));
+//label(""$30^{\circ}$"",.4*dir(25),dir(115));
+label(""$30^{\circ}$"",.4*dir(50),dir(140));
+label(""$30^{\circ}$"",.4*dir(85),dir(175));
+real t = (2/(sqrt(3)));
+label(""$B$"",(0,t**3),N);
+label(""$A$"",rotate(30)*(0,t**4),NW);
+label(""$C$"",rotate(-30)*(0,t*t),NE);
+//label(""$D$"",rotate(-60)*(0,t),NE);
+//label(""$E$"",(1,0),E);
+label(""$O$"",O,S);
+//draw(rightanglemark((1,.1),(1,0),(.9,0),s=3));
+draw(rightanglemark(rotate(30)*(0,t**4),rotate(0)*(0,t**3),O,s=3));
+draw(rightanglemark(rotate(0)*(0,t**3),rotate(-30)*(0,t**2),O,s=3));
+//draw(rightanglemark(rotate(-30)*(0,t**2),rotate(-60)*(0,t**1),O,s=3));
+[/asy]
+
+Cả hai tam giác đều là tam giác 30-60-90. Do đó, độ dài của cạnh ngắn hơn trong mỗi tam giác là một nửa của cạnh đối diện, và độ dài của cạnh dài hơn là $\sqrt{3}$ lần độ dài của cạnh ngắn hơn. Chúng ta áp dụng những事 thực này vào mỗi tam giác, bắt đầu từ $\triangle AOB$ và làm việc theo chiều kim đồng hồ.
+
+Từ $\triangle AOB$, chúng ta tìm thấy $AB = AO/2 = 8$ và $BO = AB\sqrt{3}=8\sqrt{3}$.
+
+Từ $\triangle BOC$, chúng ta tìm thấy $BC = BO/2 =4\sqrt{3}$ và $CO = BC\sqrt{3} =4\sqrt{3}\cdot\sqrt{3} = \boxed{12}$.",12,,Level 5,prealgebra,Prealgebra,True,"[asy]size(150); pair O; for(int i = 2; i < 5; ++i){
+draw(O--((2/sqrt(3))^i)*dir(30*i));
+}
+for(int g = 2; g < 4; ++g){
+draw( ((2/sqrt(3))^g)*dir(30*g)-- ((2/sqrt(3))^(g+1))*dir(30*g+30));
+}
+label(""16 cm"", O--(16/9)*dir(120), W);
+//label(""$30^{\circ}$"",.4*dir(0),dir(90));
+//label(""$30^{\circ}$"",.4*dir(25),dir(115));
+label(""$30^{\circ}$"",.4*dir(50),dir(140));
+label(""$30^{\circ}$"",.4*dir(85),dir(175));
+real t = (2/(sqrt(3)));
+//draw(rightanglemark((1,.1),(1,0),(.9,0),s=3));
+draw(rightanglemark(rotate(30)*(0,t**4),rotate(0)*(0,t**3),O,s=3));
+draw(rightanglemark(rotate(0)*(0,t**3),rotate(-30)*(0,t**2),O,s=3));
+//draw(rightanglemark(rotate(-30)*(0,t**2),rotate(-60)*(0,t**1),O,s=3));
+[/asy]"
+2033,"Cho một tam giác vuông mà độ dài của các cạnh đều là bội số nguyên của 8, thì số đơn vị trong chu vi nhỏ nhất có thể của tam giác như vậy là bao nhiêu?","Cho một tam giác vuông mà độ dài của các cạnh đều là bội số nguyên của 8, thì số đơn vị trong chu vi nhỏ nhất có thể của tam giác như vậy là bao nhiêu?","Tam giác vuông nhỏ nhất với độ dài nguyên là tam giác vuông $3 - 4 - 5$.  Vì không có chiều dài nào trong số đó là bội số của 8, chúng ta phải tăng tỷ lệ mỗi bên lên bằng một yếu tố của 8 để tạo ra một tam giác vuông mà các độ dài bên đều là bội số nguyên của 8.  Tam giác này có chu vi $3\cdot 8 + 4 \cdot 8 + 5 \cdot 8 = (3 + 4 + 5 )\cdot 8 = 12\cdot 8 = \boxed{96}$ đơn vị.",96,,Level 5,prealgebra,Prealgebra,False,nan
+4240,"Có bao nhiêu số nguyên dương nhỏ hơn hoặc bằng 10,000 chia hết cho 2, 5 hoặc 10?","Có bao nhiêu số nguyên dương nhỏ hơn hoặc bằng 10,000 chia hết cho 2, 5 hoặc 10?","Dưới 10.000, có 5.000 số chia hết cho 2, 2.000 số chia hết cho 5, và 1.000 số chia hết cho 10. (Mỗi số thứ hai chia hết cho 2, vì vậy $\frac{10,\!000}{2}$ là số bội của 2 nhỏ hơn hoặc bằng 10.000, mỗi số thứ năm chia hết cho 5, vì vậy $\frac{10,\!000}{5}$ là số bội của 5 nhỏ hơn hoặc bằng 10.000, v.v.) Nếu một số chia hết cho 10, thì nó cũng chia hết cho cả 2 và 5, chúng ta chỉ cần đếm số bội khác nhau của 2 và 5. Có 5.000 bội của 2, và 2.000 bội của 5, vì vậy khi cộng chúng lại, chúng ta được 7.000, và sau đó chúng ta phải trừ đi những số mà chúng ta đã đếm quá nhiều, những số đó chính là bội của 10, vì vậy khi trừ 1.000, chúng ta được $\boxed{6,\!000}$.","6,\!000",,Level 4,number_theory,Number Theory,False,nan
+4633,Tìm phản xạ của $\begin{pmatrix} -2 \\ 3 \end{pmatrix}$ qua vector $\begin{pmatrix} 2 \\ 1 \end{pmatrix}.$,Tìm phản xạ của $\begin{pmatrix} -2 \\ 3 \end{pmatrix}$ qua vector $\begin{pmatrix} 2 \\ 1 \end{pmatrix}.$,"Hãy để $\mathbf{v} = \begin{pmatrix} -2 \\ 3 \end{pmatrix}.$ Hãy để $\mathbf{r}$ là phản xạ của $\mathbf{v}$ qua vector $\begin{pmatrix} 2 \\ 1 \end{pmatrix},$ và hãy để $\mathbf{p}$ là hình chiếu của $\mathbf{v}$ lên $\begin{pmatrix} 2 \\ 1 \end{pmatrix}.$
+
+Lưu ý rằng $\mathbf{p}$ là trung điểm của $\mathbf{v}$ và $\mathbf{r}.$ Do đó, chúng ta có thể sử dụng $\mathbf{p}$ để tìm $\mathbf{r}.$
+
+[asy]
+usepackage(""amsmath"");
+
+unitsize(1 cm);
+
+pair D, P, R, V;
+
+D = (2,1);
+V = (-2,3);
+R = reflect((0,0),D)*(V);
+P = (V + R)/2;
+
+draw((-2,0)--(3,0));
+draw((0,-4)--(0,3));
+draw((-D)--D,Arrow(6));
+draw((0,0)--V,red,Arrow(6));
+draw((0,0)--R,blue,Arrow(6));
+draw((0,0)--P,green,Arrow(6));
+draw(V--R,dashed);
+
+label(""$\mathbf{v} = \begin{pmatrix} -2 \\ 3 \end{pmatrix}$"", V, N);
+label(""$\begin{pmatrix} 2 \\ 1 \end{pmatrix}$"", D, E);
+label(""$\mathbf{r}$"", R, SE);
+label(""$\mathbf{p}$"", P, S);
+[/asy]
+
+Chúng ta có thể tính rằng
+\begin{align*}
+\mathbf{p} &= \operatorname{proj}_{\begin{pmatrix} 2 \\ 1 \end{pmatrix}} \begin{pmatrix} -2 \\ 3 \end{pmatrix} \\
+&= \frac{\begin{pmatrix} -2 \\ 3 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix}}{\begin{pmatrix} 2 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix}} \begin{pmatrix} 2 \\ 1 \end{pmatrix} \\
+&= \frac{-1}{5} \begin{pmatrix} 2 \\ 1 \end{pmatrix} \\
+&= \begin{pmatrix} -\frac{2}{5} \\ -\frac{1}{5} \end{pmatrix}.
+\end{align*}Vì $\mathbf{p}$ là trung điểm của $\mathbf{v}$ và $\mathbf{r},$ $\mathbf{p} = \frac{\begin{pmatrix} -2 \\ 3 \end{pmatrix} + \mathbf{r}}{2},$ nên
+\[\mathbf{r} = 2 \mathbf{p} - \mathbf{v} = 2 \begin{pmatrix} -\frac{2}{5} \\ -\frac{1}{5} \end{pmatrix} - \begin{pmatrix} -2 \\ 3 \end{pmatrix} = \boxed{\begin{pmatrix} 6/5 \\ -17/5 \end{pmatrix}}.\]",\begin{pmatrix} 6/5 \\ -17/5 \end{pmatrix},,Level 4,precalculus,Precalculus,False,nan
+1610,"Michael mất 0,30 giờ để đi bộ đến trường. Vậy anh ấy mất bao nhiêu giây để đi bộ đến trường?","Michael mất 0,30 giờ để đi bộ đến trường. Vậy anh ấy mất bao nhiêu giây để đi bộ đến trường?","Có 60 phút trong một giờ, và 60 giây trong một phút, vì vậy có $60\cdot60=3600$ giây trong một giờ. Do đó, Michael mất $(.30)(3600)=\boxed{1080}$ giây để đi bộ đến trường.",1080,,Level 4,prealgebra,Prealgebra,False,nan
+3753,Làm thế nào chúng ta có thể sắp xếp chỗ ngồi cho 6 người xung quanh một bàn tròn nếu Fred và Gwen khăng khăng đòi ngồi đối diện nhau? (Hai cách sắp xếp chỗ ngồi được coi là tương đương nếu một trong số chúng là một vòng quay của cái còn lại.),Làm thế nào chúng ta có thể sắp xếp chỗ ngồi cho 6 người xung quanh một bàn tròn nếu Fred và Gwen khăng khăng đòi ngồi đối diện nhau?  (Hai cách sắp xếp chỗ ngồi được coi là tương đương nếu một trong số chúng là một vòng quay của cái còn lại.),"Có 6 lựa chọn chỗ ngồi cho Fred ngồi. Một khi Fred đã ngồi, thì Gwen phải ngồi đối diện với anh ấy. Điều này để lại 4 người để đặt vào 4 chỗ ngồi còn lại, điều này có thể được thực hiện theo $4!$ cách. Tuy nhiên, chúng ta phải chia cho 6 để tính đến 6 vòng quay của bàn. Vì vậy, số lượng sắp xếp là $\dfrac{6 \times 1 \times 4!}{6} = 4! = \boxed{24}$. Ngoài ra, chúng ta có thể bắt đầu bằng cách cố định bàn xung quanh Fred, do đó loại bỏ vòng quay. Có 1 lựa chọn cho chỗ ngồi của Gwen, vì cô ấy phải ngồi đối diện với anh ấy. Điều này để lại 4 người để đặt vào 4 chỗ ngồi độc nhất, vì vậy số lượng sắp xếp là $4! = \boxed{24}$.",24,,Level 4,counting_and_probability,Counting & Probability,False,nan
+1738,"Mary và Jenna đang chơi một trò chơi trong đó mỗi cô gái tung một con xúc xắc hai mươi mặt với các số từ 1 đến 20 trên các mặt. Nếu số trên con xúc xắc mà Mary tung ra là một yếu tố của số trên con xúc xắc mà Jenna tung ra, thì Mary thắng. Nếu số trên con xúc xắc mà Jenna tung ra là một yếu tố của số trên con xúc xắc mà Mary tung ra, thì Jenna thắng. Có bao nhiêu lần tung có thể xảy ra để cả hai cô gái đều thắng?","Mary và Jenna đang chơi một trò chơi trong đó mỗi cô gái tung một con xúc xắc hai mươi mặt với các số từ 1 đến 20 trên các mặt. Nếu số trên con xúc xắc mà Mary tung ra là một yếu tố của số trên con xúc xắc mà Jenna tung ra, thì Mary thắng. Nếu số trên con xúc xắc mà Jenna tung ra là một yếu tố của số trên con xúc xắc mà Mary tung ra, thì Jenna thắng. Có bao nhiêu lần tung có thể xảy ra để cả hai cô gái đều thắng?","Chúng tôi đang cố gắng xác định có bao nhiêu tổ hợp có thể có của hai số giữa 1 và 20 sẽ khiến cho số thứ nhất là một ước của số thứ hai và số thứ hai là một ước của số thứ nhất.  Chúng tôi biết rằng tất cả các ước dương của một số dương, ngoại trừ chính số đó, đều nhỏ hơn số đó.  Do đó, nếu số của Jenna lớn hơn số của Mary, số của Jenna không thể là một ước của số của Mary, và Jenna không thể thắng.
+
+Tương tự, nếu số của Jenna nhỏ hơn số của Mary, số của Mary phải lớn hơn số của Jenna, số của Mary không thể là một ước của số của Jenna, và Mary không thể thắng.  Nếu số của Jenna bằng số của Mary, cả hai số của các cô gái đều là ước của số kia vì bất kỳ số nào cũng là ước của chính nó.  Do đó, chúng tôi có thể xác định rằng để cả hai cô gái đều thắng, họ phải tung cùng một số.  Vì có 20 số trên骰子, điều này có nghĩa là có $\boxed{20}$ lần tung mà cả hai cô gái đều thắng.",20,,Level 4,prealgebra,Prealgebra,False,nan
+3322,"Một quả bóng bay hình cầu chứa nước hạ cánh xuống vỉa hè, tạm thời bị dẹt thành một nửa cầu. Tỷ lệ của bán kính của quả bóng bay hình cầu so với bán kính của nửa cầu có thể được biểu thị dưới dạng $\sqrt[3]{a}$ với một số thực $a$. Tính $a$.","Một quả bóng bay hình cầu chứa nước hạ cánh xuống vỉa hè, tạm thời bị dẹt thành một nửa cầu. Tỷ lệ của bán kính của quả bóng bay hình cầu so với bán kính của nửa cầu có thể được biểu thị dưới dạng $\sqrt[3]{a}$ với một số thực $a$. Tính $a$.","Hãy để bán kính của nửa cầu là $r$.  Thể tích của một cầu với bán kính $r$ là $\frac{4}{3}\pi r^3$, vì vậy thể tích của một nửa cầu với bán kính $r$ là $\frac{2}{3}\pi r^3$.
+
+Hãy để bán kính của cầu là $x$, vì vậy chúng ta có \[\frac{4}{3}\pi x^3 = \frac{2}{3}\pi r^3.\]  Làm đơn giản cho kết quả $2x^3=r^3$.  Tỷ lệ mong muốn của bán kính của quả bóng cầu với bán kính của nửa cầu là $\frac{x}{r}$.  Chúng ta có \[\frac{x^3}{r^3} = \frac{1}{2}\] vì vậy \[\frac{x}{r} = \sqrt[3]{\frac{1}{2}}.\]  Vì vậy, chúng ta thấy $a=\boxed{\frac{1}{2}}$.",\frac{1}{2},,Level 5,geometry,Geometry,False,nan

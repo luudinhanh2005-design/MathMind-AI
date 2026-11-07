@@ -31,12 +31,17 @@ TRAIN_CLASSIFIED_CSV = PROCESSED_DIR / "algebra_train_classified.csv"
 MULTILABEL_V1_CSV = PROCESSED_DIR / "algebra_train_multilabel.csv"
 MULTILABEL_V2_CSV = PROCESSED_DIR / "algebra_train_multilabel_v2.csv"
 MULTILABEL_V3_CSV = PROCESSED_DIR / "algebra_train_multilabel_v3.csv"
+MATH_TRAIN_CSV = PROCESSED_DIR / "math_all_train.csv"
+MATH_TEST_CSV = PROCESSED_DIR / "math_all_test.csv"
 GOLD_MULTILABEL_CSV = EVAL_DIR / "gold_multilabel_100.csv"
 RAG_EVAL_CSV = EVAL_DIR / "rag_eval_100.csv"
+HARD_EVAL_CSV = EVAL_DIR / "rag_eval_hard.csv"
+GEOMETRY_EVAL_CSV = EVAL_DIR / "rag_eval_geometry.csv"
 
-INDEX_PATH = VECTOR_DB_DIR / "algebra.index"
+INDEX_PATH = VECTOR_DB_DIR / "math.index"
 DOCUMENTS_PATH = VECTOR_DB_DIR / "documents.json"
 VECTOR_CONFIG_PATH = VECTOR_DB_DIR / "config.json"
+FIGURE_DIR = DATA_DIR / "figures"
 
 # ---------------------------------------------------------------------------
 # Retrieval
@@ -78,6 +83,30 @@ VERIFY_MODE = os.getenv("VERIFY_MODE", "auto").strip().lower()
 VERIFY_TIMEOUT = float(os.getenv("VERIFY_TIMEOUT", "5"))
 VERIFY_MAX_RETRIES = int(os.getenv("VERIFY_MAX_RETRIES", "1"))
 
+# ---------------------------------------------------------------------------
+# Hình học 2D + đọc ảnh
+# ---------------------------------------------------------------------------
+GEOMETRY_ENABLED = os.getenv("GEOMETRY_ENABLED", "1") not in {"0", "false", "False"}
+GEOMETRY_MAX_SPEC_TOKENS = int(os.getenv("GEOMETRY_MAX_SPEC_TOKENS", "2500"))
+GEOMETRY_TOLERANCE = float(os.getenv("GEOMETRY_TOLERANCE", "0.02"))
+GEOMETRY_DPI = int(os.getenv("GEOMETRY_DPI", "200"))
+
+VISION_ENABLED = os.getenv("VISION_ENABLED", "1") not in {"0", "false", "False"}
+VISION_PROVIDER = os.getenv("VISION_PROVIDER", "openrouter").strip().lower()
+VISION_MODEL = os.getenv(
+    "VISION_MODEL", "nvidia/nemotron-3.5-super-vl:free"
+).strip()
+VISION_MODELS = [
+    item.strip()
+    for item in os.getenv(
+        "VISION_MODELS",
+        "nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free",
+    ).split(",")
+    if item.strip()
+]
+VISION_MAX_IMAGE_BYTES = int(os.getenv("VISION_MAX_IMAGE_BYTES", str(8 * 1024 * 1024)))
+
+
 PROVIDER_MODELS = {
     "groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     "qwen": os.getenv("QWEN_MODEL", "qwen-plus"),
@@ -115,7 +144,7 @@ DAILY_REQUEST_LIMITS = {
 # Tiện ích
 # ---------------------------------------------------------------------------
 def ensure_dirs() -> None:
-    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR):
+    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR, FIGURE_DIR):
         path.mkdir(parents=True, exist_ok=True)
 
 
