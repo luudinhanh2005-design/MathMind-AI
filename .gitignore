@@ -1,12 +1,19 @@
-.venv/
-.env
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
-data/logs/
+.venv/
+.env
+
+# MathMind-AI outputs (regenerable)
 data/cache/
-data/vector_db/*.index
-data/vector_db/documents.json
-*.gguf
-finetune/outputs/
-finetune/*.jsonl
+data/logs/quota.json
+data/figures/
+data/evaluation/*_predictions.csv
+data/evaluation/*_report.json
+data/evaluation/hard_eval_report.json
+
+# OS
+.DS_Store
+Thumbs.db
