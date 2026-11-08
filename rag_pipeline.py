@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass, field
 
 import router
@@ -10,6 +9,9 @@ from config import (
     classify_difficulty,
     GEOMETRY_ENABLED,
     HARD_KEYWORDS,
+    HARD_PROVIDERS,
+    MAX_CONTEXT_CHARS,
+    MAX_CONTEXT_CHARS_HARD,
     MIN_SCORE,
     REASONING_EFFORT,
     REASONING_EFFORT_HARD,
@@ -22,7 +24,7 @@ from config import (
     VERIFY_MAX_RETRIES,
     VERIFY_MODE,
 )
-from math_utils import extract_boxed
+from math_utils import answers_equivalent, extract_boxed
 from prompts import build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
 from verifier import STATUS_FAILED, VerificationResult, verify_answer
@@ -139,11 +141,25 @@ class RAGPipeline:
                 min_score=min_score if min_score is not None else MIN_SCORE,
             )
 
-        context = Retriever.format_context(documents) if documents else ""
+        context = (
+            Retriever.format_context(
+                documents,
+                max_solution_chars=(
+                    MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS
+                ),
+            )
+            if documents
+            else ""
+        )
         messages = build_messages(question, context)
 
+        # Bài khó có thể được đẩy lên provider mạnh hơn (nếu cấu hình).
+        generation_providers = providers
+        if providers is None and is_hard and HARD_PROVIDERS:
+            generation_providers = HARD_PROVIDERS
+
         kwargs = {
-            "providers": providers,
+            "providers": generation_providers,
             "model": model,
             "use_cache": use_cache,
         }
@@ -177,20 +193,29 @@ class RAGPipeline:
                 result = self.generator(messages, **kwargs)
                 all_results.append(result)
 
-            # Chọn đáp án xuất hiện nhiều nhất.
-            boxed_votes: Counter[str] = Counter()
-            for r in all_results:
-                boxed = extract_boxed(r.text)
-                if boxed:
-                    boxed_votes[boxed] += 1
+            # Gom phiếu theo đáp án tương đương (0.5 và \frac{1}{2} là một),
+            # tránh chia phiếu chỉ vì khác cách viết.
+            votes: list[tuple[str, int]] = []
+            for candidate in all_results:
+                boxed = extract_boxed(candidate.text)
+                if not boxed:
+                    continue
+                for position, (representative, count) in enumerate(votes):
+                    if answers_equivalent(boxed, representative):
+                        votes[position] = (representative, count + 1)
+                        break
+                else:
+                    votes.append((boxed, 1))
 
-            if boxed_votes:
-                most_common_boxed, _ = boxed_votes.most_common(1)[0]
-                # Chọn result đầu tiên có boxed bằng với phần nhiều.
+            if votes:
+                representative, _ = max(votes, key=lambda item: item[1])
                 result = next(
-                    r
-                    for r in all_results
-                    if extract_boxed(r.text) == most_common_boxed
+                    candidate
+                    for candidate in all_results
+                    if extract_boxed(candidate.text)
+                    and answers_equivalent(
+                        extract_boxed(candidate.text), representative
+                    )
                 )
             else:
                 result = all_results[0]

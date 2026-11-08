@@ -160,8 +160,10 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 | `TOP_K` | `8` | Số bài tham khảo cho câu dễ/trung bình. |
 | `TOP_K_MAX` | `16` | Trần khi bài khó cần gấp đôi ngữ cảnh. |
 | `MAX_CONTEXT_CHARS` | `600` | Độ dài lời giải tham khảo đưa vào prompt (mỗi bài). |
+| `MAX_CONTEXT_CHARS_HARD` | `900` | Như trên nhưng cho bài khó. |
 | `MIN_SCORE` | `0.25` | Ngưỡng cosine tối thiểu để giữ một bài. |
 | `LEXICAL_BOOST` | `0.15` | Trọng số cộng thêm khi khớp từ khóa toán. |
+| `HARD_PROVIDERS` | *(trống)* | Thứ tự provider riêng cho bài khó, ví dụ `groq,qwen,ollama`. Để trống = giữ nguyên `LLM_PROVIDER`. |
 | `REASONING_EFFORT` | `auto` | `auto` = không gửi tham số (tránh lỗi 400); hoặc `none/low/medium/high`. |
 | `REASONING_EFFORT_HARD` | `high` | Mức reasoning riêng cho bài khó khi `REASONING_EFFORT=auto`. |
 | `SELF_CONSISTENCY` | `0` | Bật self-consistency cho mọi câu. |

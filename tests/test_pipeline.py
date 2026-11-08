@@ -208,6 +208,38 @@ def test_easy_question_keeps_top_k():
     assert retriever.calls[0][1] == 3
 
 
+def test_hard_question_uses_hard_providers_when_configured(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "HARD_PROVIDERS", ["groq", "ollama"])
+    captured = []
+
+    def fake_generator(messages, **kwargs):
+        captured.append(kwargs)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0")
+    pipeline.answer("Tính 2 + 3")
+
+    assert captured[0]["providers"] == ["groq", "ollama"]
+    assert captured[1]["providers"] is None
+
+
+def test_explicit_providers_win_over_hard_providers(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "HARD_PROVIDERS", ["groq"])
+    captured = []
+
+    def fake_generator(messages, **kwargs):
+        captured.append(kwargs)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer(
+        "Giải bất phương trình x^2 - 5x + 6 > 0", providers=["ollama"]
+    )
+
+    assert captured[0]["providers"] == ["ollama"]
+
+
 def test_reasoning_effort_only_sent_for_hard(monkeypatch):
     monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT", "")
     monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT_HARD", "high")
@@ -268,6 +300,22 @@ def test_self_consistency_votes_for_most_common_answer(monkeypatch):
 
     assert len(calls) == 3
     assert result.final_answer == "2"
+
+
+def test_self_consistency_groups_equivalent_answers(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SELF_CONSISTENCY_N", 3)
+    answers = [r"\boxed{\frac{1}{2}}", r"\boxed{0.5}", r"\boxed{0.7}"]
+    calls = []
+
+    def fake_generator(messages, **kwargs):
+        calls.append(messages)
+        return FakeResult(text=answers[len(calls) - 1])
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    result = pipeline.answer("Câu hỏi mới", use_rag=False, self_consistency=True)
+
+    # \frac{1}{2} và 0.5 phải được tính là cùng một đáp án.
+    assert result.final_answer in {r"\frac{1}{2}", "0.5"}
 
 
 def test_self_consistency_auto_hard_only(monkeypatch):

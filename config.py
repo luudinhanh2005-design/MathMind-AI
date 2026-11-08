@@ -56,6 +56,10 @@ TOP_K = int(os.getenv("TOP_K", "8"))
 TOP_K_MAX = int(os.getenv("TOP_K_MAX", "16"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.25"))
 MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "600"))
+# Bài khó được đọc lời giải tham khảo dài hơn (nhiều bước biến đổi hơn).
+MAX_CONTEXT_CHARS_HARD = int(
+    os.getenv("MAX_CONTEXT_CHARS_HARD", str(MAX_CONTEXT_CHARS * 3 // 2))
+)
 LABEL_BOOST = float(os.getenv("LABEL_BOOST", "0.03"))
 LEXICAL_BOOST = float(os.getenv("LEXICAL_BOOST", "0.15"))
 DEDUPE = os.getenv("DEDUPE", "1") not in {"0", "false", "False"}
@@ -68,6 +72,13 @@ LLM_MODEL = os.getenv("LLM_MODEL", "")  # nếu đặt, chỉ override model c�
 LLM_FALLBACKS = [
     item.strip()
     for item in os.getenv("LLM_FALLBACKS", "qwen,openrouter,ollama").split(",")
+    if item.strip()
+]
+# Thứ tự provider riêng cho bài khó. Để trống = dùng LLM_PROVIDER như bình thường.
+# Ví dụ: HARD_PROVIDERS=groq,qwen,ollama (chỉ nên bật khi còn quota).
+HARD_PROVIDERS = [
+    item.strip()
+    for item in os.getenv("HARD_PROVIDERS", "").split(",")
     if item.strip()
 ]
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
@@ -279,6 +290,8 @@ def runtime_config() -> dict:
         "top_k_max": TOP_K_MAX,
         "min_score": MIN_SCORE,
         "max_context_chars": MAX_CONTEXT_CHARS,
+        "max_context_chars_hard": MAX_CONTEXT_CHARS_HARD,
+        "hard_providers": HARD_PROVIDERS,
         "reasoning_effort": REASONING_EFFORT or "auto (không gửi tham số)",
         "reasoning_effort_hard": REASONING_EFFORT_HARD or "off",
         "self_consistency": SELF_CONSISTENCY,

@@ -13,9 +13,11 @@ Nguyên tắc:
 3. Không bịa dữ kiện. Nếu đề thiếu thông tin hoặc không thể giải chắc chắn, nói rõ
    điều đó và đưa hướng tiếp cận thay vì đoán bừa.
 4. Đáp án cuối cùng phải đặt trong \\boxed{...}, chỉ một lần, ở cuối lời giải.
-5. Nếu là trắc nghiệm, ghi rõ phương án chọn trong \\boxed{}.
-6. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác.
-7. Với bài hình học, nêu rõ giả thiết, kết luận, các điểm phụ (nếu có) và lý do
+5. Trước khi đưa ra \\boxed{}, tự kiểm tra lại: thay đáp án vào đề/điều kiện,
+   kiểm tra dấu và đơn vị. Nếu không khớp, sửa lại thay vì giữ đáp án cũ.
+6. Nếu là trắc nghiệm, ghi rõ phương án chọn trong \\boxed{}.
+7. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác.
+8. Với bài hình học, nêu rõ giả thiết, kết luận, các điểm phụ (nếu có) và lý do
    dựng điểm phụ. Không khẳng định điều chưa chứng minh."""
 
 NO_CONTEXT_NOTE = (
