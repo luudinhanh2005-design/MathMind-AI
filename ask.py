@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from config import MIN_SCORE, TOP_K, setup_utf8
+from config import MIN_SCORE, TOP_K, runtime_config, setup_utf8
 from rag_pipeline import RAGAnswer, RAGPipeline
 from router import AllProvidersFailed
 
@@ -125,7 +125,30 @@ def main() -> None:
         choices=["none", "low", "medium", "high"],
         help="Khả năng reasoning của model (Groq gpt-oss)",
     )
+    consistency_group = parser.add_mutually_exclusive_group()
+    consistency_group.add_argument(
+        "--self-consistency",
+        action="store_true",
+        dest="self_consistency",
+        default=None,
+        help="Bật self-consistency (chạy LLM nhiều lần và bỏ phiếu đáp án)",
+    )
+    consistency_group.add_argument(
+        "--no-self-consistency",
+        action="store_false",
+        dest="self_consistency",
+        help="Tắt self-consistency",
+    )
+    parser.add_argument(
+        "--show-config",
+        action="store_true",
+        help="In cấu hình hiệu lực (sau khi áp dụng .env) rồi thoát",
+    )
     args = parser.parse_args()
+
+    if args.show_config:
+        print(json.dumps(runtime_config(), ensure_ascii=False, indent=2))
+        return
 
     pipeline = RAGPipeline()
     providers = [item for item in args.provider.split(",") if item.strip()] or None
@@ -144,6 +167,7 @@ def main() -> None:
                 max_tokens=args.max_tokens,
                 draw=not args.no_draw,
                 reasoning_effort=args.reasoning_effort,
+                self_consistency=args.self_consistency,
             )
         except AllProvidersFailed as error:
             print(f"LỖI: {error}")

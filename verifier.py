@@ -523,6 +523,24 @@ def _extract_equations(question: str) -> list[_Equation]:
 # ---------------------------------------------------------------------------
 # Trích xuất bất phương trình
 # ---------------------------------------------------------------------------
+def _is_inequality_request(question: str) -> bool:
+    """Đề có thực sự yêu cầu giải bất phương trình/tìm tập nghiệm không.
+
+    Dùng để tránh nhầm điều kiện phụ ("cho x > 0") thành bài toán cần kiểm.
+    """
+    lower = question.lower()
+    return any(
+        marker in lower
+        for marker in (
+            "bất phương trình",
+            "bat phuong trinh",
+            "tập nghiệm",
+            "tap nghiem",
+            "nghiệm của bất",
+        )
+    )
+
+
 def _extract_inequalities(question: str) -> list[_Inequality]:
     """Trích xuất các bất phương trình từ câu hỏi."""
     text = _strip_noise(question)
@@ -547,14 +565,16 @@ def _extract_inequalities(question: str) -> list[_Inequality]:
             if any(op in row for op in (">", "<", "≥", "≤", "\\ge", "\\le", "\\gt", "\\lt")):
                 raw_candidates.append(row)
 
-    # Fallback: tìm bất phương trình trong văn bản thù
-    # Tìm mẫu: biểu thức >/</>=/<= biểu thức
-    for match in re.finditer(
-        r"([0-9A-Za-z]+(?:[\-+*/^()][0-9A-Za-z]+)*)\s*(>=|<=|>|<)\s*"
-        r"([0-9A-Za-z]+(?:[\-+*/^()][0-9A-Za-z]+)*)",
-        plain,
-    ):
-        raw_candidates.append(match.group(0))
+    # Fallback: đề viết chữ thường, không có $...$. Chỉ bật khi đề thật sự
+    # yêu cầu giải bất phương trình, tránh bắt nhầm điều kiện phụ.
+    if not raw_candidates and _is_inequality_request(question):
+        for match in re.finditer(
+            r"([0-9A-Za-z]+(?:\s*[\-+*/^()]\s*[0-9A-Za-z]+)*)\s*"
+            r"(>=|<=|>|<)\s*"
+            r"([0-9A-Za-z]+(?:\s*[\-+*/^()]\s*[0-9A-Za-z]+)*)",
+            plain,
+        ):
+            raw_candidates.append(match.group(0))
 
     inequalities: list[_Inequality] = []
     seen: set[str] = set()
@@ -1092,6 +1112,36 @@ def _verify_inequality(ineq: _Inequality, answer: str) -> VerificationResult:
             "sympy_inequality",
             f"Tập giải {sympy.sstr(solution_set)} khớp đáp án.",
         )
+
+    # Đáp án cũng là một bất phương trình cùng biến (ví dụ "x > 3"):
+    # so sánh tập nghiệm. Chỉ kết luận verified khi hai tập bằng nhau.
+    answer_ineq = _parse_inequality_text(answer)
+    if answer_ineq is not None and answer_ineq.symbols == ineq.symbols:
+        try:
+            if answer_ineq.op == ">":
+                answer_set = sympy.solveset(
+                    answer_ineq.expr > 0, variable, domain=sympy.S.Reals
+                )
+            elif answer_ineq.op == "<":
+                answer_set = sympy.solveset(
+                    answer_ineq.expr < 0, variable, domain=sympy.S.Reals
+                )
+            elif answer_ineq.op == ">=":
+                answer_set = sympy.solveset(
+                    answer_ineq.expr >= 0, variable, domain=sympy.S.Reals
+                )
+            else:
+                answer_set = sympy.solveset(
+                    answer_ineq.expr <= 0, variable, domain=sympy.S.Reals
+                )
+            if answer_set == solution_set:
+                return VerificationResult(
+                    STATUS_VERIFIED,
+                    "sympy_inequality",
+                    f"Tập nghiệm {sympy.sstr(answer_set)} trùng với tập giải.",
+                )
+        except Exception:  # noqa: BLE001 - không kết luận khi không chắc
+            pass
 
     return VerificationResult(
         STATUS_UNVERIFIED,

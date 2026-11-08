@@ -8,7 +8,8 @@ Nguyên tắc:
 1. Trình bày lời giải theo từng bước rõ ràng, dùng ký hiệu toán học chuẩn LaTeX.
    Mỗi bước quan trọng phải nêu lý do: định lý, tính chất hoặc phép biến đổi đã dùng.
 2. Nếu có "Bài tham khảo", chỉ dùng khi thật sự liên quan. Không bê nguyên lời giải
-   của bài khác nếu đề bài khác.
+   của bài khác nếu đề bài khác. Có thể học cách biến đổi và dạng đáp án từ bài
+   cùng dạng, nhưng phải tự tính lại cho đề đang hỏi.
 3. Không bịa dữ kiện. Nếu đề thiếu thông tin hoặc không thể giải chắc chắn, nói rõ
    điều đó và đưa hướng tiếp cận thay vì đoán bừa.
 4. Đáp án cuối cùng phải đặt trong \\boxed{...}, chỉ một lần, ở cuối lời giải.
@@ -27,7 +28,7 @@ def build_user_prompt(question: str, context: str = "") -> str:
     parts = [f"Đề bài:\n{question.strip()}"]
     if context.strip():
         parts.append(
-            "Bài tham khảo (có thể không hoàn toàn liên quan):\n"
+            "Bài tham khảo (cùng dạng, có lời giải — chỉ dùng khi thật sự liên quan):\n"
             f"{context.strip()}"
         )
     else:

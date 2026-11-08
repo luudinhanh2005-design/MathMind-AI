@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 
 import router
 from config import (
+    classify_difficulty,
     GEOMETRY_ENABLED,
+    HARD_KEYWORDS,
     MIN_SCORE,
     REASONING_EFFORT,
+    REASONING_EFFORT_HARD,
+    SELF_CONSISTENCY,
+    SELF_CONSISTENCY_AUTO_HARD,
+    SELF_CONSISTENCY_N,
     TOP_K,
+    TOP_K_MAX,
     VERIFY_ENABLED,
     VERIFY_MAX_RETRIES,
     VERIFY_MODE,
@@ -49,6 +57,7 @@ class RAGAnswer:
     attempts: list[dict] = field(default_factory=list)
     figure: dict | None = None
     explanation: str = ""
+    difficulty: str = "easy"
 
     def to_dict(self) -> dict:
         return {
@@ -85,6 +94,7 @@ class RAGAnswer:
             else None,
             "figure": self.figure,
             "explanation": self.explanation,
+            "difficulty": self.difficulty,
             "attempts": self.attempts,
         }
 
@@ -107,16 +117,25 @@ class RAGPipeline:
         max_tokens: int | None = None,
         draw: bool = True,
         reasoning_effort: str | None = None,
+        self_consistency: bool | None = None,
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
             raise ValueError("Câu hỏi rỗng")
 
+        # --- Phân loại độ khó ---
+        difficulty = classify_difficulty(question)
+        is_hard = difficulty == "hard"
+
+        # Điều chỉnh top_k cho bài khó: lấy nhiều ngữ cảnh hơn, có trần để
+        # tránh prompt phình to làm chậm và loãng ngữ cảnh.
+        effective_top_k = min(top_k * 2, TOP_K_MAX) if is_hard else top_k
+
         documents: list[Document] = []
         if use_rag:
             documents = self.retriever.retrieve(
                 question,
-                top_k=top_k,
+                top_k=effective_top_k,
                 min_score=min_score if min_score is not None else MIN_SCORE,
             )
 
@@ -132,10 +151,51 @@ class RAGPipeline:
             kwargs["temperature"] = temperature
         if max_tokens is not None:
             kwargs["max_tokens"] = max_tokens
-        if reasoning_effort is not None:
-            kwargs["reasoning_effort"] = reasoning_effort
+        # Reasoning: ưu tiên giá trị người dùng truyền, sau đó cấu hình chung,
+        # cuối cùng là mức riêng cho bài khó. Chuỗi rỗng = không gửi tham số.
+        effective_reasoning = (
+            reasoning_effort or REASONING_EFFORT or (
+                REASONING_EFFORT_HARD if is_hard else ""
+            )
+        )
+        if effective_reasoning:
+            kwargs["reasoning_effort"] = effective_reasoning
 
-        result = self.generator(messages, **kwargs)
+        # Quyết định có dùng self-consistency hay không.
+        if self_consistency is None:
+            use_self_consistency = SELF_CONSISTENCY or (
+                is_hard and SELF_CONSISTENCY_AUTO_HARD
+            )
+        else:
+            use_self_consistency = bool(self_consistency)
+        use_self_consistency = use_self_consistency and SELF_CONSISTENCY_N > 1
+
+        # Nếu dùng self-consistency, chạy generator N lần và bỏ phiếu đáp án.
+        if use_self_consistency:
+            all_results: list = []
+            for _ in range(SELF_CONSISTENCY_N):
+                result = self.generator(messages, **kwargs)
+                all_results.append(result)
+
+            # Chọn đáp án xuất hiện nhiều nhất.
+            boxed_votes: Counter[str] = Counter()
+            for r in all_results:
+                boxed = extract_boxed(r.text)
+                if boxed:
+                    boxed_votes[boxed] += 1
+
+            if boxed_votes:
+                most_common_boxed, _ = boxed_votes.most_common(1)[0]
+                # Chọn result đầu tiên có boxed bằng với phần nhiều.
+                result = next(
+                    r
+                    for r in all_results
+                    if extract_boxed(r.text) == most_common_boxed
+                )
+            else:
+                result = all_results[0]
+        else:
+            result = self.generator(messages, **kwargs)
 
         sources = [
             Source(
@@ -221,4 +281,5 @@ class RAGPipeline:
             verification=verification,
             figure=figure,
             attempts=getattr(result, "attempts", []),
+            difficulty=difficulty,
         )

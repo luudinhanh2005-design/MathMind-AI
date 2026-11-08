@@ -88,6 +88,37 @@ def test_sqrt_is_supported():
     assert status(question, "4") == "failed"
 
 
+def test_inequality_plain_text_is_verified():
+    """Đề không có $...$ vẫn phải nhận được bất phương trình."""
+    question = "Giải bất phương trình x^2 - 5x + 6 > 0"
+    assert status(question, "4") == "verified"
+    assert status(question, "2") == "failed"
+
+
+def test_inequality_interval_is_verified():
+    question = "Giải bất phương trình x^2 - 4 <= 0"
+    assert status(question, "[-2, 2]") == "verified"
+    # Khoảng ngược (trái >= phải) chắc chắn sai.
+    assert status(question, "(3, 1)") == "failed"
+
+
+def test_inequality_answer_as_inequality():
+    question = "Giải bất phương trình x - 1 > 0"
+    assert status(question, "x > 1") == "verified"
+    # Không chắc sai thì phải là unverified, không được failed.
+    assert status(question, "x < 1") == "unverified"
+
+
+def test_condition_is_not_treated_as_inequality_problem():
+    """Điều kiện phụ "cho x > 0" không được dùng để kết luận đáp án."""
+    question = "Cho x > 0. Tìm giá trị nhỏ nhất của x + 1/x"
+    assert status(question, "2") == "unverified"
+
+
+def test_expression_value_is_verified():
+    assert status("Tính giá trị của 2^3 + 1", "9") == "verified"
+
+
 def test_disabled_verifier_returns_unverified(monkeypatch):
     monkeypatch.setattr(verifier, "VERIFY_ENABLED", False)
     result = verify_answer("Giải phương trình x + 1 = 2", "", "1")

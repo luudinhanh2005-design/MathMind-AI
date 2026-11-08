@@ -123,6 +123,15 @@ QWEN_MODEL=qwen-max
 # Không tự vẽ hình (tắt vẽ mặc định)
 .\.venv\Scripts\python.exe ask.py "..." --no-draw
 
+# Xem cấu hình hiệu lực sau khi áp dụng .env (TOP_K, reasoning, self-consistency)
+.\.venv\Scripts\python.exe ask.py --show-config
+
+# Bật self-consistency (chạy LLM 3 lần, bỏ phiếu đáp án; chậm hơn ~3 lần)
+.\.venv\Scripts\python.exe ask.py "..." --self-consistency
+
+# Ép mức reasoning cho Groq gpt-oss
+.\.venv\Scripts\python.exe ask.py "..." --reasoning-effort high
+
 # Chỉ tìm bài tương tự, không gọi LLM
 .\.venv\Scripts\python.exe search_rag.py "Tính diện tích hình tròn bán kính 5"
 
@@ -144,6 +153,25 @@ Sau đó thêm `ollama` vào `LLM_FALLBACKS` (mặc định đã có).
 
 Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nemotron-3.5-super-vl:free`, miễn phí trên OpenRouter). Ảnh tối đa 8 MB.
 
+### Cấu hình retrieval & routing
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `TOP_K` | `8` | Số bài tham khảo cho câu dễ/trung bình. |
+| `TOP_K_MAX` | `16` | Trần khi bài khó cần gấp đôi ngữ cảnh. |
+| `MAX_CONTEXT_CHARS` | `600` | Độ dài lời giải tham khảo đưa vào prompt (mỗi bài). |
+| `MIN_SCORE` | `0.25` | Ngưỡng cosine tối thiểu để giữ một bài. |
+| `LEXICAL_BOOST` | `0.15` | Trọng số cộng thêm khi khớp từ khóa toán. |
+| `REASONING_EFFORT` | `auto` | `auto` = không gửi tham số (tránh lỗi 400); hoặc `none/low/medium/high`. |
+| `REASONING_EFFORT_HARD` | `high` | Mức reasoning riêng cho bài khó khi `REASONING_EFFORT=auto`. |
+| `SELF_CONSISTENCY` | `0` | Bật self-consistency cho mọi câu. |
+| `SELF_CONSISTENCY_N` | `3` | Số lần sinh để bỏ phiếu. |
+| `SELF_CONSISTENCY_AUTO_HARD` | `0` | `1` = tự bật self-consistency cho bài khó. |
+
+Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`: chấm điểm theo
+từ khóa và độ phức tạp (phân số, căn, lũy thừa, độ dài đề). Bài khó lấy gấp đôi
+ngữ cảnh và dùng mức reasoning cao hơn.
+
 ## Đánh giá
 
 ```powershell
@@ -152,8 +180,20 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 
 # RAG end-to-end (cần API key hoặc Ollama)
 .\.venv\Scripts\python.exe evaluate_rag.py --limit 20
+
+# Song song cho provider cloud (Ollama nên để workers=1)
+.\.venv\Scripts\python.exe evaluate_rag.py --limit 20 --workers 3
+
+# Chạy tiếp: bỏ qua các câu đã chấm xong trong file predictions cũ
+.\.venv\Scripts\python.exe evaluate_rag.py --limit 20 --resume
+
+# So sánh không dùng RAG
 .\.venv\Scripts\python.exe evaluate_rag.py --limit 20 --no-rag
 ```
+
+Kết quả được ghi lại **sau mỗi câu**, nên có thể Ctrl+C giữa chừng mà không mất
+phần đã chấm. Báo cáo có thêm cột `difficulty` và mục `by_difficulty` để so sánh
+nhánh dễ/khó.
 
 Baseline retrieval hiện tại trên 100 câu test (91 câu có nhãn để chấm):
 

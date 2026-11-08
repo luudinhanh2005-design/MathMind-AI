@@ -51,7 +51,9 @@ EMBEDDING_MODEL = os.getenv(
     "EMBEDDING_MODEL",
     "bkai-foundation-models/vietnamese-bi-encoder",
 )
-TOP_K = int(os.getenv("TOP_K", "4"))
+TOP_K = int(os.getenv("TOP_K", "8"))
+# Trần số bài tham khảo khi bài khó cần gấp đôi ngữ cảnh.
+TOP_K_MAX = int(os.getenv("TOP_K_MAX", "16"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.25"))
 MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "600"))
 LABEL_BOOST = float(os.getenv("LABEL_BOOST", "0.03"))
@@ -73,10 +75,130 @@ MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "3000"))
 MAX_TRUNCATION_TOKENS = int(os.getenv("MAX_TRUNCATION_TOKENS", "32000"))
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "120"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
-# Nếu bật, router sẽ ưu tiên model không reasoning khi gặp truncation trên bài khó.
-REASONING_EFFORT = os.getenv("REASONING_EFFORT", "auto").strip().lower()
+# Reasoning effort hợp lệ theo API OpenAI-compatible. "auto" (hoặc giá trị lạ)
+# nghĩa là KHÔNG gửi tham số này, tránh lỗi 400 từ provider.
+VALID_REASONING_EFFORTS = ("none", "low", "medium", "high")
+
+
+def _normalize_reasoning(value: str) -> str:
+    value = str(value).strip().lower()
+    return value if value in VALID_REASONING_EFFORTS else ""
+
+
+REASONING_EFFORT = _normalize_reasoning(os.getenv("REASONING_EFFORT", "auto"))
+# Bài khó dùng mức reasoning cao hơn (chỉ áp dụng khi không có giá trị toàn cục).
+REASONING_EFFORT_HARD = _normalize_reasoning(
+    os.getenv("REASONING_EFFORT_HARD", "high")
+)
+# Self-consistency: chạy LLM N lần và bỏ phiếu đáp án. Chỉ bật cho bài khó.
+SELF_CONSISTENCY = os.getenv("SELF_CONSISTENCY", "0") not in {"0", "false", "False"}
+SELF_CONSISTENCY_N = int(os.getenv("SELF_CONSISTENCY_N", "3"))
+# Nếu = 1, bài khó tự bật self-consistency kể cả khi SELF_CONSISTENCY=0.
+SELF_CONSISTENCY_AUTO_HARD = os.getenv(
+    "SELF_CONSISTENCY_AUTO_HARD", "0"
+) not in {"0", "false", "False"}
 CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
+
+# ---------------------------------------------------------------------------
+# Difficulty-based routing
+# ---------------------------------------------------------------------------
+# Từ khóa đánh dấu bài khó (Level 4-5). Nếu đề chứa từ khóa này, dùng model mạnh
+# hơn và bật self-consistency.
+HARD_KEYWORDS = (
+    "bậc hai",
+    "bậc 2",
+    "phương trình bậc hai",
+    "phương trình bậc ba",
+    "hệ phương trình",
+    "bất phương trình",
+    "tích phân",
+    "đạo hàm",
+    "giới hạn",
+    "dãy số",
+    "cấp số",
+    "tâm trùng",
+    "đường tròn nội tiếp",
+    "đường tròn ngoại tiếp",
+    "tiếp tuyến",
+    "cát tuyến",
+    "đồng quy",
+    "tương ứng",
+    "đảo ngược",
+    "biến đổi",
+    "độ phức tạp",
+    "tối ưu",
+    "tối đa",
+    "tối thiểu",
+    "giá trị lớn nhất",
+    "giá trị nhỏ nhất",
+    "HSG",
+    "olympiad",
+    "đề thi",
+    "chương trình",
+    "THPT",
+    # Hình học / chứng minh thường ở mức vận dụng cao.
+    "chứng minh",
+    "tam giác",
+    "tứ giác",
+    "đường tròn",
+    "tiếp xúc",
+    "trọng tâm",
+    "trực tâm",
+    "ngoại tiếp",
+    "nội tiếp",
+    "đồng dạng",
+    "song song",
+    "vuông góc",
+)
+
+# Từ khóa đánh dấu bài dễ (Level 1-2).
+EASY_KEYWORDS = (
+    "cộng",
+    "trừ",
+    "nhân",
+    "chia",
+    "phép tính",
+    "số nguyên",
+    "số thực",
+    "đơn giản hóa",
+    "rút gọn",
+    "tính giá trị",
+)
+
+
+def classify_difficulty(question: str) -> str:
+    """Nhận diện độ khó của đề bài.
+
+    Chấm điểm mềm thay vì khớp từ khóa đầu tiên: đề vừa có từ khóa dễ vừa có
+    dấu hiệu phức tạp (phân số, căn, lũy thừa, đề dài) sẽ được xếp đúng hơn.
+
+    Trả về "hard" hoặc "easy".
+    """
+    text = str(question).lower().strip()
+    if not text:
+        return "easy"
+
+    hard_hits = sum(1 for kw in HARD_KEYWORDS if kw in text)
+    easy_hits = sum(1 for kw in EASY_KEYWORDS if kw in text)
+    complex_marks = sum(
+        text.count(mark) for mark in ("\\frac", "\\sqrt", "^", "\\int", "\\sum", "\\lim")
+    )
+
+    hard_score = hard_hits * 2
+    if complex_marks >= 2:
+        hard_score += 1
+    if len(text) >= 220:
+        hard_score += 1
+
+    easy_score = easy_hits * 2
+    if len(text) < 60:
+        easy_score += 1
+
+    if hard_score != easy_score:
+        return "hard" if hard_score > easy_score else "easy"
+    # Hòa điểm: ưu tiên an toàn (nhiều ngữ cảnh hơn) khi có ký hiệu phức tạp.
+    return "hard" if complex_marks else "easy"
 
 # ---------------------------------------------------------------------------
 # Verifier (SymPy)
@@ -147,6 +269,26 @@ DAILY_REQUEST_LIMITS = {
 # ---------------------------------------------------------------------------
 # Tiện ích
 # ---------------------------------------------------------------------------
+def runtime_config() -> dict:
+    """Cấu hình hiệu lực sau khi đã áp dụng .env (dùng để kiểm tra nhanh)."""
+    return {
+        "provider": LLM_PROVIDER,
+        "fallbacks": LLM_FALLBACKS,
+        "models": PROVIDER_MODELS,
+        "top_k": TOP_K,
+        "top_k_max": TOP_K_MAX,
+        "min_score": MIN_SCORE,
+        "max_context_chars": MAX_CONTEXT_CHARS,
+        "reasoning_effort": REASONING_EFFORT or "auto (không gửi tham số)",
+        "reasoning_effort_hard": REASONING_EFFORT_HARD or "off",
+        "self_consistency": SELF_CONSISTENCY,
+        "self_consistency_n": SELF_CONSISTENCY_N,
+        "self_consistency_auto_hard": SELF_CONSISTENCY_AUTO_HARD,
+        "verify_enabled": VERIFY_ENABLED,
+        "verify_timeout": VERIFY_TIMEOUT,
+    }
+
+
 def ensure_dirs() -> None:
     for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR, FIGURE_DIR):
         path.mkdir(parents=True, exist_ok=True)

@@ -19,6 +19,7 @@ from config import (
     PROVIDER_BASE_URLS,
     PROVIDER_MODELS,
     VECTOR_CONFIG_PATH,
+    runtime_config,
     setup_utf8,
 )
 from llm_client import is_configured
@@ -48,6 +49,27 @@ def main() -> None:
 
     print(f"Python: {sys.version.split()[0]}")
     print(f"Provider chính: {LLM_PROVIDER}\n")
+
+    effective = runtime_config()
+    print("Cấu hình hiệu lực (sau .env):")
+    print(
+        f"  TOP_K={effective['top_k']} (trần {effective['top_k_max']})"
+        f" | MIN_SCORE={effective['min_score']}"
+        f" | CONTEXT={effective['max_context_chars']} ký tự"
+    )
+    print(
+        f"  reasoning={effective['reasoning_effort']}"
+        f" | reasoning bài khó={effective['reasoning_effort_hard']}"
+    )
+    print(
+        f"  self-consistency={effective['self_consistency']}"
+        f" (N={effective['self_consistency_n']},"
+        f" auto-hard={effective['self_consistency_auto_hard']})"
+    )
+    print(
+        f"  verifier={'bật' if effective['verify_enabled'] else 'tắt'}"
+        f" (timeout {effective['verify_timeout']:g}s)\n"
+    )
 
     ok = True
     for label, path in (

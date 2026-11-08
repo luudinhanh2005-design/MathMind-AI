@@ -323,16 +323,28 @@ class Retriever:
         documents: Sequence[Document],
         max_solution_chars: int = MAX_CONTEXT_CHARS,
     ) -> str:
-        lines: list[str] = []
+        """Định dạng các bài tham khảo thành khối "Đề → Lời giải → Đáp án".
+
+        Nêu đáp án cuối riêng giúp model bám đúng dạng kết quả cần trả về,
+        thay vì phải tự đoán từ một đoạn lời giải dài.
+        """
+        from math_utils import extract_boxed
+
+        blocks: list[str] = []
         for index, doc in enumerate(documents, start=1):
-            solution = doc.solution[:max_solution_chars].strip()
-            if len(doc.solution) > max_solution_chars:
-                solution += " ..."
-            lines.append(
-                f"[{index}] Đề: {doc.problem.strip()}\n"
-                f"    Lời giải: {solution}"
-            )
-        return "\n".join(lines)
+            solution = doc.solution.strip()
+            answer = extract_boxed(solution)
+            if len(solution) > max_solution_chars:
+                solution = solution[:max_solution_chars].rstrip() + " ..."
+            meta = "/".join(item for item in (doc.type, doc.level) if item)
+            header = f"[{index}] Đề" + (f" ({meta})" if meta else "")
+            lines = [f"{header}: {doc.problem.strip()}"]
+            if solution:
+                lines.append(f"    Lời giải: {solution}")
+            if answer:
+                lines.append(f"    Đáp án cuối: {answer}")
+            blocks.append("\n".join(lines))
+        return "\n\n".join(blocks)
 
 
 _default_retriever: Retriever | None = None

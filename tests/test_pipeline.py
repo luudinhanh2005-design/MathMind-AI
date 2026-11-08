@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+import rag_pipeline
 from rag_pipeline import RAGPipeline
 from retrieval import Document
 
@@ -178,3 +179,111 @@ def test_to_dict_includes_sources_and_verification():
     assert payload["sources"][0]["solution_excerpt"] == r"x = \boxed{1}"
     assert payload["verification"]["status"] == "verified"
     assert payload["verification"]["retried"] is False
+    assert payload["difficulty"] in {"easy", "hard"}
+
+
+def test_hard_question_gets_double_context_capped():
+    retriever = FakeRetriever([])
+
+    def fake_generator(messages, **kwargs):
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=retriever, generator=fake_generator)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0", top_k=4)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0", top_k=100)
+
+    assert retriever.calls[0][1] == 8
+    assert retriever.calls[1][1] == rag_pipeline.TOP_K_MAX
+
+
+def test_easy_question_keeps_top_k():
+    retriever = FakeRetriever([])
+
+    def fake_generator(messages, **kwargs):
+        return FakeResult(text=r"\boxed{5}")
+
+    pipeline = RAGPipeline(retriever=retriever, generator=fake_generator)
+    pipeline.answer("Tính 2 + 3", top_k=3)
+
+    assert retriever.calls[0][1] == 3
+
+
+def test_reasoning_effort_only_sent_for_hard(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT", "")
+    monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT_HARD", "high")
+    captured = []
+
+    def fake_generator(messages, **kwargs):
+        captured.append(kwargs)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0")
+    pipeline.answer("Tính 2 + 3")
+
+    assert captured[0]["reasoning_effort"] == "high"
+    assert "reasoning_effort" not in captured[1]
+
+
+def test_auto_reasoning_does_not_send_invalid_value(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT", "")
+    monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT_HARD", "")
+    captured = []
+
+    def fake_generator(messages, **kwargs):
+        captured.append(kwargs)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0")
+
+    assert "reasoning_effort" not in captured[0]
+
+
+def test_explicit_reasoning_effort_wins(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "REASONING_EFFORT", "medium")
+    captured = []
+
+    def fake_generator(messages, **kwargs):
+        captured.append(kwargs)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer("Giải phương trình x + 1 = 2", reasoning_effort="low")
+
+    assert captured[0]["reasoning_effort"] == "low"
+
+
+def test_self_consistency_votes_for_most_common_answer(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SELF_CONSISTENCY_N", 3)
+    answers = [r"\boxed{1}", r"\boxed{2}", r"\boxed{2}"]
+    calls = []
+
+    def fake_generator(messages, **kwargs):
+        calls.append(messages)
+        return FakeResult(text=answers[len(calls) - 1])
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    result = pipeline.answer("Câu hỏi mới", use_rag=False, self_consistency=True)
+
+    assert len(calls) == 3
+    assert result.final_answer == "2"
+
+
+def test_self_consistency_auto_hard_only(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SELF_CONSISTENCY", False)
+    monkeypatch.setattr(rag_pipeline, "SELF_CONSISTENCY_AUTO_HARD", True)
+    monkeypatch.setattr(rag_pipeline, "SELF_CONSISTENCY_N", 2)
+    calls = []
+
+    def fake_generator(messages, **kwargs):
+        calls.append(messages)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    pipeline.answer("Giải bất phương trình x^2 - 5x + 6 > 0")
+    hard_calls = len(calls)
+    pipeline.answer("Tính 2 + 3")
+
+    assert hard_calls == 2
+    assert len(calls) == 3

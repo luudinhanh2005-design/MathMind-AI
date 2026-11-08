@@ -22,6 +22,23 @@ def test_format_context():
     assert "..." in text
 
 
+def test_format_context_shows_final_answer_and_meta():
+    docs = [
+        Document(
+            1,
+            "Giải x + 1 = 2",
+            r"Ta có x = 1. Vậy \boxed{1}.",
+            ["linear_equation"],
+            score=0.9,
+            type="Algebra",
+            level="Level 1",
+        )
+    ]
+    text = Retriever.format_context(docs)
+    assert "[1] Đề (Algebra/Level 1): Giải x + 1 = 2" in text
+    assert "Đáp án cuối: 1" in text
+
+
 def test_lexical_similarity_prefers_matching_topic():
     query = "Tính diện tích hình tròn bán kính 5"
     circle = "Diện tích của hình tròn có bán kính 5 là bao nhiêu?"
