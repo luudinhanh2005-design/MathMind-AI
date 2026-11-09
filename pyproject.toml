@@ -41,6 +41,7 @@ py-modules = [
     "classify_multilabel",
     "compare_reports",
     "config",
+    "difficulty_model",
     "download_viet_geo_vqa",
     "evaluate_multilabel",
     "evaluate_rag",
@@ -66,6 +67,8 @@ py-modules = [
     "router",
     "search_rag",
     "set_key",
+    "train_difficulty",
+    "validate_difficulty",
     "verifier",
     "vision",
 ]

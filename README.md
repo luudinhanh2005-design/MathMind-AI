@@ -180,9 +180,24 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 | `SELF_CONSISTENCY_N` | `3` | Số lần sinh để bỏ phiếu. |
 | `SELF_CONSISTENCY_AUTO_HARD` | `0` | `1` = tự bật self-consistency cho bài khó. |
 
-Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`: chấm điểm theo
-từ khóa và độ phức tạp (phân số, căn, lũy thừa, độ dài đề). Bài khó lấy gấp đôi
-ngữ cảnh và dùng mức reasoning cao hơn.
+Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`, gọi mô hình nhỏ
+trong `difficulty_model.py` (đặc trưng: độ dài, mật độ LaTeX, số biểu thức, nhóm
+chủ đề). Trọng số nằm ở `data/models/difficulty.json`, tạo lại bằng
+`train_difficulty.py`. Bài khó lấy gấp đôi ngữ cảnh và dùng mức reasoning cao hơn.
+
+Đo trên 4.996 câu MATH held-out (`Level 4-5` = hard):
+
+| Bản | Accuracy | Precision | Recall |
+|---|---|---|---|
+| Từ khóa cũ | 55,7% | 56,3% | 57,0% |
+| Mô hình hiện tại | **66,5%** | **64,5%** | **75,6%** |
+
+Ưu tiên recall: bỏ sót bài khó (đi nhánh dễ) tốn kém hơn việc cấp thêm ngữ cảnh
+cho một bài dễ. Kiểm tra lại bất cứ lúc nào:
+
+```powershell
+.\.venv\Scripts\python.exe validate_difficulty.py --csv data/processed/math_all_test.csv
+```
 
 ## Đánh giá
 

@@ -9,7 +9,6 @@ import router
 from config import (
     classify_difficulty,
     GEOMETRY_ENABLED,
-    HARD_KEYWORDS,
     HARD_PROVIDERS,
     MAX_CONTEXT_CHARS,
     MAX_CONTEXT_CHARS_HARD,
