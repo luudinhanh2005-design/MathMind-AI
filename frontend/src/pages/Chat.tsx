@@ -6,7 +6,6 @@ export default function Chat() {
   const { baseUrl, token } = useAPI();
   const api = getApiClient(baseUrl, token);
   const [sessions, setSessions] = useState<any[]>([]);
-  [, setToken] = useAPI();
   const [currentSession, setCurrentSession] = useState<any>(null);
   const [messages, setMessages] = useState<any[]>([]);
   const [newQuestion, setNewQuestion] = useState("");
