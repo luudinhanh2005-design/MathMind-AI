@@ -10,7 +10,7 @@ from app.core.config import VISION_ENABLED
 router = APIRouter()
 
 
-@router.post("/vision/extract", tags=["vision"])
+@router.post("/extract", tags=["vision"])
 def extract_vision(file: UploadFile = File(...)):
     """Nhận diện nội dung toán học từ ảnh."""
     if not VISION_ENABLED:

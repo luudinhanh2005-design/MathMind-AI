@@ -60,6 +60,7 @@ def create_attempt(
     return attempt
 
 
+@router.get("/history", response_model=List[PracticeAttemptOut], tags=["practice"])
 @router.get("/attempts", response_model=List[PracticeAttemptOut], tags=["practice"])
 def list_attempts(
     current_user: User = Depends(get_current_user),

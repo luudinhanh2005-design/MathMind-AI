@@ -25,10 +25,13 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Email đã được đăng ký")
     if get_user_by_username(db, user_in.username):
         raise HTTPException(status_code=400, detail="Tên đăng nhập đã tồn tại")
+    # Nguoi dung dang ky dau tien tro thanh admin
+    existing_users = db.query(User).count()
     user = User(
         email=user_in.email,
         username=user_in.username,
         hashed_password=get_password_hash(user_in.password),
+        is_superuser=(existing_users == 0),
     )
     db.add(user)
     db.commit()
