@@ -49,6 +49,7 @@ py-modules = [
     "explain",
     "geometry",
     "geometry_pipeline",
+    "geometry_verify",
     "inspect_categories",
     "inspect_classification",
     "inspect_dataset",

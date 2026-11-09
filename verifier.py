@@ -179,6 +179,7 @@ _DERIVED_PATTERNS = (
     r"\btối\s+thiểu\b",
     r"\btối\s+đa\b",
     r"\bgiá\s+trị\s+của\b",
+    r"\bbao\s+nhiêu\s+(?:số|số\s+nguyên|nghiệm|giá\s+trị)\b",
     r"\btính\b",
     r"\bchứng\s+minh\b",
     r"\bbiện\s+luận\b",
@@ -666,6 +667,21 @@ def _leftover_words(question: str) -> list[str]:
 def _is_derived_quantity(question: str) -> bool:
     text = question.lower()
     return any(re.search(pattern, text) for pattern in _DERIVED_PATTERNS)
+
+
+_INEQUALITY_MARKERS = (">", "<", "≥", "≤", "\\ge", "\\le", "\\gt", "\\lt")
+
+
+def _looks_like_inequality_answer(answer: str) -> bool:
+    """Đáp án tự nó là bất phương trình hoặc khoảng nghiệm.
+
+    Dùng để phân biệt "nghiệm của bất phương trình" với một con số là đại lượng
+    suy ra (đếm, tổng, giá trị biểu thức...).
+    """
+    text = str(answer or "")
+    if any(marker in text for marker in _INEQUALITY_MARKERS):
+        return True
+    return _parse_interval(text) is not None
 
 
 def _is_solve_request(question: str) -> bool:
@@ -1199,6 +1215,66 @@ def _verify_expression(question: str, answer: str) -> VerificationResult:
     )
 
 
+def _values_equal(first, second) -> bool:
+    """So sánh hai giá trị SymPy (số, căn, bội của pi...)."""
+    try:
+        difference = sympy.simplify(first - second)
+        if difference == 0:
+            return True
+        if difference.is_number:
+            return abs(complex(difference.evalf(20))) < 1e-9
+    except Exception:  # noqa: BLE001 - không so sánh được thì coi như không khớp
+        return False
+    return False
+
+
+def _verify_geometry(question: str, answer: str) -> VerificationResult:
+    """Kiểm chứng một số dạng hình học 2D có công thức rõ ràng.
+
+    Chỉ trả ``verified`` khi đáp án khớp giá trị tính được. Mọi trường hợp khác
+    (thiếu dữ kiện, đề mơ hồ, đáp án không khớp) đều là ``unverified`` — tuyệt
+    đối không kết luận ``failed`` để tránh false negative.
+    """
+    try:
+        from geometry_verify import expected_value, supports
+    except Exception:  # noqa: BLE001 - thiếu module vẫn phải chạy được
+        return VerificationResult(
+            STATUS_UNVERIFIED, "geometry", "Không tải được bộ kiểm hình học."
+        )
+    if not supports(question):
+        return VerificationResult(
+            STATUS_UNVERIFIED, "geometry", "Không phải bài hình học được hỗ trợ."
+        )
+    expected = expected_value(question)
+    if expected is None:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "geometry",
+            "Không đủ dữ kiện để tính giá trị kỳ vọng.",
+        )
+    # Chuẩn hoá ký hiệu góc để đọc được "70", "70^\circ", "70°", "70 độ".
+    normalized = answer.replace("π", "\\pi")
+    normalized = re.sub(r"\^?\s*\\?circ|°", "", normalized)
+    normalized = re.sub(r"\bđộ\b", "", normalized)
+    values = _parse_values(normalized)
+    if not values:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            f"geometry_{expected.kind}",
+            "Không đọc chắc chắn được đáp án số.",
+        )
+    for value in values:
+        if _values_equal(expected.value, value):
+            return VerificationResult(
+                STATUS_VERIFIED, f"geometry_{expected.kind}", expected.detail
+            )
+    return VerificationResult(
+        STATUS_UNVERIFIED,
+        f"geometry_{expected.kind}",
+        "Đáp án không khớp giá trị tính được; giữ unverified thay vì kết luận sai.",
+    )
+
+
 def _verify_no_solution(equation: _Equation, all_solutions: bool) -> VerificationResult:
     variable = next(iter(equation.symbols))
     try:
@@ -1272,8 +1348,30 @@ def _verify_core(question: str, final_answer: str) -> VerificationResult:
     if _is_system_request(question):
         return _verify_system(equations, answer)
 
-    # Kiểm tra bất phương trình nếu đề có dấu bất phương trình
+    # Hình học 2D: chỉ nâng lên verified khi chắc chắn, không bao giờ failed.
+    # Đặt trước nhánh bất phương trình để điều kiện hình học ("góc A > 0")
+    # không bị hiểu nhầm là bài giải bất phương trình.
+    geometry_result = _verify_geometry(question, answer)
+    if geometry_result.status == STATUS_VERIFIED:
+        return geometry_result
+
+    # Kiểm tra bất phương trình nếu đề có dấu bất phương trình.
+    #
+    # Cẩn thận: dấu bất phương trình trong đề có thể chỉ là điều kiện phụ
+    # ("cho p > 1") hoặc ràng buộc của bài đếm ("bao nhiêu số nguyên n thỏa
+    # mãn ... < 25"). Chỉ kiểm chứng khi đề thực sự hỏi giải bất phương trình,
+    # hoặc khi đáp án tự nó là bất phương trình/khoảng nghiệm. Nếu không, bỏ
+    # qua để giữ unverified thay vì kết luận sai.
     inequalities = _extract_inequalities(question)
+    if inequalities:
+        wants_inequality = _is_inequality_request(question)
+        inequality_answer = _looks_like_inequality_answer(answer)
+        if not (wants_inequality or inequality_answer):
+            inequalities = []
+        elif _is_derived_quantity(question) and not inequality_answer:
+            # Đáp án là đại lượng suy ra (số nghiệm, tổng, phép đếm...),
+            # không phải một giá trị của biến trong bất phương trình.
+            inequalities = []
     if inequalities:
         if len(inequalities) == 1:
             return _verify_inequality(inequalities[0], answer)

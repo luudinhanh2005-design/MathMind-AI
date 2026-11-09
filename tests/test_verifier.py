@@ -115,6 +115,24 @@ def test_condition_is_not_treated_as_inequality_problem():
     assert status(question, "2") == "unverified"
 
 
+def test_condition_inequalities_do_not_fail_derived_answer():
+    """Regression: $p>1$, $q>1$ là điều kiện, đáp án 1 là đại lượng suy ra."""
+    question = (
+        r"Cho hai số thực $p>1$ và $q>1$ sao cho $\frac{1}{p} + \frac{1}{q} = 1$, "
+        r"giá trị của $(p-1)(q-1)$ là bao nhiêu?"
+    )
+    assert status(question, "1") == "unverified"
+
+
+def test_counting_inequality_question_does_not_fail_count():
+    """Regression: đáp án là số lượng số nguyên, không phải giá trị của n."""
+    question = (
+        r"Bao nhiêu số nguyên $n$ thỏa mãn cả hai bất phương trình "
+        r"$4n + 3 < 25$ và $-7n + 5 < 24$?"
+    )
+    assert status(question, "8") == "unverified"
+
+
 def test_expression_value_is_verified():
     assert status("Tính giá trị của 2^3 + 1", "9") == "verified"
 

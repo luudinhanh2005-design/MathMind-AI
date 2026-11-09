@@ -307,11 +307,16 @@ Sau khi trích `\boxed{}`, pipeline kiểm chứng đáp án bằng SymPy (miễ
 |---|---|
 | `verified` | Thay nghiệm vào phương trình/hệ đều thỏa mãn. |
 | `failed` | Chắc chắn không thỏa mãn, kể cả nghiệm ngoại lai (mẫu số bằng 0). |
-| `unverified` | Không đủ chắc chắn: bài đếm, hình học, chứng minh, đại lượng suy ra... |
+| `unverified` | Không đủ chắc chắn: bài đếm, chứng minh, đại lượng suy ra, hình học chưa đủ dữ kiện... |
 
 Nguyên tắc thiết kế: **thà `unverified` còn hơn `failed` sai**. Verifier chỉ kết luận
 `failed` khi đã trích chắc chắn phương trình, parse được đáp án và phép thế cho kết quả
 khác 0 rõ ràng. Vì vậy false negative trên câu đã đúng phải bằng 0.
+
+Verifier cũng không kết luận `failed` chỉ vì đề *có* dấu bất phương trình: dấu đó có
+thể là điều kiện phụ (`cho x > 0`) hoặc ràng buộc của bài đếm (`bao nhiêu số nguyên
+n thỏa mãn ... < 25`). Chỉ khi đề thực sự hỏi giải bất phương trình, hoặc đáp án tự nó
+là bất phương trình/khoảng nghiệm, nhánh bất phương trình mới chạy.
 
 Khi verifier báo `failed`, pipeline gửi lại lời giải kèm lý do và yêu cầu model sửa
 đúng **một lần** (`VERIFY_MAX_RETRIES=1`). Nếu lần sửa vẫn `failed`, đáp án được giữ
@@ -347,6 +352,27 @@ Ngoài ra `evaluate_rag.py` vẫn giữ một guard: nếu đáp án khớp refe
 báo `failed`, trạng thái được hạ xuống `unverified` và **false negative thô vẫn được
 ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
 
+### Kiểm chứng hình học 2D
+
+`geometry_verify.py` tính giá trị kỳ vọng cho một số dạng hình học phẳng có công thức
+và dữ kiện số rõ ràng, rồi để `verifier.py` so khớp với đáp án:
+
+- diện tích / chu vi hình tròn từ bán kính, đường kính hoặc hai đầu đường kính (toạ độ);
+- diện tích / chu vi hình chữ nhật, hình vuông;
+- diện tích tam giác từ đáy–chiều cao hoặc ba cạnh (Heron), chu vi tam giác;
+- độ dài đoạn thẳng từ toạ độ hai điểm, cạnh huyền tam giác vuông;
+- góc thứ ba của tam giác khi biết hai góc;
+- tổng các góc trong của đa giác.
+
+Quy tắc an toàn: module **chỉ nâng lên `verified` khi chắc chắn**, mọi trường hợp còn
+lại (thiếu dữ kiện, đề mơ hồ, có hình vẽ, đáp án không khớp) đều là `unverified`.
+Hình học **không bao giờ** trả `failed`. Bài 3D (hình trụ, nón, cầu, thể tích...) bị
+loại khỏi phạm vi. Kiểm thử: `tests/test_geometry_verify.py`.
+
+Đo trên 100 reference answer của `rag_eval_geometry.csv`: 3 `verified`, 97 `unverified`,
+**0 `failed`**. Tỉ lệ verified thấp là cố ý — phần lớn bài hình học cần hình vẽ hoặc
+nhiều bước suy luận, không nằm trong nhóm công thức đóng.
+
 ## Cấu trúc project
 
 | File | Vai trò |
@@ -371,6 +397,7 @@ ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
 | `observability.py` | Ghi log JSONL từng câu (provider, latency, token, verifier) |
 | `math_utils.py` | Trích/chuẩn hoá/so sánh đáp án |
 | `verifier.py` | Kiểm chứng đáp án bằng SymPy (3 trạng thái, timeout, retry) |
+| `geometry_verify.py` | Tính giá trị kỳ vọng hình học 2D đủ dữ kiện (chỉ verified/unverified) |
 | `geometry.py` | Chuẩn hoá JSON spec, giải ràng buộc (scipy), đánh giá, render matplotlib |
 | `geometry_pipeline.py` | LLM sinh spec JSON → giải ràng buộc → đánh giá → render PNG |
 | `vision.py` | Đọc đề từ ảnh qua OpenRouter vision (nemotron/gemma VL) |
@@ -428,13 +455,13 @@ Sau khi tải, bạn có thể hợp nhất vào corpus chính và rebuild FAISS
 - Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
 - Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu `truncated` nếu vẫn chưa xong. Model reasoning có thể đốt hết ngân sách trước khi ra `\boxed{}`; khi đó eval in `SAI (CẮT)` thay vì tính là sai kiến thức.
 - Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần; khi đó router báo hết quota và chuyển fallback.
-- Verifier chỉ kiểm chứng được phương trình/hệ phương trình một ẩn. Bài đếm, hình học, chứng minh, bất phương trình và đại lượng suy ra vẫn là `unverified` (an toàn, không đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
-- False negative của verifier trên eval set hiện là **0%**. Không dùng guard trong `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser của `verifier.py` và thêm test hồi quy.
+- Verifier kiểm chứng phương trình/hệ phương trình một ẩn, một số bất phương trình, và một số dạng hình học 2D có công thức đóng. Bài đếm, chứng minh, hình học cần hình vẽ và đại lượng suy ra vẫn là `unverified` (an toàn, không đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
+- False negative của verifier trên reference answer của cả 3 eval set hiện là **0%** (0 `failed`). Không dùng guard trong `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser của `verifier.py` và thêm test hồi quy.
 
 ## Roadmap
 
-1. `difficulty.py` — phân loại dễ/trung bình/khó, chọn model và số lần self-consistency.
-2. Mở rộng verifier sang rút gọn biểu thức, bất phương trình và khoảng nghiệm.
+1. ~~`difficulty.py`~~ — đã thay bằng mô hình nhỏ trong `difficulty_model.py`, chọn model và số lần self-consistency theo độ khó.
+2. ~~Mở rộng verifier sang bất phương trình, khoảng nghiệm~~ và hình học 2D cơ bản — đã xong; còn rút gọn biểu thức và hình học cần hình vẽ.
 3. Self-consistency (best-of-3) cho bài khó.
 4. Mở rộng corpus (MATH, OlympiadBench, đề thi Việt Nam) và rebuild index.
 5. Fine-tune Qwen2.5-1.5B bằng QLoRA trên Colab (tuỳ chọn, chỉ để học format).
