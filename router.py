@@ -1,4 +1,8 @@
-"""Router gọi LLM: Groq-first, tự fallback khi lỗi/hết quota, có cache.
+"""Router gọi LLM: thử các provider free tier theo thứ tự, tự fallback khi
+lỗi/hết quota, có cache.
+
+Thứ tự mặc định khi ``LLM_PROVIDER=auto``: groq → gemini → openrouter →
+mistral → cloudflare → qwen → ollama (cấu hình bằng ``AUTO_PROVIDER_ORDER``).
 
 Chạy thử:
     python router.py --prompt "Giải phương trình x^2 - 5x + 6 = 0"

@@ -29,8 +29,9 @@ def test_provider_order_dedupe():
 
 def test_provider_order_auto_prefers_groq(monkeypatch):
     monkeypatch.setattr(router, "LLM_PROVIDER", "auto")
-    monkeypatch.setattr(router, "LLM_FALLBACKS", ["openrouter", "qwen", "ollama"])
-    assert router.provider_order() == ["groq", "qwen", "openrouter", "ollama"]
+    monkeypatch.setattr(router, "AUTO_PROVIDER_ORDER", ["groq", "gemini", "openrouter"])
+    monkeypatch.setattr(router, "LLM_FALLBACKS", ["qwen", "ollama"])
+    assert router.provider_order() == ["groq", "gemini", "openrouter", "qwen", "ollama"]
 
 
 def test_provider_order_auto_skips_unsupported(monkeypatch):

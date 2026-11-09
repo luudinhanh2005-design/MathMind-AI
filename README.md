@@ -8,7 +8,7 @@ Câu hỏi
   → BKAI Vietnamese bi-encoder (embedding)
   → FAISS top-k (1.744 bài đại số)
   → prompt có bài tham khảo
-  → Router: Groq → OpenRouter → Qwen → Ollama → (retrieval-only khi hết LLM)
+  → Router: Groq → Gemini → OpenRouter → Mistral → Cloudflare → Qwen → Ollama → (retrieval-only khi hết LLM)
   → lời giải + đáp án \boxed{}
   → SymPy verifier (verified / unverified / failed) + retry 1 lần
 ```
@@ -62,8 +62,10 @@ Lấy key miễn phí tại <https://console.groq.com/keys>.
 Nếu không muốn sửa `.env` thủ công, dùng công cụ nhập key ẩn:
 
 ```powershell
-.\.venv\Scripts\python.exe set_key.py
-# hoặc: .\.venv\Scripts\python.exe set_key.py --provider qwen
+# Mặc định Groq; chọn provider khác bằng --provider
+.\.venv\Scripts\python.exe set_key.py --provider gemini
+.\.venv\Scripts\python.exe set_key.py --provider cloudflare
+.\.venv\Scripts\python.exe set_key.py --provider qwen
 ```
 
 Key không hiện trên màn hình và không bị in đầy đủ sau khi lưu.
@@ -95,13 +97,27 @@ Chỉ cần **một** provider là pipeline chạy được. Các provider còn 
 | Provider | Model mặc định | Vai trò | Giới hạn client-side |
 |---|---|---|---|
 | Groq | `openai/gpt-oss-120b` | Chính | 900–1.000 request/ngày (free tier thay đổi theo thời gian) |
-| OpenRouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback 1 | ~50 request/ngày |
-| Qwen / DashScope | `qwen-plus` | Fallback 2 | ~900 request/ngày |
+| Gemini | `gemini-3.6-flash` | Fallback 1 | ~250 request/ngày tuỳ project/model (chỉnh bằng `GEMINI_DAILY_REQUESTS`) |
+| OpenRouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback 2 | ~50 request/ngày |
+| Mistral | `mistral-small-latest` | Fallback 3 | ~250 request/ngày (tuỳ tài khoản) |
+| Cloudflare Workers AI | `@cf/openai/gpt-oss-120b` | Fallback 4 | ~500 "request"/ngày client-side (thực tế đếm theo 10.000 neurons/ngày) |
+| Qwen / DashScope | `qwen-plus` | Fallback 5 | ~900 request/ngày |
 | Ollama | `qwen2.5:1.5b` (`.env.example`) | Offline, máy yếu | Không giới hạn |
 
+Lấy key miễn phí:
+- Groq: <https://console.groq.com/keys>
+- Gemini: <https://aistudio.google.com/apikey>
+- Mistral: <https://console.mistral.ai/api-keys/>
+- Cloudflare Workers AI: <https://dash.cloudflare.com/profile/api-tokens> (+ Account ID)
+- Qwen: <https://dashscope.console.aliyun.com>
+
+Provider chưa có key sẽ tự bị bỏ qua. **Gemini đi ngược ràng buộc “no Gemini” ban
+đầu; dự án hiện hỗ trợ theo yêu cầu người dùng, và vẫn có thể tắt bằng cách không
+điền `GEMINI_API_KEY`.**
+
 Có thể đặt `LLM_PROVIDER=auto` để router tự thử theo `AUTO_PROVIDER_ORDER`
-(mặc định `groq,qwen,openrouter,ollama`), tự bỏ qua provider chưa có key hoặc
-hết quota. Xem trạng thái thực tế:
+(mặc định `groq,gemini,openrouter,mistral,cloudflare,qwen,ollama`), tự bỏ qua
+provider chưa có key hoặc hết quota. Xem trạng thái thực tế:
 
 ```powershell
 .\.venv\Scripts\python.exe ask.py --provider-status
@@ -183,7 +199,7 @@ LLM_FALLBACKS=openrouter,qwen,ollama
 RETRIEVAL_ONLY=fallback
 ```
 
-Thứ tự khi hết quota/key: Groq → OpenRouter → Qwen → Ollama → retrieval-only.
+Thứ tự khi hết quota/key: Groq → Gemini → OpenRouter → Mistral → Cloudflare → Qwen → Ollama → retrieval-only.
 `LLM_PROVIDER=auto` tự thử theo `AUTO_PROVIDER_ORDER` và bỏ qua provider hết
 quota/chưa cấu hình.
 
@@ -219,7 +235,7 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 | `SELF_CONSISTENCY_N` | `3` | Số lần sinh để bỏ phiếu. |
 | `SELF_CONSISTENCY_AUTO_HARD` | `0` | `1` = tự bật self-consistency cho bài khó. |
 | `RETRIEVAL_ONLY` | `fallback` | `always` / `fallback` / `off`: chỉ trả bài tương tự thay vì gọi LLM. |
-| `AUTO_PROVIDER_ORDER` | `groq,qwen,openrouter,ollama` | Thứ tự thử khi `LLM_PROVIDER=auto`. |
+| `AUTO_PROVIDER_ORDER` | `groq,gemini,openrouter,mistral,cloudflare,qwen,ollama` | Thứ tự thử khi `LLM_PROVIDER=auto`. |
 
 Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`, gọi mô hình nhỏ
 trong `difficulty_model.py` (đặc trưng: độ dài, mật độ LaTeX, số biểu thức, nhóm
@@ -496,6 +512,7 @@ Sau khi tải, bạn có thể hợp nhất vào corpus chính và rebuild FAISS
 - Đáp án được trích từ `\boxed{}` **cuối cùng**; nếu model không tạo `\boxed{}` thì `final_answer` rỗng.
 - Nếu output bị cắt vì hết token, router tự tăng giới hạn (3k → 6k → 12k → 16k) và đánh dấu `truncated` nếu vẫn chưa xong. Model reasoning có thể đốt hết ngân sách trước khi ra `\boxed{}`; khi đó eval in `SAI (CẮT)` thay vì tính là sai kiến thức.
 - Free tier giới hạn **token/ngày**, không chỉ số request. Chạy eval 100 câu có thể chạm trần; khi đó router báo hết quota và chuyển fallback.
+- Free tier của Gemini/Mistral/Cloudflare thay đổi theo thời gian; quota client-side chỉ là ước lượng (Cloudflare thực tế đếm theo **neurons**, không phải số request). Nếu gặp `model_not_found`, đổi `GEMINI_MODEL` / `MISTRAL_MODEL` / `CLOUDFLARE_MODEL` trong `.env`.
 - Verifier kiểm chứng phương trình/hệ phương trình một ẩn, một số bất phương trình, và một số dạng hình học 2D có công thức đóng. Bài đếm, chứng minh, hình học cần hình vẽ và đại lượng suy ra vẫn là `unverified` (an toàn, không đoán bừa). Nếu verifier báo `failed`, pipeline thử sửa lời giải một lần.
 - False negative của verifier trên reference answer của cả 3 eval set hiện là **0%** (0 `failed`). Không dùng guard trong `evaluate_rag.py` để che lỗi: nếu phát hiện câu đúng bị `failed`, hãy sửa parser của `verifier.py` và thêm test hồi quy.
 

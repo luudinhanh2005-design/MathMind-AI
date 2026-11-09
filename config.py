@@ -95,7 +95,7 @@ if RETRIEVAL_ONLY not in {"always", "fallback", "off"}:
 AUTO_PROVIDER_ORDER = [
     item.strip()
     for item in os.getenv(
-        "AUTO_PROVIDER_ORDER", "groq,qwen,openrouter,ollama"
+        "AUTO_PROVIDER_ORDER", "groq,gemini,openrouter,mistral,cloudflare,qwen,ollama"
     ).split(",")
     if item.strip()
 ]
@@ -188,6 +188,22 @@ VISION_MODELS = [
 VISION_MAX_IMAGE_BYTES = int(os.getenv("VISION_MAX_IMAGE_BYTES", str(8 * 1024 * 1024)))
 
 
+# ---------------------------------------------------------------------------
+# Các provider dùng model OpenAI-compatible + free tier là chính. Model free
+# tier và quota thay đổi theo thời gian; mọi giá trị đều chỉnh được trong .env.
+# ---------------------------------------------------------------------------
+def cloudflare_base_url(account_id: str) -> str:
+    """Ghép base URL Workers AI từ Account ID; rỗng nếu chưa có."""
+    account_id = str(account_id or "").strip()
+    if not account_id:
+        return ""
+    return (
+        f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+    )
+
+
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+
 PROVIDER_MODELS = {
     "groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     "qwen": os.getenv("QWEN_MODEL", "qwen-plus"),
@@ -195,6 +211,9 @@ PROVIDER_MODELS = {
         "OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free"
     ),
     "ollama": os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
+    "gemini": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
+    "mistral": os.getenv("MISTRAL_MODEL", "mistral-small-latest"),
+    "cloudflare": os.getenv("CLOUDFLARE_MODEL", "@cf/openai/gpt-oss-120b"),
 }
 
 PROVIDER_BASE_URLS = {
@@ -204,6 +223,14 @@ PROVIDER_BASE_URLS = {
     ),
     "openrouter": os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
     "ollama": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
+    "gemini": os.getenv(
+        "GEMINI_BASE_URL",
+        "https://generativelanguage.googleapis.com/v1beta/openai/",
+    ),
+    "mistral": os.getenv("MISTRAL_BASE_URL", "https://api.mistral.ai/v1"),
+    "cloudflare": os.getenv(
+        "CLOUDFLARE_BASE_URL", cloudflare_base_url(CLOUDFLARE_ACCOUNT_ID)
+    ),
 }
 
 PROVIDER_KEYS = {
@@ -211,14 +238,22 @@ PROVIDER_KEYS = {
     "qwen": os.getenv("DASHSCOPE_API_KEY", ""),
     "openrouter": os.getenv("OPENROUTER_API_KEY", ""),
     "ollama": "ollama",  # local, không cần key
+    "gemini": os.getenv("GEMINI_API_KEY", ""),
+    "mistral": os.getenv("MISTRAL_API_KEY", ""),
+    "cloudflare": os.getenv("CLOUDFLARE_API_TOKEN", ""),
 }
 
 # Giới hạn quota ước tính theo ngày cho từng provider (0 = không giới hạn).
+# Với Cloudflare Workers AI, hạn mức thật tính theo neurons/ngày chứ không
+# phải số request; giá trị này chỉ để router tự bỏ qua khi gần hết.
 DAILY_REQUEST_LIMITS = {
     "groq": int(os.getenv("GROQ_DAILY_REQUESTS", "900")),
     "qwen": int(os.getenv("QWEN_DAILY_REQUESTS", "900")),
     "openrouter": int(os.getenv("OPENROUTER_DAILY_REQUESTS", "45")),
     "ollama": 0,
+    "gemini": int(os.getenv("GEMINI_DAILY_REQUESTS", "250")),
+    "mistral": int(os.getenv("MISTRAL_DAILY_REQUESTS", "250")),
+    "cloudflare": int(os.getenv("CLOUDFLARE_DAILY_REQUESTS", "500")),
 }
 
 # ---------------------------------------------------------------------------

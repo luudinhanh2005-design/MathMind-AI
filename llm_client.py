@@ -1,7 +1,7 @@
 """Client OpenAI-compatible cho các provider free tier.
 
-Provider mặc định: Groq; fallback: Qwen (DashScope), OpenRouter, Ollama.
-Không phụ thuộc LangChain.
+Provider mặc định: Groq; fallback: Gemini, OpenRouter, Mistral, Cloudflare
+Workers AI, Qwen (DashScope), Ollama. Không phụ thuộc LangChain.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from openai import (
 )
 
 from config import (
+    CLOUDFLARE_ACCOUNT_ID,
     LLM_MODEL,
     MAX_OUTPUT_TOKENS,
     MAX_TRUNCATION_TOKENS,
@@ -32,7 +33,15 @@ from config import (
     TEMPERATURE,
 )
 
-SUPPORTED_PROVIDERS = ("groq", "qwen", "openrouter", "ollama")
+SUPPORTED_PROVIDERS = (
+    "groq",
+    "qwen",
+    "openrouter",
+    "ollama",
+    "gemini",
+    "mistral",
+    "cloudflare",
+)
 
 
 @dataclass
@@ -63,6 +72,9 @@ def is_configured(provider: str) -> bool:
         return False
     if provider == "ollama":
         return True  # kiểm tra thực tế khi gọi
+    if provider == "cloudflare":
+        # Workers AI cần cả token lẫn Account ID.
+        return bool(PROVIDER_KEYS.get("cloudflare")) and bool(CLOUDFLARE_ACCOUNT_ID)
     return bool(PROVIDER_KEYS.get(provider))
 
 
@@ -78,12 +90,27 @@ def get_client(provider: str) -> OpenAI:
     if provider not in SUPPORTED_PROVIDERS:
         raise ProviderError(provider, "unsupported", "Provider không được hỗ trợ")
     if not is_configured(provider):
+        if provider == "cloudflare":
+            raise ProviderError(
+                provider,
+                "missing_key",
+                "Chưa cấu hình CLOUDFLARE_API_TOKEN hoặc CLOUDFLARE_ACCOUNT_ID",
+            )
         raise ProviderError(provider, "missing_key", "Chưa cấu hình API key")
+
+    base_url = PROVIDER_BASE_URLS.get(provider, "")
+    if not base_url:
+        raise ProviderError(
+            provider,
+            "missing_base_url",
+            f"Provider {provider} chưa có base URL (kiểm tra .env)",
+        )
+    api_key = PROVIDER_KEYS[provider] or "missing"
 
     if provider not in _clients:
         _clients[provider] = OpenAI(
-            api_key=PROVIDER_KEYS[provider],
-            base_url=PROVIDER_BASE_URLS[provider],
+            api_key=api_key,
+            base_url=base_url,
             timeout=REQUEST_TIMEOUT,
             max_retries=0,  # router tự retry để kiểm soát fallback
         )
