@@ -12,6 +12,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import LearningAnalytics from "./pages/LearningAnalytics";
 import ErrorDetection from "./pages/ErrorDetection";
 import GraphingCalculator from "./pages/GraphingCalculator";
+import Courses from "./pages/Courses";
+import FormulaLibrary from "./pages/FormulaLibrary";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -37,6 +39,8 @@ function App() {
               <Route path="/graphing" element={<GraphingCalculator />} />
               <Route path="/analytics" element={<LearningAnalytics />} />
               <Route path="/error-check" element={<ErrorDetection />} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/formulas" element={<FormulaLibrary />} />
               <Route path="/admin" element={<AdminDashboard />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

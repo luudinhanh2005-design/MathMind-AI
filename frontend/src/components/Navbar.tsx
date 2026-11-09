@@ -16,6 +16,8 @@ export default function Navbar() {
     { path: "/graphing", label: "Đồ thị", requireAuth: false },
     { path: "/analytics", label: "Tiến độ", requireAuth: true },
     { path: "/error-check", label: "Sửa lỗi", requireAuth: false },
+    { path: "/courses", label: "Khóa học", requireAuth: false },
+    { path: "/formulas", label: "Công thức", requireAuth: false },
     { path: "/profile", label: "Hồ sơ", requireAuth: true },
   ];
 
