@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { TrendingUp, CheckCircle2, Target, Flame } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
+import { Card, PageHeader, EmptyState } from "../components/ui";
 
 export default function LearningAnalytics() {
   const { baseUrl, token } = useAPI();
@@ -9,7 +11,6 @@ export default function LearningAnalytics() {
   const [topics, setTopics] = useState<any[]>([]);
   const [timeline, setTimeline] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const load = async () => {
@@ -20,120 +21,81 @@ export default function LearningAnalytics() {
           api.get("/api/analytics/timeline"),
         ]);
         setOverview(ov.data);
-        setTopics(tp.data);
-        setTimeline(tl.data);
-      } catch (err: any) {
-        setError("Không tải được dữ liệu. Hãy đăng nhập.");
-      } finally {
-        setLoading(false);
-      }
+        setTopics(tp.data || []);
+        setTimeline(tl.data || []);
+      } catch {} finally { setLoading(false); }
     };
     load();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="max-w-5xl mx-auto py-10 text-center text-gray-500">
-        Đang tải dữ liệu...
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="max-w-5xl mx-auto py-6">
-        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded">
-          {error}
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <div className="p-10 text-center text-slate-500">Đang tải...</div>;
 
   const accuracy = overview?.accuracy_percent ?? 0;
-  const accuracyColor = accuracy >= 70 ? "text-green-600" : accuracy >= 40 ? "text-amber-600" : "text-red-600";
+  const maxTotal = Math.max(...timeline.map((d) => d.total), 1);
 
   return (
-    <div className="max-w-5xl mx-auto py-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Tiến độ học tập</h2>
+    <div className="max-w-5xl mx-auto">
+      <PageHeader title="Tiến độ học tập" subtitle="Phân tích hiệu suất và lộ trình học của bạn" />
 
-      {/* Stats cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-white p-4 rounded-lg shadow border border-gray-200">
-          <p className="text-xs text-gray-500">Tổng số bài</p>
-          <p className="text-2xl font-bold text-gray-900">{overview?.total_attempts ?? 0}</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border border-gray-200">
-          <p className="text-xs text-gray-500">Số câu đúng</p>
-          <p className="text-2xl font-bold text-green-600">{overview?.correct_attempts ?? 0}</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border border-gray-200">
-          <p className="text-xs text-gray-500">Độ chính xác</p>
-          <p className={`text-2xl font-bold ${accuracyColor}`}>{accuracy.toFixed(1)}%</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border border-gray-200">
-          <p className="text-xs text-gray-500">Chuỗi ngày học</p>
-          <p className="text-2xl font-bold text-indigo-600">{overview?.streak_days ?? 0} 🔥</p>
-        </div>
+      {/* Stats row */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        {[
+          { label: "Bài đã giải", value: overview?.total_attempts ?? 0, icon: TrendingUp, color: "text-blue-600" },
+          { label: "Câu đúng", value: overview?.correct_attempts ?? 0, icon: CheckCircle2, color: "text-green-600" },
+          { label: "Độ chính xác", value: `${accuracy.toFixed(1)}%`, icon: Target, color: accuracy >= 70 ? "text-green-600" : accuracy >= 40 ? "text-amber-600" : "text-red-600" },
+          { label: "Ngày streak", value: `${overview?.streak_days ?? 0} 🔥`, icon: Flame, color: "text-orange-600" },
+        ].map((s) => (
+          <Card key={s.label} className="p-4">
+            <div className="flex items-center gap-2 text-slate-500 mb-2">
+              <s.icon className="w-4 h-4" />
+              <span className="text-xs uppercase tracking-wide">{s.label}</span>
+            </div>
+            <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
+          </Card>
+        ))}
       </div>
 
-      {/* Topic breakdown */}
-      <div className="bg-white p-6 rounded-lg shadow border border-gray-200 mb-8">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Theo chủ đề</h3>
-        {topics.length === 0 ? (
-          <p className="text-sm text-gray-500">Chưa có dữ liệu</p>
-        ) : (
-          <div className="space-y-3">
-            {topics.map((t) => (
-              <div key={t.topic}>
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-700">{t.topic}</span>
-                  <span className="text-xs text-gray-500">
-                    {t.correct}/{t.total} ({t.accuracy}%)
-                  </span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div
-                    className="bg-indigo-600 h-2 rounded-full"
-                    style={{ width: `${Math.min(t.accuracy, 100)}%` }}
-                  ></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Timeline 30 days */}
-      <div className="bg-white p-6 rounded-lg shadow border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">30 ngày gần nhất</h3>
-        {timeline.length === 0 ? (
-          <p className="text-sm text-gray-500">Chưa có hoạt động</p>
-        ) : (
-          <div className="flex items-end gap-1 h-40">
-            {timeline.map((d) => {
-              const max = Math.max(...timeline.map((x) => x.total), 1);
-              const height = (d.total / max) * 100;
-              const correctHeight = d.total > 0 ? (d.correct / d.total) * 100 : 0;
-              return (
-                <div
-                  key={d.date}
-                  className="flex-1 flex flex-col items-center justify-end"
-                  title={`${d.date}: ${d.total} câu hỏi, ${d.correct} đúng`}
-                >
-                  <div className="w-full bg-gray-200 rounded-t" style={{ height: `${height}%`, minHeight: "4px" }}>
-                    <div
-                      className="w-full bg-green-500 rounded-t"
-                      style={{ height: `${correctHeight}%` }}
-                    ></div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Topic breakdown */}
+        <Card className="p-6">
+          <h3 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">Theo chủ đề</h3>
+          {topics.length === 0 ? (
+            <EmptyState title="Chưa có dữ liệu" description="Làm bài để xem phân tích" />
+          ) : (
+            <div className="space-y-4">
+              {topics.map((t) => (
+                <div key={t.topic}>
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm text-slate-700 dark:text-slate-200">{t.topic}</span>
+                    <span className="text-xs text-slate-500">{t.correct}/{t.total} ({t.accuracy}%)</span>
                   </div>
-                  <span className="text-[10px] text-gray-500 mt-1 rotate-45 origin-left">
-                    {d.date.slice(5)}
-                  </span>
+                  <div className="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div className="h-full bg-primary-600 rounded-full" style={{ width: `${Math.min(t.accuracy, 100)}%` }} />
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </Card>
+
+        {/* Timeline */}
+        <Card className="p-6">
+          <h3 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">Hoạt động 30 ngày</h3>
+          {timeline.length === 0 ? (
+            <EmptyState title="Chưa có hoạt động" description="Làm bài để xem biểu đồ" />
+          ) : (
+            <div className="flex items-end gap-1 h-48">
+              {timeline.map((d) => (
+                <div key={d.date} className="flex-1 flex flex-col items-center" title={`${d.date}: ${d.total} câu (${d.correct} đúng)`}>
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-t overflow-hidden" style={{ height: `${(d.total / maxTotal) * 100}%`, minHeight: '4px' }}>
+                    <div className="w-full bg-green-500 h-full" style={{ height: `${d.total > 0 ? (d.correct / d.total) * 100 : 0}%` }} />
+                  </div>
+                  <span className="text-[8px] text-slate-500 mt-1 -rotate-45 origin-top-left">{d.date.slice(5)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
       </div>
     </div>
   );

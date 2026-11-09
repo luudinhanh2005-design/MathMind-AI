@@ -1,13 +1,23 @@
 import { useState, useEffect } from "react";
+import { Bot, User, Loader2, Plus, Trash2 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
+import { Button, PageHeader, EmptyState } from "../components/ui";
+
+interface Message {
+  id: number;
+  session_id: number;
+  role: "user" | "assistant";
+  content: string;
+  created_at: string;
+}
 
 export default function Chat() {
   const { baseUrl, token } = useAPI();
   const api = getApiClient(baseUrl, token);
   const [sessions, setSessions] = useState<any[]>([]);
   const [currentSession, setCurrentSession] = useState<any>(null);
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [newQuestion, setNewQuestion] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -19,8 +29,8 @@ export default function Chat() {
     try {
       const res = await api.get("/api/user/chat/sessions");
       setSessions(res.data || []);
-    } catch (err: any) {
-      console.error("Load sessions error", err);
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -30,8 +40,8 @@ export default function Chat() {
       setMessages(res.data || []);
       const session = sessions.find((s) => s.id === sessionId);
       setCurrentSession(session || null);
-    } catch (err: any) {
-      console.error("Load messages error", err);
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -41,135 +51,133 @@ export default function Chat() {
       setSessions([res.data, ...sessions]);
       setCurrentSession(res.data);
       setMessages([]);
-    } catch (err: any) {
-      alert("Không tạo được phiên trò chuyện");
+    } catch (err) {
+      alert("Không tạo được phiên");
+    }
+  };
+
+  const deleteSession = async (id: number) => {
+    if (!confirm("Xóa phiên này?")) return;
+    try {
+      await api.delete(`/api/user/chat/sessions/${id}`);
+      setSessions(sessions.filter((s) => s.id !== id));
+      if (currentSession?.id === id) {
+        setCurrentSession(null);
+        setMessages([]);
+      }
+    } catch (err) {
+      alert("Không xóa được");
     }
   };
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newQuestion.trim()) return;
-    if (!currentSession) {
-      await createSession();
-    }
+    if (!newQuestion.trim() || !currentSession) return;
     setLoading(true);
     try {
-      const res = await api.post(`/api/chat/sessions/${currentSession!.id}/solve`, {
+      const res = await api.post(`/api/chat/sessions/${currentSession.id}/solve`, {
         question: newQuestion,
         use_rag: true,
         draw: true,
         explain: true,
+        mode: "solve",
       });
-      const assistantMsg = {
+      const assistantMsg: Message = {
         id: Date.now(),
-        session_id: currentSession!.id,
+        session_id: currentSession.id,
         role: "assistant",
         content: res.data.answer || "",
         created_at: new Date().toISOString(),
       };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((m) => [...m, assistantMsg]);
       setNewQuestion("");
       loadSessions();
-    } catch (err: any) {
-      alert(err.response?.data?.detail || "Lỗi");
+    } catch (err) {
+      alert("Lỗi khi gửi");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-6">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Lịch sử trò chuyện</h2>
-        <button
-          onClick={createSession}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700"
-        >
-          Cuộc mới
-        </button>
-      </div>
-      <div className="flex flex-col lg:flex-row gap-6 h-[70vh]">
+    <div className="flex flex-col h-[calc(100vh-4rem)] -m-4 md:-m-6">
+      <PageHeader
+        title="Lịch sử hội thoại"
+        subtitle="Tiếp tục cuộc trò chuyện với gia sư AI"
+        action={
+          <Button onClick={createSession} size="sm">
+            <Plus className="w-4 h-4" /> Cuộc mới
+          </Button>
+        }
+      />
+      <div className="flex-1 flex overflow-hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
         {/* Sidebar sessions */}
-        <div className="w-full lg:w-1/4 border-r border-gray-200 p-4 bg-white rounded-lg shadow">
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Phiên trò chuyện</h3>
-          <div className="space-y-2 max-h-[60vh] overflow-y-auto">
-            {sessions.length === 0 && (
-              <p className="text-sm text-gray-500 text-center">Chưa có phiên nào</p>
-            )}
+        <div className="w-72 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200">
+            Phiên gần đây
+          </div>
+          <div className="p-2 space-y-1">
+            {sessions.length === 0 && <p className="text-sm text-slate-500 text-center py-4">Chưa có phiên nào</p>}
             {sessions.map((s) => (
               <div
                 key={s.id}
-                onClick={() => loadMessages(s.id)}
-                className={`p-2 rounded cursor-pointer text-sm ${
+                className={`group flex items-center justify-between p-3 rounded-lg cursor-pointer transition ${
                   currentSession?.id === s.id
-                    ? "bg-indigo-50 border border-indigo-200 text-indigo-700"
-                    : "bg-gray-50 border border-gray-100 text-gray-700"
+                    ? "bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
+                    : "hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"
                 }`}
+                onClick={() => loadMessages(s.id)}
               >
-                {s.title}
+                <span className="text-sm truncate pr-2">{s.title}</span>
+                <button onClick={(e) => { e.stopPropagation(); deleteSession(s.id); }} className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-red-600">
+                  <Trash2 className="w-4 h-4" />
+                </button>
               </div>
             ))}
           </div>
         </div>
 
         {/* Chat area */}
-        <div className="flex-1 flex flex-col bg-white rounded-lg shadow border border-gray-200">
-          <div className="p-4 border-b border-gray-200">
-            <h3 className="text-sm font-semibold text-gray-700">
-              {currentSession?.title || "Chọn phiên trò chuyện"}
-            </h3>
-          </div>
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {messages.length === 0 && (
-              <p className="text-sm text-gray-500 text-center mt-10">
-                Chưa có tin nhắn. Hãy gửi câu hỏi đầu tiên.
-              </p>
+        <div className="flex-1 flex flex-col bg-slate-50 dark:bg-slate-900">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+            {!currentSession && (
+              <EmptyState
+                icon={<Bot className="w-12 h-12" />}
+                title="Chọn một phiên hoặc tạo mới"
+                description="Mọi hội thoại với gia sư AI sẽ được lưu lại tại đây."
+                action={<Button onClick={createSession}>Tạo cuộc trò chuyện đầu tiên</Button>}
+              />
             )}
             {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${
-                  msg.role === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
-                <div
-                  className={`max-w-[80%] p-3 rounded-lg ${
-                    msg.role === "user"
-                      ? "bg-indigo-600 text-white"
-                      : "bg-gray-100 text-gray-800"
-                  }`}
-                >
-                  {msg.content}
+              <div key={msg.id} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                {msg.role === "assistant" && <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center"><Bot className="w-5 h-5 text-primary-600" /></div>}
+                <div className={`max-w-[75%] ${msg.role === "user" ? "bg-primary-600 text-white rounded-2xl rounded-tr-md" : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md"} p-4`}>
+                  <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                 </div>
+                {msg.role === "user" && <div className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center"><User className="w-5 h-5 text-slate-600 dark:text-slate-300" /></div>}
               </div>
             ))}
             {loading && (
-              <div className="flex justify-start">
-                <div className="bg-gray-100 text-gray-800 p-3 rounded-lg animate-pulse">
-                  Đang xử lý...
-                </div>
+              <div className="flex gap-3">
+                <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center"><Bot className="w-5 h-5 text-primary-600 animate-pulse" /></div>
+                <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md p-4"><Loader2 className="w-4 h-4 animate-spin text-primary-600" /></div>
               </div>
             )}
           </div>
-          <form onSubmit={handleSend} className="p-4 border-t border-gray-200">
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={newQuestion}
-                onChange={(e) => setNewQuestion(e.target.value)}
-                placeholder="Nhập câu hỏi..."
-                className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
-                disabled={loading}
-              />
-              <button
-                type="submit"
-                disabled={loading || !newQuestion.trim() || !currentSession}
-                className="bg-indigo-600 text-white px-4 py-2 rounded-md font-medium hover:bg-indigo-700 disabled:opacity-50"
-              >
-                Gửi
-              </button>
-            </div>
-          </form>
+          {currentSession && (
+            <form onSubmit={handleSend} className="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <div className="flex gap-2">
+                <input
+                  value={newQuestion}
+                  onChange={(e) => setNewQuestion(e.target.value)}
+                  placeholder="Nhập câu hỏi toán..."
+                  className="input-base flex-1"
+                  disabled={loading}
+                />
+                <Button type="submit" disabled={loading || !newQuestion.trim()} isLoading={loading}>Gửi</Button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </div>
