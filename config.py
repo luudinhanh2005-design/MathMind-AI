@@ -112,6 +112,12 @@ CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
 
 # ---------------------------------------------------------------------------
+# Ghi log có cấu trúc (mỗi câu trả lời 1 dòng JSONL)
+# ---------------------------------------------------------------------------
+RUN_LOG_ENABLED = os.getenv("RUN_LOG_ENABLED", "1") not in {"0", "false", "False"}
+RUN_LOG_PATH = Path(os.getenv("RUN_LOG_PATH", str(LOG_DIR / "runs.jsonl")))
+
+# ---------------------------------------------------------------------------
 # Difficulty-based routing
 # ---------------------------------------------------------------------------
 # Từ khóa đánh dấu bài khó (Level 4-5). Nếu đề chứa từ khóa này, dùng model mạnh

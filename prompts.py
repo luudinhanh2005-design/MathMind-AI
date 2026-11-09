@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 SYSTEM_PROMPT = """Bạn là MathMind, trợ lý giải toán tiếng Việt cho học sinh phổ thông.
 
 Nguyên tắc:
@@ -19,6 +21,9 @@ Nguyên tắc:
 7. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác.
 8. Với bài hình học, nêu rõ giả thiết, kết luận, các điểm phụ (nếu có) và lý do
    dựng điểm phụ. Không khẳng định điều chưa chứng minh."""
+
+# Băm nội dung system prompt để biết report được tạo với phiên bản prompt nào.
+PROMPT_VERSION = hashlib.sha1(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8]
 
 NO_CONTEXT_NOTE = (
     "Không tìm thấy bài toán tham khảo phù hợp trong kho dữ liệu. "

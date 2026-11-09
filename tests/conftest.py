@@ -2,6 +2,7 @@
 
 import pytest
 
+import observability
 import verifier
 
 
@@ -15,3 +16,5 @@ def run_verifier_inline(monkeypatch):
     monkeypatch.setattr(verifier, "VERIFY_TIMEOUT", 0)
     monkeypatch.setattr(verifier, "VERIFY_ENABLED", True)
     monkeypatch.setattr(verifier, "VERIFY_MODE", "auto")
+    # Không ghi log thật khi chạy test.
+    monkeypatch.setattr(observability, "RUN_LOG_ENABLED", False)

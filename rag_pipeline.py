@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 
 import router
@@ -25,7 +26,8 @@ from config import (
     VERIFY_MODE,
 )
 from math_utils import answers_equivalent, extract_boxed
-from prompts import build_messages, build_repair_messages
+from observability import build_record, log_run
+from prompts import PROMPT_VERSION, build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
 from verifier import STATUS_FAILED, VerificationResult, verify_answer
 
@@ -60,6 +62,10 @@ class RAGAnswer:
     figure: dict | None = None
     explanation: str = ""
     difficulty: str = "easy"
+    latency: float = 0.0
+    top_k: int = 0
+    reasoning_effort: str = ""
+    usage: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -97,6 +103,10 @@ class RAGAnswer:
             "figure": self.figure,
             "explanation": self.explanation,
             "difficulty": self.difficulty,
+            "latency": self.latency,
+            "top_k": self.top_k,
+            "reasoning_effort": self.reasoning_effort,
+            "usage": self.usage,
             "attempts": self.attempts,
         }
 
@@ -120,10 +130,12 @@ class RAGPipeline:
         draw: bool = True,
         reasoning_effort: str | None = None,
         self_consistency: bool | None = None,
+        source: str = "cli",
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
             raise ValueError("Câu hỏi rỗng")
+        started = time.perf_counter()
 
         # --- Phân loại độ khó ---
         difficulty = classify_difficulty(question)
@@ -293,6 +305,37 @@ class RAGPipeline:
                 figure = None
         # ------------------------------------
 
+        elapsed = time.perf_counter() - started
+        usage = getattr(result, "usage", {}) or {}
+        log_run(
+            build_record(
+                source=source,
+                question=question[:800],
+                provider=result.provider,
+                model=result.model,
+                latency=round(elapsed, 2),
+                llm_latency=round(getattr(result, "latency", 0.0), 2),
+                cached=result.cached,
+                used_rag=bool(documents),
+                num_sources=len(documents),
+                truncated=getattr(result, "truncated", False),
+                difficulty=difficulty,
+                top_k=effective_top_k,
+                reasoning_effort=effective_reasoning or "",
+                self_consistency=bool(use_self_consistency),
+                prompt_version=PROMPT_VERSION,
+                final_answer=final_answer[:200],
+                verification=verification.status if verification else None,
+                verification_method=verification.method if verification else None,
+                verification_retried=(
+                    verification.retried if verification else False
+                ),
+                prompt_tokens=usage.get("prompt_tokens", 0),
+                completion_tokens=usage.get("completion_tokens", 0),
+                total_tokens=usage.get("total_tokens", 0),
+            )
+        )
+
         return RAGAnswer(
             question=question,
             answer=result.text,
@@ -307,4 +350,8 @@ class RAGPipeline:
             figure=figure,
             attempts=getattr(result, "attempts", []),
             difficulty=difficulty,
+            latency=round(elapsed, 2),
+            top_k=effective_top_k,
+            reasoning_effort=effective_reasoning or "",
+            usage=usage,
         )

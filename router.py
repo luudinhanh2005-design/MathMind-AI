@@ -42,6 +42,8 @@ class RouteResult:
     cached: bool = False
     truncated: bool = False
     attempts: list[dict] = field(default_factory=list)
+    usage: dict = field(default_factory=dict)
+    latency: float = 0.0
 
 
 class AllProvidersFailed(RuntimeError):
@@ -122,6 +124,8 @@ def generate(
                     model=cached.get("model", chosen_model),
                     cached=True,
                     attempts=attempts,
+                    usage=cached.get("usage") or {},
+                    latency=0.0,
                 )
 
         result: ChatResult | None = None
@@ -202,6 +206,8 @@ def generate(
             cached=False,
             truncated=truncated,
             attempts=attempts,
+            usage=result.usage,
+            latency=result.latency,
         )
 
     raise AllProvidersFailed(attempts)

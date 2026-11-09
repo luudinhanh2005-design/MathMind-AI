@@ -5,10 +5,14 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
+*.egg-info/
+build/
+dist/
 
 # MathMind-AI outputs (regenerable)
 data/cache/
 data/logs/quota.json
+data/logs/runs.jsonl
 data/figures/
 data/evaluation/*_predictions.csv
 data/evaluation/*_report.json

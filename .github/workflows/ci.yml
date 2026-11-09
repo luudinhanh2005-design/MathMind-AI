@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Cài torch bản CPU (nhẹ hơn bản CUDA)
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Cài project + dev deps
+        run: pip install -e ".[dev]"
+
+      - name: Kiểm tra import cốt lõi
+        run: python -c "import config, observability, rag_pipeline, verifier, retrieval"
+
+      - name: Chạy test
+        env:
+          RUN_LOG_ENABLED: "0"
+        run: python -m pytest -q
+
+      - name: Kiểm tra entrypoint và cấu hình
+        env:
+          RUN_LOG_ENABLED: "0"
+        run: mathmind --show-config
+
+      - name: Smoke test so sánh report
+        run: python compare_reports.py data/evaluation/rag_report.json data/evaluation/rag_report.json

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mathmind-ai"
+version = "0.2.0"
+description = "RAG CLI giải toán THPT tiếng Việt, chạy local, có kiểm chứng bằng SymPy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0,<2.3",
+    "numpy>=1.26,<2.0",
+    "faiss-cpu==1.8.0.post1",
+    "sentence-transformers>=3.0,<4.0",
+    "torch>=2.2,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "openai>=1.40,<3.0",
+    "sympy>=1.12,<2.0",
+    "tqdm>=4.66,<5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0"]
+
+[project.scripts]
+mathmind = "ask:main"
+mathmind-eval = "evaluate_rag:main"
+
+[tool.setuptools]
+py-modules = [
+    "analyze_errors",
+    "ask",
+    "build_eval_set",
+    "build_hard_eval",
+    "build_vector_db",
+    "cache",
+    "check_data",
+    "check_setup",
+    "classify_data",
+    "classify_multilabel",
+    "compare_reports",
+    "config",
+    "download_viet_geo_vqa",
+    "evaluate_multilabel",
+    "evaluate_rag",
+    "evaluate_retrieval",
+    "explain",
+    "geometry",
+    "geometry_pipeline",
+    "inspect_categories",
+    "inspect_classification",
+    "inspect_dataset",
+    "inspect_multilabel",
+    "inspect_other",
+    "llm_client",
+    "math_utils",
+    "merge_viet_geo",
+    "observability",
+    "prepare_data",
+    "prepare_math_data",
+    "prompts",
+    "quota",
+    "rag_pipeline",
+    "retrieval",
+    "router",
+    "search_rag",
+    "set_key",
+    "verifier",
+    "vision",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

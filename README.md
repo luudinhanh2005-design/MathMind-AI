@@ -68,6 +68,16 @@ Nếu không muốn sửa `.env` thủ công, dùng công cụ nhập key ẩn:
 
 Key không hiện trên màn hình và không bị in đầy đủ sau khi lưu.
 
+### Cài như một package (tuỳ chọn)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e .
+mathmind "Giải phương trình x^2 - 5x + 6 = 0"
+mathmind-eval --limit 5
+```
+
+Khi đã cài, có thể chạy `mathmind` từ bất kỳ thư mục nào.
+
 Kiểm tra môi trường:
 
 ```powershell
@@ -197,6 +207,39 @@ Kết quả được ghi lại **sau mỗi câu**, nên có thể Ctrl+C giữa 
 phần đã chấm. Báo cáo có thêm cột `difficulty` và mục `by_difficulty` để so sánh
 nhánh dễ/khó.
 
+### So sánh 2 lần eval
+
+```powershell
+.\.venv\Scripts\python.exe compare_reports.py old_report.json new_report.json
+# Ghi ra Markdown để dán vào báo cáo
+.\.venv\Scripts\python.exe compare_reports.py old.json new.json --markdown compare.md
+```
+
+Script in bảng chênh lệch accuracy/latency/token theo Level và độ khó, kèm phần
+**cấu hình thay đổi** giữa hai lần chạy.
+
+### Phân tích câu sai
+
+```powershell
+.\.venv\Scripts\python.exe analyze_errors.py data/evaluation/hard_predictions.csv --eval-csv data/evaluation/rag_eval_hard.csv
+```
+
+Gom câu sai theo Level/type/trạng thái kiểm chứng, gắn nhãn lý do (bị cắt token,
+không trích được đáp án, bài chữ/đơn vị, sai nội dung toán) và in mẫu để đọc.
+
+### Log có cấu trúc
+
+Mỗi lần trả lời ghi một dòng vào `data/logs/runs.jsonl`:
+
+```json
+{"ts": "...", "git_commit": "46b1e80", "config_hash": "52c7de98da9f",
+ "source": "eval", "provider": "ollama", "model": "qwen2.5:7b",
+ "latency": 60.7, "difficulty": "hard", "top_k": 16,
+ "verification": "unverified", "total_tokens": 1234, "prompt_version": "7f7916ee"}
+```
+
+Tắt bằng `RUN_LOG_ENABLED=0`. Log không bao giờ làm hỏng câu trả lời (lỗi ghi bị bỏ qua).
+
 Baseline retrieval hiện tại trên 100 câu test (91 câu có nhãn để chấm):
 
 | Chỉ số | Kết quả |
@@ -307,7 +350,10 @@ ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
 | `build_eval_set.py` | Tạo eval set 100 câu từ algebra |
 | `build_hard_eval.py` | Tạo eval set Hard (L4–5) + hình học từ MATH |
 | `evaluate_retrieval.py` | Đo retrieval |
-| `evaluate_rag.py` | Đo end-to-end |
+| `evaluate_rag.py` | Đo end-to-end (song song, resume, lưu sau mỗi câu) |
+| `compare_reports.py` | So sánh 2 report eval (accuracy, latency, config) |
+| `analyze_errors.py` | Phân tích câu sai theo Level/type/lý do |
+| `observability.py` | Ghi log JSONL từng câu (provider, latency, token, verifier) |
 | `math_utils.py` | Trích/chuẩn hoá/so sánh đáp án |
 | `verifier.py` | Kiểm chứng đáp án bằng SymPy (3 trạng thái, timeout, retry) |
 | `geometry.py` | Chuẩn hoá JSON spec, giải ràng buộc (scipy), đánh giá, render matplotlib |

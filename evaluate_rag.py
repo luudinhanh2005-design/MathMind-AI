@@ -25,8 +25,10 @@ from threading import Lock
 
 import pandas as pd
 
-from config import EVAL_DIR, RAG_EVAL_CSV, TOP_K, setup_utf8
+from config import EVAL_DIR, RAG_EVAL_CSV, TOP_K, runtime_config, setup_utf8
 from math_utils import answers_equivalent
+from observability import git_commit
+from prompts import PROMPT_VERSION
 from rag_pipeline import RAGPipeline
 from router import AllProvidersFailed
 
@@ -49,6 +51,7 @@ def _empty_row(row: pd.Series, question: str, reference: str, error: str,
         "error": error,
         "truncated": False,
         "difficulty": "",
+        "total_tokens": 0,
         "verification_status": None,
         "verification_raw_status": None,
         "verification_method": None,
@@ -78,6 +81,7 @@ def evaluate_row(
             use_rag=use_rag,
             use_cache=use_cache,
             providers=providers,
+            source="eval",
         )
         elapsed = time.perf_counter() - started
 
@@ -110,6 +114,7 @@ def evaluate_row(
             "error": "",
             "truncated": result.truncated,
             "difficulty": result.difficulty,
+            "total_tokens": int((result.usage or {}).get("total_tokens", 0) or 0),
             "verification_status": (
                 result.verification.status if result.verification else None
             ),
@@ -165,6 +170,10 @@ def _coerce_record(item: dict) -> dict:
         item["latency"] = float(item.get("latency") or 0.0)
     except (TypeError, ValueError):
         item["latency"] = 0.0
+    try:
+        item["total_tokens"] = int(item.get("total_tokens") or 0)
+    except (TypeError, ValueError):
+        item["total_tokens"] = 0
     item["error"] = str(item.get("error") or "")
     item.setdefault("difficulty", "")
     return item
@@ -297,6 +306,9 @@ def main() -> None:
         "use_rag": not args.no_rag,
         "top_k": args.top_k,
         "workers": args.workers,
+        "git_commit": git_commit(),
+        "prompt_version": PROMPT_VERSION,
+        "config": runtime_config(),
         "accuracy": round(
             float(successful["correct"].mean()) if len(successful) else 0.0, 4
         ),
@@ -310,6 +322,7 @@ def main() -> None:
             float(successful["used_rag"].mean()) if len(successful) else 0.0, 4
         ),
         "truncated": int(successful["truncated"].fillna(False).sum()),
+        "total_tokens": int(successful["total_tokens"].fillna(0).sum()),
         "verification": {},
         "by_level": {},
         "by_provider": {},
@@ -380,6 +393,10 @@ def main() -> None:
     )
     print(f"RAG dùng được: {summary['rag_rate']:.0%}")
     print(f"Output bị cắt: {summary['truncated']}")
+    print(
+        f"Commit: {summary['git_commit']} | prompt {summary['prompt_version']}"
+        f" | tổng token: {summary['total_tokens']:,}"
+    )
     verification = summary.get("verification") or {}
     if verification:
         print(

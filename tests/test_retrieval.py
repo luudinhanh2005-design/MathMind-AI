@@ -1,4 +1,13 @@
+import pytest
+
+from config import DOCUMENTS_PATH, INDEX_PATH
 from retrieval import Document, Retriever, _normalize_text, lexical_similarity
+
+# Các test dưới đây cần FAISS index + model embedding thật (không có trong CI).
+requires_index = pytest.mark.skipif(
+    not (INDEX_PATH.exists() and DOCUMENTS_PATH.exists()),
+    reason="cần FAISS index và documents cục bộ",
+)
 
 
 def test_normalize_text():
@@ -52,11 +61,13 @@ def test_lexical_similarity_empty():
     assert lexical_similarity("của và là", "bất kỳ") == 0.0
 
 
+@requires_index
 def test_retrieve_empty_query():
     retriever = Retriever()
     assert retriever.retrieve("   ") == []
 
 
+@requires_index
 def test_retrieve_basic():
     retriever = Retriever()
     docs = retriever.retrieve("Giải phương trình x^2 - 5x + 6 = 0", top_k=3)
