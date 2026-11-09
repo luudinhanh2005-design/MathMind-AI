@@ -9,6 +9,7 @@ import Register from "./pages/Register";
 import GeometryStudio from "./pages/GeometryStudio";
 import VisionOCR from "./pages/VisionOCR";
 import AdminDashboard from "./pages/AdminDashboard";
+import GraphingCalculator from "./pages/GraphingCalculator";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -31,6 +32,7 @@ function App() {
               <Route path="/profile" element={<Profile />} />
               <Route path="/geometry" element={<GeometryStudio />} />
               <Route path="/vision" element={<VisionOCR />} />
+              <Route path="/graphing" element={<GraphingCalculator />} />
               <Route path="/admin" element={<AdminDashboard />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

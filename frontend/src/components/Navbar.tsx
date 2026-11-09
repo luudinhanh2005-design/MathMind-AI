@@ -13,6 +13,7 @@ export default function Navbar() {
     { path: "/practice", label: "Luyện tập", requireAuth: true },
     { path: "/geometry", label: "Hình học 2D", requireAuth: false },
     { path: "/vision", label: "Đọc ảnh", requireAuth: false },
+    { path: "/graphing", label: "Đồ thị", requireAuth: false },
     { path: "/profile", label: "Hồ sơ", requireAuth: true },
   ];
 
