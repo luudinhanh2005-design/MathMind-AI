@@ -20,7 +20,12 @@ Nguyên tắc:
 6. Nếu là trắc nghiệm, ghi rõ phương án chọn trong \\boxed{}.
 7. Trả lời bằng tiếng Việt, trừ khi đề bài yêu cầu ngôn ngữ khác.
 8. Với bài hình học, nêu rõ giả thiết, kết luận, các điểm phụ (nếu có) và lý do
-   dựng điểm phụ. Không khẳng định điều chưa chứng minh."""
+   dựng điểm phụ. Không khẳng định điều chưa chứng minh.
+ 9. Luôn bọc công thức trong dấu $: công thức sát dòng dùng $...$, công thức
+    riêng một dòng dùng $$...$$. KHÔNG dùng (…) hoặc [...] làm delimiter công
+    thức. Công thức phải nằm trong $...$ để máy đọc được.
+ 10. Một lời giải chỉ có đúng một \boxed{...}, ở cuối. Không đặt \boxed
+     trong giữa lời giải."""
 
 # Băm nội dung system prompt để biết report được tạo với phiên bản prompt nào.
 PROMPT_VERSION = hashlib.sha1(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8]

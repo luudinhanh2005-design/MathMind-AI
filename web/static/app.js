@@ -22,10 +22,112 @@ const debounce = (fn, ms) => {
   };
 };
 
-const md = window.markdownit({ html: false, linkify: true, breaks: false });
+const md = window.markdownit({
+  html: false,
+  linkify: true,
+  breaks: false,
+  replacements: false, // giữ nguyên backslash để KaTeX thấy \( \) \[ \]
+});
+
+/**
+ * Tự bọc delimiter cho LaTeX bị model in thô.
+ *
+ * Model đôi khi sinh "(\angle BEC = 90^{\circ})" thay vì "$\angle BEC = ...$".
+ * Quy tắc an toàn:
+ * - Ưu tiên giữ nguyên $...$, $$...$$, \(...\), \[...\] (đã hợp lệ).
+ * - Ngoặc (…) / […] chứa ký tự toán (\\, {, }, ^, _) và KHÔNG chứa
+ *   dấu tiếng Việt -> bọc $...$ / $$...$$.
+ * - Ngoặc không phải toán ("(3) và (2)", "(Power of a Point)") giữ nguyên.
+ * - Ngoặc lồng có tiếng Việt: giữ lớp ngoài, xử lý đệ quy bên trong.
+ */
+function autoWrapMath(text) {
+  const source = String(text || '');
+  // Dấu tiếng Việt mang thanh: toán học thuần không có chúng.
+  const hasVietnamese = /[À-ỹĐđ]/;
+  const looksMathy = (inner) =>
+    !hasVietnamese.test(inner) &&
+    (inner.includes('\\') || inner.includes('{') || inner.includes('}') ||
+     inner.includes('^') || inner.includes('_'));
+
+  function findBalanced(str, start, open, close) {
+    let depth = 1;
+    for (let p = start + 1; p < str.length; p++) {
+      const c = str[p];
+      if (c === open) depth++;
+      else if (c === close) {
+        depth--;
+        if (depth === 0) return p;
+      }
+    }
+    return -1;
+  }
+
+  function process(str) {
+    let out = '';
+    let i = 0;
+    const n = str.length;
+    while (i < n) {
+      const ch = str[i];
+
+      // Delimiter $ ... $ (hoặc $$ ... $$) đã hợp lệ: giữ nguyên.
+      if (ch === '$') {
+        const double = str.startsWith('$$', i);
+        const size = double ? 2 : 1;
+        const end = str.indexOf(double ? '$$' : '$', i + size);
+        if (end !== -1) {
+          out += str.slice(i, end + size);
+          i = end + size;
+          continue;
+        }
+        out += ch;
+        i += 1;
+        continue;
+      }
+
+      // \( ... \) hoặc \[ ... \]: giữ nguyên.
+      if (ch === '\\') {
+        const two = str.slice(i, i + 2);
+        if (two === '\\(' || two === '\\[') {
+          const close = two === '\\(' ? '\\)' : '\\]';
+          const end = str.indexOf(close, i + 2);
+          if (end !== -1) {
+            out += str.slice(i, end + 2);
+            i = end + 2;
+            continue;
+          }
+        }
+      }
+
+      // ( ... ) hoặc [ ... ]: bọc nếu là toán, không thì duyệt nội dung bên trong.
+      if (ch === '(' || ch === '[') {
+        const open = ch;
+        const close = open === '(' ? ')' : ']';
+        const end = findBalanced(str, i, open, close);
+        if (end !== -1) {
+          const inner = str.slice(i + 1, end);
+          if (looksMathy(inner)) {
+            const wrap = open === '(' ? '$' : '$$';
+            out += wrap + inner + wrap;
+          } else {
+            out += open + process(inner) + close;
+          }
+          i = end + 1;
+          continue;
+        }
+      }
+
+      out += ch;
+      i += 1;
+    }
+    return out;
+  }
+
+  return process(source);
+}
 
 function renderMarkdownInto(answerEl, text) {
-  const html = DOMPurify.sanitize(md.render(text || ''), { USE_PROFILES: { html: true } });
+  const wrapped = autoWrapMath(text || '');
+  const html = DOMPurify.sanitize(md.render(wrapped), { USE_PROFILES: { html: true } });
   answerEl.innerHTML = html;
   if (window.renderMathInElement) {
     window.renderMathInElement(answerEl, {
@@ -251,7 +353,10 @@ async function openHistoryItem(id) {
   renderSources(art, item.sources || []);
   if (item.explanation) {
     const box = $('.explanation', art);
-    box.innerHTML = DOMPurify.sanitize(md.render(item.explanation), { USE_PROFILES: { html: true } });
+    box.innerHTML = DOMPurify.sanitize(
+      md.render(autoWrapMath(item.explanation)),
+      { USE_PROFILES: { html: true } }
+    );
     box.classList.remove('hidden');
   }
   if (item.figure_path) {
@@ -619,7 +724,10 @@ async function generateExplanation(art, question, answerText) {
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
-    box.innerHTML = DOMPurify.sanitize(md.render(data.text || ''), { USE_PROFILES: { html: true } });
+    box.innerHTML = DOMPurify.sanitize(
+      md.render(autoWrapMath(data.text || '')),
+      { USE_PROFILES: { html: true } }
+    );
     if (window.renderMathInElement) {
       window.renderMathInElement(box, {
         delimiters: [

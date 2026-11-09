@@ -1,4 +1,9 @@
-from prompts import NO_CONTEXT_NOTE, build_messages, build_user_prompt
+from prompts import NO_CONTEXT_NOTE, SYSTEM_PROMPT, build_messages, build_user_prompt
+
+
+def test_prompt_requires_dollar_delimiters():
+    assert "$...$" in SYSTEM_PROMPT
+    assert "$$...$$" in SYSTEM_PROMPT
 
 
 def test_prompt_includes_question_and_context():
