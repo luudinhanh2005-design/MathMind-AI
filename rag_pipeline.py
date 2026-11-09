@@ -219,6 +219,7 @@ class RAGPipeline:
         self_consistency: bool | None = None,
         source: str = "cli",
         retrieval_only: bool | None = None,
+        mode: str = "solve",
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
@@ -287,7 +288,7 @@ class RAGPipeline:
                 source=source,
             )
 
-        messages = build_messages(question, context)
+        messages = build_messages(question, context, mode)
 
         # Bài khó có thể được đẩy lên provider mạnh hơn (nếu cấu hình).
         generation_providers = providers
@@ -571,7 +572,7 @@ class RAGPipeline:
             "used_rag": bool(documents),
         }
 
-        messages = build_messages(question, context)
+        messages = build_messages(question, context, mode)
 
         generation_providers = providers
         if providers is None and is_hard and HARD_PROVIDERS:

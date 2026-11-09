@@ -56,6 +56,7 @@ def solve_math(
     no_llm: bool = False,
     draw: bool = True,
     explain: bool = False,
+    mode: str = "solve",
     user_id: Optional[int] = None,
 ) -> dict:
     """Giải một bài toán toán học, trả về dict tương tự RAGAnswer.to_dict()."""
@@ -75,6 +76,7 @@ def solve_math(
         reasoning_effort=reasoning_effort,
         self_consistency=self_consistency,
         retrieval_only=no_llm,
+        mode=mode,
     )
 
     # Nếu người dùng yêu cầu giải thích và không phải retrieval-only

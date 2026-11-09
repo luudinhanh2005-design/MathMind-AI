@@ -58,6 +58,7 @@ def solve_in_session(
             no_llm=request.no_llm,
             draw=request.draw,
             explain=request.explain,
+            mode=request.mode,
             user_id=current_user.id,
         )
     except Exception as exc:  # noqa: BLE001

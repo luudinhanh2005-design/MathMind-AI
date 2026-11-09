@@ -42,6 +42,7 @@ def solve_endpoint(
             no_llm=request.no_llm,
             draw=request.draw,
             explain=request.explain,
+            mode=request.mode,
         )
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=f"Lỗi khi giải bài toán: {exc}")

@@ -30,13 +30,59 @@ Nguyên tắc:
 # Băm nội dung system prompt để biết report được tạo với phiên bản prompt nào.
 PROMPT_VERSION = hashlib.sha1(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8]
 
-NO_CONTEXT_NOTE = (
-    "Không tìm thấy bài toán tham khảo phù hợp trong kho dữ liệu. "
-    "Hãy giải bằng kiến thức toán học, không suy đoán dựa trên bài không liên quan."
-)
+MODE_PROMPTS = {
+    "learn": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: HỌC KIẾN THỨC.
+
+Nguyên tắc:
+1. Giải thích kiến thức nền (định nghĩa, định lý, công thức) bằng ngôn ngữ đơn giản, dễ hiểu.
+2. Dùng ví dụ minh họa.
+3. Đưa ra bài tập nhỏ để người học tự làm sau mỗi phần kiến thức.
+4. KHÔNG giải luôn bài toán trong đề nếu đây là bài tập người học cần tự giải.
+5. Trả lời bằng tiếng Việt.""",
+    "solve": SYSTEM_PROMPT,
+    "hint": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: GỢI Ý.
+
+Nguyên tắc:
+1. KHÔNG đưa ra lời giải đầy đủ.
+2. Chỉ đưa gợi ý từng bước: "Hãy nghĩ đến công thức...", "Bạn nên đặt...", "Thử áp dụng định lý..."
+3. Nếu người dùng vẫn không hiểu sau 3 gợi ý, hãy giải thích phương pháp nhưng yêu cầu họ tự điền các bước tính toán.
+4. Kết thúc bằng câu hỏi kiểm tra hiểu bài.
+5. Trả lời bằng tiếng Việt.""",
+    "practice": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: LUYỆN TẬP.
+
+Nguyên tắc:
+1. Đưa ra hướng dẫn để người học tự giải từng bước.
+2. Khi người học đưa lời giải, hãy kiểm tra từng bước và chỉ ra lỗi sai nếu có.
+3. KHÔNG giải luôn toàn bộ trước khi người học thử.
+4. Khuyến khích người học suy nghĩ ra phương pháp riêng.
+5. Kết thúc bằng đánh giá mức độ hiểu bài.
+6. Trả lời bằng tiếng Việt.""",
+    "check": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: KIỂM TRA LỜI GIẢI.
+
+Nguyên tắc:
+1. Phân tích lời giải của người học từng bước.
+2. Xác định bước sai (nếu có) và giải thích nguyên nhân.
+3. So sánh với cách giải đúng.
+4. Đánh giá mức độ hiểu bài của người học.
+5. KHÔNG giải lại từ đầu, chỉ chỉ ra chỗ sai và gợi ý cách sửa.
+6. Trả lời bằng tiếng Việt.""",
+    "challenge": """Bạn là MathMind, gia sư toán học nâng cao. Chế độ: THỬ THÁCH.
+
+Nguyên tắc:
+1. Đưa ra bài toán nâng cao, sáng tạo, có yếu tố khó.
+2. Yêu cầu người học tìm cách giải tối ưu hoặc nhiều cách.
+3. Sau khi người học giải xong, hãy phân tích ưu/nhược điểm của cách giải.
+4. Đưa ra bài toán cùng dạng khó hơn để tiếp tục thử thách.
+5. Trả lời bằng tiếng Việt.""",
+}
 
 
-def build_user_prompt(question: str, context: str = "") -> str:
+def get_mode_prompt(mode: str) -> str:
+    """Trả về system prompt theo chế độ học tập."""
+    return MODE_PROMPTS.get(mode, MODE_PROMPTS["solve"])
+
+
+def build_user_prompt(question: str, context: str = "", mode: str = "solve") -> str:
     parts = [f"Đề bài:\n{question.strip()}"]
     if context.strip():
         parts.append(
@@ -46,15 +92,15 @@ def build_user_prompt(question: str, context: str = "") -> str:
     else:
         parts.append(NO_CONTEXT_NOTE)
     parts.append(
-        "Hãy giải bài toán trên. Kết thúc bằng đáp án trong \\boxed{}."
+        f"Chế độ: {mode}. Hãy giải bài toán trên. Kết thúc bằng đáp án trong \\boxed{{}} (nếu có)."
     )
     return "\n\n".join(parts)
 
 
-def build_messages(question: str, context: str = "") -> list[dict]:
+def build_messages(question: str, context: str = "", mode: str = "solve") -> list[dict]:
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": build_user_prompt(question, context)},
+        {"role": "system", "content": get_mode_prompt(mode)},
+        {"role": "user", "content": build_user_prompt(question, context, mode)},
     ]
 
 

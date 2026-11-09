@@ -16,9 +16,10 @@ class SolveRequest(BaseModel):
     max_tokens: Optional[int] = None
     reasoning_effort: Optional[str] = None
     self_consistency: Optional[bool] = None
-    no_llm: bool = False  # retrieval-only mode
+    no_llm: bool = False
     draw: bool = True
     explain: bool = False
+    mode: str = Field(default="solve", description="Chế độ: learn/solve/hint/practice/check/challenge")
 
 
 class SourceSchema(BaseModel):
