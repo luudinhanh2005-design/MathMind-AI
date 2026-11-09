@@ -16,6 +16,8 @@ from config import MIN_SCORE, TOP_K, runtime_config, setup_utf8
 from rag_pipeline import RAGAnswer, RAGPipeline
 from router import AllProvidersFailed, provider_status
 
+import cli_render
+
 
 def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
     lines = [
@@ -160,6 +162,13 @@ def main() -> None:
         dest="no_llm",
         help="Không gọi LLM, chỉ trả các bài tương tự (retrieval-only)",
     )
+    parser.add_argument(
+        "--format",
+        type=str,
+        default="rich",
+        choices=["rich", "plain"],
+        help="Định dạng xuất CLI: rich (màu sắc, render LaTeX) hoặc plain (văn bản thô).",
+    )
     args = parser.parse_args()
 
     if args.show_config:
@@ -261,7 +270,10 @@ def main() -> None:
         if args.json:
             print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         else:
-            print(format_answer(result, show_sources=args.sources))
+            if args.format == "plain":
+                print(result.answer)
+            else:
+                print(cli_render.format_cli_answer(result, show_sources=args.sources))
 
     if args.image:
         from vision import VisionError, extract_problem_from_image
