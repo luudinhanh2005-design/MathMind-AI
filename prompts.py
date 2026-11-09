@@ -30,6 +30,11 @@ Nguyên tắc:
 # Băm nội dung system prompt để biết report được tạo với phiên bản prompt nào.
 PROMPT_VERSION = hashlib.sha1(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8]
 
+NO_CONTEXT_NOTE = (
+    "Không tìm thấy bài toán tham khảo phù hợp trong kho dữ liệu. "
+    "Hãy giải bằng kiến thức toán học, không suy đoán dựa trên bài không liên quan."
+)
+
 MODE_PROMPTS = {
     "learn": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: HỌC KIẾN THỨC.
 
