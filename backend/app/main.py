@@ -18,7 +18,9 @@ from app.api import admin as admin_api
 from app.api import analytics as analytics_api
 from app.api import error_detection as error_detection_api
 from app.api import courses as courses_api
+from app.api import gamification as gamification_api
 from app.models.course import Course, Chapter, Lesson, Formula
+from app.models.gamification import Badge
 
 app = FastAPI(
     title="MathMind AI API",
@@ -44,6 +46,7 @@ def _seed_courses_if_empty() -> None:
     """Seed dữ liệu khóa học và công thức nếu DB trống."""
     from app.db.database import SessionLocal
     from app.models.course import Course, Chapter, Lesson, Formula
+    from app.models.gamification import Badge
 
     db = SessionLocal()
     try:
@@ -78,6 +81,16 @@ def _seed_courses_if_empty() -> None:
             ]
             db.add_all(formulas)
 
+        if db.query(Badge).count() == 0:
+            badges = [
+                Badge(name="Người mới bắt đầu", description="Bắt đầu hành trình học toán", icon="🌱", xp_required=0),
+                Badge(name="Học sinh giỏi", description="Đạt 100 XP", icon="⭐", xp_required=100),
+                Badge(name="Chuyên gia toán", description="Đạt 500 XP", icon="🎓", xp_required=500),
+                Badge(name="Huyền thoại", description="Đạt 1000 XP", icon="🏆", xp_required=1000),
+                Badge(name="Chuỗi 7 ngày", description="Học 7 ngày liên tiếp", icon="🔥", xp_required=0),
+            ]
+            db.add_all(badges)
+
         db.commit()
     finally:
         db.close()
@@ -94,6 +107,7 @@ app.include_router(admin_api.router, prefix="/api/admin", tags=["admin"])
 app.include_router(analytics_api.router, prefix="/api/analytics", tags=["analytics"])
 app.include_router(error_detection_api.router, prefix="/api/error-detection", tags=["error_detection"])
 app.include_router(courses_api.router, prefix="/api/courses", tags=["courses"])
+app.include_router(gamification_api.router, prefix="/api/gamification", tags=["gamification"])
 
 
 @app.get("/health", tags=["system"])

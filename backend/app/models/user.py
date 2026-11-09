@@ -25,6 +25,8 @@ class User(Base):
 
     chats: Mapped[list["ChatSession"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     practice_attempts: Mapped[list["PracticeAttempt"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    stats: Mapped["UserStats"] = relationship(back_populates="user", uselist=False, cascade="all, delete-orphan")
+    badges: Mapped[list["UserBadge"]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<User {self.username}>"

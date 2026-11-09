@@ -86,6 +86,15 @@ export default function Practice() {
         correct_answer: correctAnswer,
         is_correct: res.data.is_correct,
       });
+      // Award XP (20 XP cơ bản, cộng thêm 10 XP nếu đúng)
+      const xpAmount = res.data.is_correct ? 30 : 5;
+      try {
+        await api.post("/api/gamification/award-xp", null, {
+          params: { amount: xpAmount, reason: res.data.is_correct ? "correct" : "solve" },
+        });
+      } catch (xpErr) {
+        console.error("Award XP error", xpErr);
+      }
       loadHistory();
       loadStats();
     } catch (err: any) {
