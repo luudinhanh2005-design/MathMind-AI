@@ -72,6 +72,7 @@ class PracticeAttemptCreate(BaseModel):
     difficulty: str
     question: str
     user_answer: Optional[str] = None
+    correct_answer: Optional[str] = None
     is_correct: Optional[bool] = None
 
 
