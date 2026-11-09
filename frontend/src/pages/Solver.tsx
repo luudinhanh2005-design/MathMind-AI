@@ -1,195 +1,207 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { KaTeX } from "react-katex";
 import "katex/dist/katex.min.css";
+import { Send, Sparkles, Copy, Check, Bot, User, Loader2 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
+import { Badge } from "../components/ui";
 
-function renderMath(text: string): React.ReactNode {
-  // Tách văn bản thành các phần: text thông thường và công thức toán học ($...$ hoặc $$...$$)
-  const parts = text.split(/(\$\$?[^$]+\$\$?)/);
-  return (
-    <div className="whitespace-pre-wrap break-words text-gray-800 leading-relaxed">
-      {parts.map((part, i) => {
-        if (part.startsWith("$") && part.endsWith("$")) {
-          const formula = part.replace(/^\$\$?|\$\$?$/g, "");
-          const isBlock = part.startsWith("$$");
-          return (
-            <div
-              key={i}
-              className={`${isBlock ? "my-2 text-center" : "inline"}`}
-            >
-              <KaTeX
-                displayMode={isBlock}
-                throwOnError={false}
-                output="html"
-              >
-                {formula}
-              </KaTeX>
-            </div>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
-    </div>
-  );
+const MODES = [
+  { id: "learn", label: "Học", desc: "Giải thích kiến thức" },
+  { id: "solve", label: "Giải", desc: "Giải chi tiết từng bước" },
+  { id: "hint", label: "Gợi ý", desc: "Chỉ gợi ý, không giải" },
+  { id: "practice", label: "Tự giải", desc: "Bạn giải, AI kiểm" },
+  { id: "check", label: "Kiểm tra", desc: "Kiểm tra lời giải của bạn" },
+  { id: "challenge", label: "Thử thách", desc: "Bài nâng cao" },
+];
+
+const PROMPT_SUGGESTIONS = [
+  "Giải phương trình bậc hai",
+  "Giải thích định lý Pythagoras",
+  "Tạo bài tập tương tự",
+  "Kiểm tra lời giải của tôi",
+];
+
+function renderMath(text: string) {
+  // Simple renderer: $$...$$ display, $...$ inline
+  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("$$") && part.endsWith("$$")) {
+      return <div key={i} className="math-wrapper my-2 text-center"><KaTeX displayMode>{part.slice(2, -2)}</KaTeX></div>;
+    }
+    if (part.startsWith("$") && part.endsWith("$")) {
+      return <KaTeX key={i}>{part.slice(1, -1)}</KaTeX>;
+    }
+    return <span key={i} className="whitespace-pre-wrap">{part}</span>;
+  });
 }
 
 function VerificationBadge({ status }: { status?: string }) {
   if (!status) return null;
-  const config: Record<string, { color: string; bg: string; label: string }> = {
-    verified: { color: "text-green-700", bg: "bg-green-100", label: "✓ Đã kiểm chứng" },
-    unverified: { color: "text-amber-700", bg: "bg-amber-100", label: "? Chưa kiểm chứng" },
-    failed: { color: "text-red-700", bg: "bg-red-100", label: "✗ Kiểm chứng thất bại" },
-  };
-  const c = config[status] || config.unverified;
-  return (
-    <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${c.bg} ${c.color}`}>
-      {c.label}
-    </span>
-  );
+  if (status === "verified") return <Badge variant="success">✓ Đã kiểm chứng</Badge>;
+  if (status === "unverified") return <Badge variant="warning">? Chưa kiểm chứng</Badge>;
+  if (status === "failed") return <Badge variant="error">✗ Lỗi kiểm chứng</Badge>;
+  return null;
 }
 
 export default function Solver() {
   const { baseUrl, token } = useAPI();
   const api = getApiClient(baseUrl, token);
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [finalAnswer, setFinalAnswer] = useState("");
-  const [sources, setSources] = useState<any[]>([]);
-  const [verification, setVerification] = useState<any>(null);
+  const [messages, setMessages] = useState<{ role: "user" | "assistant"; content: string; verification?: any; finalAnswer?: string; sources?: any[] }[]>([]);
+  const [input, setInput] = useState("");
+  const [mode, setMode] = useState("solve");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [mode, setMode] = useState<string>("solve");
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const modes = [
-    { id: "learn", label: "Học", desc: "Giải thích kiến thức nền" },
-    { id: "solve", label: "Giải", desc: "Giải chi tiết từng bước" },
-    { id: "hint", label: "Gợi ý", desc: "Chỉ đưa gợi ý, không giải" },
-    { id: "practice", label: "Tự giải", desc: "Bạn tự giải, AI kiểm tra" },
-    { id: "check", label: "Kiểm tra", desc: "Kiểm tra lời giải của bạn" },
-    { id: "challenge", label: "Thử thách", desc: "Bài nâng cao, nhiều cách giải" },
-  ];
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, loading]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!input.trim() || loading) return;
+    const userMsg = input.trim();
+    setInput("");
+    setMessages((m) => [...m, { role: "user", content: userMsg }]);
     setLoading(true);
-    setError("");
     try {
       const res = await api.post("/api/math/solve", {
-        question,
-        no_llm: false,
+        question: userMsg,
+        mode,
         use_rag: true,
         draw: true,
-        explain: true,
-        mode,
+        explain: false,
+        no_llm: false,
       });
-      setAnswer(res.data.answer || "");
-      setFinalAnswer(res.data.final_answer || "");
-      setSources(res.data.sources || []);
-      setVerification(res.data.verification || null);
+      setMessages((m) => [...m, {
+        role: "assistant",
+        content: res.data.answer || "",
+        verification: res.data.verification,
+        finalAnswer: res.data.final_answer,
+        sources: res.data.sources,
+      }]);
     } catch (err: any) {
-      setError(err.response?.data?.detail || "Lỗi khi gọi API");
+      setMessages((m) => [...m, { role: "assistant", content: "Có lỗi xảy ra khi gọi API. Hãy kiểm tra backend." }]);
     } finally {
       setLoading(false);
     }
   };
 
+  const copy = (text: string, i: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(i);
+    setTimeout(() => setCopiedIndex(null), 1500);
+  };
+
   return (
-    <div className="max-w-5xl mx-auto py-6">
-      <div className="flex justify-between items-start mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Giải toán</h2>
-        {verification && <VerificationBadge status={verification.status} />}
+    <div className="flex flex-col h-[calc(100vh-4rem)] -m-4 md:-m-6 bg-slate-50 dark:bg-slate-900">
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white">
+            <Bot className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="font-bold text-slate-900 dark:text-white leading-tight">AI Tutor</h1>
+            <p className="text-xs text-success-text flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" /> Online • Groq/Llama</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setMode(m.id)}
+              title={m.desc}
+              className={`hidden sm:inline-flex px-3 py-1.5 text-xs font-medium rounded-full border transition ${
+                mode === m.id
+                  ? "bg-primary-600 text-white border-primary-600"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-300"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
       </div>
-      {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded mb-4">
-          {error}
-        </div>
-      )}
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow border border-gray-200 mb-6">
-        <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Đề bài toán
-          </label>
-          <textarea
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
-            rows={5}
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ví dụ: Giải phương trình x^2 - 5x + 6 = 0"
-          ></textarea>
-        </div>
-        {/* Mode selector */}
-        <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Chế độ học tập
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {modes.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setMode(m.id)}
-                title={m.desc}
-                className={`px-3 py-2 text-xs font-medium rounded border transition ${
-                  mode === m.id
-                    ? "bg-indigo-600 text-white border-indigo-600"
-                    : "bg-gray-50 text-gray-700 border-gray-300 hover:bg-gray-100"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
+
+      {/* Chat area */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 md:px-6 lg:px-24 py-6 space-y-6">
+        {messages.length === 0 && !loading && (
+          <div className="text-center max-w-2xl mx-auto mt-10">
+            <div className="w-20 h-20 mx-auto mb-6 bg-primary-100 dark:bg-primary-900/40 rounded-2xl flex items-center justify-center">
+              <Sparkles className="w-10 h-10 text-primary-600 dark:text-primary-400" />
+            </div>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Xin chào! Tôi là gia sư toán AI của bạn.</h2>
+            <p className="text-slate-500 dark:text-slate-400 mb-8">Hỏi một câu toán bất kỳ, hoặc chọn gợi ý bên dưới.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {PROMPT_SUGGESTIONS.map((s) => (
+                <button key={s} onClick={() => { setInput(s); }} className="text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary-400 hover:shadow-sm transition text-sm text-slate-700 dark:text-slate-200">
+                  {s}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <button
-          type="submit"
-          disabled={loading || !question.trim()}
-          className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 disabled:opacity-50 w-full"
-        >
-          {loading ? "Đang xử lý..." : "Gửi câu hỏi"}
-        </button>
-      </form>
+        )}
 
-      {finalAnswer && (
-        <div className="bg-green-50 border border-green-200 p-4 rounded mb-6">
-          <h4 className="text-sm font-semibold text-green-800 mb-2">Đáp án cuối cùng:</h4>
-          <div className="font-mono text-green-900">{finalAnswer}</div>
-        </div>
-      )}
-
-      {answer && (
-        <div className="bg-white p-6 rounded-lg shadow border border-gray-200 mb-6">
-          <h3 className="text-lg font-semibold mb-3">Lời giải chi tiết</h3>
-          {renderMath(answer)}
-        </div>
-      )}
-
-      {verification && verification.status === "failed" && (
-        <div className="bg-red-50 border border-red-200 p-4 rounded mb-6">
-          <h4 className="text-sm font-semibold text-red-800 mb-2">Lưu ý kiểm chứng:</h4>
-          <p className="text-red-700 text-sm">{verification.detail || "Đáp án không passed kiểm chứng tự động."}</p>
-        </div>
-      )}
-
-      {sources.length > 0 && (
-        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-          <h3 className="text-lg font-semibold mb-3">Nguồn tham khảo</h3>
-          <div className="space-y-2">
-            {sources.map((src: any, i: number) => (
-              <div key={i} className="p-3 bg-white rounded border border-gray-100">
-                <div className="flex justify-between items-start mb-1">
-                  <span className="text-xs font-medium text-indigo-600">[{i + 1}]</span>
-                  <span className="text-xs text-gray-500">
-                    {src.subject || ""} / {src.type || ""} / {src.level || ""}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-700 mb-1">{src.problem}</p>
-                <p className="text-xs text-gray-500">{src.solution_excerpt}</p>
+        {messages.map((msg, i) => (
+          <div key={i} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+            {msg.role === "assistant" && (
+              <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center shrink-0">
+                <Bot className="w-5 h-5 text-primary-600 dark:text-primary-400" />
               </div>
-            ))}
+            )}
+            <div className={`max-w-[85%] md:max-w-[75%] ${msg.role === "user" ? "bg-primary-600 text-white rounded-2xl rounded-tr-md" : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md"} p-4`}>
+              {msg.role === "assistant" && msg.verification && (
+                <div className="mb-2"><VerificationBadge status={msg.verification.status} /></div>
+              )}
+              <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
+                {renderMath(msg.content)}
+              </div>
+              {msg.role === "assistant" && (
+                <div className="mt-3 flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                  <button onClick={() => copy(msg.content, i)} className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1">
+                    {copiedIndex === i ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} Copy
+                  </button>
+                  {msg.finalAnswer && <span className="text-xs text-primary-600 dark:text-primary-400 font-mono">{msg.finalAnswer}</span>}
+                </div>
+              )}
+            </div>
+            {msg.role === "user" && (
+              <div className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0">
+                <User className="w-5 h-5 text-slate-600 dark:text-slate-300" />
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        ))}
+
+        {loading && (
+          <div className="flex gap-3 justify-start">
+            <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center">
+              <Bot className="w-5 h-5 text-primary-600 animate-pulse" />
+            </div>
+            <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md p-4 flex items-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-primary-600" /> Đang suy nghĩ...
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Input */}
+      <div className="px-4 md:px-6 lg:px-24 pb-4 pt-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        <form onSubmit={handleSubmit} className="relative max-w-4xl mx-auto">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Hỏi một câu toán..."
+            className="w-full h-14 pl-5 pr-14 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-slate-100 placeholder-slate-400"
+          />
+          <button type="submit" disabled={loading || !input.trim()} className="absolute right-2 top-2 h-10 w-10 rounded-xl bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700 disabled:opacity-50 transition">
+            <Send className="w-5 h-5" />
+          </button>
+        </form>
+        <p className="text-center text-[10px] text-slate-400 mt-2">AI có thể mắc lỗi. Hãy kiểm tra kết quả.</p>
+      </div>
     </div>
   );
 }
