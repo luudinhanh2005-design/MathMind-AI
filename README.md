@@ -27,6 +27,7 @@ Câu hỏi
 | 8 | README, đóng gói | Xong |
 | 9 | Verifier SymPy + retry khi sai | Xong |
 | 10–11 | Fine-tune 1.5B trên Colab | Tuỳ chọn |
+| 12 | Local web UI (FastAPI + SSE streaming) | Xong |
 
 ## Yêu cầu
 
@@ -213,6 +214,32 @@ quota/chưa cấu hình.
 
 Không chạy Ollama 7B trên máy yếu. Nếu cần chạy hoàn toàn offline, dùng
 `qwen2.5:1.5b` hoặc `qwen2.5:3b` và vẫn giữ retrieval-only làm lưới an toàn.
+
+### Giao diện web (local)
+
+MathMind-AI có local web UI chạy trên chính máy này (chỉ `127.0.0.1`, không mở
+ra mạng ngoài, không cần đăng nhập):
+
+```powershell
+.\.venv\Scripts\python.exe -m web.server
+# hoặc, sau khi pip install -e . :
+mathmind-ui
+```
+
+Mặc định mở <http://127.0.0.1:8080> (đổi bằng `UI_HOST` / `UI_PORT` trong `.env`).
+
+Tính năng:
+
+- **Streaming token**: lời giải hiện dần, render LaTeX ngay bằng KaTeX (bundle local, không CDN).
+- **Kiểm chứng SymPy inline**: chip `verified` / `unverified` / `failed` kèm lý do.
+- **Panel nguồn**: điểm số, nhãn, Level, trích đoạn từng bài mẫu.
+- **Vẽ hình 2D** và **giải thích chi tiết** ngay trong hội thoại.
+- **Đính ảnh đề bài**: đọc bằng vision rồi giải luôn.
+- **Lịch sử** lưu SQLite tại `data/ui/history.db` (mở lại, xoá từng mục).
+- **Quota theo provider** ngay trên sidebar; **cài đặt** theme sáng/tối, `top_k`, `max_tokens`, `temperature`, reasoning, provider mặc định.
+- Máy yếu: chỉ chạy **một** lời giải tại một thời điểm (tuần tự) để không quá tải RAM.
+
+Cấu trúc: `web/server.py` (FastAPI + SSE) · `web/service.py` (singleton `RAGPipeline` + lock) · `web/history.py` (SQLite) · `web/static/` (HTML/CSS/JS + vendor KaTeX, markdown-it, DOMPurify) · test: `tests/test_web_api.py`.
 
 ### Đọc ảnh đề bài
 
@@ -458,6 +485,9 @@ nhiều bước suy luận, không nằm trong nhóm công thức đóng.
 | `geometry.py` | Chuẩn hoá JSON spec, giải ràng buộc (scipy), đánh giá, render matplotlib |
 | `geometry_pipeline.py` | LLM sinh spec JSON → giải ràng buộc → đánh giá → render PNG |
 | `vision.py` | Đọc đề từ ảnh qua OpenRouter vision (nemotron/gemma VL) |
+| `web/server.py` | Local web UI: FastAPI + SSE streaming, static, API |
+| `web/service.py` | Singleton RAGPipeline cho web + lock tuần tự |
+| `web/history.py` | SQLite lịch sử hỏi-đáp (`data/ui/history.db`) |
 | `explain.py` | Viết lại lời giải chi tiết (sư phạm) |
 | `prepare_math_data.py` | Tải 7 nhóm bài Vietnamese-MATH (12.500 bài) |
 | `download_viet_geo_vqa.py` | Tải dataset Viet-Geometry-VQA từ Hugging Face (gated) |

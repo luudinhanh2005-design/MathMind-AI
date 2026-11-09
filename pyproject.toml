@@ -18,6 +18,9 @@ dependencies = [
     "openai>=1.40,<3.0",
     "sympy>=1.12,<2.0",
     "tqdm>=4.66,<5.0",
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.29,<1.0",
+    "python-multipart>=0.0.9,<1.0",
 ]
 
 [project.optional-dependencies]
@@ -26,10 +29,10 @@ dev = ["pytest>=8.0,<9.0"]
 [project.scripts]
 mathmind = "ask:main"
 mathmind-eval = "evaluate_rag:main"
+mathmind-ui = "web.server:run"
 
 [tool.setuptools]
-py-modules = [
-    "analyze_errors",
+py-modules = [    "analyze_errors",
     "ask",
     "build_eval_set",
     "build_hard_eval",
@@ -72,6 +75,15 @@ py-modules = [
     "validate_difficulty",
     "verifier",
     "vision",
+]
+packages = ["web"]
+
+[tool.setuptools.package-data]
+web = [
+    "static/*.html",
+    "static/*.css",
+    "static/*.js",
+    "static/vendor/**/*",
 ]
 
 [tool.pytest.ini_options]

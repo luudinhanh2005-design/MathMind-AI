@@ -36,6 +36,7 @@ from llm_client import (
     chat,
     is_configured,
     resolve_model,
+    stream_chat,
 )
 
 
@@ -282,6 +283,123 @@ def main() -> None:
     print(f"Provider: {result.provider} | Model: {result.model} | Cache: {result.cached}")
     print("-" * 60)
     print(result.text)
+
+
+def generate_stream(
+    messages: list[dict],
+    providers: list[str] | None = None,
+    model: str | None = None,
+    temperature: float | None = None,
+    max_tokens: int | None = None,
+    reasoning_effort: str | None = None,
+):
+    """Stream từng delta text từ provider đầu tiên còn quota/key.
+
+    Chiến lược fallback: thử mở stream và đọc **delta đầu tiên**; nếu lỗi,
+    nhảy sang provider kế tiếp. Khi đã có delta thì cam kết provider đó: lỗi
+    giữa chừng sẽ phát event ``error`` và dừng, thay vì trộn nội dung của hai
+    provider.
+
+    Event trả về (plain dict):
+
+    - ``{"type": "meta", "provider", "model", "latency"}``
+    - ``{"type": "delta", "text"}``
+    - ``{"type": "error", "error", "kind", "provider"}``
+    - ``{"type": "done", "provider", "model", "latency", "attempts"}``
+    """
+    order = provider_order(providers)
+    attempts: list[dict] = []
+    if not order:
+        raise AllProvidersFailed(
+            [{"provider": "none", "status": "error", "error": "Không có provider hợp lệ"}]
+        )
+
+    for provider in order:
+        chosen_model = resolve_model(provider, model)
+        attempt = {"provider": provider, "model": chosen_model, "status": "pending"}
+        attempts.append(attempt)
+
+        if not is_configured(provider):
+            attempt.update(status="skipped", error="chưa có API key")
+            continue
+        if not quota.is_available(provider):
+            attempt.update(status="skipped", error="hết quota ngày (client-side)")
+            continue
+
+        started = time.perf_counter()
+        try:
+            stream = stream_chat(
+                provider,
+                messages,
+                model=chosen_model,
+                temperature=TEMPERATURE if temperature is None else temperature,
+                max_tokens=MAX_OUTPUT_TOKENS if max_tokens is None else max_tokens,
+                reasoning_effort=reasoning_effort,
+            )
+            first = next(stream, None)
+        except ProviderError as error:
+            attempt.update(status="failed", error=f"{error.kind}: {error.message}")
+            message = str(error.message).lower()
+            daily = any(
+                marker in message
+                for marker in ("per day", "daily", "tpd", "tokens per day")
+            )
+            if error.kind == "rate_limit" and daily:
+                quota.mark_exhausted(provider)
+            elif error.kind == "rate_limit":
+                quota.increment(provider)
+            continue
+        except Exception as error:  # noqa: BLE001 - fallback provider kế tiếp
+            attempt.update(status="failed", error=f"unknown: {error}")
+            continue
+
+        if first is None:
+            attempt.update(status="failed", error="empty_response")
+            continue
+
+        quota.increment(provider)
+        attempt.update(status="ok")
+        yield {
+            "type": "meta",
+            "provider": provider,
+            "model": chosen_model,
+            "latency": round(time.perf_counter() - started, 2),
+        }
+        yield {"type": "delta", "text": first}
+
+        try:
+            for delta in stream:
+                if delta:
+                    yield {"type": "delta", "text": delta}
+        except ProviderError as error:
+            attempt.update(status="interrupted", error=f"{error.kind}: {error.message}")
+            yield {
+                "type": "error",
+                "error": error.message,
+                "kind": error.kind,
+                "provider": provider,
+            }
+            return
+        except Exception as error:  # noqa: BLE001 - không che lỗi, chỉ dừng stream
+            attempt.update(status="interrupted", error=str(error))
+            yield {
+                "type": "error",
+                "error": str(error),
+                "kind": "unknown",
+                "provider": provider,
+            }
+            return
+
+        yield {
+            "type": "done",
+            "provider": provider,
+            "model": chosen_model,
+            "latency": round(time.perf_counter() - started, 2),
+            "attempts": attempts,
+        }
+        return
+
+    raise AllProvidersFailed(attempts)
 
 
 if __name__ == "__main__":

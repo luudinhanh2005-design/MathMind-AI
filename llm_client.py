@@ -203,3 +203,44 @@ def chat(
         usage=usage,
         finish_reason=finish_reason,
     )
+
+
+def stream_chat(
+    provider: str,
+    messages: list[dict],
+    model: str | None = None,
+    temperature: float = TEMPERATURE,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
+    timeout: float | None = None,
+    reasoning_effort: str | None = None,
+):
+    """Gọi một provider theo chế độ **stream**, yield từng delta text."""
+    chosen_model = resolve_model(provider, model)
+    if not chosen_model:
+        raise ProviderError(provider, "unconfigured", "Chưa có model cho provider")
+
+    client = get_client(provider)
+    create_kwargs = {
+        "model": chosen_model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "timeout": timeout or REQUEST_TIMEOUT,
+        "stream": True,
+    }
+    # Groq hỗ trợ reasoning_effort cho model reasoning (gpt-oss...).
+    if reasoning_effort and provider == "groq":
+        create_kwargs["reasoning_effort"] = reasoning_effort
+
+    try:
+        stream = client.chat.completions.create(**create_kwargs)
+        for chunk in stream:
+            choices = getattr(chunk, "choices", None) or []
+            if not choices:
+                continue
+            delta = getattr(choices[0], "delta", None)
+            content = getattr(delta, "content", None) if delta is not None else None
+            if content:
+                yield content
+    except Exception as error:  # noqa: BLE001 - chuyển thành ProviderError
+        raise ProviderError(provider, _classify_error(error), str(error)) from error

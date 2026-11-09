@@ -14,6 +14,9 @@ data/cache/
 data/logs/quota.json
 data/logs/runs.jsonl
 data/figures/
+data/ui/
+data/uploads/
+data/vision_tmp/
 data/evaluation/*_predictions.csv
 data/evaluation/*_report.json
 data/evaluation/hard_eval_report.json
@@ -21,3 +24,4 @@ data/evaluation/hard_eval_report.json
 # OS
 .DS_Store
 Thumbs.db
+ui-*.log

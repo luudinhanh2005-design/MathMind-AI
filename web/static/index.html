@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MathMind-AI — Trợ lý giải toán THPT tiếng Việt (RAG + LLM free tier)">
+  <title>MathMind-AI — Giải toán THPT</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>∑</text></svg>">
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Thanh bên">
+      <div class="brand">
+        <div class="brand-mark">∑</div>
+        <div class="brand-text">
+          <strong>MathMind-AI</strong>
+          <small>Giải toán THPT</small>
+        </div>
+      </div>
+
+      <button class="new-chat" id="new-chat">
+        <span class="plus">+</span> Hội thoại mới
+      </button>
+
+      <div class="history-head">
+        <span>Lịch sử gần đây</span>
+        <button class="link-btn" id="history-refresh" title="Làm mới lịch sử">↻</button>
+      </div>
+      <nav class="history" id="history" aria-label="Lịch sử"></nav>
+
+      <div class="sidebar-foot">
+        <div class="quota" id="quota" title="Quota còn lại (client-side)"></div>
+        <div class="foot-actions">
+          <button id="theme-toggle" class="foot-btn" title="Đổi theme">◐ Theme</button>
+          <button id="settings-btn" class="foot-btn" title="Cài đặt">⚙ Cài đặt</button>
+        </div>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn" title="Mở menu" aria-label="Mở menu">☰</button>
+        <div class="status-pill loading" id="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">Đang nạp model…</span>
+        </div>
+        <div class="topbar-right"><span class="cfg-chip" id="cfg-chip"></span></div>
+      </header>
+
+      <div class="chat" id="chat" aria-live="polite"></div>
+
+      <div class="progress hidden" id="progress" role="status">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-label" id="progress-label">Đang xử lý…</div>
+      </div>
+
+      <form class="composer" id="composer">
+        <div class="composer-box">
+          <div class="image-preview hidden" id="image-preview">
+            <img id="image-preview-img" alt="Ảnh đề bài">
+            <button type="button" class="image-preview-close" id="image-clear" title="Bỏ ảnh">✕</button>
+          </div>
+          <textarea id="input" rows="1" spellcheck="false"
+                    placeholder="Nhập đề bài toán… (Ctrl+Enter để gửi)" aria-label="Đề bài"></textarea>
+          <div class="composer-tools">
+            <label class="chip-toggle" title="Lấy bài tương tự làm ngữ cảnh">
+              <input type="checkbox" id="opt-rag" checked><span>Bài mẫu</span>
+            </label>
+            <label class="chip-toggle" title="Tự vẽ hình 2D khi là bài hình học">
+              <input type="checkbox" id="opt-draw" checked><span>Vẽ hình</span>
+            </label>
+            <label class="chip-toggle" title="Viết lại lời giải chi tiết sau khi xong">
+              <input type="checkbox" id="opt-explain"><span>Giải thích</span>
+            </label>
+            <select id="opt-provider" class="select" title="Provider">
+              <option value="">Tự động</option>
+            </select>
+            <button type="button" id="attach" class="icon-btn" title="Đính ảnh đề bài">📎</button>
+            <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button type="submit" id="send" class="btn-primary send-btn">Gửi <kbd>Ctrl↵</kbd></button>
+            <button type="button" id="stop" class="btn-danger hidden">Dừng</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal hidden" id="settings-modal" role="dialog" aria-modal="true" aria-label="Cài đặt">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>Cài đặt</h2>
+        <button class="icon-btn" data-close aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="set-theme">Giao diện</label>
+          <select id="set-theme"><option value="light">Sáng</option><option value="dark">Tối</option></select>
+        </div>
+        <div class="form-row">
+          <label for="set-top-k">top_k</label>
+          <input type="number" id="set-top-k" min="1" max="16" step="1">
+        </div>
+        <div class="form-row">
+          <label for="set-max-tokens">max_tokens</label>
+          <input type="number" id="set-max-tokens" min="128" max="32000" step="128">
+        </div>
+        <div class="form-row">
+          <label for="set-temperature">temperature</label>
+          <input type="number" id="set-temperature" min="0" max="2" step="0.1">
+        </div>
+        <div class="form-row">
+          <label for="set-reasoning">Reasoning mặc định</label>
+          <select id="set-reasoning">
+            <option value="auto">auto</option><option value="none">none</option>
+            <option value="low">low</option><option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="set-provider">Provider mặc định</label>
+          <select id="set-provider">
+            <option value="">Tự động</option>
+            <option value="groq">groq</option><option value="gemini">gemini</option>
+            <option value="openrouter">openrouter</option><option value="mistral">mistral</option>
+            <option value="cloudflare">cloudflare</option><option value="qwen">qwen</option>
+            <option value="ollama">ollama</option>
+          </select>
+        </div>
+        <div class="form-row danger-row">
+          <button id="clear-history" class="btn-danger-outline">Xoá toàn bộ lịch sử</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" data-close>Lưu &amp; đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="/static/vendor/markdown-it/markdown-it.min.js"></script>
+  <script src="/static/vendor/dompurify/purify.min.js"></script>
+  <script src="/static/vendor/katex/katex.min.js"></script>
+  <script src="/static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

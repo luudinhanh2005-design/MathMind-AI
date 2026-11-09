@@ -479,3 +479,260 @@ class RAGPipeline:
             reasoning_effort=effective_reasoning or "",
             usage=usage,
         )
+
+    def answer_stream(
+        self,
+        question: str,
+        top_k: int = TOP_K,
+        min_score: float | None = None,
+        use_rag: bool = True,
+        providers: list[str] | None = None,
+        model: str | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+        reasoning_effort: str | None = None,
+        source: str = "web",
+    ):
+        """Stream từng bước giải cho UI.
+
+        Thứ tự event: ``stage`` (classify) → ``sources`` → ``stage`` (generate)
+        → ``stage``/meta (provider) → nhiều ``delta`` → ``verification``
+        → ``done``. Nếu hết LLM: ``fallback`` → ``delta`` → ``done``.
+        """
+        question = str(question).strip()
+        if not question:
+            raise ValueError("Câu hỏi rỗng")
+        started = time.perf_counter()
+
+        difficulty = classify_difficulty(question)
+        is_hard = difficulty == "hard"
+        effective_top_k = min(top_k * 2, TOP_K_MAX) if is_hard else top_k
+        yield {
+            "type": "stage",
+            "stage": "classify",
+            "difficulty": difficulty,
+            "top_k": effective_top_k,
+        }
+
+        documents: list[Document] = []
+        if use_rag:
+            documents = self.retriever.retrieve(
+                question,
+                top_k=effective_top_k,
+                min_score=min_score if min_score is not None else MIN_SCORE,
+            )
+        context = (
+            Retriever.format_context(
+                documents,
+                max_solution_chars=(
+                    MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS
+                ),
+            )
+            if documents
+            else ""
+        )
+        sources = [
+            Source(
+                id=doc.id,
+                problem=doc.problem,
+                solution_excerpt=doc.solution[:300].strip(),
+                score=doc.score,
+                cosine_score=doc.cosine_score,
+                labels=list(doc.labels),
+                subject=doc.subject,
+                type=doc.type,
+                level=doc.level,
+                has_diagram=doc.has_diagram,
+            )
+            for doc in documents
+        ]
+        source_payload = [
+            {
+                "id": item.id,
+                "problem": item.problem,
+                "solution_excerpt": item.solution_excerpt,
+                "score": round(item.score, 4),
+                "cosine_score": round(item.cosine_score, 4),
+                "labels": item.labels,
+                "subject": item.subject,
+                "type": item.type,
+                "level": item.level,
+                "has_diagram": item.has_diagram,
+            }
+            for item in sources
+        ]
+        yield {
+            "type": "sources",
+            "sources": source_payload,
+            "used_rag": bool(documents),
+        }
+
+        messages = build_messages(question, context)
+
+        generation_providers = providers
+        if providers is None and is_hard and HARD_PROVIDERS:
+            generation_providers = HARD_PROVIDERS
+        effective_reasoning = (
+            reasoning_effort or REASONING_EFFORT or (
+                REASONING_EFFORT_HARD if is_hard else ""
+            )
+        )
+        yield {
+            "type": "stage",
+            "stage": "generate",
+            "reasoning_effort": effective_reasoning or "",
+        }
+
+        collected: list[str] = []
+        resolved_provider = ""
+        resolved_model = ""
+        attempts: list = []
+        latency = 0.0
+        try:
+            stream = router.generate_stream(
+                messages,
+                providers=generation_providers,
+                model=model,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                reasoning_effort=effective_reasoning or None,
+            )
+            for event in stream:
+                kind = event.get("type")
+                if kind == "meta":
+                    resolved_provider = event.get("provider", "")
+                    resolved_model = event.get("model", "")
+                    yield {
+                        "type": "stage",
+                        "stage": "generate",
+                        "provider": resolved_provider,
+                        "model": resolved_model,
+                        "latency": event.get("latency", 0),
+                    }
+                elif kind == "delta":
+                    collected.append(event.get("text") or "")
+                    yield event
+                elif kind == "error":
+                    yield event
+                elif kind == "done":
+                    attempts = event.get("attempts", [])
+                    latency = float(event.get("latency", 0.0) or 0.0)
+        except router.AllProvidersFailed as error:
+            if RETRIEVAL_ONLY in {"always", "fallback"}:
+                text = (
+                    "Không gọi được LLM nào (hết quota hoặc lỗi kết nối).\n\n"
+                    + _retrieval_only_text(sources)
+                )
+                elapsed = time.perf_counter() - started
+                log_run(
+                    build_record(
+                        source=source,
+                        question=question[:800],
+                        provider="retrieval",
+                        model="retrieval-only",
+                        latency=round(elapsed, 2),
+                        llm_latency=0.0,
+                        cached=False,
+                        used_rag=bool(documents),
+                        num_sources=len(sources),
+                        truncated=False,
+                        difficulty=difficulty,
+                        top_k=effective_top_k,
+                        reasoning_effort="",
+                        self_consistency=False,
+                        prompt_version=PROMPT_VERSION,
+                        final_answer="",
+                        verification=None,
+                        verification_method=None,
+                        verification_retried=False,
+                        prompt_tokens=0,
+                        completion_tokens=0,
+                        total_tokens=0,
+                    )
+                )
+                yield {
+                    "type": "fallback",
+                    "reason": "all_providers_failed",
+                }
+                yield {"type": "delta", "text": text}
+                yield {
+                    "type": "done",
+                    "answer": text,
+                    "final_answer": "",
+                    "provider": "retrieval",
+                    "model": "retrieval-only",
+                    "latency": round(elapsed, 2),
+                    "difficulty": difficulty,
+                    "used_rag": bool(documents),
+                    "attempts": attempts,
+                    "verification": None,
+                }
+                return
+            yield {
+                "type": "error",
+                "error": str(error),
+                "kind": "all_providers_failed",
+            }
+            return
+
+        full_text = "".join(collected)
+        elapsed = time.perf_counter() - started
+        final_answer = extract_boxed(full_text)
+        verification = None
+        if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
+            yield {"type": "stage", "stage": "verify"}
+            try:
+                verification = verify_answer(question, full_text, final_answer)
+            except Exception:  # noqa: BLE001 - verifier không được làm hỏng stream
+                verification = None
+
+        verification_payload = (
+            {
+                "status": verification.status,
+                "method": verification.method,
+                "detail": verification.detail,
+                "retried": verification.retried,
+            }
+            if verification is not None
+            else None
+        )
+        yield {"type": "verification", "verification": verification_payload}
+
+        log_run(
+            build_record(
+                source=source,
+                question=question[:800],
+                provider=resolved_provider or "retrieval",
+                model=resolved_model or "stream",
+                latency=round(elapsed, 2),
+                llm_latency=round(latency, 2),
+                cached=False,
+                used_rag=bool(documents),
+                num_sources=len(sources),
+                truncated=False,
+                difficulty=difficulty,
+                top_k=effective_top_k,
+                reasoning_effort=effective_reasoning or "",
+                self_consistency=False,
+                prompt_version=PROMPT_VERSION,
+                final_answer=final_answer[:200] if final_answer else "",
+                verification=verification.status if verification else None,
+                verification_method=verification.method if verification else None,
+                verification_retried=verification.retried if verification else False,
+                prompt_tokens=0,
+                completion_tokens=0,
+                total_tokens=0,
+            )
+        )
+        yield {
+            "type": "done",
+            "answer": full_text,
+            "final_answer": final_answer or "",
+            "provider": resolved_provider or "retrieval",
+            "model": resolved_model or "stream",
+            "latency": round(elapsed, 2),
+            "difficulty": difficulty,
+            "used_rag": bool(documents),
+            "attempts": attempts,
+            "verification": verification_payload,
+        }
