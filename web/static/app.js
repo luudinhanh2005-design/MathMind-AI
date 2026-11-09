@@ -30,24 +30,37 @@ const md = window.markdownit({
 });
 
 /**
- * Tự bọc delimiter cho LaTeX bị model in thô.
+ * Xử lý và render Markdown kết hợp KaTeX cho công thức toán học.
  *
- * Model đôi khi sinh "(\angle BEC = 90^{\circ})" thay vì "$\angle BEC = ...$".
- * Quy tắc an toàn:
- * - Ưu tiên giữ nguyên $...$, $$...$$, \(...\), \[...\] (đã hợp lệ).
- * - Ngoặc (…) / […] chứa ký tự toán (\\, {, }, ^, _) và KHÔNG chứa
- *   dấu tiếng Việt -> bọc $...$ / $$...$$.
- * - Ngoặc không phải toán ("(3) và (2)", "(Power of a Point)") giữ nguyên.
- * - Ngoặc lồng có tiếng Việt: giữ lớp ngoài, xử lý đệ quy bên trong.
+ * Quy trình:
+ * 1. Trích xuất toàn bộ các khối toán học ($$...$$, $...$, \[...\], \(...\),
+ *    \begin{...}...\end{...}, cũng như ngoặc trần [...] / (...) mang ký hiệu toán)
+ *    thành các token placeholder (MATHPH{id}PH).
+ *    Bỏ qua các khối mã ```...``` và inline code `...` để không làm sai lệch code.
+ * 2. Đưa văn bản qua md.render() và DOMPurify.sanitize().
+ *    Vì các biểu thức toán đã được thay thế bằng placeholder, markdown-it sẽ KHÔNG
+ *    thể unescape hay làm mất dấu backslash (\, \[, \(, \\, \\[2mm]...), không làm hỏng
+ *    cú pháp xuống dòng hay biến _ thành <em>.
+ * 3. Dùng katex.renderToString() để biên dịch chính xác từng placeholder thành HTML KaTeX.
  */
-function autoWrapMath(text) {
+function renderMarkdownInto(answerEl, text) {
+  if (!answerEl) return;
   const source = String(text || '');
-  // Dấu tiếng Việt mang thanh: toán học thuần không có chúng.
+  if (!source.trim()) {
+    answerEl.innerHTML = '';
+    return;
+  }
+
+  const mathItems = [];
   const hasVietnamese = /[À-ỹĐđ]/;
-  const looksMathy = (inner) =>
-    !hasVietnamese.test(inner) &&
-    (inner.includes('\\') || inner.includes('{') || inner.includes('}') ||
-     inner.includes('^') || inner.includes('_'));
+
+  const looksMathy = (inner) => {
+    // Loại bỏ nội dung trong \text{...} trước khi kiểm tra ký tự tiếng Việt
+    const stripped = inner.replace(/\\text\{[^{}]*\}/g, '');
+    return !hasVietnamese.test(stripped) &&
+      (inner.includes('\\') || inner.includes('{') || inner.includes('}') ||
+       inner.includes('^') || inner.includes('_') || inner.includes('='));
+  };
 
   function findBalanced(str, start, open, close) {
     let depth = 1;
@@ -62,84 +75,162 @@ function autoWrapMath(text) {
     return -1;
   }
 
-  function process(str) {
-    let out = '';
-    let i = 0;
-    const n = str.length;
-    while (i < n) {
-      const ch = str[i];
+  function addMath(math, display) {
+    const id = mathItems.length;
+    mathItems.push({ math, display });
+    return ` MATHPH${id}PH `;
+  }
 
-      // Delimiter $ ... $ (hoặc $$ ... $$) đã hợp lệ: giữ nguyên.
-      if (ch === '$') {
-        const double = str.startsWith('$$', i);
-        const size = double ? 2 : 1;
-        const end = str.indexOf(double ? '$$' : '$', i + size);
-        if (end !== -1) {
-          out += str.slice(i, end + size);
-          i = end + size;
-          continue;
-        }
-        out += ch;
-        i += 1;
+  let out = '';
+  let i = 0;
+  const n = source.length;
+
+  while (i < n) {
+    const ch = source[i];
+
+    // Bỏ qua code block ``` ... ```
+    if (source.startsWith('```', i)) {
+      const end = source.indexOf('```', i + 3);
+      if (end !== -1) {
+        out += source.slice(i, end + 3);
+        i = end + 3;
         continue;
       }
+    }
 
-      // \( ... \) hoặc \[ ... \]: giữ nguyên.
-      if (ch === '\\') {
-        const two = str.slice(i, i + 2);
-        if (two === '\\(' || two === '\\[') {
-          const close = two === '\\(' ? '\\)' : '\\]';
-          const end = str.indexOf(close, i + 2);
+    // Bỏ qua inline code ` ... `
+    if (ch === '`') {
+      const end = source.indexOf('`', i + 1);
+      if (end !== -1) {
+        out += source.slice(i, end + 1);
+        i = end + 1;
+        continue;
+      }
+    }
+
+    // 1. $$ ... $$
+    if (ch === '$' && source.startsWith('$$', i)) {
+      const end = source.indexOf('$$', i + 2);
+      if (end !== -1) {
+        const inner = source.slice(i + 2, end);
+        out += addMath(inner, true);
+        i = end + 2;
+        continue;
+      }
+    }
+
+    // 2. $ ... $ (không phải $$)
+    if (ch === '$' && !source.startsWith('$$', i)) {
+      let end = -1;
+      for (let j = i + 1; j < n; j++) {
+        if (source[j] === '\n' && source.slice(j, j + 2) === '\n\n') break;
+        if (source[j] === '$' && source[j - 1] !== '\\') {
+          end = j;
+          break;
+        }
+      }
+      if (end !== -1) {
+        const inner = source.slice(i + 1, end);
+        out += addMath(inner, false);
+        i = end + 1;
+        continue;
+      }
+    }
+
+    // 3. \[ ... \] hoặc \( ... \)
+    if (ch === '\\') {
+      const two = source.slice(i, i + 2);
+      if (two === '\\[' || two === '\\(') {
+        const isDisplay = two === '\\[';
+        const close = isDisplay ? '\\]' : '\\)';
+        const end = source.indexOf(close, i + 2);
+        if (end !== -1) {
+          const inner = source.slice(i + 2, end);
+          out += addMath(inner, isDisplay);
+          i = end + 2;
+          continue;
+        }
+      }
+
+      // 4. \begin{env} ... \end{env} đứng độc lập
+      if (source.startsWith('\\begin{', i)) {
+        const match = source.slice(i).match(/^\\begin\{([a-zA-Z*]+)\}/);
+        if (match) {
+          const env = match[1];
+          const closeTag = `\\end{${env}}`;
+          const end = source.indexOf(closeTag, i);
           if (end !== -1) {
-            out += str.slice(i, end + 2);
-            i = end + 2;
+            const inner = source.slice(i, end + closeTag.length);
+            out += addMath(inner, true);
+            i = end + closeTag.length;
             continue;
           }
         }
       }
+    }
 
-      // ( ... ) hoặc [ ... ]: bọc nếu là toán, không thì duyệt nội dung bên trong.
-      if (ch === '(' || ch === '[') {
-        const open = ch;
-        const close = open === '(' ? ')' : ']';
-        const end = findBalanced(str, i, open, close);
-        if (end !== -1) {
-          const inner = str.slice(i + 1, end);
-          if (looksMathy(inner)) {
-            const wrap = open === '(' ? '$' : '$$';
-            out += wrap + inner + wrap;
-          } else {
-            out += open + process(inner) + close;
-          }
+    // 5. Ngoặc [ ... ] hoặc ( ... ) chứa công thức toán thô do model sinh
+    if (ch === '[' || ch === '(') {
+      const open = ch;
+      const close = open === '[' ? ']' : ')';
+      const end = findBalanced(source, i, open, close);
+      if (end !== -1) {
+        const inner = source.slice(i + 1, end);
+        if (looksMathy(inner)) {
+          out += addMath(inner, open === '[');
           i = end + 1;
           continue;
         }
       }
-
-      out += ch;
-      i += 1;
     }
-    return out;
+
+    out += ch;
+    i += 1;
   }
 
-  return process(source);
+  // 1. Render Markdown & sanitize HTML
+  let html = DOMPurify.sanitize(md.render(out), { USE_PROFILES: { html: true } });
+
+  // 2. Phục hồi và render công thức bằng KaTeX
+  html = html.replace(/MATHPH(\d+)PH/g, (_, idStr) => {
+    const id = parseInt(idStr, 10);
+    const item = mathItems[id];
+    if (!item) return _;
+    if (window.katex && window.katex.renderToString) {
+      try {
+        return window.katex.renderToString(item.math.trim(), {
+          displayMode: item.display,
+          throwOnError: false,
+        });
+      } catch (e) {
+        return item.display ? `<pre>${escapeHtml(item.math)}</pre>` : `<code>${escapeHtml(item.math)}</code>`;
+      }
+    }
+    const wrap = item.display ? '$$' : '$';
+    return `${wrap}${escapeHtml(item.math)}${wrap}`;
+  });
+
+  answerEl.innerHTML = html;
+
+  // Dự phòng: Quét lại những công thức còn sót nếu có
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(answerEl, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (_) {}
+  }
 }
 
-function renderMarkdownInto(answerEl, text) {
-  const wrapped = autoWrapMath(text || '');
-  const html = DOMPurify.sanitize(md.render(wrapped), { USE_PROFILES: { html: true } });
-  answerEl.innerHTML = html;
-  if (window.renderMathInElement) {
-    window.renderMathInElement(answerEl, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '\\[', right: '\\]', display: true },
-        { left: '$', right: '$', display: false },
-        { left: '\\(', right: '\\)', display: false },
-      ],
-      throwOnError: false,
-    });
-  }
+function autoWrapMath(text) {
+  // Giữ lại hàm tương thích ngược nếu có module khác gọi
+  return String(text || '');
 }
 
 /* ------------------------------------------------------------------ state */
@@ -353,10 +444,7 @@ async function openHistoryItem(id) {
   renderSources(art, item.sources || []);
   if (item.explanation) {
     const box = $('.explanation', art);
-    box.innerHTML = DOMPurify.sanitize(
-      md.render(autoWrapMath(item.explanation)),
-      { USE_PROFILES: { html: true } }
-    );
+    renderMarkdownInto(box, item.explanation);
     box.classList.remove('hidden');
   }
   if (item.figure_path) {
@@ -724,21 +812,7 @@ async function generateExplanation(art, question, answerText) {
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
-    box.innerHTML = DOMPurify.sanitize(
-      md.render(autoWrapMath(data.text || '')),
-      { USE_PROFILES: { html: true } }
-    );
-    if (window.renderMathInElement) {
-      window.renderMathInElement(box, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '$', right: '$', display: false },
-          { left: '\\(', right: '\\)', display: false },
-        ],
-        throwOnError: false,
-      });
-    }
+    renderMarkdownInto(box, data.text || '');
   } catch (error) {
     box.innerHTML = `<span class="partial-note">Không tạo được giải thích: ${escapeHtml(error.message)}</span>`;
   }

@@ -20,6 +20,24 @@ data/vision_tmp/
 data/evaluation/*_predictions.csv
 data/evaluation/*_report.json
 data/evaluation/hard_eval_report.json
+data/mathmind.db
+data/mathmind.db-shm
+data/mathmind.db-wal
+
+# Backend
+backend/.env
+backend/app/__pycache__/
+backend/data/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
 
 # OS
 .DS_Store

@@ -1,0 +1,90 @@
+"""Pydantic schemas for user authentication and profile."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+from datetime import datetime
+
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    username: str
+    password: str
+
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
+
+
+class UserOut(BaseModel):
+    id: int
+    email: str
+    username: str
+    full_name: Optional[str] = None
+    is_active: bool
+    is_superuser: bool
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+
+
+class ChatMessageCreate(BaseModel):
+    session_id: int
+    role: str
+    content: str
+
+
+class ChatMessageOut(BaseModel):
+    id: int
+    session_id: int
+    role: str
+    content: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class ChatSessionOut(BaseModel):
+    id: int
+    title: str
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class PracticeAttemptCreate(BaseModel):
+    topic: str
+    difficulty: str
+    question: str
+    user_answer: Optional[str] = None
+    is_correct: Optional[bool] = None
+
+
+class PracticeAttemptOut(BaseModel):
+    id: int
+    topic: str
+    difficulty: str
+    question: str
+    user_answer: Optional[str]
+    correct_answer: Optional[str]
+    is_correct: Optional[bool]
+    explanation: Optional[str]
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
