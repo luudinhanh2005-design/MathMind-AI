@@ -16,6 +16,7 @@ from app.api import practice as practice_api
 from app.api import vision as vision_api
 from app.api import admin as admin_api
 from app.api import analytics as analytics_api
+from app.api import error_detection as error_detection_api
 
 app = FastAPI(
     title="MathMind AI API",
@@ -45,6 +46,7 @@ app.include_router(practice_api.router, prefix="/api/practice", tags=["practice"
 app.include_router(vision_api.router, prefix="/api/vision", tags=["vision"])
 app.include_router(admin_api.router, prefix="/api/admin", tags=["admin"])
 app.include_router(analytics_api.router, prefix="/api/analytics", tags=["analytics"])
+app.include_router(error_detection_api.router, prefix="/api/error-detection", tags=["error_detection"])
 
 
 @app.get("/health", tags=["system"])
