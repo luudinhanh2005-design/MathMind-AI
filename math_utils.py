@@ -141,3 +141,106 @@ def normalize_answer(answer: str) -> str:
     text = re.sub(r"\s+", "", text)
     text = text.strip(".")
     return text.lower()
+
+
+# ---------------------------------------------------------------------------
+# Gói LaTeX trần tả vào delimiter $...$ để Web UI/KaTeX render đúng.
+# ---------------------------------------------------------------------------
+
+_LATEX_MARKER = re.compile(r"\\(?:[a-zA-Z]+|\{|\}|\[|\]|[^a-zA-Z])")
+_LATEX_ONLY_LINE = re.compile(
+    r"^\s*\\(?:begin|end|frac|sqrt|sum|int|prod|lim|alpha|beta|gamma|delta|"
+    r"theta|lambda|mu|pi|sigma|phi|omega|Delta|Sigma|Phi|Omega|angle|"
+    r"cdot|times|div|leq|geq|neq|approx|infty|cdot|circ|pm|mp|approx|"
+    r"cong|equiv|perp|parallel|triangle|square|subset|supset|cup|cap|"
+    r"emptyset|in|notin|forall|exists|implies|iff|left|right|boxed|text|"
+    r"mathbb|mathrm|mathbf|mathit)\b"
+)
+
+
+def _find_balanced(text: str, start: int, open_ch: str, close_ch: str) -> int:
+    """Tìm vị trí đóng ngoặc cân bằng bắt đầu từ vị trí mở ngoặc ``start``."""
+    depth = 1
+    i = start + 1
+    while i < len(text):
+        if text[i] == open_ch:
+            depth += 1
+        elif text[i] == close_ch:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def _is_mathy(inner: str) -> bool:
+    """Kiểm tra chuỗi trong ngoặc có phải công thức LaTeX hay không."""
+    # Có ký hiệu LaTeX (\frac, \sqrt, ^, _, \boxed...) hoặc nhiều ký hiệu toán.
+    if _LATEX_MARKER.search(inner):
+        return True
+    # Có nhiều ký hiệu toán đơn lẻ (>2) như ∠, √, π... (đã được Unicode trước đó)
+    math_chars = set("√π∠≤≥≠≠∞αβγθΔΣΦΩ∑∫∂∇∀∃∈⊂∪∩∅±×÷·°")
+    return sum(1 for c in inner if c in math_chars) >= 2
+
+
+def _convert_paren_math(text: str) -> str:
+    """Chuyển ``( ... )`` / ``[ ... ]`` chứa LaTeX thành $...$ / $$...$$.
+
+    Ngoặc đơn thuần của văn tiếng Việt ("(3) và (2)") giữ nguyên.
+    """
+    i = 0
+    n = len(text)
+    out: list[str] = []
+    while i < n:
+        ch = text[i]
+        if ch in "([":
+            close_ch = ")" if ch == "(" else "]"
+            end = _find_balanced(text, i, ch, close_ch)
+            if end != -1:
+                inner = text[i + 1 : end]
+                if _is_mathy(inner):
+                    wrap = "$" if ch == "(" else "$$"
+                    out.append(wrap + inner.strip() + wrap)
+                    i = end + 1
+                    continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _wrap_bare_latex(text: str) -> str:
+    """Bọc lệnh LaTeX trần tả nằm ngoài delimiter $...$ vào $...$.
+
+    Chỉ xử lý đoạn văn bản chưa nằm trong $...$, $$...$$, \(...\), \[...\].
+    """
+    result: list[str] = []
+    last_end = 0
+    for match in re.finditer(
+        r"(\$\$.*?\$\$|\$[^$].*?\$|\\\(.*?\\\)|\\\[.*?\\\])", text, re.DOTALL
+    ):
+        if match.start() > last_end:
+            result.append(_convert_paren_math(text[last_end : match.start()]))
+        result.append(match.group(0))
+        last_end = match.end()
+    if last_end < len(text):
+        result.append(_convert_paren_math(text[last_end:]))
+    return "".join(result)
+
+
+def wrap_math_segments(text: str) -> str:
+    """Bọc các công thức LaTeX trần tả vào delimiter ``$...$``.
+
+    Mục đích: Web UI (KaTeX) và các trình hiển thị khác có thể render đúng
+    công thức ngay cả khi model LLM sinh LaTeX trong ngoặc đơn
+    ``(\frac{x+1}{3})`` hoặc viết trần tả ``\frac{x+1}{3}`` mà không bọc
+    delimiter.
+
+    Nguyên tắc an toàn:
+    - Văn bản thuần túy (tiếng Việt, ngoặc đơn "(3) và (2)") giữ nguyên.
+    - Không đụng các đoạn đã có delimiter $...$ / $$...$$ / \(...\) / \[...\].
+    - Không làm thay đổi cấu trúc dữ liệu đầu ra của backend; chỉ reforma
+      văn bản hiển thị.
+    """
+    if not text:
+        return text
+    return _wrap_bare_latex(text)

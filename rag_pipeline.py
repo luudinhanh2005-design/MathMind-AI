@@ -25,7 +25,7 @@ from config import (
     VERIFY_MAX_RETRIES,
     VERIFY_MODE,
 )
-from math_utils import answers_equivalent, extract_boxed
+from math_utils import answers_equivalent, extract_boxed, wrap_math_segments
 from observability import build_record, log_run
 from prompts import PROMPT_VERSION, build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
@@ -176,8 +176,7 @@ def _retrieval_answer(
         )
     )
     text = _retrieval_only_text(sources)
-    if reason:
-        text = f"{reason}\n\n{text}"
+    text = wrap_math_segments(f"{reason}\n\n{text}" if reason else text)
     return RAGAnswer(
         question=question,
         answer=text,
@@ -359,6 +358,8 @@ class RAGPipeline:
                     result = all_results[0]
             else:
                 result = self.generator(messages, **kwargs)
+            # Gói LaTeX trần tả vào $...$ để Web UI/KaTeX render đúng.
+            result.text = wrap_math_segments(result.text)
         except router.AllProvidersFailed:
             # Hết quota/mất mạng: nếu cấu hình cho phép, trả bài tương tự thay
             # vì làm hỏng cả câu trả lời.
@@ -405,6 +406,9 @@ class RAGPipeline:
                     result = repaired
                     final_answer = repaired_answer
                     verification = repaired_verification
+        # Gói LaTeX trần tả trong chi tiết kiểm chứng vào $...$
+        if verification is not None and verification.detail:
+            verification.detail = wrap_math_segments(verification.detail)
         # -------------------------------------
 
         # --- TỰ ĐỘNG VẼ HÌNH 2D (HSG THPT) ---
@@ -463,7 +467,7 @@ class RAGPipeline:
         return RAGAnswer(
             question=question,
             answer=result.text,
-            final_answer=final_answer,
+            final_answer=wrap_math_segments(final_answer),
             sources=sources,
             provider=result.provider,
             model=result.model,
@@ -619,7 +623,7 @@ class RAGPipeline:
                     latency = float(event.get("latency", 0.0) or 0.0)
         except router.AllProvidersFailed as error:
             if RETRIEVAL_ONLY in {"always", "fallback"}:
-                text = (
+                text = wrap_math_segments(
                     "Không gọi được LLM nào (hết quota hoặc lỗi kết nối).\n\n"
                     + _retrieval_only_text(sources)
                 )
@@ -676,6 +680,8 @@ class RAGPipeline:
             return
 
         full_text = "".join(collected)
+        # Gói LaTeX trần tả vào $...$ để Web UI/KaTeX render đúng.
+        full_text = wrap_math_segments(full_text)
         elapsed = time.perf_counter() - started
         final_answer = extract_boxed(full_text)
         verification = None
@@ -690,7 +696,9 @@ class RAGPipeline:
             {
                 "status": verification.status,
                 "method": verification.method,
-                "detail": verification.detail,
+                "detail": wrap_math_segments(verification.detail)
+                if verification is not None and verification.detail
+                else verification.detail,
                 "retried": verification.retried,
             }
             if verification is not None
@@ -727,7 +735,7 @@ class RAGPipeline:
         yield {
             "type": "done",
             "answer": full_text,
-            "final_answer": final_answer or "",
+            "final_answer": wrap_math_segments(final_answer or ""),
             "provider": resolved_provider or "retrieval",
             "model": resolved_model or "stream",
             "latency": round(elapsed, 2),

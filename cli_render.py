@@ -565,7 +565,8 @@ def format_cli_answer(result, show_sources: bool = False) -> str:
         # Đáp án trích xuất.
         if result.final_answer:
             console.print(
-                f"\nĐáp án trích xuất: {result.final_answer}", style="bold cyan"
+                f"\nĐáp án trích xuất: {render_cli(result.final_answer)}",
+                style="bold cyan",
             )
 
         # Kiểm chứng SymPy.
