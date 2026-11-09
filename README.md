@@ -8,7 +8,7 @@ Câu hỏi
   → BKAI Vietnamese bi-encoder (embedding)
   → FAISS top-k (1.744 bài đại số)
   → prompt có bài tham khảo
-  → Router: Groq → Qwen → OpenRouter → Ollama
+  → Router: Groq → OpenRouter → Qwen → Ollama → (retrieval-only khi hết LLM)
   → lời giải + đáp án \boxed{}
   → SymPy verifier (verified / unverified / failed) + retry 1 lần
 ```
@@ -94,10 +94,19 @@ Chỉ cần **một** provider là pipeline chạy được. Các provider còn 
 
 | Provider | Model mặc định | Vai trò | Giới hạn client-side |
 |---|---|---|---|
-| Groq | `openai/gpt-oss-120b` | Chính | 900 request/ngày |
-| Qwen / DashScope | `qwen-plus` | Fallback 1 | 900 request/ngày |
-| OpenRouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback 2 | 45 request/ngày |
-| Ollama | `qwen2.5:1.5b` | Offline | Không giới hạn |
+| Groq | `openai/gpt-oss-120b` | Chính | 900–1.000 request/ngày (free tier thay đổi theo thời gian) |
+| OpenRouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback 1 | ~50 request/ngày |
+| Qwen / DashScope | `qwen-plus` | Fallback 2 | ~900 request/ngày |
+| Ollama | `qwen2.5:1.5b` (`.env.example`) | Offline, máy yếu | Không giới hạn |
+
+Có thể đặt `LLM_PROVIDER=auto` để router tự thử theo `AUTO_PROVIDER_ORDER`
+(mặc định `groq,qwen,openrouter,ollama`), tự bỏ qua provider chưa có key hoặc
+hết quota. Xem trạng thái thực tế:
+
+```powershell
+.\.venv\Scripts\python.exe ask.py --provider-status
+.\.venv\Scripts\python.exe router.py --quota
+```
 
 Model free tier thay đổi theo thời gian. Nếu gặp `model_not_found`, lấy danh sách mới:
 
@@ -142,8 +151,12 @@ QWEN_MODEL=qwen-max
 # Ép mức reasoning cho Groq gpt-oss
 .\.venv\Scripts\python.exe ask.py "..." --reasoning-effort high
 
-# Chỉ tìm bài tương tự, không gọi LLM
+# Chỉ tìm bài tương tự, không gọi LLM (retrieval-only)
 .\.venv\Scripts\python.exe search_rag.py "Tính diện tích hình tròn bán kính 5"
+.\.venv\Scripts\python.exe ask.py "Tính diện tích hình tròn bán kính 5" --no-llm
+
+# Xem thứ tự provider + quota còn lại
+.\.venv\Scripts\python.exe ask.py --provider-status
 
 # Kiểm tra provider/quota
 .\.venv\Scripts\python.exe router.py --quota
@@ -158,6 +171,32 @@ ollama serve
 ```
 
 Sau đó thêm `ollama` vào `LLM_FALLBACKS` (mặc định đã có).
+
+### Máy yếu không GPU (cloud-first + retrieval-only)
+
+Nút thắt của máy yếu là **sinh lời giải bằng LLM**. Embedding + FAISS + SymPy
+verifier đều chạy CPU được, nên cấu hình khuyến nghị là **local RAG + LLM free**:
+
+```dotenv
+LLM_PROVIDER=groq
+LLM_FALLBACKS=openrouter,qwen,ollama
+RETRIEVAL_ONLY=fallback
+```
+
+Thứ tự khi hết quota/key: Groq → OpenRouter → Qwen → Ollama → retrieval-only.
+`LLM_PROVIDER=auto` tự thử theo `AUTO_PROVIDER_ORDER` và bỏ qua provider hết
+quota/chưa cấu hình.
+
+`RETRIEVAL_ONLY` điều khiển chế độ chỉ tra cứu:
+
+| Giá trị | Ý nghĩa |
+|---|---|
+| `always` | Luôn chỉ trả bài tương tự, không gọi LLM. |
+| `fallback` | Chỉ khi **tất cả** provider đều thất bại (mặc định). |
+| `off` | Không dùng; hết LLM thì báo lỗi. |
+
+Không chạy Ollama 7B trên máy yếu. Nếu cần chạy hoàn toàn offline, dùng
+`qwen2.5:1.5b` hoặc `qwen2.5:3b` và vẫn giữ retrieval-only làm lưới an toàn.
 
 ### Đọc ảnh đề bài
 
@@ -179,6 +218,8 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 | `SELF_CONSISTENCY` | `0` | Bật self-consistency cho mọi câu. |
 | `SELF_CONSISTENCY_N` | `3` | Số lần sinh để bỏ phiếu. |
 | `SELF_CONSISTENCY_AUTO_HARD` | `0` | `1` = tự bật self-consistency cho bài khó. |
+| `RETRIEVAL_ONLY` | `fallback` | `always` / `fallback` / `off`: chỉ trả bài tương tự thay vì gọi LLM. |
+| `AUTO_PROVIDER_ORDER` | `groq,qwen,openrouter,ollama` | Thứ tự thử khi `LLM_PROVIDER=auto`. |
 
 Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`, gọi mô hình nhỏ
 trong `difficulty_model.py` (đặc trưng: độ dài, mật độ LaTeX, số biểu thức, nhóm

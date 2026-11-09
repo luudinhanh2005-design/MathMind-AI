@@ -15,6 +15,7 @@ from config import (
     MIN_SCORE,
     REASONING_EFFORT,
     REASONING_EFFORT_HARD,
+    RETRIEVAL_ONLY,
     SELF_CONSISTENCY,
     SELF_CONSISTENCY_AUTO_HARD,
     SELF_CONSISTENCY_N,
@@ -110,6 +111,94 @@ class RAGAnswer:
         }
 
 
+def _retrieval_only_text(sources: list[Source]) -> str:
+    """Nội dung trả về khi không gọi LLM: danh sách bài tương tự."""
+    if not sources:
+        return (
+            "Chưa sinh được lời giải mới và không tìm thấy bài tương tự. "
+            "Hãy kiểm tra kết nối/provider hoặc thử lại sau."
+        )
+    lines = [
+        "Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:",
+        "",
+    ]
+    for index, source in enumerate(sources, start=1):
+        meta = "/".join(
+            item for item in (source.subject, source.type, source.level) if item
+        )
+        lines.append(f"[{index}]" + (f" {meta}" if meta else ""))
+        lines.append(f"Đề: {' '.join(source.problem.split())}")
+        if source.solution_excerpt:
+            lines.append(
+                f"Lời giải mẫu: {' '.join(source.solution_excerpt.split())}"
+            )
+        lines.append("")
+    lines.append("Lưu ý: đây là bài mẫu, không phải lời giải mới cho đề của bạn.")
+    return "\n".join(lines)
+
+
+def _retrieval_answer(
+    *,
+    question: str,
+    sources: list[Source],
+    difficulty: str,
+    started: float,
+    effective_top_k: int,
+    source: str,
+    reason: str = "",
+) -> RAGAnswer:
+    """Tạo ``RAGAnswer`` cho chế độ chỉ tra cứu và ghi log."""
+    elapsed = time.perf_counter() - started
+    log_run(
+        build_record(
+            source=source,
+            question=question[:800],
+            provider="retrieval",
+            model="retrieval-only",
+            latency=round(elapsed, 2),
+            llm_latency=0.0,
+            cached=False,
+            used_rag=bool(sources),
+            num_sources=len(sources),
+            truncated=False,
+            difficulty=difficulty,
+            top_k=effective_top_k,
+            reasoning_effort="",
+            self_consistency=False,
+            prompt_version=PROMPT_VERSION,
+            final_answer="",
+            verification=None,
+            verification_method=None,
+            verification_retried=False,
+            prompt_tokens=0,
+            completion_tokens=0,
+            total_tokens=0,
+        )
+    )
+    text = _retrieval_only_text(sources)
+    if reason:
+        text = f"{reason}\n\n{text}"
+    return RAGAnswer(
+        question=question,
+        answer=text,
+        final_answer="",
+        sources=sources,
+        provider="retrieval",
+        model="retrieval-only",
+        cached=False,
+        used_rag=bool(sources),
+        truncated=False,
+        verification=None,
+        figure=None,
+        attempts=[],
+        difficulty=difficulty,
+        latency=round(elapsed, 2),
+        top_k=effective_top_k,
+        reasoning_effort="",
+        usage={},
+    )
+
+
 class RAGPipeline:
     def __init__(self, retriever: Retriever | None = None, generator=None):
         self.retriever = retriever or get_retriever()
@@ -130,11 +219,20 @@ class RAGPipeline:
         reasoning_effort: str | None = None,
         self_consistency: bool | None = None,
         source: str = "cli",
+        retrieval_only: bool | None = None,
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
             raise ValueError("Câu hỏi rỗng")
         started = time.perf_counter()
+
+        # Chế độ chỉ tra cứu: True = luôn, False = tắt, None = theo .env.
+        if retrieval_only is True:
+            retrieval_mode = "always"
+        elif retrieval_only is False:
+            retrieval_mode = "off"
+        else:
+            retrieval_mode = RETRIEVAL_ONLY
 
         # --- Phân loại độ khó ---
         difficulty = classify_difficulty(question)
@@ -162,6 +260,34 @@ class RAGPipeline:
             if documents
             else ""
         )
+
+        sources = [
+            Source(
+                id=doc.id,
+                problem=doc.problem,
+                solution_excerpt=doc.solution[:300].strip(),
+                score=doc.score,
+                cosine_score=doc.cosine_score,
+                labels=list(doc.labels),
+                subject=doc.subject,
+                type=doc.type,
+                level=doc.level,
+                has_diagram=doc.has_diagram,
+            )
+            for doc in documents
+        ]
+
+        # Chế độ "always": không gọi LLM, chỉ trả bài tương tự.
+        if retrieval_mode == "always":
+            return _retrieval_answer(
+                question=question,
+                sources=sources,
+                difficulty=difficulty,
+                started=started,
+                effective_top_k=effective_top_k,
+                source=source,
+            )
+
         messages = build_messages(question, context)
 
         # Bài khó có thể được đẩy lên provider mạnh hơn (nếu cấu hình).
@@ -198,56 +324,55 @@ class RAGPipeline:
         use_self_consistency = use_self_consistency and SELF_CONSISTENCY_N > 1
 
         # Nếu dùng self-consistency, chạy generator N lần và bỏ phiếu đáp án.
-        if use_self_consistency:
-            all_results: list = []
-            for _ in range(SELF_CONSISTENCY_N):
-                result = self.generator(messages, **kwargs)
-                all_results.append(result)
+        try:
+            if use_self_consistency:
+                all_results: list = []
+                for _ in range(SELF_CONSISTENCY_N):
+                    result = self.generator(messages, **kwargs)
+                    all_results.append(result)
 
-            # Gom phiếu theo đáp án tương đương (0.5 và \frac{1}{2} là một),
-            # tránh chia phiếu chỉ vì khác cách viết.
-            votes: list[tuple[str, int]] = []
-            for candidate in all_results:
-                boxed = extract_boxed(candidate.text)
-                if not boxed:
-                    continue
-                for position, (representative, count) in enumerate(votes):
-                    if answers_equivalent(boxed, representative):
-                        votes[position] = (representative, count + 1)
-                        break
-                else:
-                    votes.append((boxed, 1))
+                # Gom phiếu theo đáp án tương đương (0.5 và \frac{1}{2} là một),
+                # tránh chia phiếu chỉ vì khác cách viết.
+                votes: list[tuple[str, int]] = []
+                for candidate in all_results:
+                    boxed = extract_boxed(candidate.text)
+                    if not boxed:
+                        continue
+                    for position, (representative, count) in enumerate(votes):
+                        if answers_equivalent(boxed, representative):
+                            votes[position] = (representative, count + 1)
+                            break
+                    else:
+                        votes.append((boxed, 1))
 
-            if votes:
-                representative, _ = max(votes, key=lambda item: item[1])
-                result = next(
-                    candidate
-                    for candidate in all_results
-                    if extract_boxed(candidate.text)
-                    and answers_equivalent(
-                        extract_boxed(candidate.text), representative
+                if votes:
+                    representative, _ = max(votes, key=lambda item: item[1])
+                    result = next(
+                        candidate
+                        for candidate in all_results
+                        if extract_boxed(candidate.text)
+                        and answers_equivalent(
+                            extract_boxed(candidate.text), representative
+                        )
                     )
-                )
+                else:
+                    result = all_results[0]
             else:
-                result = all_results[0]
-        else:
-            result = self.generator(messages, **kwargs)
-
-        sources = [
-            Source(
-                id=doc.id,
-                problem=doc.problem,
-                solution_excerpt=doc.solution[:300].strip(),
-                score=doc.score,
-                cosine_score=doc.cosine_score,
-                labels=list(doc.labels),
-                subject=doc.subject,
-                type=doc.type,
-                level=doc.level,
-                has_diagram=doc.has_diagram,
-            )
-            for doc in documents
-        ]
+                result = self.generator(messages, **kwargs)
+        except router.AllProvidersFailed:
+            # Hết quota/mất mạng: nếu cấu hình cho phép, trả bài tương tự thay
+            # vì làm hỏng cả câu trả lời.
+            if retrieval_mode in {"always", "fallback"}:
+                return _retrieval_answer(
+                    question=question,
+                    sources=sources,
+                    difficulty=difficulty,
+                    started=started,
+                    effective_top_k=effective_top_k,
+                    source=source,
+                    reason="Không gọi được LLM nào (hết quota hoặc lỗi kết nối).",
+                )
+            raise
 
         # --- BƯỚC XÁC MINH TỰ ĐỘNG ---
         final_answer = extract_boxed(result.text)

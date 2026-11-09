@@ -14,7 +14,7 @@ import json
 
 from config import MIN_SCORE, TOP_K, runtime_config, setup_utf8
 from rag_pipeline import RAGAnswer, RAGPipeline
-from router import AllProvidersFailed
+from router import AllProvidersFailed, provider_status
 
 
 def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
@@ -26,6 +26,10 @@ def format_answer(result: RAGAnswer, show_sources: bool = False) -> str:
         "=" * 64,
         result.answer.strip(),
     ]
+    if result.provider == "retrieval":
+        lines.append(
+            "\n[i] Chế độ chỉ tra cứu: không gọi LLM, đây là bài tương tự."
+        )
     if result.truncated:
         lines.append(
             "\n[!] Lời giải có thể bị cắt vì giới hạn token; hãy kiểm tra lại."
@@ -144,10 +148,32 @@ def main() -> None:
         action="store_true",
         help="In cấu hình hiệu lực (sau khi áp dụng .env) rồi thoát",
     )
+    parser.add_argument(
+        "--provider-status",
+        action="store_true",
+        help="In thứ tự provider, key đã cấu hình và quota còn lại rồi thoát",
+    )
+    parser.add_argument(
+        "--no-llm",
+        "--retrieval-only",
+        action="store_true",
+        dest="no_llm",
+        help="Không gọi LLM, chỉ trả các bài tương tự (retrieval-only)",
+    )
     args = parser.parse_args()
 
     if args.show_config:
         print(json.dumps(runtime_config(), ensure_ascii=False, indent=2))
+        return
+
+    if args.provider_status:
+        print(
+            json.dumps(
+                {"providers": provider_status()},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return
 
     pipeline = RAGPipeline()
@@ -168,6 +194,7 @@ def main() -> None:
                 draw=not args.no_draw,
                 reasoning_effort=args.reasoning_effort,
                 self_consistency=args.self_consistency,
+                retrieval_only=args.no_llm,
             )
         except AllProvidersFailed as error:
             print(f"LỖI: {error}")
@@ -177,27 +204,32 @@ def main() -> None:
             print(f"LỖI: {error}")
             return
 
-        if args.explain:
-            try:
-                from explain import explain_solution
+        retrieval_result = args.no_llm or result.provider == "retrieval"
 
-                explanation = explain_solution(
-                    question,
-                    result.answer,
-                    providers=providers,
-                    model=args.model,
-                    use_cache=not args.no_cache,
-                    max_tokens=args.max_tokens or 3000,
-                )
-                result.explanation = explanation["text"]
-            except AllProvidersFailed as error:
-                print(f"[!] Không tạo được phần giải thích: {error}")
+        if args.explain:
+            if retrieval_result:
+                print("\n[i] Bỏ qua --explain: không có lời giải LLM để giải thích.")
+            else:
+                try:
+                    from explain import explain_solution
+
+                    explanation = explain_solution(
+                        question,
+                        result.answer,
+                        providers=providers,
+                        model=args.model,
+                        use_cache=not args.no_cache,
+                        max_tokens=args.max_tokens or 3000,
+                    )
+                    result.explanation = explanation["text"]
+                except AllProvidersFailed as error:
+                    print(f"[!] Không tạo được phần giải thích: {error}")
 
         if args.draw or args.figure_out:
             # Pipeline đã tự vẽ nếu đây là hình học 2D và draw=bật.
-            # Chỉ vẽ lại khi người dùng chỉ định --figure-out hoặc pipeline
-            # chưa vẽ (ví dụ tắt tự động hoặc không phải hình học).
-            if result.figure and not args.figure_out:
+            if retrieval_result:
+                print("[i] Bỏ qua vẽ hình: không có lời giải LLM để vẽ từ đó.")
+            elif result.figure and not args.figure_out:
                 pass  # đã có hình từ pipeline
             else:
                 try:

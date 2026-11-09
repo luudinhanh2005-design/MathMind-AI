@@ -38,6 +38,8 @@ def test_runtime_config_reports_effective_values():
     assert payload["top_k"] == config.TOP_K
     assert payload["reasoning_effort_hard"] in {"", *config.VALID_REASONING_EFFORTS}
     assert payload["self_consistency_n"] >= 1
+    assert payload["retrieval_only"] in {"always", "fallback", "off"}
+    assert isinstance(payload["auto_provider_order"], list)
 
 
 def test_short_hard_topic_is_forced_hard():

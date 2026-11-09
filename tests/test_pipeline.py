@@ -1,6 +1,9 @@
 from dataclasses import dataclass, field
 
+import pytest
+
 import rag_pipeline
+import router
 from rag_pipeline import RAGPipeline
 from retrieval import Document
 
@@ -335,3 +338,82 @@ def test_self_consistency_auto_hard_only(monkeypatch):
 
     assert hard_calls == 2
     assert len(calls) == 3
+
+
+def _sample_docs():
+    return [
+        Document(
+            id=7,
+            problem="Giải x + 1 = 2",
+            solution=r"x = \boxed{1}",
+            labels=["equation"],
+            score=0.8,
+            cosine_score=0.7,
+            subject="algebra",
+            type="equation",
+            level="Level 1",
+        )
+    ]
+
+
+def test_retrieval_only_always_skips_generator():
+    docs = _sample_docs()
+    calls = []
+
+    def fake_generator(messages, **kwargs):
+        calls.append(messages)
+        return FakeResult(text=r"\boxed{1}")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever(docs), generator=fake_generator)
+    result = pipeline.answer("Giải x + 1 = 2", retrieval_only=True)
+
+    assert calls == []
+    assert result.provider == "retrieval"
+    assert result.model == "retrieval-only"
+    assert result.used_rag is True
+    assert result.final_answer == ""
+    assert result.verification is None
+    assert "Chưa sinh được lời giải" in result.answer
+    assert result.sources[0].id == 7
+
+
+def test_retrieval_only_answer_without_sources():
+    def fake_generator(messages, **kwargs):
+        raise AssertionError("Không được gọi LLM ở chế độ always")
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    result = pipeline.answer("Câu hỏi lạ", retrieval_only=True)
+
+    assert result.sources == []
+    assert result.used_rag is False
+    assert "không tìm thấy bài tương tự" in result.answer
+
+
+def test_retrieval_only_fallback_on_all_providers_failed(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "RETRIEVAL_ONLY", "fallback")
+    docs = _sample_docs()
+
+    def fake_generator(messages, **kwargs):
+        raise router.AllProvidersFailed(
+            [{"provider": "groq", "status": "failed", "error": "429"}]
+        )
+
+    pipeline = RAGPipeline(retriever=FakeRetriever(docs), generator=fake_generator)
+    result = pipeline.answer("Giải x + 1 = 2")
+
+    assert result.provider == "retrieval"
+    assert "hết quota hoặc lỗi kết nối" in result.answer
+    assert result.sources[0].id == 7
+
+
+def test_retrieval_only_off_re_raises(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "RETRIEVAL_ONLY", "off")
+
+    def fake_generator(messages, **kwargs):
+        raise router.AllProvidersFailed(
+            [{"provider": "groq", "status": "failed", "error": "429"}]
+        )
+
+    pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
+    with pytest.raises(router.AllProvidersFailed):
+        pipeline.answer("Câu hỏi mới")

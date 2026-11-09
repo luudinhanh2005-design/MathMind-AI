@@ -27,6 +27,40 @@ def test_provider_order_dedupe():
     assert router.provider_order(["groq", "qwen", "groq"]) == ["groq", "qwen"]
 
 
+def test_provider_order_auto_prefers_groq(monkeypatch):
+    monkeypatch.setattr(router, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(router, "LLM_FALLBACKS", ["openrouter", "qwen", "ollama"])
+    assert router.provider_order() == ["groq", "qwen", "openrouter", "ollama"]
+
+
+def test_provider_order_auto_skips_unsupported(monkeypatch):
+    monkeypatch.setattr(router, "LLM_PROVIDER", "auto")
+    monkeypatch.setattr(router, "AUTO_PROVIDER_ORDER", ["bogus", "qwen"])
+    monkeypatch.setattr(router, "LLM_FALLBACKS", ["ollama"])
+    assert router.provider_order() == ["qwen", "ollama"]
+
+
+def test_provider_status_reports_configuration(monkeypatch):
+    monkeypatch.setattr(router, "LLM_PROVIDER", "groq")
+    monkeypatch.setattr(router, "LLM_FALLBACKS", ["ollama"])
+    monkeypatch.setattr(router, "is_configured", lambda provider: provider == "groq")
+    monkeypatch.setattr(
+        router,
+        "resolve_model",
+        lambda provider, override=None: f"model-{provider}",
+    )
+    monkeypatch.setattr(router.quota, "remaining", lambda provider: 7)
+    monkeypatch.setattr(router.quota, "limit_for", lambda provider: 900)
+
+    status = router.provider_status()
+
+    assert [item["provider"] for item in status] == ["groq", "ollama"]
+    assert status[0]["configured"] is True
+    assert status[0]["model"] == "model-groq"
+    assert status[0]["remaining"] == 7
+    assert status[1]["configured"] is False
+
+
 def test_fallback_to_next_provider(isolated, monkeypatch):
     def fake_chat(provider, messages, **kwargs):
         if provider == "groq":

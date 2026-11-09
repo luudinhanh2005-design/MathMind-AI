@@ -81,6 +81,24 @@ HARD_PROVIDERS = [
     for item in os.getenv("HARD_PROVIDERS", "").split(",")
     if item.strip()
 ]
+
+# Chế độ chỉ tra cứu (không gọi LLM):
+#   always   - luôn trả các bài tương tự, không sinh lời giải mới
+#   fallback - chỉ dùng khi tất cả provider đều thất bại (mặc định)
+#   off      - không dùng chế độ này
+RETRIEVAL_ONLY = os.getenv("RETRIEVAL_ONLY", "fallback").strip().lower()
+if RETRIEVAL_ONLY not in {"always", "fallback", "off"}:
+    RETRIEVAL_ONLY = "fallback"
+
+# Khi LLM_PROVIDER=auto, thử lần lượt theo thứ tự này. Provider hết quota hoặc
+# chưa có key sẽ tự bị bỏ qua trong router.
+AUTO_PROVIDER_ORDER = [
+    item.strip()
+    for item in os.getenv(
+        "AUTO_PROVIDER_ORDER", "groq,qwen,openrouter,ollama"
+    ).split(",")
+    if item.strip()
+]
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.2"))
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "3000"))
 MAX_TRUNCATION_TOKENS = int(os.getenv("MAX_TRUNCATION_TOKENS", "32000"))
@@ -218,6 +236,8 @@ def runtime_config() -> dict:
         "max_context_chars": MAX_CONTEXT_CHARS,
         "max_context_chars_hard": MAX_CONTEXT_CHARS_HARD,
         "hard_providers": HARD_PROVIDERS,
+        "auto_provider_order": AUTO_PROVIDER_ORDER,
+        "retrieval_only": RETRIEVAL_ONLY,
         "reasoning_effort": REASONING_EFFORT or "auto (không gửi tham số)",
         "reasoning_effort_hard": REASONING_EFFORT_HARD or "off",
         "self_consistency": SELF_CONSISTENCY,

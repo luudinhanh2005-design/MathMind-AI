@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import cache as cache_module
 import quota
 from config import (
+    AUTO_PROVIDER_ORDER,
     CACHE_ENABLED,
     LLM_FALLBACKS,
     LLM_MAX_RETRIES,
@@ -62,6 +63,11 @@ _default_cache = cache_module.ResponseCache()
 def provider_order(providers: list[str] | None = None) -> list[str]:
     if providers:
         candidates = providers
+    elif str(LLM_PROVIDER).strip().lower() == "auto":
+        # Chế độ auto: thử các provider free tier mạnh/nhanh trước, sau đó mới
+        # đến danh sách fallback cấu hình thêm. Router vẫn tự bỏ qua provider
+        # chưa có key hoặc đã hết quota.
+        candidates = [*AUTO_PROVIDER_ORDER, *LLM_FALLBACKS]
     else:
         candidates = [LLM_PROVIDER, *LLM_FALLBACKS]
 
@@ -71,6 +77,22 @@ def provider_order(providers: list[str] | None = None) -> list[str]:
         if name and name in SUPPORTED_PROVIDERS and name not in order:
             order.append(name)
     return order
+
+
+def provider_status() -> list[dict]:
+    """Trạng thái từng provider: có key chưa, quota còn lại bao nhiêu."""
+    result: list[dict] = []
+    for name in provider_order():
+        result.append(
+            {
+                "provider": name,
+                "model": resolve_model(name, None),
+                "configured": is_configured(name),
+                "remaining": quota.remaining(name),
+                "limit": quota.limit_for(name),
+            }
+        )
+    return result
 
 
 def generate(
