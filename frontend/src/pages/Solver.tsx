@@ -483,12 +483,6 @@ export default function Solver() {
                 </button>
               ))}
             </div>
-            <button
-              onClick={() => fileRef.current?.click()}
-              className="mt-3 inline-flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              <Paperclip className="w-4 h-4" /> Hoặc tải ảnh đề bài lên (Ctrl+V dán ảnh) — AI sẽ đọc và giải
-            </button>
           </div>
         )}
 
