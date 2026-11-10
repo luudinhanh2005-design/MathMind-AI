@@ -19,6 +19,7 @@ import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { toast } from "../components/Toast";
 import { Badge, Button } from "../components/ui";
+import { ErrorBoundary } from "../components/ErrorBoundary";
 
 const MODES = [
   { id: "learn", label: "Học", desc: "Giải thích kiến thức" },
@@ -61,12 +62,12 @@ function renderMath(text: string) {
     if (part.startsWith("$$") && part.endsWith("$$")) {
       return (
         <div key={i} className="math-wrapper my-2 text-center">
-          <KaTeX displayMode>{part.slice(2, -2)}</KaTeX>
+          <KaTeX displayMode throwOnError={false}>{part.slice(2, -2)}</KaTeX>
         </div>
       );
     }
     if (part.startsWith("$") && part.endsWith("$")) {
-      return <KaTeX key={i}>{part.slice(1, -1)}</KaTeX>;
+      return <KaTeX key={i} throwOnError={false}>{part.slice(1, -1)}</KaTeX>;
     }
     return (
       <span key={i} className="whitespace-pre-wrap">
@@ -518,7 +519,9 @@ export default function Solver() {
               <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
                 {msg.role === "assistant" && msg.streaming && !msg.content
                   ? <span className="text-slate-400">{stage || "Đang suy nghĩ..."}</span>
-                  : renderMath(msg.content)}
+                  : <ErrorBoundary fallbackTitle="Không hiển thị được lời giải">
+                      {renderMath(msg.content)}
+                    </ErrorBoundary>}
               </div>
               {msg.role === "assistant" && !msg.streaming && (
                 <div className="mt-3 flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-700">

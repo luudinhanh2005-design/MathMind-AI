@@ -13,12 +13,12 @@ function renderMath(text: string) {
     if (part.startsWith("$$") && part.endsWith("$$")) {
       return (
         <div key={i} className="math-wrapper my-2 text-center">
-          <KaTeX displayMode>{part.slice(2, -2)}</KaTeX>
+          <KaTeX displayMode throwOnError={false}>{part.slice(2, -2)}</KaTeX>
         </div>
       );
     }
     if (part.startsWith("$") && part.endsWith("$")) {
-      return <KaTeX key={i}>{part.slice(1, -1)}</KaTeX>;
+      return <KaTeX key={i} throwOnError={false}>{part.slice(1, -1)}</KaTeX>;
     }
     return <span key={i} className="whitespace-pre-wrap">{part}</span>;
   });
