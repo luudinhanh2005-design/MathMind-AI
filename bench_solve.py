@@ -79,6 +79,7 @@ def main() -> None:
             providers=providers,
             retrieval_only=args.no_llm,
             source="bench",
+            draw=False,
         )
         elapsed = (time.perf_counter() - started) * 1000.0
         prediction = result.final_answer or ""

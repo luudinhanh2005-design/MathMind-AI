@@ -1550,7 +1550,35 @@ def verify_answer(
     if os.environ.get("MATHMIND_VERIFY_CHILD") == "1" or VERIFY_TIMEOUT <= 0:
         return _run_inline(question, final_answer)
 
-    worker = str(VERIFY_WORKER or "pool").strip().lower()
+    worker = str(VERIFY_WORKER or "inline").strip().lower()
+
+    # Pre-filter: với bài chứng minh / word problem / hình học, không có
+    # phương trình để thay số -> bỏ qua SymPy, trả unverified ngay.
+    text_lower = str(question).lower()
+    if "chứng minh" in text_lower or "chứng tỏ" in text_lower:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            "Bài chứng minh: không tự động kiểm được.",
+        )
+    has_equation = bool(re.search(r"[=<>≤≥]", question)) or (
+        "\\begin" in question and "cases" in question
+    )
+    has_calculation = re.search(
+        r"\b(?:tính|giá\s+trị)\b", text_lower
+    ) is not None
+    has_geometry = re.search(
+        r"(diện\s+tích|bán\s+kính|đường\s+tròn|tam\s+giác|đường\s+cao|"
+        r"phân\s+giác|tiếp\s+tuyến|chu\s+vi|góc)",
+        text_lower,
+    ) is not None
+    if not has_equation and not has_calculation and not has_geometry:
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            "Không có phương trình/biểu thức để kiểm chứng.",
+        )
+
     try:
         if worker == "inline":
             return _run_inline(question, final_answer)

@@ -139,8 +139,9 @@ SOLVE_MAX_CONCURRENCY = int(os.getenv("SOLVE_MAX_CONCURRENCY", "2"))
 SOLVE_QUEUE_TIMEOUT_S = float(os.getenv("SOLVE_QUEUE_TIMEOUT_S", "30"))
 # Thời gian "phạt" provider sau khi lỗi kết nối/timeout.
 CIRCUIT_BREAKER_S = float(os.getenv("CIRCUIT_BREAKER_S", "60"))
-# Cách chạy verifier: pool (mặc định, bền), subprocess (mỗi lần fork), inline.
-VERIFY_WORKER = os.getenv("VERIFY_WORKER", "pool").strip().lower()
+# Cách chạy verifier: inline (mặc định, nhanh nhờ pre-filter) | pool | subprocess.
+# pool có timeout cứng nhưng trên Windows spawn lại __main__ nặng, có thể quay vòng timeout.
+VERIFY_WORKER = os.getenv("VERIFY_WORKER", "inline").strip().lower()
 # Solver-first: SymPy giải trực tiếp bài chắc chắn trước khi gọi LLM.
 SOLVER_FIRST_ENABLED = os.getenv("SOLVER_FIRST_ENABLED", "1") not in {"0", "false", "False"}
 # RAG relevance gate: bài tham khảo có cosine cao nhất dưới ngưỡng -> bỏ context.
@@ -152,7 +153,7 @@ RAG_CONTEXT_SHOW_ANSWERS = os.getenv(
 # Giới hạn output theo mode để không phình "2 dòng gợi ý" thành 3000 tokens.
 MODE_MAX_TOKENS = {
     "learn": int(os.getenv("MAX_OUTPUT_TOKENS_LEARN", "900")),
-    "solve": int(os.getenv("MAX_OUTPUT_TOKENS_SOLVE", "1400")),
+    "solve": int(os.getenv("MAX_OUTPUT_TOKENS_SOLVE", "1800")),
     "hint": int(os.getenv("MAX_OUTPUT_TOKENS_HINT", "350")),
     "practice": int(os.getenv("MAX_OUTPUT_TOKENS_PRACTICE", "900")),
     "check": int(os.getenv("MAX_OUTPUT_TOKENS_CHECK", "1000")),

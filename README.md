@@ -264,6 +264,34 @@ Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nem
 | `RETRIEVAL_ONLY` | `fallback` | `always` / `fallback` / `off`: chỉ trả bài tương tự thay vì gọi LLM. |
 | `AUTO_PROVIDER_ORDER` | `groq,gemini,openrouter,mistral,cloudflare,qwen,ollama` | Thứ tự thử khi `LLM_PROVIDER=auto`. |
 
+### Cấu hình hiệu năng & độ chính xác (Sprint 0–2)
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `MAX_OUTPUT_TOKENS_SOLVE` | `1800` | Giới hạn output cho chế độ Giải (bài khó không bị cắt `\boxed{}`). |
+| `MAX_OUTPUT_TOKENS_*` | `900/350/1000/1200` | Giới hạn output cho Learn/Hint/Check/Challenge. |
+| `PROVIDER_TIMEOUT` | `30` | Timeout cho một lần gọi provider. |
+| `SOLVE_MAX_CONCURRENCY` | `2` | Số request giải tối đa chạy song song; quá tải trả `429`. |
+| `SOLVE_QUEUE_TIMEOUT_S` | `30` | Chờ slot giải bao lâu trước khi từ chối. |
+| `CIRCUIT_BREAKER_S` | `60` | Phạt provider bao nhiêu giây sau lỗi kết nối/timeout. |
+| `VERIFY_WORKER` | `inline` | Cách chạy verifier: `inline` (nhanh nhờ pre-filter) / `subprocess` / `pool`. |
+| `SOLVER_FIRST_ENABLED` | `1` | SymPy giải trực tiếp bài chắc chắn trước khi gọi LLM. |
+| `RAG_GATE_COSINE` | `0.55` | Bài tham khảo cosine cao nhất dưới ngưỡng -> bỏ context. |
+| `RAG_CONTEXT_SHOW_ANSWERS` | `1` | `0` = ẩn đáp án bài tham khảo trong context (A/B test). |
+| `QUESTION_CACHE_MAXSIZE` | `256` | Cache RAM ở tầng câu hỏi. |
+
+**Solver-first**: với phương trình/hệ/bất phương trình một ẩn chắc chắn, SymPy
+giải trực tiếp. LLM chỉ viết lời giải dẫn tới đáp án đó. Nếu model đưa đáp án
+khác, `\boxed{}` cuối được thay bằng đáp án tất định. Kiểm chứng được báo
+`method="sympy_solve"`, `status="verified"`.
+
+**Verify fail-fast**: word problem / chứng minh / không có phương trình -> `unverified`
+tức thì (<1ms) thay vì treo SymPy. Bài toán có phương trình/bất đẳng thức -> kiểm
+chứng bằng SymPy, dưới 1 giây. Chỉ `subprocess`/`pool` khi cần timeout cứng.
+
+**Vẽ hình** là on-demand: UI nút "Vẽ hình" gọi `POST /api/math/figure`, không chặn
+lời giải.
+
 Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`, gọi mô hình nhỏ
 trong `difficulty_model.py` (đặc trưng: độ dài, mật độ LaTeX, số biểu thức, nhóm
 chủ đề). Trọng số nằm ở `data/models/difficulty.json`, tạo lại bằng

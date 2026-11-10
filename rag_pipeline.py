@@ -702,6 +702,45 @@ class RAGPipeline:
                 final_answer = repaired_answer
                 verification = repaired_verification
         timings["verify_ms"] = round((time.perf_counter() - verify_started) * 1000, 1)
+
+        # Thiếu \boxed{} (model không đưa đáp án cuối): chạy một lần repair
+        # CHỈ để lấy lại đáp án — nguồn lỗi phổ biến nhất ở bài Level 4-5.
+        if (
+            not final_answer
+            and not det_result
+            and VERIFY_MAX_RETRIES > 0
+        ):
+            repair_started = time.perf_counter()
+            try:
+                repair_messages = build_repair_messages(
+                    question,
+                    result.text,
+                    "Thiếu đáp án cuối cùng trong \\boxed{}.",
+                    context,
+                )
+                repaired = self.generator(repair_messages, **kwargs)
+                repaired_answer = (
+                    extract_boxed(repaired.text) if repaired is not None else ""
+                )
+                if repaired is not None and repaired_answer:
+                    result = repaired
+                    final_answer = repaired_answer
+                    verification = (
+                        verify_answer(question, repaired.text, repaired_answer)
+                        if VERIFY_ENABLED and VERIFY_MODE != "off"
+                        else VerificationResult(
+                            STATUS_UNVERIFIED,
+                            "none",
+                            "Verifier đang tắt.",
+                            retried=True,
+                        )
+                    )
+                    verification.retried = True
+                    timings["repair_ms"] = round(
+                        (time.perf_counter() - repair_started) * 1000, 1
+                    )
+            except Exception:  # noqa: BLE001 - repair lỗi: giữ nguyên lời giải
+                pass
         # Gói LaTeX trần tả trong chi tiết kiểm chứng vào $...$
         if verification is not None and verification.detail:
             verification.detail = wrap_math_segments(verification.detail)

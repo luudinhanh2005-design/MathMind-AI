@@ -125,10 +125,42 @@ def _as_set(text: str) -> list[str] | None:
     return sorted(tokens)
 
 
+def _strip_condition_tail(text: str) -> str:
+    r"""Bỏ phần điều kiện miền ở cuối đáp án (không làm đổi đáp án).
+
+    Ví dụ: ``b - 1 $b\\neq 1$`` -> ``b - 1``. Cho phép có ``}`` và ``$`` dính
+    theo sau (model hay sinh ``\\text{$}`` ở cuối).
+    """
+    text = str(text)
+    pattern = r"\$[^$]*(?:\\(?:neq|ne|geq|leq|ge|le|gt|lt|geqslant|leqslant)|[<>]=?|≠|≥|≤)[^$]*\$[\s\}\$]*$"
+    for _ in range(3):
+        new_text = re.sub(pattern, "", text, flags=re.I)
+        if new_text == text:
+            break
+        text = new_text
+    # Bỏ \text{...} cuối chứa điều kiện (không cần có $ bao).
+    text = re.sub(
+        r"(?:\\text|\\textrm|\\mathrm)\s*\{[^{}]*(?:\\(?:neq|ne|geq|leq|ge|le|gt|lt|geqslant|leqslant)|[<>]=?|≠|≥|≤)[^{}]*\}\s*$",
+        "",
+        text,
+        flags=re.I,
+    )
+    # Bỏ đuôi \text{ chưa đóng ở cuối (model sinh thiếu ngoặc).
+    text = re.sub(
+        r"(?:\\text|\\textrm|\\mathrm)\s*\{[^{}]*$",
+        "",
+        text,
+        flags=re.I,
+    )
+    # Bỏ từ nối điều kiện ở cuối.
+    text = re.sub(r"(?:với|điều\s+kiện|trong\s+đó)\s*$", "", text, flags=re.I)
+    return text
+
+
 def answers_equivalent(answer_a: str, answer_b: str) -> bool:
     """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số."""
-    raw_left = _strip_trailing_units(answer_a)
-    raw_right = _strip_trailing_units(answer_b)
+    raw_left = _strip_trailing_units(_strip_condition_tail(answer_a))
+    raw_right = _strip_trailing_units(_strip_condition_tail(answer_b))
     left = normalize_answer(raw_left)
     right = normalize_answer(raw_right)
     if not left or not right:
