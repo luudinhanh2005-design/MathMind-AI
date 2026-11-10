@@ -6,6 +6,7 @@ import hashlib
 import json
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import cache as cache_module
@@ -21,6 +22,7 @@ from config import (
     MAX_CONTEXT_CHARS_HARD,
     MAX_OUTPUT_TOKENS,
     MODE_MAX_TOKENS,
+    REPAIR_MAX_TOKENS,
     MIN_SCORE,
     RAG_CONTEXT_SHOW_ANSWERS,
     RAG_GATE_COSINE,
@@ -562,10 +564,16 @@ class RAGPipeline:
         # Nếu dùng self-consistency, chạy generator N lần và bỏ phiếu đáp án.
         try:
             if use_self_consistency:
+                # Chạy song song N lần: wall-time = max thay vì sum.
                 all_results: list = []
-                for _ in range(SELF_CONSISTENCY_N):
-                    result = self.generator(messages, **kwargs)
-                    all_results.append(result)
+                with ThreadPoolExecutor(
+                    max_workers=min(SELF_CONSISTENCY_N, 4)
+                ) as pool:
+                    futures = [
+                        pool.submit(self.generator, messages, **kwargs)
+                        for _ in range(SELF_CONSISTENCY_N)
+                    ]
+                    all_results = [future.result() for future in futures]
 
                 # Gom phiếu theo đáp án tương đương (0.5 và \frac{1}{2} là một),
                 # tránh chia phiếu chỉ vì khác cách viết.
@@ -685,7 +693,8 @@ class RAGPipeline:
                     repair_reason,
                     context,
                 )
-                repaired = self.generator(repair_messages, **kwargs)
+                repair_kwargs = dict(kwargs, max_tokens=REPAIR_MAX_TOKENS)
+                repaired = self.generator(repair_messages, **repair_kwargs)
             except Exception:  # noqa: BLE001 - giữ lời giải cũ nếu retry lỗi
                 repaired = None
             timings["repair_ms"] = round((time.perf_counter() - repair_started) * 1000, 1)
@@ -718,7 +727,8 @@ class RAGPipeline:
                     "Thiếu đáp án cuối cùng trong \\boxed{}.",
                     context,
                 )
-                repaired = self.generator(repair_messages, **kwargs)
+                repair_kwargs = dict(kwargs, max_tokens=REPAIR_MAX_TOKENS)
+                repaired = self.generator(repair_messages, **repair_kwargs)
                 repaired_answer = (
                     extract_boxed(repaired.text) if repaired is not None else ""
                 )
@@ -1075,6 +1085,42 @@ class RAGPipeline:
         else:
             final_answer = extract_boxed(full_text)
             verification = None
+
+        # Thiếu \boxed{} (model không đưa đáp án cuối): một lượt repair ngắn
+        # với tối đa REPAIR_MAX_TOKENS để lấy lại đáp án.
+        if (
+            verification is None
+            and not final_answer
+            and mode == "solve"
+            and VERIFY_MAX_RETRIES > 0
+        ):
+            try:
+                repair_effort = effective_reasoning or None
+                repair_kwargs = {
+                    "providers": generation_providers,
+                    "model": model,
+                    "temperature": temperature,
+                    "max_tokens": REPAIR_MAX_TOKENS,
+                    "use_cache": True,
+                }
+                if repair_effort:
+                    repair_kwargs["reasoning_effort"] = repair_effort
+                repair_messages = build_repair_messages(
+                    question,
+                    full_text,
+                    "Thiếu đáp án cuối cùng trong \\boxed{}.",
+                    context,
+                )
+                repaired = self.generator(repair_messages, **repair_kwargs)
+                repaired_text = getattr(repaired, "text", "") or ""
+                if repaired_text:
+                    repaired_text = wrap_math_segments(repaired_text)
+                    repaired_answer = extract_boxed(repaired_text)
+                    if repaired_answer:
+                        full_text = repaired_text
+                        final_answer = repaired_answer
+            except Exception:  # noqa: BLE001 - repair lỗi: giữ câu trả lời gốc
+                pass
 
         if verification is None and final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
             yield {"type": "stage", "stage": "verify"}

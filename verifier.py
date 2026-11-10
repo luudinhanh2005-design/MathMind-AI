@@ -661,6 +661,66 @@ def _is_system_request(question: str) -> bool:
     ) is not None
 
 
+def _verify_vieta(
+    question: str,
+    equations: list[_Equation],
+    answer: str,
+) -> VerificationResult | None:
+    """Kiểm "tổng/tích các nghiệm" qua hệ thức Vi-et (chỉ khi chắc chắn).
+
+    Trả về ``None`` khi không chắc thuộc dạng này, để verifier tiếp tục
+    các nhánh khác thay vì vô tình khẳng định sai.
+    """
+    text = question.lower()
+    wants_sum = "tổng" in text
+    wants_product = "tích" in text
+    if not wants_sum and not wants_product:
+        return None
+    if len(equations) != 1:
+        return None
+    equation = equations[0]
+    if len(equation.symbols) != 1:
+        return None
+    symbol = next(iter(equation.symbols))
+    try:
+        poly = sympy.Poly(equation.expr, symbol)
+    except Exception:  # noqa: BLE001
+        return None
+    if poly.degree() != 2:
+        return None
+    coeffs = poly.all_coeffs()
+    if len(coeffs) != 3:
+        return None
+    a, b, c = coeffs
+    if a == 0:
+        return None
+    expected = -b / a if wants_sum else c / a
+    try:
+        answer_number = _parse_value(answer)
+    except Exception:  # noqa: BLE001
+        return None
+    try:
+        difference = sympy.simplify(answer_number - expected)
+        if difference == 0:
+            return VerificationResult(
+                STATUS_VERIFIED,
+                "sympy_vieta",
+                "Tổng/tích các nghiệm đúng qua hệ thức Vi-et (bậc hai).",
+            )
+        try:
+            if abs(float(difference)) > 1e-6:
+                return VerificationResult(
+                    STATUS_FAILED,
+                    "sympy_vieta",
+                    "Đáp án không khớp hệ thức Vi-et (bậc hai).",
+                )
+        except (TypeError, ValueError):
+            pass
+        return None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _leftover_words(question: str) -> list[str]:
     text = _strip_noise(question)
     text = _remove_environments(text)
@@ -1341,6 +1401,11 @@ def _verify_core(question: str, final_answer: str) -> VerificationResult:
         )
 
     equations = _extract_equations(question)
+
+    # "Tổng/tích các nghiệm" của phương trình bậc hai: kiểm bằng Vi-et.
+    vieta_result = _verify_vieta(question, equations, answer)
+    if vieta_result is not None:
+        return vieta_result
 
     if _is_no_solution(answer) or _is_all_solutions(answer):
         if _is_derived_quantity(question) or not equations:

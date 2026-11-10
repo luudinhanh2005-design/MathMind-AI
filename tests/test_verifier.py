@@ -61,9 +61,21 @@ def test_word_problem_stays_unverified():
     assert status(question, "65") == "unverified"
 
 
-def test_derived_quantity_stays_unverified():
+def test_sum_of_roots_is_verified_via_vieta():
+    """Vi-et: tổng các nghiệm của x^2 - 5x + 6 = 0 là 5."""
     question = "Tính tổng các nghiệm của phương trình x^2 - 5x + 6 = 0"
-    assert status(question, "5") == "unverified"
+    assert status(question, "5") == "verified"
+    """Vi-et: tổng các nghiệm của x^2 - 5x + 6 = 0 không phải 4."""
+    assert status(question, "4") == "failed"
+
+
+def test_derived_quantity_stays_unverified():
+    """Không phải Vi-et bậc hai -> vẫn unverified."""
+    question = (
+        "Một rạp chiếu phim có 100 chỗ ngồi. Rạp bán vé người lớn giá 10 đô-la "
+        "và vé trẻ em giá 6 đô-la, thu được 680 đô-la. Hỏi có bao nhiêu vé trẻ em?"
+    )
+    assert status(question, "65") == "unverified"
 
 
 def test_unparseable_answer_stays_unverified():

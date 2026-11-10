@@ -67,3 +67,29 @@ def test_unsolvable_goes_to_llm():
         solver_first.try_solve("Giải bất phương trình 2x + 1 > 7 và x < 20")
         is None
     )
+
+
+def test_derivative_polynomial():
+    result = solver_first.try_solve("Tính đạo hàm của x^3 - 2x")
+    assert result is not None
+    assert result["kind"] == "derivative"
+    assert "3" in result["answer"] and "x**2" in result["answer"]
+
+
+def test_derivative_of_definition():
+    result = solver_first.try_solve("Tính đạo hàm của y = x^2 * sin(x)")
+    assert result is not None
+    assert result["kind"] == "derivative"
+
+
+def test_derivative_exponential():
+    result = solver_first.try_solve("Đạo hàm của x**2 * e**x")
+    assert result is not None
+    assert result["kind"] == "derivative"
+
+
+def test_simplify_difference_of_squares():
+    result = solver_first.try_solve("Rút gọn (x+1)^2 - x^2")
+    assert result is not None
+    assert result["kind"] == "simplify"
+    assert "2" in result["answer"]

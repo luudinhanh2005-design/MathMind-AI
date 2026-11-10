@@ -66,6 +66,96 @@ def _restrict_real(question: str) -> bool:
     return any(hint in text for hint in _REAL_DOMAIN_HINTS)
 
 
+_DERIVATIVE_PATTERNS = (
+    re.compile(r"tính\s+đạo\s+hàm\s+của\s+(.+?)(?:[.!?]|$)", re.I | re.S),
+    re.compile(r"đạo\s+hàm\s+của\s+hàm\s*(?:số\s+)?(.+?)(?:[.!?]|$)", re.I | re.S),
+    re.compile(r"tính\s+đạo\s+hàm\s+(.+?)(?:[.!?]|$)", re.I | re.S),
+    re.compile(r"đạo\s+hàm\s+của\s+(.+?)(?:[.!?]|$)", re.I | re.S),
+)
+_DIFF_PATTERNS = (
+    re.compile(r"đạo\s+hàm\s+(.+?)(?:[.!?]|$)", re.I | re.S),
+)
+_SIMPLIFY_PATTERNS = (
+    re.compile(r"rút\s+gọn\s+(?:biểu\s+thức\s+)?(.+?)(?:[.!?]|$)", re.I | re.S),
+)
+
+# Biến chính khi đề đạo hàm/rút gọn không nói rõ.
+_DEFAULT_VARIABLES = ("x", "y", "t", "z")
+
+
+def _main_variable(expr) -> sympy.Symbol | None:
+    symbols = set(expr.free_symbols)
+    for name in _DEFAULT_VARIABLES:
+        symbol = sympy.Symbol(name)
+        if symbol in symbols:
+            return symbol
+    if len(symbols) == 1:
+        return next(iter(symbols))
+    return None
+
+
+def _try_parse_expression(raw: str):
+    candidate = str(raw or "").strip()
+    if not candidate or len(candidate) > 200:
+        return None
+    # Nếu là dạng "y = ..." / "f(x) = ...": chỉ lấy vế phải.
+    if "=" in candidate:
+        rhs = candidate.split("=", 1)[-1].strip()
+        if rhs:
+            candidate = rhs
+    # Bỏ từ nối ở đầu: "của x^2 * e^x" -> "x^2 * e^x".
+    candidate = re.sub(r"^của\s+", "", candidate, flags=re.I).strip()
+    # Trong giải tích, "e" thường là số Euler.
+    candidate = re.sub(r"\be\b", "E", candidate)
+    try:
+        import verifier
+
+        return verifier._sympify_side(candidate)
+    except Exception:  # noqa: BLE001 - parse thất bại: bỏ qua
+        return None
+
+
+def _solve_derivative(question: str) -> dict | None:
+    for pattern in (*_DERIVATIVE_PATTERNS, *_DIFF_PATTERNS):
+        match = pattern.search(question)
+        if not match:
+            continue
+        expr = _try_parse_expression(match.group(1))
+        if expr is None:
+            continue
+        symbol = _main_variable(expr)
+        if symbol is None:
+            continue
+        try:
+            derivative = sympy.diff(expr, symbol)
+        except Exception:  # noqa: BLE001
+            continue
+        text = _fmt_root(sympy.simplify(derivative))
+        if not text or len(text) > 60:
+            continue
+        return {"kind": "derivative", "answer": text}
+    return None
+
+
+def _solve_simplify(question: str) -> dict | None:
+    for pattern in _SIMPLIFY_PATTERNS:
+        match = pattern.search(question)
+        if not match:
+            continue
+        expr = _try_parse_expression(match.group(1))
+        if expr is None:
+            continue
+        try:
+            simple = sympy.simplify(expr)
+        except Exception:  # noqa: BLE001
+            continue
+        text = _fmt_root(simple)
+        if not text or len(text) > 80:
+            continue
+        return {"kind": "simplify", "answer": text}
+    return None
+
+
 def _solve_single_equation(equation, question: str) -> dict | None:
     if len(equation.symbols) != 1:
         return None
@@ -180,8 +270,15 @@ def _solve_inequality(question: str) -> dict | None:
 def try_solve(question: str) -> dict | None:
     """Giải trực tiếp nếu parser chắc chắn, ngược lại trả ``None``."""
     text = str(question or "")
+    derivative = _solve_derivative(text)
+    if derivative is not None:
+        return derivative
+    simplification = _solve_simplify(text)
+    if simplification is not None:
+        return simplification
+
     if _is_derived_quantity(text):
-        # Đại lượng suy ra (tống đếm, số nghiệm...) không phải giá trị biến.
+        # Đại lượng suy ra (tổng đếm, số nghiệm...) không phải giá trị biến.
         return None
 
     try:
