@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ReactElement } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
@@ -35,29 +35,84 @@ export function MathExpr({ expr, displayMode = false, className = "" }: Props) {
   return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+// 4 kiểu delimiter phổ biến trong đầu ra LLM/OCR:
+//   $$ ... $$   (display)
+//   \[ ... \]   (display)
+//   $ ... $     (inline)
+//   \( ... \)   (inline)
+const MATH_SPLIT = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$)/g;
+
+function isDisplayFormula(part: string): boolean {
+  return (part.startsWith("$$") && part.endsWith("$$")) ||
+    (part.startsWith("\\[") && part.endsWith("\\]"));
+}
+
+function stripDelimiters(part: string): string {
+  if (part.startsWith("$$") && part.endsWith("$$")) return part.slice(2, -2);
+  if (part.startsWith("\\[") && part.endsWith("\\]")) return part.slice(2, -2);
+  if (part.startsWith("\\(") && part.endsWith("\\)")) return part.slice(2, -2);
+  if (part.startsWith("$") && part.endsWith("$")) return part.slice(1, -1);
+  return part;
+}
+
+function renderParts(text: string): ReactElement[] {
+  const parts = text.split(MATH_SPLIT);
+  return parts.map((part, i) => {
+    const trimmed = part.trim();
+    const display = isDisplayFormula(trimmed);
+    if (display) {
+      return (
+        <span key={i} className="math-wrapper block my-2 text-center overflow-x-auto">
+          <MathExpr expr={stripDelimiters(trimmed)} displayMode />
+        </span>
+      );
+    }
+    if (trimmed.startsWith("$") && trimmed.endsWith("$") && trimmed.length > 2) {
+      return (
+        <MathExpr key={i} expr={stripDelimiters(trimmed)} />
+      );
+    }
+    if (trimmed.startsWith("\\(") && trimmed.endsWith("\\)") && trimmed.length > 4) {
+      return (
+        <MathExpr key={i} expr={stripDelimiters(trimmed)} />
+      );
+    }
+    return (
+      <span key={i} className="whitespace-pre-wrap">
+        {part}
+      </span>
+    );
+  });
+}
+
 /** Chia một đoạn text thành các mảnh văn bản/công thức và render từng mảnh.
- * Hỗ trợ $$...$$ (display) và $...$ (inline). */
+ * Nhận diện cả delimiter LaTeX từ LLM (\\[...\\], \\(...\\)) lẫn $...$ / $$...$$.
+ * Các dòng bắt đầu bằng "#### " được hiển thị như tiêu đề. */
 export function MathText({ text, className = "" }: { text: string; className?: string }) {
-  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+  const lines = text.split("\n");
   return (
-    <span className={className}>
-      {parts.map((part, i) => {
-        if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
+    <div className={className}>
+      {lines.map((line, i) => {
+        const trimmed = line.trim();
+        if (/^#{1,4}\s/.test(trimmed)) {
+          // Markdown heading đơn giản (#### Bước 1 -> h4)
+          const content = trimmed.replace(/^#{1,4}\s+/, "");
           return (
-            <span key={i} className="math-wrapper block my-2 text-center overflow-x-auto">
-              <MathExpr expr={part.slice(2, -2)} displayMode />
-            </span>
+            <h4
+              key={i}
+              className="font-semibold text-slate-900 dark:text-slate-100 mt-2 first:mt-0"
+            >
+              {renderParts(content)}
+            </h4>
           );
         }
-        if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
-          return <MathExpr key={i} expr={part.slice(1, -1)} />;
-        }
+        if (trimmed === "") return <div key={i} className="h-2" />;
         return (
-          <span key={i} className="whitespace-pre-wrap">
-            {part}
-          </span>
+          <p key={i} className="leading-relaxed">
+            {renderParts(line)}
+          </p>
         );
       })}
-    </span>
+    </div>
   );
 }
