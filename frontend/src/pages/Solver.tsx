@@ -184,9 +184,8 @@ export default function Solver() {
     }
   };
 
-  const pickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  // Dùng chung cho chọn file và paste Ctrl+V từ clipboard.
+  const selectImageFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
       toast("Chỉ hỗ trợ file ảnh", "error");
       return;
@@ -199,13 +198,35 @@ export default function Solver() {
     const next: AttachState = {
       file,
       preview: URL.createObjectURL(file),
-      name: file.name,
+      name: file.name || `paste-${Date.now()}.png`,
     };
     setAttach(next);
     setExtractedText("");
     setExtractError("");
     runOcr(file);
+  };
+
+  const pickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) selectImageFile(file);
     e.target.value = "";
+  };
+
+  // Ctrl+V dán ảnh thẳng từ clipboard (ảnh chụp màn hình, copy từ trình duyệt...).
+  const handlePaste = (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of Array.from(items)) {
+      if (!item.type.startsWith("image/")) continue;
+      const file = item.getAsFile();
+      if (!file) return;
+      const named = file.name
+        ? file
+        : new File([file], `paste-${Date.now()}.png`, { type: file.type || "image/png" });
+      selectImageFile(named);
+      e.preventDefault();
+      return;
+    }
   };
 
   const clearAttach = (revoke = true) => {
@@ -466,7 +487,7 @@ export default function Solver() {
               onClick={() => fileRef.current?.click()}
               className="mt-3 inline-flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400 hover:underline"
             >
-              <Paperclip className="w-4 h-4" /> Hoặc tải ảnh đề bài lên, AI sẽ đọc và giải
+              <Paperclip className="w-4 h-4" /> Hoặc tải ảnh đề bài lên (Ctrl+V dán ảnh) — AI sẽ đọc và giải
             </button>
           </div>
         )}
@@ -564,7 +585,7 @@ export default function Solver() {
       </div>
 
       {/* Input */}
-      <div className="px-4 md:px-6 lg:px-24 pb-4 pt-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+      <div className="px-4 md:px-6 lg:px-24 pb-4 pt-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800" onPaste={handlePaste}>
         {/* Đính kèm ảnh đề (luồng B) */}
         {attach && (
           <div className="max-w-4xl mx-auto mb-3 rounded-2xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 p-3">
@@ -669,7 +690,7 @@ export default function Solver() {
           </div>
         </form>
         <p className="text-center text-[10px] text-slate-400 mt-2">
-          AI có thể mắc lỗi. Hãy kiểm tra kết quả. Ảnh đề của bạn gửi tới model vision để nhận diện.
+          AI có thể mắc lỗi. Hãy kiểm tra kết quả. Ctrl+V để dán ảnh chụp đề.
         </p>
       </div>
     </div>
