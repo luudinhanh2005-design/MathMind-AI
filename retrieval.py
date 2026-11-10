@@ -374,11 +374,13 @@ class Retriever:
     def format_context(
         documents: Sequence[Document],
         max_solution_chars: int = MAX_CONTEXT_CHARS,
+        include_answer: bool = True,
     ) -> str:
         """Định dạng các bài tham khảo thành khối "Đề → Lời giải → Đáp án".
 
         Nêu đáp án cuối riêng giúp model bám đúng dạng kết quả cần trả về,
-        thay vì phải tự đoán từ một đoạn lời giải dài.
+        thay vì phải tự đoán từ một đoạn lời giải dài. Đặt ``include_answer=False``
+        để ẩn đáp án bài tham khảo (A/B test tránh neo đáp án sai).
         """
         from math_utils import extract_boxed
 
@@ -393,7 +395,7 @@ class Retriever:
             lines = [f"{header}: {doc.problem.strip()}"]
             if solution:
                 lines.append(f"    Lời giải: {solution}")
-            if answer:
+            if answer and include_answer:
                 lines.append(f"    Đáp án cuối: {answer}")
             blocks.append("\n".join(lines))
         return "\n\n".join(blocks)

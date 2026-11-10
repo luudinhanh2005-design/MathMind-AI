@@ -21,8 +21,28 @@ def normalize_question(text: str) -> str:
     return value.strip().lower()
 
 
+def replace_final_boxed(text: str, new_value: str) -> str:
+    r"""Thay nội dung ``\boxed{...}`` cuối cùng bằng ``new_value``.
+
+    Якщо model không sinh \boxed{...}, đáp án sẽ được thêm vào cuối văn bản.
+    Giữ nguyên các bước giải, chỉ sửa đáp án cuối.
+    """
+    if not text:
+        return f"\\boxed{{{new_value}}}"
+    matches = list(re.finditer(r"\\boxed\s*\{", str(text)))
+    if not matches:
+        return f"{str(text).rstrip()}\n\n\\boxed{{{new_value}}}"
+
+    last = matches[-1]
+    open_index = last.end() - 1  # vị trí dấu { của \boxed{
+    end = _find_balanced(str(text), open_index, "{", "}")
+    if end == -1:
+        return f"{str(text).rstrip()}\n\n\\boxed{{{new_value}}}"
+    return str(text[:open_index + 1]) + new_value + str(text[end:])
+
+
 def extract_boxed(text: str) -> str:
-    """Trích nội dung trong ``\\boxed{...}`` **cuối cùng**.
+    r"""Trích nội dung trong ``\\boxed{...}`` **cuối cùng**.
 
     Model đôi khi lỡ đóng khung cả kết quả trung gian; đáp án cuối cùng nằm ở
     lần xuất hiện sau cùng. Hỗ trợ ngoặc lồng nhau. Trả về chuỗi rỗng nếu
@@ -75,14 +95,75 @@ def _strip_trailing_units(text: str) -> str:
     return stripped.rstrip("\\ \t\n")
 
 
+def _split_top_level_tokens(text: str) -> list[str]:
+    """Tách theo dấu phẩy ở tầng ngoài cùng, tôn trọng ngoặc lồng nhau."""
+    depth = 0
+    parts: list[str] = []
+    current: list[str] = []
+    for char in str(text):
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth = max(0, depth - 1)
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return [part.strip() for part in parts if part.strip()]
+
+
+def _as_set(text: str) -> list[str] | None:
+    r"""Nhận dạng đáp án dạng tập ``{2,3}`` và trả về list phần tử đã sort."""
+    match = re.fullmatch(r"\{(.*)\}", str(text).strip())
+    if not match:
+        return None
+    tokens = _split_top_level_tokens(match.group(1))
+    if len(tokens) < 2:
+        return None
+    return sorted(tokens)
+
+
 def answers_equivalent(answer_a: str, answer_b: str) -> bool:
     """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số."""
-    left = normalize_answer(_strip_trailing_units(answer_a))
-    right = normalize_answer(_strip_trailing_units(answer_b))
+    raw_left = _strip_trailing_units(answer_a)
+    raw_right = _strip_trailing_units(answer_b)
+    left = normalize_answer(raw_left)
+    right = normalize_answer(raw_right)
     if not left or not right:
         return False
     if left == right:
         return True
+
+    # So sánh danh sách nghiệm không phân biệt thứ tự: "2,3" == "3,2",
+    # "x=2, x=3" == "{3,2}".
+    def _strip_assignment_list(text: str) -> str:
+        cleaned = []
+        for part in _split_top_level_tokens(str(text)):
+            part = re.sub(
+                r"^\s*\(?[A-Za-z](?:\s*,\s*[A-Za-z])*\)?\s*=\s*", "", part
+            ).strip()
+            if part:
+                cleaned.append(part)
+        return ",".join(cleaned)
+
+    left_list = normalize_answer(_strip_assignment_list(left))
+    right_list = normalize_answer(_strip_assignment_list(right))
+    sorted_left = ",".join(sorted(_split_top_level_tokens(left_list)))
+    sorted_right = ",".join(sorted(_split_top_level_tokens(right_list)))
+    if sorted_left and sorted_left == sorted_right:
+        return True
+
+    # Tập nghiệm không phân biệt thứ tự: {2,3} == {3,2}.
+    # (Phải so sánh trước khi normalize_answer xoá dấu ngoặc nhọn.)
+    left_set = _as_set(raw_left)
+    right_set = _as_set(raw_right)
+    if left_set is not None and right_set is not None:
+        norm_left = sorted(normalize_answer(token) for token in left_set)
+        norm_right = sorted(normalize_answer(token) for token in right_set)
+        if norm_left == norm_right:
+            return True
 
     # Chấp nhận "x=3", "(a,b)=(2,12)" khi vế còn lại chỉ là giá trị.
     assignment = re.sub(

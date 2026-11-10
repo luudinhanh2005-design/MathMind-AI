@@ -93,7 +93,8 @@ def test_pipeline_verifies_without_name_error():
     assert result.verification.retried is False
 
 
-def test_pipeline_retries_once_when_verification_fails():
+def test_pipeline_retries_once_when_verification_fails(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SOLVER_FIRST_ENABLED", False)
     calls = []
 
     def fake_generator(messages, **kwargs):
@@ -111,7 +112,8 @@ def test_pipeline_retries_once_when_verification_fails():
     assert result.verification.retried is True
 
 
-def test_pipeline_does_not_retry_twice():
+def test_pipeline_does_not_retry_twice(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SOLVER_FIRST_ENABLED", False)
     calls = []
 
     def fake_generator(messages, **kwargs):
@@ -126,7 +128,8 @@ def test_pipeline_does_not_retry_twice():
     assert result.verification.retried is True
 
 
-def test_pipeline_repair_prompt_contains_reason():
+def test_pipeline_repair_prompt_contains_reason(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SOLVER_FIRST_ENABLED", False)
     calls = []
 
     def fake_generator(messages, **kwargs):
@@ -143,7 +146,8 @@ def test_pipeline_repair_prompt_contains_reason():
     assert "không thỏa mãn" in repair_prompt
 
 
-def test_pipeline_keeps_answer_if_repair_raises():
+def test_pipeline_keeps_answer_if_repair_raises(monkeypatch):
+    monkeypatch.setattr(rag_pipeline, "SOLVER_FIRST_ENABLED", False)
     calls = []
 
     def fake_generator(messages, **kwargs):

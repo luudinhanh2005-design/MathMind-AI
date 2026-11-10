@@ -141,6 +141,14 @@ SOLVE_QUEUE_TIMEOUT_S = float(os.getenv("SOLVE_QUEUE_TIMEOUT_S", "30"))
 CIRCUIT_BREAKER_S = float(os.getenv("CIRCUIT_BREAKER_S", "60"))
 # Cách chạy verifier: pool (mặc định, bền), subprocess (mỗi lần fork), inline.
 VERIFY_WORKER = os.getenv("VERIFY_WORKER", "pool").strip().lower()
+# Solver-first: SymPy giải trực tiếp bài chắc chắn trước khi gọi LLM.
+SOLVER_FIRST_ENABLED = os.getenv("SOLVER_FIRST_ENABLED", "1") not in {"0", "false", "False"}
+# RAG relevance gate: bài tham khảo có cosine cao nhất dưới ngưỡng -> bỏ context.
+RAG_GATE_COSINE = float(os.getenv("RAG_GATE_COSINE", "0.55"))
+# Ẩn đáp án bài tham khảo trong context (A/B experiment, mặc định giữ).
+RAG_CONTEXT_SHOW_ANSWERS = os.getenv(
+    "RAG_CONTEXT_SHOW_ANSWERS", "1"
+) not in {"0", "false", "False"}
 # Giới hạn output theo mode để không phình "2 dòng gợi ý" thành 3000 tokens.
 MODE_MAX_TOKENS = {
     "learn": int(os.getenv("MAX_OUTPUT_TOKENS_LEARN", "900")),
@@ -304,6 +312,9 @@ def runtime_config() -> dict:
         "verify_timeout": VERIFY_TIMEOUT,
         "provider_timeout": PROVIDER_TIMEOUT,
         "verify_worker": VERIFY_WORKER,
+        "solver_first_enabled": SOLVER_FIRST_ENABLED,
+        "rag_gate_cosine": RAG_GATE_COSINE,
+        "rag_context_show_answers": RAG_CONTEXT_SHOW_ANSWERS,
         "solve_max_concurrency": SOLVE_MAX_CONCURRENCY,
         "solve_deadline_s": SOLVE_DEADLINE_S,
         "mode_max_tokens": MODE_MAX_TOKENS,

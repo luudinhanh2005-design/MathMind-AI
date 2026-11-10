@@ -112,10 +112,24 @@ def build_user_prompt(question: str, context: str = "", mode: str = "solve") -> 
     return "\n\n".join(parts)
 
 
-def build_messages(question: str, context: str = "", mode: str = "solve") -> list[dict]:
+def build_messages(
+    question: str,
+    context: str = "",
+    mode: str = "solve",
+    reference_answer: str | None = None,
+) -> list[dict]:
+    content = build_user_prompt(question, context, mode)
+    if reference_answer is not None and str(reference_answer).strip():
+        content += (
+            "\n\nĐáp án chính xác đã được máy tính tính (SymPy), "
+            "KHÔNG được đưa đáp án khác:\n"
+            f"\\boxed{{{str(reference_answer).strip()}}}\n"
+            "Hãy trình bày lời giải tự nhiên dẫn tới đúng đáp án này. "
+            "Đặt đáp án cuối cùng trong \\boxed{} trùng với đáp án trên."
+        )
     return [
         {"role": "system", "content": get_mode_prompt(mode)},
-        {"role": "user", "content": build_user_prompt(question, context, mode)},
+        {"role": "user", "content": content},
     ]
 
 

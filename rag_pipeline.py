@@ -22,6 +22,9 @@ from config import (
     MAX_OUTPUT_TOKENS,
     MODE_MAX_TOKENS,
     MIN_SCORE,
+    RAG_CONTEXT_SHOW_ANSWERS,
+    RAG_GATE_COSINE,
+    SOLVER_FIRST_ENABLED,
     QUESTION_CACHE_MAXSIZE,
     REASONING_EFFORT,
     REASONING_EFFORT_HARD,
@@ -39,12 +42,19 @@ from math_utils import (
     answers_equivalent,
     extract_boxed,
     normalize_question,
+    replace_final_boxed,
     wrap_math_segments,
 )
 from observability import build_record, config_hash, log_run
 from prompts import PROMPT_VERSION, build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
-from verifier import STATUS_FAILED, VerificationResult, verify_answer
+from verifier import (
+    STATUS_FAILED,
+    STATUS_UNVERIFIED,
+    STATUS_VERIFIED,
+    VerificationResult,
+    verify_answer,
+)
 
 
 @dataclass
@@ -126,6 +136,30 @@ class RAGAnswer:
             "attempts": self.attempts,
             "timings": self.timings,
         }
+
+
+def _solver_first_reference(question: str) -> dict | None:
+    """Giải trực tiếp bài chắc chắn bằng SymPy; None nếu không chắc chắn."""
+    try:
+        from solver_first import try_solve
+
+        return try_solve(question)
+    except Exception:  # noqa: BLE001 - solver lỗi: pipeline chạy thường
+        return None
+
+
+def _apply_solver_first(text: str, det_result: dict | None):
+    r"""Thay \\boxed{...} cuối bằng đáp án tất định nếu model đưa khác.
+
+    Trả về (new_text, det_answer, was_corrected).
+    """
+    if not det_result:
+        return text, "", False
+    det_answer = str(det_result["answer"]).strip()
+    extracted = extract_boxed(text)
+    if extracted and answers_equivalent(extracted, det_answer):
+        return text, extracted, False
+    return replace_final_boxed(text, det_answer), det_answer, True
 
 
 def _retrieval_only_text(sources: list[Source]) -> str:
@@ -426,12 +460,21 @@ class RAGPipeline:
             )
         timings["retrieve_ms"] = round((time.perf_counter() - t_retrieval) * 1000, 1)
 
+        # RAG relevance gate: bài tham khảo cosine thấp = sai dạng, dễ
+        # làm model neo đáp án sai -> xét bỏ context.
+        if documents and RAG_GATE_COSINE > 0:
+            max_cosine = max(d.cosine_score for d in documents)
+            if max_cosine < RAG_GATE_COSINE:
+                documents = []
+                timings["gate_dropped"] = 1
+
         context = (
             Retriever.format_context(
                 documents,
                 max_solution_chars=(
                     MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS
                 ),
+                include_answer=RAG_CONTEXT_SHOW_ANSWERS,
             )
             if documents
             else ""
@@ -464,7 +507,21 @@ class RAGPipeline:
                 source=source,
             )
 
-        messages = build_messages(question, context, mode)
+        # Solver-first: SymPy giải trực tiếp bài chắc chắn; LLM chỉ viết
+        # lời giải dẫn tới đáp án đã biết. Đây là nguồn chính của độ
+        # chính xác cao ở Sprint 2.
+        det_started = time.perf_counter()
+        det_result = None
+        if SOLVER_FIRST_ENABLED and mode == "solve":
+            det_result = _solver_first_reference(question)
+        timings["solver_first_ms"] = round((time.perf_counter() - det_started) * 1000, 1)
+
+        messages = build_messages(
+            question,
+            context,
+            mode,
+            reference_answer=(det_result or {}).get("answer"),
+        )
 
         # Bài khó có thể được đẩy lên provider mạnh hơn (nếu cấu hình).
         generation_providers = providers
@@ -559,36 +616,91 @@ class RAGPipeline:
         final_answer = extract_boxed(result.text)
         verification = None
         verify_started = time.perf_counter()
-        if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
-            verification = verify_answer(question, result.text, final_answer)
 
-            # Chỉ sửa lời giải khi verifier kết luận chắc chắn "failed".
-            if verification.status == STATUS_FAILED and VERIFY_MAX_RETRIES > 0:
-                repair_started = time.perf_counter()
-                verification.retried = True
-                try:
-                    repair_messages = build_repair_messages(
-                        question,
-                        result.text,
-                        verification.detail,
-                        context,
-                    )
-                    repaired = self.generator(repair_messages, **kwargs)
-                except Exception:  # noqa: BLE001 - giữ lời giải cũ nếu retry lỗi
-                    repaired = None
-                timings["repair_ms"] = round((time.perf_counter() - repair_started) * 1000, 1)
-
-                repaired_answer = (
-                    extract_boxed(repaired.text) if repaired is not None else ""
+        # Solver-first: đáp án đã biết -> override boxed và gắn verified.
+        if det_result:
+            try:
+                result_text, det_answer, corrected = _apply_solver_first(
+                    result.text, det_result
                 )
-                if repaired is not None and repaired_answer:
-                    repaired_verification = verify_answer(
-                        question, repaired.text, repaired_answer
-                    )
-                    repaired_verification.retried = True
-                    result = repaired
-                    final_answer = repaired_answer
-                    verification = repaired_verification
+                result.text = result_text
+                final_answer = det_answer
+                verification = VerificationResult(
+                    STATUS_VERIFIED,
+                    "sympy_solve",
+                    (
+                        "Đáp án được SymPy giải trực tiếp từ đề bài"
+                        + (
+                            " — model đưa đáp án khác, đã thay."
+                            if corrected
+                            else "."
+                        )
+                    ),
+                    retried=corrected,
+                )
+            except Exception:  # noqa: BLE001 - không chắc: verify thường
+                det_result = None
+
+        # Answer linter: chỉ báo lỗi chắc chắn (xác suất > 100%, đại lượng âm...).
+        linter_started = time.perf_counter()
+        linter_issues: list[str] = []
+        if final_answer:
+            try:
+                from answer_linter import lint_answer
+
+                linter_issues = lint_answer(question, final_answer)
+            except Exception:  # noqa: BLE001
+                linter_issues = []
+        timings["linter_ms"] = round((time.perf_counter() - linter_started) * 1000, 1)
+
+        if verification is None:
+            if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
+                verification = verify_answer(question, result.text, final_answer)
+
+        # Repair: kích hoạt khi verifier chắc chắn fail hoặc linter chắc chắn.
+        repair_reason = ""
+        if verification is not None and verification.status == STATUS_FAILED:
+            repair_reason = verification.detail
+        elif (
+            linter_issues
+            and VERIFY_ENABLED
+            and VERIFY_MODE != "off"
+            and (verification is None or verification.status != STATUS_VERIFIED)
+        ):
+            repair_reason = "Đáp án có vấn đề: " + "; ".join(linter_issues)
+
+        # Chỉ sửa lời giải khi repar được phép (không khi đáp án tất định đã đúng).
+        if repair_reason and VERIFY_MAX_RETRIES > 0 and not det_result:
+            repair_started = time.perf_counter()
+            if verification is None:
+                verification = VerificationResult(
+                    STATUS_UNVERIFIED, "linter", repair_reason, retried=True
+                )
+            else:
+                verification.retried = True
+            try:
+                repair_messages = build_repair_messages(
+                    question,
+                    result.text,
+                    repair_reason,
+                    context,
+                )
+                repaired = self.generator(repair_messages, **kwargs)
+            except Exception:  # noqa: BLE001 - giữ lời giải cũ nếu retry lỗi
+                repaired = None
+            timings["repair_ms"] = round((time.perf_counter() - repair_started) * 1000, 1)
+
+            repaired_answer = (
+                extract_boxed(repaired.text) if repaired is not None else ""
+            )
+            if repaired is not None and repaired_answer:
+                repaired_verification = verify_answer(
+                    question, repaired.text, repaired_answer
+                )
+                repaired_verification.retried = True
+                result = repaired
+                final_answer = repaired_answer
+                verification = repaired_verification
         timings["verify_ms"] = round((time.perf_counter() - verify_started) * 1000, 1)
         # Gói LaTeX trần tả trong chi tiết kiểm chứng vào $...$
         if verification is not None and verification.detail:
@@ -665,6 +777,7 @@ class RAGPipeline:
                 reasoning_effort=effective_reasoning or "",
                 self_consistency=bool(use_self_consistency),
                 prompt_version=PROMPT_VERSION,
+                solver_first=bool(det_result),
                 final_answer=final_answer[:200],
                 verification=verification.status if verification else None,
                 verification_method=verification.method if verification else None,
@@ -767,7 +880,19 @@ class RAGPipeline:
             "used_rag": bool(documents),
         }
 
-        messages = build_messages(question, context, mode)
+        det_started = time.perf_counter()
+        det_result = None
+        if SOLVER_FIRST_ENABLED and mode == "solve":
+            det_result = _solver_first_reference(question)
+        stream_timings = {
+            "solver_first_ms": round((time.perf_counter() - det_started) * 1000, 1)
+        }
+        messages = build_messages(
+            question,
+            context,
+            mode,
+            reference_answer=(det_result or {}).get("answer"),
+        )
 
         generation_providers = providers
         if providers is None and is_hard and HARD_PROVIDERS:
@@ -883,9 +1008,36 @@ class RAGPipeline:
         # Gói LaTeX trần tả vào $...$ để Web UI/KaTeX render đúng.
         full_text = wrap_math_segments(full_text)
         elapsed = time.perf_counter() - started
-        final_answer = extract_boxed(full_text)
-        verification = None
-        if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
+
+        # Solver-first: thay boxed bằng đáp án tất định nếu model đưa khác.
+        if det_result:
+            try:
+                full_text, det_answer, corrected = _apply_solver_first(
+                    full_text, det_result
+                )
+                final_answer = det_answer
+                verification = VerificationResult(
+                    STATUS_VERIFIED,
+                    "sympy_solve",
+                    (
+                        "Đáp án được SymPy giải trực tiếp từ đề bài"
+                        + (
+                            " — model đưa đáp án khác, đã thay."
+                            if corrected
+                            else "."
+                        )
+                    ),
+                    retried=corrected,
+                )
+            except Exception:  # noqa: BLE001 - fallback verify thường
+                det_result = None
+                final_answer = extract_boxed(full_text)
+                verification = None
+        else:
+            final_answer = extract_boxed(full_text)
+            verification = None
+
+        if verification is None and final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
             yield {"type": "stage", "stage": "verify"}
             try:
                 verification = verify_answer(question, full_text, final_answer)
@@ -923,6 +1075,8 @@ class RAGPipeline:
                 reasoning_effort=effective_reasoning or "",
                 self_consistency=False,
                 prompt_version=PROMPT_VERSION,
+                solver_first=bool(det_result),
+                timings=stream_timings,
                 final_answer=final_answer[:200] if final_answer else "",
                 verification=verification.status if verification else None,
                 verification_method=verification.method if verification else None,

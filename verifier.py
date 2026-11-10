@@ -510,11 +510,19 @@ def _extract_equations(question: str) -> list[_Equation]:
     for candidate in raw_candidates:
         parsed = _parse_equation_text(candidate)
         if parsed is None and any(sep in candidate for sep in (",", ";")):
-            # Thử từng phần nếu đề viết "phương trình ..., điều kiện ...".
+            # Hệ inline "x + y = 5, x - y = 1": trích TẤT CẢ phần parse được,
+            # không dừng ở phần đầu tiên.
+            parsed_parts: list[_Equation] = []
             for part in re.split(r"[,;]", candidate):
-                parsed = _parse_equation_text(part)
-                if parsed is not None:
-                    break
+                parsed_part = _parse_equation_text(part)
+                if parsed_part is not None:
+                    parsed_parts.append(parsed_part)
+            for parsed_part in parsed_parts:
+                key = str(parsed_part.expr)
+                if key not in seen:
+                    seen.add(key)
+                    equations.append(parsed_part)
+            continue
         if parsed is None:
             continue
         key = str(parsed.expr)
