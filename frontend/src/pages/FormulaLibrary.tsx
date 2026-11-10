@@ -1,7 +1,6 @@
 ﻿import { useState, useEffect } from "react";
 import { Search, Copy, Check } from "lucide-react";
-import { KaTeX } from "react-katex";
-import "katex/dist/katex.min.css";
+import { MathExpr } from "../components/MathExpr";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { Card, PageHeader, Badge, LoadingCard } from "../components/ui";
@@ -71,7 +70,7 @@ export default function FormulaLibrary() {
               </button>
             </div>
             <div className="math-wrapper my-3 py-2 flex justify-center text-slate-800 dark:text-slate-100">
-              <KaTeX displayMode throwOnError={false}>{f.latex}</KaTeX>
+              <MathExpr expr={f.latex} displayMode className="text-lg" />
             </div>
             {f.description && <p className="text-xs text-slate-500 dark:text-slate-400 mt-auto">{f.description}</p>}
             {f.category && <Badge className="mt-3 w-fit" variant="default">{f.category}</Badge>}

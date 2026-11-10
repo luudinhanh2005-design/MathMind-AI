@@ -1,7 +1,6 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { KaTeX } from "react-katex";
-import "katex/dist/katex.min.css";
+import { MathText } from "../components/MathExpr";
 import {
   Send,
   Sparkles,
@@ -54,27 +53,6 @@ interface AttachState {
   file: File;
   preview: string;
   name: string;
-}
-
-function renderMath(text: string) {
-  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("$$") && part.endsWith("$$")) {
-      return (
-        <div key={i} className="math-wrapper my-2 text-center">
-          <KaTeX displayMode throwOnError={false}>{part.slice(2, -2)}</KaTeX>
-        </div>
-      );
-    }
-    if (part.startsWith("$") && part.endsWith("$")) {
-      return <KaTeX key={i} throwOnError={false}>{part.slice(1, -1)}</KaTeX>;
-    }
-    return (
-      <span key={i} className="whitespace-pre-wrap">
-        {part}
-      </span>
-    );
-  });
 }
 
 function VerificationBadge({ status }: { status?: string | null }) {
@@ -520,7 +498,7 @@ export default function Solver() {
                 {msg.role === "assistant" && msg.streaming && !msg.content
                   ? <span className="text-slate-400">{stage || "Đang suy nghĩ..."}</span>
                   : <ErrorBoundary fallbackTitle="Không hiển thị được lời giải">
-                      {renderMath(msg.content)}
+                      {msg.content ? <MathText text={msg.content} /> : null}
                     </ErrorBoundary>}
               </div>
               {msg.role === "assistant" && !msg.streaming && (

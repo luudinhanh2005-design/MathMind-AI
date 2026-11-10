@@ -1,28 +1,10 @@
 import { useState } from "react";
 import { ScanSearch, Sparkles, Copy, Check } from "lucide-react";
-import { KaTeX } from "react-katex";
-import "katex/dist/katex.min.css";
+import { MathText } from "../components/MathExpr";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { Button, Card, PageHeader } from "../components/ui";
 import { toast } from "../components/Toast";
-
-function renderMath(text: string) {
-  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("$$") && part.endsWith("$$")) {
-      return (
-        <div key={i} className="math-wrapper my-2 text-center">
-          <KaTeX displayMode throwOnError={false}>{part.slice(2, -2)}</KaTeX>
-        </div>
-      );
-    }
-    if (part.startsWith("$") && part.endsWith("$")) {
-      return <KaTeX key={i} throwOnError={false}>{part.slice(1, -1)}</KaTeX>;
-    }
-    return <span key={i} className="whitespace-pre-wrap">{part}</span>;
-  });
-}
 
 export default function ErrorDetection() {
   const { baseUrl, token } = useAPI();
@@ -141,7 +123,7 @@ export default function ErrorDetection() {
             </Button>
           </div>
           <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
-            {renderMath(analysis)}
+            {analysis ? <MathText text={analysis} /> : null}
           </div>
         </Card>
       )}
