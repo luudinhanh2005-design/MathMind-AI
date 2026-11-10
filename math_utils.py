@@ -187,8 +187,14 @@ def answers_equivalent(answer_a: str, answer_b: str) -> bool:
     if sorted_left and sorted_left == sorted_right:
         return True
 
-    # Tập nghiệm không phân biệt thứ tự: {2,3} == {3,2}.
-    # (Phải so sánh trước khi normalize_answer xoá dấu ngoặc nhọn.)
+    # "9,11" == "(9,11)" — danh sách có thể có hoặc không có ngoặc đơn.
+    left_pair = re.fullmatch(r"\(([^()]*)\)", left)
+    right_pair = re.fullmatch(r"\(([^()]*)\)", right)
+    left_core = left_pair.group(1).strip() if left_pair else left
+    right_core = right_pair.group(1).strip() if right_pair else right
+    if left_core and left_core == right_core:
+        return True
+
     left_set = _as_set(raw_left)
     right_set = _as_set(raw_right)
     if left_set is not None and right_set is not None:
