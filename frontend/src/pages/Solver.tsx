@@ -12,11 +12,13 @@ import {
   Loader2,
   PenTool,
   Square,
+  Paperclip,
+  X,
 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { toast } from "../components/Toast";
-import { Badge } from "../components/ui";
+import { Badge, Button } from "../components/ui";
 
 const MODES = [
   { id: "learn", label: "Học", desc: "Giải thích kiến thức" },
@@ -44,6 +46,13 @@ interface ChatMessage {
   finalAnswer?: string;
   figureUrl?: string | null;
   figureLoading?: boolean;
+  attach?: { preview: string; name: string } | null;
+}
+
+interface AttachState {
+  file: File;
+  preview: string;
+  name: string;
 }
 
 function renderMath(text: string) {
@@ -101,7 +110,14 @@ export default function Solver() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
+
+  // Luồng B: đính kèm ảnh đề -> AI đọc (OCR) -> bạn kiểm tra -> bấm giải.
+  const [attach, setAttach] = useState<AttachState | null>(null);
+  const [extractedText, setExtractedText] = useState("");
+  const [extracting, setExtracting] = useState(false);
+  const [extractError, setExtractError] = useState("");
 
   // Vision OCR có thể chuyển nội dung đề qua state: prefill ô nhập.
   useEffect(() => {
@@ -136,15 +152,91 @@ export default function Solver() {
     updateLastAssistant({ streaming: false });
   };
 
-  const handleSubmit = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    const question = input.trim();
+  // Đọc đề từ ảnh bằng vision OCR (backend /api/vision/extract).
+  const runOcr = async (file: File) => {
+    setExtracting(true);
+    setExtractError("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const tokenValue = localStorage.getItem("mathmind_token");
+      const res = await fetch(`${baseUrl}/api/vision/extract`, {
+        method: "POST",
+        headers: tokenValue ? { Authorization: `Bearer ${tokenValue}` } : undefined,
+        body: formData,
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.detail || "OCR thất bại");
+      }
+      const data = await res.json();
+      const text = (data.text || "").trim();
+      if (!text || text === "KHÔNG ĐỌC ĐƯỢC ẢNH") {
+        throw new Error("Không đọc được ảnh — hãy chụp rõ hơn hoặc nhập đề tay.");
+      }
+      setExtractedText(text);
+      toast("Đã đọc đề từ ảnh", "success");
+    } catch (err: any) {
+      setExtractError(err?.message || "Không đọc được ảnh");
+      toast("Không đọc được ảnh", "error");
+    } finally {
+      setExtracting(false);
+    }
+  };
+
+  const pickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast("Chỉ hỗ trợ file ảnh", "error");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      toast("Ảnh quá lớn (tối đa 8MB)", "error");
+      return;
+    }
+    if (attach) URL.revokeObjectURL(attach.preview);
+    const next: AttachState = {
+      file,
+      preview: URL.createObjectURL(file),
+      name: file.name,
+    };
+    setAttach(next);
+    setExtractedText("");
+    setExtractError("");
+    runOcr(file);
+    e.target.value = "";
+  };
+
+  const clearAttach = (revoke = true) => {
+    if (attach && revoke) URL.revokeObjectURL(attach.preview);
+    setAttach(null);
+    setExtractedText("");
+    setExtractError("");
+    setExtracting(false);
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const solveAttached = () => {
+    const question = extractedText.trim();
+    if (!question) {
+      toast("Chưa có nội dung đề", "error");
+      return;
+    }
+    sendQuestion(question, attach);
+  };
+
+  const sendQuestion = async (
+    question: string,
+    attachImage?: AttachState | null
+  ) => {
     if (!question || loading) return;
 
     const userMessage: ChatMessage = {
       id: Date.now(),
       role: "user",
       content: question,
+      attach: attachImage ? { preview: attachImage.preview, name: attachImage.name } : null,
     };
     const assistantMessage: ChatMessage = {
       id: Date.now() + 1,
@@ -155,6 +247,8 @@ export default function Solver() {
     };
     setMessages((list) => [...list, userMessage, assistantMessage]);
     setInput("");
+    // Giữ nguyên objectURL vì thumbnail vẫn hiển thị trong tin nhắn vừa gửi.
+    if (attachImage) clearAttach(false);
     setLoading(true);
     setStage("Đang phân tích đề bài...");
 
@@ -270,6 +364,11 @@ export default function Solver() {
     }
   };
 
+  const handleSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    void sendQuestion(input.trim(), null);
+  };
+
   const drawFigure = async (messageId: number) => {
     setMessages((list) =>
       list.map((m) =>
@@ -363,6 +462,12 @@ export default function Solver() {
                 </button>
               ))}
             </div>
+            <button
+              onClick={() => fileRef.current?.click()}
+              className="mt-3 inline-flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400 hover:underline"
+            >
+              <Paperclip className="w-4 h-4" /> Hoặc tải ảnh đề bài lên, AI sẽ đọc và giải
+            </button>
           </div>
         )}
 
@@ -383,6 +488,13 @@ export default function Solver() {
                   : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md"
               } p-4`}
             >
+              {msg.role === "user" && msg.attach && (
+                <img
+                  src={msg.attach.preview}
+                  alt={msg.attach.name}
+                  className="mb-2 max-h-48 rounded-lg border border-white/30 object-contain"
+                />
+              )}
               {msg.role === "assistant" && msg.verification && (
                 <div className="mb-2">
                   <VerificationBadge status={msg.verification.status} />
@@ -453,27 +565,111 @@ export default function Solver() {
 
       {/* Input */}
       <div className="px-4 md:px-6 lg:px-24 pb-4 pt-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        {/* Đính kèm ảnh đề (luồng B) */}
+        {attach && (
+          <div className="max-w-4xl mx-auto mb-3 rounded-2xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 p-3">
+            <div className="flex items-start gap-3">
+              <img
+                src={attach.preview}
+                alt={attach.name}
+                className="w-16 h-24 object-cover rounded-lg border border-primary-200 dark:border-primary-800 shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <p className="text-xs font-semibold text-primary-700 dark:text-primary-300 truncate">
+                    {attach.name}
+                  </p>
+                  <button
+                    onClick={() => clearAttach(true)}
+                    className="p-1 text-slate-400 hover:text-red-500 transition"
+                    aria-label="Bỏ ảnh"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                {extracting ? (
+                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-4">
+                    <Loader2 className="w-4 h-4 animate-spin" /> Đang đọc ảnh...
+                  </div>
+                ) : extractError ? (
+                  <div className="text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-900/30 rounded-lg p-2">
+                    <p>{extractError}</p>
+                    <button
+                      onClick={() => runOcr(attach.file)}
+                      className="mt-1.5 underline hover:text-red-800 dark:hover:text-red-200"
+                    >
+                      Thử lại
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <label htmlFor="ocr-text" className="text-[10px] uppercase tracking-wide text-slate-400">
+                      AI đọc được — kiểm tra & sửa:
+                    </label>
+                    <textarea
+                      id="ocr-text"
+                      value={extractedText}
+                      onChange={(e) => setExtractedText(e.target.value)}
+                      className="input-base font-mono text-xs mt-1 h-24"
+                      placeholder="Nội dung đề..."
+                    />
+                    <div className="mt-2 flex items-center gap-2">
+                      <Button size="sm" onClick={solveAttached} className="flex-1">
+                        <Sparkles className="w-4 h-4" /> Giải ngay
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => clearAttach(true)}>
+                        Huỷ
+                      </Button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="relative max-w-4xl mx-auto">
           <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Hỏi một câu toán..."
-            className="w-full h-14 pl-5 pr-14 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-slate-100 placeholder-slate-400"
+            ref={fileRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="hidden"
+            onChange={pickImage}
+            aria-label="Chọn ảnh đề toán"
           />
-          <button
-            type="submit"
-            disabled={loading || !input.trim()}
-            className="absolute right-2 top-2 h-10 w-10 rounded-xl bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700 disabled:opacity-50 transition"
-          >
-            {loading ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
-            ) : (
-              <Send className="w-5 h-5" />
-            )}
-          </button>
+          <div className="relative flex items-center">
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition"
+              aria-label="Tải ảnh đề bài lên"
+              title="Tải ảnh đề bài lên"
+            >
+              <Paperclip className="w-5 h-5" />
+            </button>
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Hỏi một câu toán, hoặc tải ảnh đề lên..."
+              disabled={loading}
+              className="w-full h-14 pl-12 pr-14 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-slate-100 placeholder-slate-400 disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              className="absolute right-2 top-2 h-10 w-10 rounded-xl bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700 disabled:opacity-50 transition"
+              aria-label="Gửi"
+            >
+              {loading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Send className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </form>
         <p className="text-center text-[10px] text-slate-400 mt-2">
-          AI có thể mắc lỗi. Hãy kiểm tra kết quả.
+          AI có thể mắc lỗi. Hãy kiểm tra kết quả. Ảnh đề của bạn gửi tới model vision để nhận diện.
         </p>
       </div>
     </div>

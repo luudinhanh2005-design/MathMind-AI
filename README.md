@@ -234,7 +234,8 @@ Tính năng:
 - **Kiểm chứng SymPy inline**: chip `verified` / `unverified` / `failed` kèm lý do.
 - **Panel nguồn**: điểm số, nhãn, Level, trích đoạn từng bài mẫu.
 - **Vẽ hình 2D** và **giải thích chi tiết** ngay trong hội thoại.
-- **Đính ảnh đề bài**: đọc bằng vision rồi giải luôn.
+- **Đính kèm ảnh đề bài** trong AI Tutor: upload → AI đọc (vision OCR) → bạn kiểm tra/sửa đề → bấm "Giải ngay" (luồng preview an toàn với lỗi OCR).
+- **Đọc ảnh đề bài**: đọc bằng vision rồi giải luôn.
 - **Lịch sử** lưu SQLite tại `data/ui/history.db` (mở lại, xoá từng mục).
 - **Quota theo provider** ngay trên sidebar; **cài đặt** theme sáng/tối, `top_k`, `max_tokens`, `temperature`, reasoning, provider mặc định.
 - Máy yếu: chỉ chạy **một** lời giải tại một thời điểm (tuần tự) để không quá tải RAM.
