@@ -130,9 +130,28 @@ MAX_CONTEXT_CHARS_HARD = int(os.getenv("MAX_CONTEXT_CHARS_HARD", "900"))
 # ---------------------------------------------------------------------------
 # Security
 # ---------------------------------------------------------------------------
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").strip().lower()
 SECRET_KEY = os.getenv("SECRET_KEY", "mathmind-dev-secret-key-change-in-production")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
+
+if ENVIRONMENT == "production" and (
+    SECRET_KEY == "mathmind-dev-secret-key-change-in-production"
+    or not SECRET_KEY
+):
+    raise RuntimeError(
+        "PRODUCTION đang dùng SECRET_KEY mặc định. "
+        "Đặt SECRET_KEY ngẫu nhiên (python -c \"import secrets; print(secrets.token_hex(32))\") trong .env."
+    )
+
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost,http://127.0.0.1",
+    ).split(",")
+    if origin.strip()
+]
 
 # ---------------------------------------------------------------------------
 # Vision / Geometry

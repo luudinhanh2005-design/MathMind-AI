@@ -127,7 +127,8 @@ def solve_math(
             draw=draw,
             reasoning_effort=reasoning_effort,
             self_consistency=self_consistency,
-            retrieval_only=no_llm,
+            # no_llm=False có nghĩa "theo cấu hình .env", KHÔNG phải tắt fallback.
+            retrieval_only=True if no_llm else None,
             mode=mode,
         )
 

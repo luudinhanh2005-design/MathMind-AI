@@ -1,0 +1,43 @@
+# Git / VCS
+.git
+.gitignore
+.github
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Env & secrets
+.env
+*.env
+!.env.example
+
+# Data: giữ lại FAISS index/các tệp nhỏ cần thiết, bỏ cache/log/figure tạm
+data/logs/
+data/figures/
+data/ui/
+data/cache/
+data/mathmind.db
+
+# Evaluation artifacts (không cần runtime)
+data/evaluation/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose*.yml

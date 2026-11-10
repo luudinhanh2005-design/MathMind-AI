@@ -1,0 +1,349 @@
+{
+  "eval": "rag_eval_hard.csv",
+  "samples": 15,
+  "accuracy": 0.9333,
+  "cache_hit_rate": 0.0,
+  "verification": {
+    "verified": 0,
+    "failed": 0,
+    "unverified": 15
+  },
+  "latency_ms": {
+    "mean": 38217.4,
+    "median": 22198.1,
+    "p90": 88057.4,
+    "max": 103266.5
+  },
+  "llm_latency_ms": {
+    "mean": 38212.0,
+    "median": 22200.0
+  },
+  "by_level": {
+    "Level 4": {
+      "n": 12,
+      "accuracy": 0.9167
+    },
+    "Level 5": {
+      "n": 3,
+      "accuracy": 1.0
+    }
+  },
+  "details": [
+    {
+      "question": "Giả sử có một tam giác vuông $\\triangle ABC$ sao cho các cạnh $AB$ và $BC$ có độ dài $4\\sqrt{2}$ và ",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "3",
+      "reference": "3",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 59595.4,
+      "timings": {
+        "classify_ms": 3.4,
+        "retrieve_ms": 4976.1,
+        "solver_first_ms": 6.8,
+        "linter_ms": 2.4,
+        "verify_ms": 12.4,
+        "geometry_ms": 0.0,
+        "total_ms": 59519.8,
+        "llm_ms": 54520.0
+      }
+    },
+    {
+      "question": "Hãy để $G$ là tâm trọng tâm của $\\triangle ABC$; tức là điểm mà các đoạn nối mỗi đỉnh đến trung điểm",
+      "level": "Level 5",
+      "correct": true,
+      "prediction": "2+4\\sqrt{7}",
+      "reference": "2+4\\sqrt{7}",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 103266.5,
+      "timings": {
+        "classify_ms": 0.0,
+        "retrieve_ms": 211.6,
+        "solver_first_ms": 0.2,
+        "linter_ms": 0.0,
+        "verify_ms": 90.3,
+        "geometry_ms": 0.0,
+        "total_ms": 103265.3,
+        "llm_ms": 102960.0
+      }
+    },
+    {
+      "question": "Giả sử $$\\begin{array}{@{}c@{\\;}c@{}c@{}c} && &P_b \\\\ & \\times & & P_b \\\\ \\cline{2-4} & & Q & P_b, \\",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "4",
+      "reference": "4",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 88057.4,
+      "timings": {
+        "classify_ms": 1.9,
+        "retrieve_ms": 344.0,
+        "solver_first_ms": 0.3,
+        "linter_ms": 0.0,
+        "verify_ms": 2.2,
+        "geometry_ms": 0.0,
+        "total_ms": 88056.3,
+        "llm_ms": 87710.0
+      }
+    },
+    {
+      "question": "Chu vi của hình thang $ABCD$ là bao nhiêu?",
+      "level": "Level 4",
+      "correct": false,
+      "prediction": "\\text{Không đủ dữ kiện để giải}",
+      "reference": "180",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 31668.6,
+      "timings": {
+        "classify_ms": 0.1,
+        "retrieve_ms": 98.0,
+        "solver_first_ms": 0.3,
+        "linter_ms": 0.0,
+        "verify_ms": 0.5,
+        "geometry_ms": 0.0,
+        "total_ms": 31667.5,
+        "llm_ms": 31570.0
+      }
+    },
+    {
+      "question": "Tìm tổng của các chữ số của biểu thức cơ số 8 cho $8888_{10}$.",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "12",
+      "reference": "12",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 22198.1,
+      "timings": {
+        "classify_ms": 0.1,
+        "retrieve_ms": 107.1,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.1,
+        "geometry_ms": 0.0,
+        "total_ms": 22197.1,
+        "llm_ms": 22090.0
+      }
+    },
+    {
+      "question": "Tính $\\cos 1050^\\circ$.",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "\\frac{\\sqrt{3}}{2}",
+      "reference": "\\frac{\\sqrt{3}}{2}",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 20065.4,
+      "timings": {
+        "classify_ms": 0.1,
+        "retrieve_ms": 84.6,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.6,
+        "geometry_ms": 0.0,
+        "total_ms": 20064.5,
+        "llm_ms": 19980.0
+      }
+    },
+    {
+      "question": "Một nửa giá trị của $3x-9$ là $x+37$. Giá trị của $x$ là gì?",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "83",
+      "reference": "83",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 7822.2,
+      "timings": {
+        "classify_ms": 0.2,
+        "retrieve_ms": 114.4,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.7,
+        "geometry_ms": 0.0,
+        "total_ms": 7821.1,
+        "llm_ms": 7710.0
+      }
+    },
+    {
+      "question": "Một phép quay $120^\\circ$ xung quanh gốc tọa độ theo chiều kim đồng hồ được áp dụng cho $4 - \\sqrt{3",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "-8 + 2i",
+      "reference": "-8 + 2i",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 77589.8,
+      "timings": {
+        "classify_ms": 0.0,
+        "retrieve_ms": 194.0,
+        "solver_first_ms": 0.7,
+        "linter_ms": 0.0,
+        "verify_ms": 0.1,
+        "geometry_ms": 0.0,
+        "total_ms": 77588.8,
+        "llm_ms": 77390.0
+      }
+    },
+    {
+      "question": "Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "3",
+      "reference": "3",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 20839.6,
+      "timings": {
+        "classify_ms": 0.1,
+        "retrieve_ms": 146.0,
+        "solver_first_ms": 0.6,
+        "linter_ms": 0.0,
+        "verify_ms": 14.8,
+        "geometry_ms": 0.0,
+        "total_ms": 20837.9,
+        "llm_ms": 20680.0
+      }
+    },
+    {
+      "question": "Mở rộng $(x+3)(2x-4)(x-6)$.",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "2x^3 - 10x^2 - 24x + 72",
+      "reference": "2 x^3-10x^2-24x+72",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 20902.3,
+      "timings": {
+        "classify_ms": 0.2,
+        "retrieve_ms": 124.2,
+        "solver_first_ms": 0.3,
+        "linter_ms": 0.0,
+        "verify_ms": 0.1,
+        "geometry_ms": 0.0,
+        "total_ms": 20901.3,
+        "llm_ms": 20780.0
+      }
+    },
+    {
+      "question": "Giá trị tối thiểu của $a^2+6a-7$ là gì?",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "-16",
+      "reference": "-16",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 12873.0,
+      "timings": {
+        "classify_ms": 0.2,
+        "retrieve_ms": 99.8,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.4,
+        "geometry_ms": 0.0,
+        "total_ms": 12872.0,
+        "llm_ms": 12770.0
+      }
+    },
+    {
+      "question": "Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "7",
+      "reference": "7",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 10659.1,
+      "timings": {
+        "classify_ms": 0.0,
+        "retrieve_ms": 165.5,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 8.3,
+        "geometry_ms": 0.0,
+        "total_ms": 10657.8,
+        "llm_ms": 10480.0
+      }
+    },
+    {
+      "question": "Có bao nhiêu số nguyên giữa 200 và 300 có tổng các chữ số của chúng bằng 15?",
+      "level": "Level 4",
+      "correct": true,
+      "prediction": "6",
+      "reference": "6",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 39496.7,
+      "timings": {
+        "classify_ms": 0.2,
+        "retrieve_ms": 104.5,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.1,
+        "geometry_ms": 0.0,
+        "total_ms": 39495.7,
+        "llm_ms": 39390.0
+      }
+    },
+    {
+      "question": "Bekah có chính xác ba chữ số nhà bằng đồng: 2, 3 và 5. Bekah có thể tạo thành bao nhiêu số khác nhau",
+      "level": "Level 5",
+      "correct": true,
+      "prediction": "15",
+      "reference": "15",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 18983.4,
+      "timings": {
+        "classify_ms": 0.2,
+        "retrieve_ms": 145.6,
+        "gate_dropped": 1,
+        "solver_first_ms": 0.1,
+        "linter_ms": 0.0,
+        "verify_ms": 0.1,
+        "geometry_ms": 0.0,
+        "total_ms": 18982.4,
+        "llm_ms": 18840.0
+      }
+    },
+    {
+      "question": "Hãy cho $x_1,$ $x_2,$ $x_3,$ $y_1,$ $y_2,$ và $y_3$ là các số thực sao cho\n\\begin{align*}\n(x_1 - x_2",
+      "level": "Level 5",
+      "correct": true,
+      "prediction": "144",
+      "reference": "144",
+      "provider": "openrouter",
+      "verification": "unverified",
+      "cached": false,
+      "latency_ms": 39243.4,
+      "timings": {
+        "classify_ms": 0.3,
+        "retrieve_ms": 414.7,
+        "solver_first_ms": 2.2,
+        "linter_ms": 0.0,
+        "verify_ms": 1.1,
+        "geometry_ms": 0.0,
+        "total_ms": 39242.4,
+        "llm_ms": 38820.0
+      }
+    }
+  ]
+}

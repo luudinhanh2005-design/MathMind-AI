@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { BookOpen, ChevronRight, ArrowLeft } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Card, PageHeader, EmptyState, Badge } from "../components/ui";
+import { Card, PageHeader, EmptyState, Badge, LoadingCard } from "../components/ui";
 
 export default function Courses() {
   const { baseUrl, token } = useAPI();
@@ -31,7 +31,17 @@ export default function Courses() {
     } catch {}
   };
 
-  if (loading) return <div className="p-10 text-center text-slate-500">Đang tải...</div>;
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[1, 2, 3].map((i) => (
+            <LoadingCard key={i} className="h-48" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto">

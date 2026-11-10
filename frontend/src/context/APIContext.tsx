@@ -13,8 +13,17 @@ export function APIProvider({ children }: { children: ReactNode }) {
     typeof localStorage !== "undefined" ? localStorage.getItem("mathmind_token") : null
   );
 
+  // Trong Docker/nginx: VITE_API_URL=/api (nginx proxy vào backend).
+  // Mặc định local: trỏ thẳng tới backend dev.
+  const isDockerApi =
+    typeof import.meta !== "undefined" &&
+    (import.meta as any)?.env?.VITE_API_URL === "/api";
+  const [baseUrl] = useState<string>(
+    isDockerApi ? "/api" : "http://127.0.0.1:8000"
+  );
+
   return (
-    <APIContext.Provider value={{ baseUrl: "http://127.0.0.1:8000", token, setToken }}>
+    <APIContext.Provider value={{ baseUrl, token, setToken }}>
       {children}
     </APIContext.Provider>
   );

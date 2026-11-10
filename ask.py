@@ -203,7 +203,8 @@ def main() -> None:
                 draw=not args.no_draw,
                 reasoning_effort=args.reasoning_effort,
                 self_consistency=args.self_consistency,
-                retrieval_only=args.no_llm,
+                # --no-llm: buộc retrieval-only; không truyền: theo .env (có fallback).
+                retrieval_only=True if args.no_llm else None,
             )
         except AllProvidersFailed as error:
             print(f"LỖI: {error}")

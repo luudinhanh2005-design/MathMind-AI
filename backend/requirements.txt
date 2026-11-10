@@ -1,15 +1,9 @@
-requirements.txt for MathMind AI backend
-"""
-
 fastapi>=0.104.0,<0.116.0
-uvicorn>=0.24.0,<0.32.0
+uvicorn[standard]>=0.24.0,<0.32.0
 sqlalchemy>=2.0.23,<2.1.0
-alembic>=1.13.0,<1.14.0
 python-jose[cryptography]>=3.3.0,<4.0.0
-passlib[bcrypt]>=1.7.4,<2.0.0
+bcrypt>=4.0.0,<5.0.0
 python-multipart>=0.0.6,<0.0.7
 python-dotenv>=1.0.0,<1.1.0
 pydantic>=2.5.0,<3.0.0
-
-# Core dependencies từ project gốc (cài từ requirements.txt gốc nếu có)
-# pandas, numpy, faiss-cpu, sentence-transformers, torch, sympy, openai, tqdm
+email-validator>=2.0.0,<3.0.0

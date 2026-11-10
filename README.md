@@ -292,6 +292,56 @@ chứng bằng SymPy, dưới 1 giây. Chỉ `subprocess`/`pool` khi cần timeo
 **Vẽ hình** là on-demand: UI nút "Vẽ hình" gọi `POST /api/math/figure`, không chặn
 lời giải.
 
+### Kiểm thử hồi quy local
+
+```powershell
+python check_regression.py                # pytest (bắt buộc) + bench 10 câu
+python check_regression.py --skip-bench   # chỉ pytest, không cần LLM
+python check_regression.py --save-baseline
+```
+
+### Smoke test end-to-end
+
+Khi backend đang chạy (`.\start_all.ps1` hoặc Docker), kiểm tra nhanh toàn luồng:
+
+```powershell
+.\smoke_e2e.ps1                         # 7 bước: health, register, login, solve, gamification, courses, admin
+```
+
+### Chạy bằng Docker
+
+Yêu cầu: Docker + Docker Compose. Image backend tự cài đầy đủ phụ thuộc (torch, FAISS);
+FAISS index và dữ liệu RAG được mount từ `./data` vào container. Trước lần đầu chạy,
+đảm bảo `data/vector_db/` tồn tại (tạo bằng `python build_vector_db.py`).
+
+```powershell
+# 1. Chuẩn bị biến môi trường (nếu chưa có .env, dùng mặc định development)
+copy .env.example .env
+# 2. Khởi động toàn hệ thống (backend + frontend)
+docker compose up --build
+# Hoặc chạy nền:
+docker compose up -d --build
+```
+
+Mở: <http://localhost> (nginx phục vụ frontend, `/api/...` proxy vào backend, cổng 8000).
+
+Cấu hình production — **bắt buộc**:
+
+```powershell
+# Tạo SECRET_KEY ngẫu nhiên:
+python -c "import secrets; print(secrets.token_hex(32))"
+# .env:
+ENVIRONMENT=production
+SECRET_KEY=<chuỗi-ngẫu-nhiên>
+ALLOWED_ORIGINS=https://your-domain.example.com
+```
+
+Nếu `ENVIRONMENT=production`, app từ chối khởi động khi `SECRET_KEY` đang ở giá trị
+mặc định. `ALLOWED_ORIGINS` khai báo danh sách domain được phép gọi API (phân cách phẩy).
+
+Cổng mặc định: backend `8000`, frontend `80`. Đổi qua `BACKEND_PORT`, `FRONTEND_PORT`
+trong `.env`. Dừng: `docker compose down`.
+
 Phân loại dễ/khó dùng `classify_difficulty()` trong `config.py`, gọi mô hình nhỏ
 trong `difficulty_model.py` (đặc trưng: độ dài, mật độ LaTeX, số biểu thức, nhóm
 chủ đề). Trọng số nằm ở `data/models/difficulty.json`, tạo lại bằng

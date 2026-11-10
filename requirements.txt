@@ -1,5 +1,5 @@
-# Backend dependencies
--r ../backend/requirements.txt
+﻿# Backend dependencies
+-r ./backend/requirements.txt
 
 # Project core dependencies
 pandas>=2.0,<2.3

@@ -3,6 +3,7 @@ import { Bot, User, Loader2, Plus, Trash2 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { Button, PageHeader, EmptyState } from "../components/ui";
+import { toast } from "../components/Toast";
 
 interface Message {
   id: number;
@@ -52,7 +53,7 @@ export default function Chat() {
       setCurrentSession(res.data);
       setMessages([]);
     } catch (err) {
-      alert("Không tạo được phiên");
+      toast("Không tạo được phiên mới", "error");
     }
   };
 
@@ -66,7 +67,7 @@ export default function Chat() {
         setMessages([]);
       }
     } catch (err) {
-      alert("Không xóa được");
+      toast("Không xóa được phiên", "error");
     }
   };
 
@@ -93,7 +94,7 @@ export default function Chat() {
       setNewQuestion("");
       loadSessions();
     } catch (err) {
-      alert("Lỗi khi gửi");
+      toast("Gửi lỗi, thử lại", "error");
     } finally {
       setLoading(false);
     }

@@ -8,7 +8,7 @@ from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.core.config import DATABASE_URL, FIGURE_DIR
+from app.core.config import ALLOWED_ORIGINS, DATABASE_URL, ENVIRONMENT, FIGURE_DIR
 from app.db.database import init_db, get_db
 from app.core.security import get_current_user
 from app.api import math as math_api
@@ -33,7 +33,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"] if ENVIRONMENT == "development" else ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

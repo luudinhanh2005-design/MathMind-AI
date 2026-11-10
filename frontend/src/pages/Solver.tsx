@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
+import { toast } from "../components/Toast";
 import { Badge } from "../components/ui";
 
 const MODES = [
@@ -284,12 +285,14 @@ export default function Solver() {
           m.id === messageId ? { ...m, figureLoading: false } : m
         )
       );
+      toast("Không tạo được hình vẽ cho đề này", "error");
     }
   };
 
   const copy = (text: string, i: number) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(i);
+    toast("Đã copy lời giải", "success");
     setTimeout(() => setCopiedIndex(null), 1500);
   };
 

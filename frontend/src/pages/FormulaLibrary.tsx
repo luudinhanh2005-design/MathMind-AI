@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Search, Copy, Check } from "lucide-react";
 import { KaTeX } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Card, PageHeader, Badge } from "../components/ui";
+import { Card, PageHeader, Badge, LoadingCard } from "../components/ui";
+import { toast } from "../components/Toast";
 
 export default function FormulaLibrary() {
   const { baseUrl, token } = useAPI();
@@ -27,10 +28,21 @@ export default function FormulaLibrary() {
   const copy = (f: any) => {
     navigator.clipboard.writeText(f.latex);
     setCopied(f.id);
+    toast("Đã copy công thức", "success");
     setTimeout(() => setCopied(null), 1500);
   };
 
-  if (loading) return <div className="p-10 text-center text-slate-500">Đang tải...</div>;
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <LoadingCard key={i} className="h-44" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto">

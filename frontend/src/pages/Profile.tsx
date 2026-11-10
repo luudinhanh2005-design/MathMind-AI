@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { User, Award, Target, Flame } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Card, PageHeader, Badge } from "../components/ui";
+import { Card, PageHeader, Badge, LoadingCard } from "../components/ui";
 
 export default function Profile() {
   const { baseUrl, token } = useAPI();
@@ -22,7 +22,17 @@ export default function Profile() {
     load();
   }, []);
 
-  if (loading) return <div className="p-10 text-center text-slate-500">Đang tải...</div>;
+  if (loading) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <LoadingCard className="h-72" />
+          <LoadingCard className="h-72 md:col-span-2" />
+        </div>
+        <LoadingCard className="h-48" />
+      </div>
+    );
+  }
 
   const xpProgress = game?.progress_to_next_level ?? 0;
 

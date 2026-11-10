@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { TrendingUp, CheckCircle2, Target, Flame } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Card, PageHeader, EmptyState } from "../components/ui";
+import { Card, PageHeader, EmptyState, LoadingCard } from "../components/ui";
 
 export default function LearningAnalytics() {
   const { baseUrl, token } = useAPI();
@@ -28,7 +28,21 @@ export default function LearningAnalytics() {
     load();
   }, []);
 
-  if (loading) return <div className="p-10 text-center text-slate-500">Đang tải...</div>;
+  if (loading) {
+    return (
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <LoadingCard key={i} className="h-28" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <LoadingCard className="h-80" />
+          <LoadingCard className="h-80" />
+        </div>
+      </div>
+    );
+  }
 
   const accuracy = overview?.accuracy_percent ?? 0;
   const maxTotal = Math.max(...timeline.map((d) => d.total), 1);
