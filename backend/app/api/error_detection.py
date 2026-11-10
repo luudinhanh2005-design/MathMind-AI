@@ -5,26 +5,33 @@ from __future__ import annotations
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
 
 from app.core.engine import quick_text
 
 router = APIRouter()
 
 
+class ErrorCheckRequest(BaseModel):
+    question: str = Field(..., min_length=1, description="Đề bài toán")
+    student_answer: str = Field(..., min_length=1, description="Lời giải của học sinh")
+    correct_answer: Optional[str] = Field(default=None, description="Đáp án đúng (nếu có)")
+
+
 @router.post("/check", tags=["error_detection"])
-def check_student_work(
-    question: str,
-    student_answer: str,
-    correct_answer: Optional[str] = None,
-):
+def check_student_work(payload: ErrorCheckRequest):
     """Phân tích lời giải của học sinh, xác định lỗi sai."""
     prompt = f"""Bạn là gia sư toán học. Hãy phân tích lời giải của học sinh:
 
-Đề bài: {question}
+Đề bài: {payload.question}
 
 Lời giải của học sinh:
-{student_answer}
+{payload.student_answer}
+"""
+    if payload.correct_answer:
+        prompt += f"\nĐáp án đúng: {payload.correct_answer}\n"
 
+    prompt += """
 Hãy trả lời CHÍNH XÁC theo format:
 Lỗi sai: [mô tả lỗi sai cụ thể, hoặc "Không có lỗi sai" nếu đúng]
 Bước sai: [số bước sai nếu có, hoặc "Không" nếu đúng]

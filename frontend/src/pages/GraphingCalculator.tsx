@@ -1,5 +1,6 @@
-import { useState, useRef, useCallback } from "react";
+﻿import { useState, useRef, useCallback } from "react";
 import { evaluate } from "mathjs";
+import { Card, PageHeader } from "../components/ui";
 
 interface FunctionGraph {
   id: string;
@@ -208,12 +209,12 @@ export default function GraphingCalculator() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto py-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Graphing Calculator</h2>
+    <div className="max-w-6xl mx-auto">
+      <PageHeader title="Graphing Calculator" subtitle="Nhập hàm số và vẽ đồ thị trực quan" />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Controls */}
-        <div className="bg-white p-6 rounded-lg shadow border border-gray-200">
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Thêm hàm số</h3>
+        <Card className="p-6 h-fit">
+          <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3">Thêm hàm số</h3>
           <div className="flex gap-2 mb-4">
             <input
               type="text"
@@ -221,11 +222,11 @@ export default function GraphingCalculator() {
               onChange={(e) => setInputExpr(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addExpression()}
               placeholder="Ví dụ: sin(x), x^3 - 2*x + 1"
-              className="flex-1 p-2 border border-gray-300 rounded-md text-sm"
+              className="input-base flex-1 font-mono text-sm h-10"
             />
             <button
               onClick={addExpression}
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700"
+              className="btn-primary text-sm h-10"
             >
               Thêm
             </button>
@@ -234,14 +235,14 @@ export default function GraphingCalculator() {
             {expressions.map((e) => (
               <div
                 key={e.id}
-                className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-100"
+                className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
               >
                 <button
                   onClick={() => toggleVisibility(e.id)}
                   className={`w-4 h-4 rounded ${e.visible ? "bg-indigo-600" : "bg-gray-300"}`}
                   style={{ backgroundColor: e.visible ? e.color : "#d1d5db" }}
                 />
-                <span className="flex-1 text-sm font-mono text-gray-800">{e.expression}</span>
+                <span className="flex-1 text-sm font-mono text-slate-800 dark:text-slate-100">{e.expression}</span>
                 <button
                   onClick={() => removeExpression(e.id)}
                   className="text-red-500 hover:text-red-700 text-xs"
@@ -254,38 +255,38 @@ export default function GraphingCalculator() {
           <div className="flex gap-2">
             <button
               onClick={() => zoom(0.8)}
-              className="px-3 py-1 bg-gray-100 text-sm rounded hover:bg-gray-200"
+              className="btn-secondary text-xs px-3 py-1.5"
             >
               Phóng to +
             </button>
             <button
               onClick={() => zoom(1.25)}
-              className="px-3 py-1 bg-gray-100 text-sm rounded hover:bg-gray-200"
+              className="btn-secondary text-xs px-3 py-1.5"
             >
               Thu nhỏ -
             </button>
             <button
               onClick={() => setRange({ xMin: -10, xMax: 10, yMin: -10, yMax: 10 })}
-              className="px-3 py-1 bg-gray-100 text-sm rounded hover:bg-gray-200"
+              className="btn-secondary text-xs px-3 py-1.5"
             >
               Reset
             </button>
           </div>
-        </div>
+        </Card>
         {/* Plot */}
-        <div className="lg:col-span-2 bg-white p-4 rounded-lg shadow border border-gray-200 flex flex-col">
+        <Card className="lg:col-span-2 p-4 flex flex-col">
           <div className="flex justify-between items-center mb-2">
-            <h3 className="text-sm font-semibold text-gray-700">Đồ thị</h3>
-            <span className="text-xs text-gray-500">
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">Đồ thị</h3>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Kéo để di chuyển • Scroll để zoom
             </span>
           </div>
-          <div className="border border-gray-200 rounded overflow-hidden">
+          <div className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
             <svg
               ref={svgRef}
               width={dimensions.width}
               height={dimensions.height}
-              className="cursor-crosshair bg-white"
+              className="cursor-crosshair bg-white dark:bg-slate-800"
               onMouseDown={handleMouseDown}
               onMouseMove={handleMouseMove}
               onMouseUp={handleMouseUp}
@@ -304,11 +305,11 @@ export default function GraphingCalculator() {
               ))}
             </svg>
           </div>
-          <div className="mt-2 text-xs text-gray-500">
+          <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             Miền: [{formatNumber(range.xMin)}, {formatNumber(range.xMax)}] × [
             {formatNumber(range.yMin)}, {formatNumber(range.yMax)}]
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );

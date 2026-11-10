@@ -721,6 +721,64 @@ def _verify_vieta(
         return None
 
 
+def _verify_root_count(
+    question: str,
+    equations: list[_Equation],
+    answer: str,
+) -> VerificationResult | None:
+    """Kiểm "có bao nhiêu nghiệm" của phương trình bậc hai qua biệt thức Δ.
+
+    Trả ``verified``/``failed`` chỉ với Δ > 0 / = 0 / < 0 và đáp án là số nguyên.
+    """
+    text = question.lower()
+    if not re.search(r"(số\s+nghiệm|bao\s+nhiêu\s+nghiệm)", text):
+        return None
+    if len(equations) != 1:
+        return None
+    equation = equations[0]
+    if len(equation.symbols) != 1:
+        return None
+    symbol = next(iter(equation.symbols))
+    try:
+        poly = sympy.Poly(equation.expr, symbol)
+    except Exception:  # noqa: BLE001
+        return None
+    if poly.degree() != 2:
+        return None
+    a, b, c = poly.all_coeffs()
+    if a == 0:
+        return None
+    discriminant = b * b - 4 * a * c
+    if discriminant > 0:
+        expected = 2
+    elif discriminant == 0:
+        expected = 1
+    else:
+        expected = 0
+
+    try:
+        answer_number = _parse_value(answer)
+    except Exception:  # noqa: BLE001
+        return None
+    if answer_number.free_symbols:
+        return None
+    try:
+        if sympy.simplify(answer_number - expected) == 0:
+            return VerificationResult(
+                STATUS_VERIFIED,
+                "sympy_discriminant",
+                f"Δ = {sympy.sstr(discriminant)}: phương trình có {expected} nghiệm.",
+            )
+        return VerificationResult(
+            STATUS_FAILED,
+            "sympy_discriminant",
+            f"Δ = {sympy.sstr(discriminant)}: phương trình có {expected} nghiệm, "
+            f"không phải {sympy.sstr(answer_number)}.",
+        )
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _leftover_words(question: str) -> list[str]:
     text = _strip_noise(question)
     text = _remove_environments(text)
@@ -1406,6 +1464,11 @@ def _verify_core(question: str, final_answer: str) -> VerificationResult:
     vieta_result = _verify_vieta(question, equations, answer)
     if vieta_result is not None:
         return vieta_result
+
+    # "Có bao nhiêu nghiệm" của phương trình bậc hai: kiểm bằng biệt thức Δ.
+    count_result = _verify_root_count(question, equations, answer)
+    if count_result is not None:
+        return count_result
 
     if _is_no_solution(answer) or _is_all_solutions(answer):
         if _is_derived_quantity(question) or not equations:

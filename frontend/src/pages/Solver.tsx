@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { KaTeX } from "react-katex";
 import "katex/dist/katex.min.css";
 import {
@@ -100,6 +101,15 @@ export default function Solver() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  // Vision OCR có thể chuyển nội dung đề qua state: prefill ô nhập.
+  useEffect(() => {
+    const initial = (location.state as any)?.initialQuestion;
+    if (typeof initial === "string" && initial.trim()) {
+      setInput(initial);
+    }
+  }, [location.state]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({

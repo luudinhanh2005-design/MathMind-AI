@@ -5,7 +5,7 @@ import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 
 export default function Login() {
-  const { setToken } = useAPI();
+  const { setToken, baseUrl } = useAPI();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -18,7 +18,7 @@ export default function Login() {
     setLoading(true);
     setError("");
     try {
-      const api = getApiClient("http://127.0.0.1:8000", null);
+      const api = getApiClient(baseUrl, null);
       const res = await api.post("/api/auth/login", { username, password });
       const token = res.data.access_token;
       localStorage.setItem("mathmind_token", token);

@@ -61,6 +61,20 @@ def test_word_problem_stays_unverified():
     assert status(question, "65") == "unverified"
 
 
+def test_root_count_is_verified_via_discriminant():
+    """Δ = 1 > 0: x^2 - 5x + 6 = 0 có 2 nghiệm."""
+    question = "Có bao nhiêu nghiệm của phương trình x^2 - 5x + 6 = 0?"
+    assert status(question, "2") == "verified"
+    assert status(question, "1") == "failed"
+    question_no_real = "Có bao nhiêu nghiệm của phương trình x^2 + 1 = 0?"
+    assert status(question_no_real, "0") == "verified"
+
+
+def test_root_count_cubic_stays_unverified():
+    question = "Có bao nhiêu nghiệm của phương trình x^3 - 6x^2 + 11x - 6 = 0?"
+    assert status(question, "3") == "unverified"
+
+
 def test_sum_of_roots_is_verified_via_vieta():
     """Vi-et: tổng các nghiệm của x^2 - 5x + 6 = 0 là 5."""
     question = "Tính tổng các nghiệm của phương trình x^2 - 5x + 6 = 0"

@@ -5,7 +5,7 @@ import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 
 export default function Register() {
-  const { setToken } = useAPI();
+  const { setToken, baseUrl } = useAPI();
   const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -36,7 +36,7 @@ export default function Register() {
       return;
     }
     try {
-      const api = getApiClient("http://127.0.0.1:8000", null);
+      const api = getApiClient(baseUrl, null);
       const res = await api.post("/api/auth/register", { email, username, password, full_name: fullName });
       const token = res.data.access_token;
       localStorage.setItem("mathmind_token", token);
