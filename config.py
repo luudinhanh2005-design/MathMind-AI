@@ -159,6 +159,8 @@ MODE_MAX_TOKENS = {
     "check": int(os.getenv("MAX_OUTPUT_TOKENS_CHECK", "1000")),
     "challenge": int(os.getenv("MAX_OUTPUT_TOKENS_CHALLENGE", "1200")),
 }
+# Repair: chỉ sinh lại đáp án; không cần lời dài.
+REPAIR_MAX_TOKENS = int(os.getenv("REPAIR_MAX_TOKENS", "800"))
 
 # ---------------------------------------------------------------------------
 # Ghi log có cấu trúc (mỗi câu trả lời 1 dòng JSONL)

@@ -44,3 +44,5 @@ frontend/.env.production.local
 Thumbs.db
 ui-*.log
 backend_startup.log
+data/evaluation/regression_report.json
+data/evaluation/regression_baseline.json

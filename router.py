@@ -66,6 +66,11 @@ class AllProvidersFailed(RuntimeError):
 _default_cache = cache_module.ResponseCache()
 
 
+def _elapsed_ms(started: float) -> float:
+    """Số ms từ thời điểm ``started`` đến lúc gọi (dùng cho attempt log)."""
+    return round((time.perf_counter() - started) * 1000, 1)
+
+
 def provider_order(providers: list[str] | None = None) -> list[str]:
     if providers:
         candidates = providers
@@ -111,6 +116,7 @@ def generate(
     verbose: bool = False,
     reasoning_effort: str | None = None,
 ) -> RouteResult:
+    started_total = time.perf_counter()
     attempts: list[dict] = []
     order = provider_order(providers)
     if not order:
@@ -119,16 +125,17 @@ def generate(
         )
 
     for provider in order:
+        attempt_started = time.perf_counter()
         chosen_model = resolve_model(provider, model)
-        attempt = {"provider": provider, "model": chosen_model, "status": "pending"}
+        attempt = {"provider": provider, "model": chosen_model, "status": "pending", "latency_ms": 0.0}
         attempts.append(attempt)
 
         if not is_configured(provider):
-            attempt.update(status="skipped", error="chưa có API key")
+            attempt.update(status="skipped", error="chưa có API key", latency_ms=_elapsed_ms(attempt_started))
             continue
 
         if not quota.is_available(provider):
-            attempt.update(status="skipped", error="hết quota ngày (client-side)")
+            attempt.update(status="skipped", error="hết quota ngày (client-side)", latency_ms=_elapsed_ms(attempt_started))
             continue
 
         cache_key = _default_cache.key_for(
@@ -211,11 +218,12 @@ def generate(
                 break
 
         if result is None:
+            attempt["latency_ms"] = _elapsed_ms(attempt_started)
             continue
 
         quota.increment(provider)
         truncated = result.finish_reason == "length"
-        attempt.update(status="truncated" if truncated else "ok")
+        attempt.update(status="truncated" if truncated else "ok", latency_ms=_elapsed_ms(attempt_started))
         attempt["max_tokens"] = effective_max_tokens
 
         if use_cache:
@@ -239,7 +247,7 @@ def generate(
             truncated=truncated,
             attempts=attempts,
             usage=result.usage,
-            latency=result.latency,
+            latency=round(time.perf_counter() - started_total, 2),
         )
 
     raise AllProvidersFailed(attempts)
@@ -314,21 +322,23 @@ def generate_stream(
     """
     order = provider_order(providers)
     attempts: list[dict] = []
+    started_total = time.perf_counter()
     if not order:
         raise AllProvidersFailed(
             [{"provider": "none", "status": "error", "error": "Không có provider hợp lệ"}]
         )
 
     for provider in order:
+        attempt_started = time.perf_counter()
         chosen_model = resolve_model(provider, model)
-        attempt = {"provider": provider, "model": chosen_model, "status": "pending"}
+        attempt = {"provider": provider, "model": chosen_model, "status": "pending", "latency_ms": 0.0}
         attempts.append(attempt)
 
         if not is_configured(provider):
-            attempt.update(status="skipped", error="chưa có API key")
+            attempt.update(status="skipped", error="chưa có API key", latency_ms=_elapsed_ms(attempt_started))
             continue
         if not quota.is_available(provider):
-            attempt.update(status="skipped", error="hết quota ngày (client-side)")
+            attempt.update(status="skipped", error="hết quota ngày (client-side)", latency_ms=_elapsed_ms(attempt_started))
             continue
 
         started = time.perf_counter()
@@ -343,7 +353,7 @@ def generate_stream(
             )
             first = next(stream, None)
         except ProviderError as error:
-            attempt.update(status="failed", error=f"{error.kind}: {error.message}")
+            attempt.update(status="failed", error=f"{error.kind}: {error.message}", latency_ms=_elapsed_ms(attempt_started))
             if error.kind in {"connection", "timeout"}:
                 quota.mark_degraded(provider, CIRCUIT_BREAKER_S)
             message = str(error.message).lower()
@@ -357,15 +367,15 @@ def generate_stream(
                 quota.increment(provider)
             continue
         except Exception as error:  # noqa: BLE001 - fallback provider kế tiếp
-            attempt.update(status="failed", error=f"unknown: {error}")
+            attempt.update(status="failed", error=f"unknown: {error}", latency_ms=_elapsed_ms(attempt_started))
             continue
 
         if first is None:
-            attempt.update(status="failed", error="empty_response")
+            attempt.update(status="failed", error="empty_response", latency_ms=_elapsed_ms(attempt_started))
             continue
 
         quota.increment(provider)
-        attempt.update(status="ok")
+        attempt.update(status="ok", latency_ms=_elapsed_ms(attempt_started))
         yield {
             "type": "meta",
             "provider": provider,
