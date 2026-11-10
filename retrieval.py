@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from collections import Counter
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Iterable, Sequence
 
@@ -98,19 +100,27 @@ def _token_weight(token: str) -> float:
     return 1.0 if len(token) >= 3 else 0.5
 
 
+def _lexical_from_tokens(query_tokens: set[str], document_tokens: set[str]) -> float:
+    """Phiên bản nhanh của lexical_similarity khi đã có token set."""
+    if not query_tokens:
+        return 0.0
+    total = sum(_token_weight(token) for token in query_tokens)
+    if total <= 0:
+        return 0.0
+    matched = sum(
+        _token_weight(token)
+        for token in query_tokens
+        if token in document_tokens
+    )
+    return matched / total
+
+
 def lexical_similarity(query: str, document: str) -> float:
     """Tỉ lệ trọng số token nội dung của query xuất hiện trong document."""
     query_tokens = _content_tokens(query)
     if not query_tokens:
         return 0.0
-    document_tokens = _content_tokens(document)
-    total = sum(_token_weight(token) for token in query_tokens)
-    if total <= 0:
-        return 0.0
-    matched = sum(
-        _token_weight(token) for token in query_tokens if token in document_tokens
-    )
-    return matched / total
+    return _lexical_from_tokens(query_tokens, _content_tokens(document))
 
 
 class Retriever:
@@ -135,7 +145,12 @@ class Retriever:
         self._model: SentenceTransformer | None = None
         self._index = None
         self._documents: list[dict] | None = None
+        self._doc_token_sets: list[set[str]] | None = None
         self._loaded = False
+        # Cache kết quả retrieve (query giống hệt nhau) để bỏ qua embedding/FAISS.
+        self._query_cache: dict[tuple, list[Document]] = {}
+        self._query_lock = threading.Lock()
+        self._query_cache_max = 128
 
     # ------------------------------------------------------------------
     # Load
@@ -153,6 +168,10 @@ class Retriever:
         self._model = SentenceTransformer(model_name)
         self._index = faiss.read_index(str(self.index_path))
         self._documents = documents
+        # Tokenize một lần lúc load, không tokenize lại 40 ứng viên mỗi query.
+        self._doc_token_sets = [
+            _content_tokens(str(raw.get("problem", ""))) for raw in documents
+        ]
         self._loaded = True
 
     @property
@@ -194,11 +213,29 @@ class Retriever:
         if subject_filter or type_filter or level_filter:
             candidate_k = max(candidate_k, 120)
 
+        cache_key = (
+            _normalize_text(query),
+            int(top_k),
+            round(float(threshold), 6),
+            bool(dedupe),
+            int(candidate_k),
+            tuple(label_filter or []),
+            tuple(subject_filter or []),
+            tuple(type_filter or []),
+            tuple(level_filter or []),
+            bool(drop_below_min_score),
+        )
+        with self._query_lock:
+            cached = self._query_cache.get(cache_key)
+        if cached is not None:
+            return deepcopy(cached)
+
         query_vector = self._model.encode(
             [query],
             normalize_embeddings=True,
             convert_to_numpy=True,
         ).astype("float32")
+        query_tokens = _content_tokens(query)
 
         scores, indices = self._index.search(query_vector, candidate_k)
 
@@ -207,6 +244,16 @@ class Retriever:
             if idx == -1 or self._documents is None:
                 continue
             raw = self._documents[int(idx)]
+            doc_index = int(idx)
+            if (
+                self._doc_token_sets is not None
+                and 0 <= doc_index < len(self._doc_token_sets)
+            ):
+                lexical_score = _lexical_from_tokens(
+                    query_tokens, self._doc_token_sets[doc_index]
+                )
+            else:
+                lexical_score = lexical_similarity(query, raw.get("problem", ""))
             candidates.append(
                 Document(
                     id=int(idx),
@@ -215,7 +262,7 @@ class Retriever:
                     labels=list(raw.get("labels", [])),
                     cosine_score=float(cosine),
                     score=float(cosine),
-                    lexical_score=lexical_similarity(query, raw.get("problem", "")),
+                    lexical_score=lexical_score,
                     subject=str(raw.get("subject", "") or ""),
                     type=str(raw.get("type", "") or ""),
                     level=str(raw.get("level", "") or ""),
@@ -264,7 +311,12 @@ class Retriever:
         if dedupe:
             candidates = self._dedupe(candidates)
 
-        return candidates[:top_k]
+        result = candidates[:top_k]
+        with self._query_lock:
+            if len(self._query_cache) >= self._query_cache_max:
+                self._query_cache.pop(next(iter(self._query_cache)))
+            self._query_cache[cache_key] = deepcopy(result)
+        return result
 
     def _consensus_labels(self, candidates: Iterable[Document]) -> list[str]:
         counts: Counter[str] = Counter()

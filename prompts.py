@@ -35,6 +35,17 @@ NO_CONTEXT_NOTE = (
     "Hãy giải bằng kiến thức toán học, không suy đoán dựa trên bài không liên quan."
 )
 
+# Hướng dẫn ở cuối user prompt, đồng bộ với system prompt theo mode.
+# (System quyết định cách làm; dòng cuối quyết định hành động ngay.)
+MODE_USER_INSTRUCTIONS = {
+    "learn": "Hãy giải thích kiến thức nền để tôi hiểu và tự làm bài trên, kèm ví dụ nhỏ minh hoạ.",
+    "solve": "Hãy giải bài toán trên. Kết thúc bằng đáp án trong \\boxed{} (nếu có).",
+    "hint": "Hãy đưa 2–3 gợi ý theo từng bước để tôi tự giải, KHÔNG đưa lời giải đầy đủ và KHÔNG đặt đáp án trong \\boxed{}.",
+    "practice": "Hãy hướng dẫn tôi tự giải từng bước, chưa giải luôn. Khi tôi nộp bài, kiểm tra từng bước và chỉ ra lỗi sai nếu có.",
+    "check": "Hãy kiểm tra lời giải/đáp án tôi đưa ra, chỉ ra chỗ sai nếu có và gợi ý cách sửa. Không giải lại từ đầu.",
+    "challenge": "Hãy đề xuất cách giải tôi có thể thử, sau đó đưa một bài thử thách nâng cao cùng dạng.",
+}
+
 MODE_PROMPTS = {
     "learn": """Bạn là MathMind, gia sư toán học tiếng Việt. Chế độ: HỌC KIẾN THỨC.
 
@@ -96,9 +107,8 @@ def build_user_prompt(question: str, context: str = "", mode: str = "solve") -> 
         )
     else:
         parts.append(NO_CONTEXT_NOTE)
-    parts.append(
-        f"Chế độ: {mode}. Hãy giải bài toán trên. Kết thúc bằng đáp án trong \\boxed{{}} (nếu có)."
-    )
+    instruction = MODE_USER_INSTRUCTIONS.get(mode, MODE_USER_INSTRUCTIONS["solve"])
+    parts.append(instruction)
     return "\n\n".join(parts)
 
 

@@ -20,6 +20,7 @@ import quota
 from config import (
     AUTO_PROVIDER_ORDER,
     CACHE_ENABLED,
+    CIRCUIT_BREAKER_S,
     LLM_FALLBACKS,
     LLM_MAX_RETRIES,
     LLM_PROVIDER,
@@ -188,6 +189,10 @@ def generate(
                     time.sleep(min(2**retry, 4))
                     continue
 
+                if error.kind in {"connection", "timeout"}:
+                    # Circuit breaker: tạm bỏ provider để request kế tiếp
+                    # không phải chờ hết timeout mới fallback.
+                    quota.mark_degraded(provider, CIRCUIT_BREAKER_S)
                 if error.kind == "rate_limit":
                     # 429 theo ngày -> tạm bỏ provider; 429 theo phút -> chỉ đếm
                     # và fallback cho request hiện tại, lần sau vẫn thử lại.
@@ -339,6 +344,8 @@ def generate_stream(
             first = next(stream, None)
         except ProviderError as error:
             attempt.update(status="failed", error=f"{error.kind}: {error.message}")
+            if error.kind in {"connection", "timeout"}:
+                quota.mark_degraded(provider, CIRCUIT_BREAKER_S)
             message = str(error.message).lower()
             daily = any(
                 marker in message

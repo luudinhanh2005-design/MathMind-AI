@@ -2,6 +2,7 @@
 
 import pytest
 
+import config as project_config
 import observability
 import verifier
 
@@ -18,3 +19,5 @@ def run_verifier_inline(monkeypatch):
     monkeypatch.setattr(verifier, "VERIFY_MODE", "auto")
     # Không ghi log thật khi chạy test.
     monkeypatch.setattr(observability, "RUN_LOG_ENABLED", False)
+    # Không dùng answer cache giữa các test (mỗi test dùng generator giả).
+    monkeypatch.setattr(project_config, "CACHE_ENABLED", False)

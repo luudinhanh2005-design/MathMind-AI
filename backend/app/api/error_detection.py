@@ -6,7 +6,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.core.engine import solve_math
+from app.core.engine import quick_text
 
 router = APIRouter()
 
@@ -32,21 +32,21 @@ Nguyên nhân: [giải thích vì sao sai]
 Gợi ý sửa: [cách sửa lỗi]
 Đánh giá: [mức độ hiểu bài của học sinh: Tốt / Trung bình / Yếu]"""
 
-    try:
-        result = solve_math(
-            question=prompt,
-            use_rag=False,
-            use_cache=False,
-            no_llm=False,
-            draw=False,
-            explain=False,
-            mode="check",
-        )
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Lỗi khi phân tích: {exc}")
+    result = quick_text(
+        prompt,
+        system=(
+            "Bạn là gia sư toán học giàu kinh nghiệm. Phân tích lời giải học "
+            "sinh theo đúng định dạng yêu cầu, không trình bày lời giải mới."
+        ),
+        temperature=0.0,
+        max_tokens=800,
+        use_cache=True,
+    )
+    if result.get("error"):
+        raise HTTPException(status_code=500, detail="Không gọi được LLM để kiểm lỗi")
 
     return {
-        "analysis": result.get("answer", ""),
+        "analysis": result.get("text", ""),
         "provider": result.get("provider"),
         "model": result.get("model"),
     }

@@ -7,7 +7,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.engine import solve_math
+from app.core.engine import SolverOverloadedError, solve_math
 from app.core.security import get_current_user, get_db
 from app.models.user import User
 from app.models.chat import ChatSession, ChatMessage
@@ -61,6 +61,8 @@ def solve_in_session(
             mode=request.mode,
             user_id=current_user.id,
         )
+    except SolverOverloadedError as exc:
+        raise HTTPException(status_code=429, detail=str(exc))
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=f"Lỗi khi giải bài toán: {exc}")
 

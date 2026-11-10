@@ -44,12 +44,13 @@ class FakeRAGAnswer:
 class FakePipeline:
     def answer(self, question, top_k=8, min_score=None, use_rag=True,
                providers=None, model=None, temperature=None, max_tokens=None,
-               reasoning_effort=None, source="web"):
+               reasoning_effort=None, source="web", mode="solve"):
         return FakeRAGAnswer(question, used_rag=use_rag)
 
     def answer_stream(self, question, top_k=8, min_score=None, use_rag=True,
                       providers=None, model=None, temperature=None,
-                      max_tokens=None, reasoning_effort=None, source="web"):
+                      max_tokens=None, reasoning_effort=None, source="web",
+                      mode="solve"):
         yield {"type": "stage", "stage": "classify",
                "difficulty": "easy", "top_k": top_k}
         yield {"type": "sources",

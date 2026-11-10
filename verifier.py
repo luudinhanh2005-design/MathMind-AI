@@ -19,6 +19,9 @@ import os
 import re
 import subprocess
 import sys
+import threading
+from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +32,7 @@ from config import (
     VERIFY_ENABLED,
     VERIFY_MODE,
     VERIFY_TIMEOUT,
+    VERIFY_WORKER,
 )
 from math_utils import answers_equivalent, normalize_answer
 
@@ -1431,6 +1435,73 @@ def _run_inline(question: str, final_answer: str) -> VerificationResult:
     return _verify_core(question, final_answer)
 
 
+# ---------------------------------------------------------------------------
+# Worker thường trú: tránh chi phí spawn Python + import SymPy cho mỗi lần
+# kiểm chứng. Worker là một process duy nhất; khi timeout/hỏng sẽ được bỏ đi.
+# ---------------------------------------------------------------------------
+_POOL: ProcessPoolExecutor | None = None
+_POOL_LOCK = threading.Lock()
+
+
+def _worker_verify(question: str, final_answer: str) -> dict:
+    """Chạy trong process con: trả về dict để pickle đơn giản và ổn định."""
+    return _verify_core(question, final_answer).to_dict()
+
+
+def _get_pool() -> ProcessPoolExecutor:
+    global _POOL
+    with _POOL_LOCK:
+        if _POOL is None:
+            _POOL = ProcessPoolExecutor(max_workers=1)
+        return _POOL
+
+
+def _reset_pool() -> None:
+    global _POOL
+    with _POOL_LOCK:
+        if _POOL is not None:
+            try:
+                _POOL.shutdown(wait=False, cancel_futures=True)
+            except Exception:  # noqa: BLE001 - process có thể đã chết
+                pass
+            _POOL = None
+
+
+def _run_pool(question: str, final_answer: str) -> VerificationResult:
+    pool = _get_pool()
+    try:
+        data = pool.submit(_worker_verify, question, final_answer).result(
+            timeout=VERIFY_TIMEOUT + 2
+        )
+        return VerificationResult(
+            status=data.get("status", STATUS_UNVERIFIED),
+            method=data.get("method", "none"),
+            detail=data.get("detail", ""),
+        )
+    except FutureTimeoutError:
+        _reset_pool()
+        return VerificationResult(
+            STATUS_UNVERIFIED,
+            "none",
+            f"Kiểm chứng quá {VERIFY_TIMEOUT:g}s, bỏ qua để không treo.",
+        )
+    except Exception as error:  # noqa: BLE001 - worker hỏng: thử xử lý lại một lần
+        _reset_pool()
+        try:
+            pool = _get_pool()
+            data = pool.submit(_worker_verify, question, final_answer).result(
+                timeout=VERIFY_TIMEOUT + 2
+            )
+            return VerificationResult(
+                status=data.get("status", STATUS_UNVERIFIED),
+                method=data.get("method", "none"),
+                detail=data.get("detail", ""),
+            )
+        except Exception:  # noqa: BLE001
+            _reset_pool()
+            raise RuntimeError(f"verifier worker lỗi: {error}") from error
+
+
 def _run_child(question: str, final_answer: str) -> VerificationResult:
     payload = json.dumps(
         {"question": question, "final_answer": final_answer}, ensure_ascii=False
@@ -1471,8 +1542,13 @@ def verify_answer(
     if os.environ.get("MATHMIND_VERIFY_CHILD") == "1" or VERIFY_TIMEOUT <= 0:
         return _run_inline(question, final_answer)
 
+    worker = str(VERIFY_WORKER or "pool").strip().lower()
     try:
-        return _run_child(question, final_answer)
+        if worker == "inline":
+            return _run_inline(question, final_answer)
+        if worker == "subprocess":
+            return _run_child(question, final_answer)
+        return _run_pool(question, final_answer)
     except subprocess.TimeoutExpired:
         return VerificationResult(
             STATUS_UNVERIFIED,

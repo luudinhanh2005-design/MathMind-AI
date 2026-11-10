@@ -128,6 +128,28 @@ SELF_CONSISTENCY_AUTO_HARD = os.getenv(
 ) not in {"0", "false", "False"}
 CACHE_ENABLED = os.getenv("CACHE_ENABLED", "1") not in {"0", "false", "False"}
 CACHE_TTL_DAYS = int(os.getenv("CACHE_TTL_DAYS", "30"))
+# Cache ở tầng câu hỏi đầy đủ (RAM + disk), độc lập provider, giảm thời gian lặp.
+QUESTION_CACHE_MAXSIZE = int(os.getenv("QUESTION_CACHE_MAXSIZE", "256"))
+# Timeout cho một lần gọi provider (cloud). Ollama nội bộ vẫn dùng timeout này.
+PROVIDER_TIMEOUT = float(os.getenv("PROVIDER_TIMEOUT", "30"))
+# Deadline mong muốn cho một yêu cầu giải (thông tin cho API/Frontend).
+SOLVE_DEADLINE_S = float(os.getenv("SOLVE_DEADLINE_S", "45"))
+# Số request giải tối đa chạy đồng thời; tránh dồn rate limit.
+SOLVE_MAX_CONCURRENCY = int(os.getenv("SOLVE_MAX_CONCURRENCY", "2"))
+SOLVE_QUEUE_TIMEOUT_S = float(os.getenv("SOLVE_QUEUE_TIMEOUT_S", "30"))
+# Thời gian "phạt" provider sau khi lỗi kết nối/timeout.
+CIRCUIT_BREAKER_S = float(os.getenv("CIRCUIT_BREAKER_S", "60"))
+# Cách chạy verifier: pool (mặc định, bền), subprocess (mỗi lần fork), inline.
+VERIFY_WORKER = os.getenv("VERIFY_WORKER", "pool").strip().lower()
+# Giới hạn output theo mode để không phình "2 dòng gợi ý" thành 3000 tokens.
+MODE_MAX_TOKENS = {
+    "learn": int(os.getenv("MAX_OUTPUT_TOKENS_LEARN", "900")),
+    "solve": int(os.getenv("MAX_OUTPUT_TOKENS_SOLVE", "1400")),
+    "hint": int(os.getenv("MAX_OUTPUT_TOKENS_HINT", "350")),
+    "practice": int(os.getenv("MAX_OUTPUT_TOKENS_PRACTICE", "900")),
+    "check": int(os.getenv("MAX_OUTPUT_TOKENS_CHECK", "1000")),
+    "challenge": int(os.getenv("MAX_OUTPUT_TOKENS_CHALLENGE", "1200")),
+}
 
 # ---------------------------------------------------------------------------
 # Ghi log có cấu trúc (mỗi câu trả lời 1 dòng JSONL)
@@ -280,6 +302,11 @@ def runtime_config() -> dict:
         "self_consistency_auto_hard": SELF_CONSISTENCY_AUTO_HARD,
         "verify_enabled": VERIFY_ENABLED,
         "verify_timeout": VERIFY_TIMEOUT,
+        "provider_timeout": PROVIDER_TIMEOUT,
+        "verify_worker": VERIFY_WORKER,
+        "solve_max_concurrency": SOLVE_MAX_CONCURRENCY,
+        "solve_deadline_s": SOLVE_DEADLINE_S,
+        "mode_max_tokens": MODE_MAX_TOKENS,
     }
 
 

@@ -3,6 +3,22 @@
 from __future__ import annotations
 
 import re
+import unicodedata
+
+
+def normalize_question(text: str) -> str:
+    """Chuẩn hoá đề bài để dùng làm cache key / so sánh trùng lặp.
+
+    Không làm thay đổi nghĩa toán học: bỏ delimiter $, đưa về Unicode NFC,
+    gộp khoảng trắng, chuyển chữ thường.
+    """
+    if not text:
+        return ""
+    value = unicodedata.normalize("NFC", str(text))
+    value = value.replace("$", " ")
+    value = re.sub(r"\\\(|\\\)|\\\[|\\\]", " ", value)
+    value = re.sub(r"\s+", " ", value)
+    return value.strip().lower()
 
 
 def extract_boxed(text: str) -> str:

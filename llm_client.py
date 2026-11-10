@@ -28,8 +28,8 @@ from config import (
     PROVIDER_BASE_URLS,
     PROVIDER_KEYS,
     PROVIDER_MODELS,
+    PROVIDER_TIMEOUT,
     REASONING_EFFORT,
-    REQUEST_TIMEOUT,
     TEMPERATURE,
 )
 
@@ -111,7 +111,7 @@ def get_client(provider: str) -> OpenAI:
         _clients[provider] = OpenAI(
             api_key=api_key,
             base_url=base_url,
-            timeout=REQUEST_TIMEOUT,
+            timeout=PROVIDER_TIMEOUT,
             max_retries=0,  # router tự retry để kiểm soát fallback
         )
     return _clients[provider]
@@ -160,7 +160,7 @@ def chat(
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
-            "timeout": timeout or REQUEST_TIMEOUT,
+            "timeout": timeout or PROVIDER_TIMEOUT,
         }
         # Groq hỗ trợ reasoning_effort cho model reasoning (gpt-oss...).
         if reasoning_effort and provider == "groq":
@@ -225,7 +225,7 @@ def stream_chat(
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
-        "timeout": timeout or REQUEST_TIMEOUT,
+        "timeout": timeout or PROVIDER_TIMEOUT,
         "stream": True,
     }
     # Groq hỗ trợ reasoning_effort cho model reasoning (gpt-oss...).

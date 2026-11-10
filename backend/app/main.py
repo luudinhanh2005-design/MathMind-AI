@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import threading
+
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
-from app.core.config import DATABASE_URL
+from app.core.config import DATABASE_URL, FIGURE_DIR
 from app.db.database import init_db, get_db
 from app.core.security import get_current_user
 from app.api import math as math_api
@@ -40,6 +43,17 @@ app.add_middleware(
 def on_startup() -> None:
     init_db()
     _seed_courses_if_empty()
+    # Nạp FAISS/embedding ở nền để request đầu tiên không phải chờ 10-30s.
+    threading.Thread(target=_warmup_pipeline, daemon=True).start()
+
+
+def _warmup_pipeline() -> None:
+    try:
+        from app.core.engine import warmup_pipeline
+
+        warmup_pipeline()
+    except Exception:  # noqa: BLE001 - warmup lỗi không được làm hỏng app
+        pass
 
 
 def _seed_courses_if_empty() -> None:
@@ -112,7 +126,18 @@ app.include_router(gamification_api.router, prefix="/api/gamification", tags=["g
 
 @app.get("/health", tags=["system"])
 def health():
-    return {"status": "ok", "service": "mathmind-ai"}
+    try:
+        from app.core import engine
+
+        pipeline_ready = engine._pipeline is not None
+    except Exception:  # noqa: BLE001
+        pipeline_ready = False
+    return {"status": "ok", "service": "mathmind-ai", "pipeline_ready": pipeline_ready}
+
+
+# Hình vẽ 2D được lưu trong FIGURE_DIR; serve tĩnh để frontend hiển thị được.
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/figures", StaticFiles(directory=str(FIGURE_DIR)), name="figures")
 
 
 @app.get("/api/config", tags=["system"])

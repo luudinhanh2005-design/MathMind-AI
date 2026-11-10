@@ -2,17 +2,27 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+import threading
 import time
 from dataclasses import dataclass, field
 
+import cache as cache_module
 import router
+import config as project_config
 from config import (
+    CACHE_DIR,
+    CACHE_TTL_DAYS,
     classify_difficulty,
     GEOMETRY_ENABLED,
     HARD_PROVIDERS,
     MAX_CONTEXT_CHARS,
     MAX_CONTEXT_CHARS_HARD,
+    MAX_OUTPUT_TOKENS,
+    MODE_MAX_TOKENS,
     MIN_SCORE,
+    QUESTION_CACHE_MAXSIZE,
     REASONING_EFFORT,
     REASONING_EFFORT_HARD,
     RETRIEVAL_ONLY,
@@ -25,8 +35,13 @@ from config import (
     VERIFY_MAX_RETRIES,
     VERIFY_MODE,
 )
-from math_utils import answers_equivalent, extract_boxed, wrap_math_segments
-from observability import build_record, log_run
+from math_utils import (
+    answers_equivalent,
+    extract_boxed,
+    normalize_question,
+    wrap_math_segments,
+)
+from observability import build_record, config_hash, log_run
 from prompts import PROMPT_VERSION, build_messages, build_repair_messages
 from retrieval import Document, Retriever, get_retriever
 from verifier import STATUS_FAILED, VerificationResult, verify_answer
@@ -66,6 +81,7 @@ class RAGAnswer:
     top_k: int = 0
     reasoning_effort: str = ""
     usage: dict = field(default_factory=dict)
+    timings: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -108,6 +124,7 @@ class RAGAnswer:
             "reasoning_effort": self.reasoning_effort,
             "usage": self.usage,
             "attempts": self.attempts,
+            "timings": self.timings,
         }
 
 
@@ -202,6 +219,107 @@ class RAGPipeline:
     def __init__(self, retriever: Retriever | None = None, generator=None):
         self.retriever = retriever or get_retriever()
         self.generator = generator or router.generate
+        # Cache ở tầng câu hỏi hoàn chỉnh: không phụ thuộc provider, chỉ bỏ qua
+        # khi đề bài (sau chuẩn hoá) giống hệt và cấu hình không đổi.
+        self._answer_mem: dict[str, dict] = {}
+        self._answer_lock = threading.Lock()
+        self._answer_disk: cache_module.ResponseCache | None = None
+
+    # ------------------------------------------------------------------
+    # Answer cache (RAM + disk)
+    # ------------------------------------------------------------------
+    def _disk_cache(self) -> cache_module.ResponseCache:
+        if self._answer_disk is None:
+            self._answer_disk = cache_module.ResponseCache(
+                CACHE_DIR / "answers", ttl_days=CACHE_TTL_DAYS
+            )
+        return self._answer_disk
+
+    @staticmethod
+    def _answer_cache_key(question: str, mode: str, top_k: int) -> str:
+        payload = {
+            "q": normalize_question(question),
+            "mode": mode,
+            "top_k": int(top_k),
+            "prompt_version": PROMPT_VERSION,
+            "config_hash": config_hash(),
+        }
+        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def _answer_from_payload(payload: dict) -> "RAGAnswer":
+        verification = None
+        ver = payload.get("verification")
+        if ver:
+            verification = VerificationResult(
+                status=ver.get("status", "unverified"),
+                method=ver.get("method", "none"),
+                detail=ver.get("detail", ""),
+                retried=bool(ver.get("retried", False)),
+            )
+        sources = [
+            Source(
+                id=item.get("id", 0),
+                problem=item.get("problem", ""),
+                solution_excerpt=item.get("solution_excerpt", ""),
+                score=item.get("score", 0.0),
+                cosine_score=item.get("cosine_score", 0.0),
+                labels=item.get("labels", []),
+                subject=item.get("subject", ""),
+                type=item.get("type", ""),
+                level=item.get("level", ""),
+                has_diagram=item.get("has_diagram", False),
+            )
+            for item in payload.get("sources", [])
+        ]
+        timings = dict(payload.get("timings") or {})
+        timings["cache_hit_ms"] = round(payload.get("retrieval_cache_ms", 0.0), 1)
+        return RAGAnswer(
+            question=payload.get("question", ""),
+            answer=payload.get("answer", ""),
+            final_answer=payload.get("final_answer", ""),
+            sources=sources,
+            provider=payload.get("provider", "cache"),
+            model=payload.get("model", "cache"),
+            cached=True,
+            used_rag=payload.get("used_rag", False),
+            truncated=False,
+            verification=verification,
+            attempts=payload.get("attempts", []),
+            figure=None,
+            explanation=payload.get("explanation", ""),
+            difficulty=payload.get("difficulty", "easy"),
+            latency=0.0,
+            top_k=payload.get("top_k", TOP_K),
+            reasoning_effort=payload.get("reasoning_effort", ""),
+            usage=payload.get("usage", {}),
+            timings=timings,
+        )
+
+    def _answer_cache_get(self, key: str) -> "RAGAnswer | None":
+        with self._answer_lock:
+            payload = self._answer_mem.get(key)
+        if payload is None:
+            payload = self._disk_cache().get(key)
+            if payload is not None:
+                with self._answer_lock:
+                    if len(self._answer_mem) >= QUESTION_CACHE_MAXSIZE:
+                        self._answer_mem.pop(next(iter(self._answer_mem)))
+                    self._answer_mem[key] = payload
+        if payload is not None:
+            return self._answer_from_payload(payload)
+        return None
+
+    def _answer_cache_set(self, key: str, result: "RAGAnswer") -> None:
+        if result.truncated or result.provider == "retrieval":
+            return
+        payload = result.to_dict()
+        with self._answer_lock:
+            if len(self._answer_mem) >= QUESTION_CACHE_MAXSIZE:
+                self._answer_mem.pop(next(iter(self._answer_mem)))
+            self._answer_mem[key] = payload
+        self._disk_cache().set(key, payload)
 
     def answer(
         self,
@@ -225,6 +343,60 @@ class RAGPipeline:
         if not question:
             raise ValueError("Câu hỏi rỗng")
         started = time.perf_counter()
+        timings: dict = {}
+
+        # Answer cache: trả kết quả hoàn chỉnh, bỏ qua retrieval + LLM.
+        answer_cache_key = ""
+        if use_cache and getattr(project_config, "CACHE_ENABLED", True):
+            answer_cache_key = self._answer_cache_key(question, mode, top_k)
+            cached_answer = self._answer_cache_get(answer_cache_key)
+            if cached_answer is not None:
+                elapsed = time.perf_counter() - started
+                cached_answer.latency = round(elapsed, 3)
+                cached_answer.timings = {
+                    "cache_hit_ms": round(elapsed * 1000, 1),
+                    "total_ms": round(elapsed * 1000, 1),
+                }
+                log_run(
+                    build_record(
+                        source=source,
+                        question=question[:800],
+                        provider=cached_answer.provider,
+                        model=cached_answer.model,
+                        latency=round(elapsed, 2),
+                        llm_latency=0.0,
+                        cached=True,
+                        used_rag=cached_answer.used_rag,
+                        num_sources=len(cached_answer.sources),
+                        truncated=False,
+                        difficulty=cached_answer.difficulty,
+                        top_k=cached_answer.top_k,
+                        reasoning_effort=cached_answer.reasoning_effort,
+                        self_consistency=False,
+                        prompt_version=PROMPT_VERSION,
+                        final_answer=cached_answer.final_answer[:200],
+                        verification=(
+                            cached_answer.verification.status
+                            if cached_answer.verification
+                            else None
+                        ),
+                        verification_method=(
+                            cached_answer.verification.method
+                            if cached_answer.verification
+                            else None
+                        ),
+                        verification_retried=(
+                            cached_answer.verification.retried
+                            if cached_answer.verification
+                            else False
+                        ),
+                        prompt_tokens=0,
+                        completion_tokens=0,
+                        total_tokens=0,
+                        timings=cached_answer.timings,
+                    )
+                )
+                return cached_answer
 
         # Chế độ chỉ tra cứu: True = luôn, False = tắt, None = theo .env.
         if retrieval_only is True:
@@ -235,13 +407,16 @@ class RAGPipeline:
             retrieval_mode = RETRIEVAL_ONLY
 
         # --- Phân loại độ khó ---
+        t_classify = time.perf_counter()
         difficulty = classify_difficulty(question)
         is_hard = difficulty == "hard"
+        timings["classify_ms"] = round((time.perf_counter() - t_classify) * 1000, 1)
 
         # Điều chỉnh top_k cho bài khó: lấy nhiều ngữ cảnh hơn, có trần để
         # tránh prompt phình to làm chậm và loãng ngữ cảnh.
         effective_top_k = min(top_k * 2, TOP_K_MAX) if is_hard else top_k
 
+        t_retrieval = time.perf_counter()
         documents: list[Document] = []
         if use_rag:
             documents = self.retriever.retrieve(
@@ -249,6 +424,7 @@ class RAGPipeline:
                 top_k=effective_top_k,
                 min_score=min_score if min_score is not None else MIN_SCORE,
             )
+        timings["retrieve_ms"] = round((time.perf_counter() - t_retrieval) * 1000, 1)
 
         context = (
             Retriever.format_context(
@@ -304,6 +480,9 @@ class RAGPipeline:
             kwargs["temperature"] = temperature
         if max_tokens is not None:
             kwargs["max_tokens"] = max_tokens
+        else:
+            # Giới hạn output theo mode: gợi ý 3 dòng không cần 3000 tokens.
+            kwargs["max_tokens"] = MODE_MAX_TOKENS.get(mode, MAX_OUTPUT_TOKENS)
         # Reasoning: ưu tiên giá trị người dùng truyền, sau đó cấu hình chung,
         # cuối cùng là mức riêng cho bài khó. Chuỗi rỗng = không gửi tham số.
         effective_reasoning = (
@@ -379,11 +558,13 @@ class RAGPipeline:
         # --- BƯỚC XÁC MINH TỰ ĐỘNG ---
         final_answer = extract_boxed(result.text)
         verification = None
+        verify_started = time.perf_counter()
         if final_answer and VERIFY_ENABLED and VERIFY_MODE != "off":
             verification = verify_answer(question, result.text, final_answer)
 
             # Chỉ sửa lời giải khi verifier kết luận chắc chắn "failed".
             if verification.status == STATUS_FAILED and VERIFY_MAX_RETRIES > 0:
+                repair_started = time.perf_counter()
                 verification.retried = True
                 try:
                     repair_messages = build_repair_messages(
@@ -395,6 +576,7 @@ class RAGPipeline:
                     repaired = self.generator(repair_messages, **kwargs)
                 except Exception:  # noqa: BLE001 - giữ lời giải cũ nếu retry lỗi
                     repaired = None
+                timings["repair_ms"] = round((time.perf_counter() - repair_started) * 1000, 1)
 
                 repaired_answer = (
                     extract_boxed(repaired.text) if repaired is not None else ""
@@ -407,16 +589,18 @@ class RAGPipeline:
                     result = repaired
                     final_answer = repaired_answer
                     verification = repaired_verification
+        timings["verify_ms"] = round((time.perf_counter() - verify_started) * 1000, 1)
         # Gói LaTeX trần tả trong chi tiết kiểm chứng vào $...$
         if verification is not None and verification.detail:
             verification.detail = wrap_math_segments(verification.detail)
         # -------------------------------------
 
-        # --- TỰ ĐỘNG VẼ HÌNH 2D (HSG THPT) ---
+        # --- VẼ HÌNH 2D (on-demand, không chặn câu trả lời) ---
         figure = None
+        geometry_started = time.perf_counter()
         if draw and GEOMETRY_ENABLED:
             try:
-                from geometry import is_3d_geometry_problem
+                from geometry import is_3d_geometry_problem, is_geometry_problem
                 from geometry_pipeline import create_figure
 
                 if not is_3d_geometry_problem(question) and is_geometry_problem(
@@ -432,10 +616,38 @@ class RAGPipeline:
                     )
             except Exception:  # noqa: BLE001 - không làm hỏng câu trả lời chính
                 figure = None
+        timings["geometry_ms"] = round((time.perf_counter() - geometry_started) * 1000, 1)
         # ------------------------------------
 
         elapsed = time.perf_counter() - started
         usage = getattr(result, "usage", {}) or {}
+        timings["total_ms"] = round(elapsed * 1000, 1)
+        timings["llm_ms"] = round(getattr(result, "latency", 0.0) * 1000, 1)
+        final_result = RAGAnswer(
+            question=question,
+            answer=result.text,
+            final_answer=wrap_math_segments(final_answer),
+            sources=sources,
+            provider=result.provider,
+            model=result.model,
+            cached=result.cached,
+            used_rag=bool(documents),
+            truncated=getattr(result, "truncated", False),
+            verification=verification,
+            figure=figure,
+            attempts=getattr(result, "attempts", []),
+            difficulty=difficulty,
+            latency=round(elapsed, 2),
+            top_k=effective_top_k,
+            reasoning_effort=effective_reasoning or "",
+            usage=usage,
+            timings=timings,
+        )
+        if answer_cache_key:
+            try:
+                self._answer_cache_set(answer_cache_key, final_result)
+            except Exception:  # noqa: BLE001 - cache lỗi không làm hỏng câu trả lời
+                answer_cache_key = ""
         log_run(
             build_record(
                 source=source,
@@ -462,28 +674,10 @@ class RAGPipeline:
                 prompt_tokens=usage.get("prompt_tokens", 0),
                 completion_tokens=usage.get("completion_tokens", 0),
                 total_tokens=usage.get("total_tokens", 0),
+                timings=timings,
             )
         )
-
-        return RAGAnswer(
-            question=question,
-            answer=result.text,
-            final_answer=wrap_math_segments(final_answer),
-            sources=sources,
-            provider=result.provider,
-            model=result.model,
-            cached=result.cached,
-            used_rag=bool(documents),
-            truncated=getattr(result, "truncated", False),
-            verification=verification,
-            figure=figure,
-            attempts=getattr(result, "attempts", []),
-            difficulty=difficulty,
-            latency=round(elapsed, 2),
-            top_k=effective_top_k,
-            reasoning_effort=effective_reasoning or "",
-            usage=usage,
-        )
+        return final_result
 
     def answer_stream(
         self,
@@ -497,6 +691,7 @@ class RAGPipeline:
         max_tokens: int | None = None,
         reasoning_effort: str | None = None,
         source: str = "web",
+        mode: str = "solve",
     ):
         """Stream từng bước giải cho UI.
 
@@ -588,6 +783,10 @@ class RAGPipeline:
             "reasoning_effort": effective_reasoning or "",
         }
 
+        effective_max_tokens = (
+            max_tokens if max_tokens is not None
+            else MODE_MAX_TOKENS.get(mode, MAX_OUTPUT_TOKENS)
+        )
         collected: list[str] = []
         resolved_provider = ""
         resolved_model = ""
@@ -599,7 +798,7 @@ class RAGPipeline:
                 providers=generation_providers,
                 model=model,
                 temperature=temperature,
-                max_tokens=max_tokens,
+                max_tokens=effective_max_tokens,
                 reasoning_effort=effective_reasoning or None,
             )
             for event in stream:

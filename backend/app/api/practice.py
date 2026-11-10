@@ -2,30 +2,64 @@
 
 from __future__ import annotations
 
-import json
 import re
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.core.engine import quick_text
 from app.core.security import get_current_user, get_db
 from app.models.user import User
 from app.models.practice import PracticeAttempt
 from app.schemas.user import PracticeAttemptCreate, PracticeAttemptOut
-from app.schemas.math import SolveRequest
 
 router = APIRouter()
 
 
 def _parse_question_and_answer(text: str) -> tuple[str, str]:
     """Tách đề bài và đáp án từ đầu ra LLM."""
-    # Tìm pattern: ĐỀ: ... ĐÁP ÁN: ...
     match = re.search(r"ĐỀ\s*:\s*(.+?)\s*ĐÁP ÁN\s*:\s*(.+)", text, re.S | re.I)
     if match:
         return match.group(1).strip(), match.group(2).strip()
-    # Fallback: dùng toàn bộ text làm đề, không có đáp án
     return text.strip(), ""
+
+
+def _answers_equivalent(user_answer: str, correct_answer: str) -> bool | None:
+    """So sánh đáp án theo cách tất định (không gọi LLM).
+
+    Trả về True khi chắc chắn đúng, False khi chắc chắn sai, None khi không
+    dám kết luận -> chuyển sang LLM chấm.
+    """
+    user = (user_answer or "").strip()
+    correct = (correct_answer or "").strip()
+    if not user or not correct:
+        return None
+    import math_utils
+
+    try:
+        if math_utils.answers_equivalent(user, correct):
+            return True
+    except Exception:  # noqa: BLE001 - đáp án lạ: để LLM quyết định
+        return None
+    # Nếu cả hai đều dạng số và chênh lệch rõ ràng, kết luận sai.
+    user_num = _parse_simple_number(user)
+    correct_num = _parse_simple_number(correct)
+    if user_num is not None and correct_num is not None:
+        return abs(user_num - correct_num) <= 1e-6 * max(1.0, abs(correct_num))
+    return None
+
+
+def _parse_simple_number(text: str) -> float | None:
+    cleaned = re.sub(r"[\$\s%]", "", str(text))
+    cleaned = cleaned.replace(",", ".")
+    match = re.fullmatch(r"-?\d+(\.\d+)?", cleaned)
+    if not match:
+        return None
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
 
 
 @router.post("/generate", tags=["practice"])
@@ -48,21 +82,17 @@ Yêu cầu định dạng trả lời CHÍNH XÁC:
 ĐÁP ÁN: [đáp án, nếu là trắc nghiệm thì ghi phương án A/B/C/D]
 Trả lời bằng tiếng Việt."""
 
-    try:
-        from app.core.engine import solve_math  # noqa: E402
-        result = solve_math(
-            question=prompt,
-            use_rag=False,
-            use_cache=True,
-            no_llm=False,
-            draw=False,
-            explain=False,
-            mode="solve",
-        )
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Lỗi tạo câu hỏi: {exc}")
-
-    raw = result.get("answer", "")
+    result = quick_text(
+        prompt,
+        system=(
+            "Bạn là trợ lý tạo bài tập toán THPT. Chỉ trả lời đúng định dạng "
+            "yêu cầu, không giải thích, không thêm chữ ngoài định dạng."
+        ),
+        temperature=0.7,
+        max_tokens=800,
+        use_cache=True,
+    )
+    raw = result.get("text", "")
     if not raw:
         raise HTTPException(status_code=500, detail="LLM không trả về câu hỏi")
 
@@ -84,7 +114,27 @@ def grade_practice(
     question_type: str,
     current_user: User = Depends(get_current_user),
 ):
-    """Chấm điểm câu trả lời của người học qua LLM."""
+    """Chấm điểm câu trả lời của người học.
+
+    So sánh tất định trước; chỉ gọi LLM khi không chắc chắn.
+    """
+    if question_type != "dung_sai":
+        verdict = _answers_equivalent(user_answer, correct_answer)
+        if verdict is True:
+            return {
+                "is_correct": True,
+                "feedback": "Chính xác! Đáp án của bạn khớp với đáp án chuẩn.",
+                "score": 10,
+                "source": "equivalence",
+            }
+        if verdict is False:
+            return {
+                "is_correct": False,
+                "feedback": "Đáp án của bạn không khớp với đáp án chuẩn.",
+                "score": 0,
+                "source": "equivalence",
+            }
+
     prompt = f"""Hãy chấm điểm câu trả lời sau:
 Đề: {question}
 Đáp án đúng: {correct_answer}
@@ -95,26 +145,34 @@ Trả lời CHÍNH XÁC theo format:
 LÝ DO: [giải thích ngắn gọn bằng tiếng Việt]
 Điểm: [0-10]"""
 
-    try:
-        from app.core.engine import solve_math  # noqa: E402
-        result = solve_math(
-            question=prompt,
-            use_rag=False,
-            use_cache=False,
-            no_llm=False,
-            draw=False,
-            explain=False,
-            mode="check",
-        )
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Lỗi chấm điểm: {exc}")
+    result = quick_text(
+        prompt,
+        system=(
+            "Bạn là gia sư toán học chấm bài. Chỉ chấm dựa trên đề và đáp án "
+            "chuẩn. Trả lời đúng định dạng yêu cầu, không thêm nội dung khác."
+        ),
+        temperature=0.0,
+        max_tokens=600,
+        use_cache=True,
+    )
 
-    raw = result.get("answer", "")
-    is_correct = "TRUE" in raw.upper() or "ĐÚNG" in raw.upper()
+    raw = result.get("text", "")
+    match = re.search(r"ĐÚNG/SAI\s*[:：]\s*(TRUE|FALSE|ĐÚNG|SAI)", raw, re.I)
+    if match:
+        token = match.group(1).upper()
+        is_correct = token in {"TRUE", "ĐÚNG"}
+    else:
+        # Không parse được: không dám kết luận -> coi là chưa đúng.
+        is_correct = False
+
+    score_match = re.search(r"Điểm\s*[:：]\s*(\d+(?:[.,]\d+)?)", raw, re.I)
+    score = int(float(score_match.group(1).replace(",", "."))) if score_match else (10 if is_correct else 0)
+
     return {
         "is_correct": is_correct,
         "feedback": raw,
-        "score": 10 if is_correct else 0,
+        "score": score,
+        "source": "llm",
     }
 
 

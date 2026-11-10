@@ -78,7 +78,7 @@ export default function Chat() {
       const res = await api.post(`/api/chat/sessions/${currentSession.id}/solve`, {
         question: newQuestion,
         use_rag: true,
-        draw: true,
+        draw: false,
         explain: true,
         mode: "solve",
       });

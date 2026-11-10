@@ -17,7 +17,10 @@ class SolveRequest(BaseModel):
     reasoning_effort: Optional[str] = None
     self_consistency: Optional[bool] = None
     no_llm: bool = False
-    draw: bool = True
+    draw: bool = Field(
+        default=False,
+        description="Vẽ hình 2D là tuỳ chọn (on-demand) vì tốn một lượt gọi LLM",
+    )
     explain: bool = False
     mode: str = Field(default="solve", description="Chế độ: learn/solve/hint/practice/check/challenge")
 
@@ -67,6 +70,7 @@ class SolveResponse(BaseModel):
     reasoning_effort: str = ""
     usage: dict = {}
     attempts: List[dict] = []
+    timings: dict = {}
 
     class Config:
         from_attributes = True
@@ -91,3 +95,7 @@ class ExplainRequest(BaseModel):
 
 class ExplainResponse(BaseModel):
     text: str
+
+
+class FigureRequest(BaseModel):
+    question: str = Field(..., min_length=1, description="Đề bài hình học")

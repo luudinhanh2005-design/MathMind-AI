@@ -29,6 +29,7 @@ class UIRequest:
     max_tokens: int | None = None
     reasoning_effort: str | None = None
     source: str = "web"
+    mode: str = "solve"
 
 
 class Service:
@@ -77,6 +78,7 @@ class Service:
                 max_tokens=request.max_tokens,
                 reasoning_effort=request.reasoning_effort,
                 source=request.source,
+                mode=request.mode,
             )
         return result.to_dict()
 
@@ -104,6 +106,7 @@ class Service:
             max_tokens=request.max_tokens,
             reasoning_effort=request.reasoning_effort,
             source=request.source,
+            mode=request.mode,
         ):
             kind = event.get("type")
             if kind == "stage" and event.get("stage") == "classify":
