@@ -1,0 +1,685 @@
+[
+  {
+    "slug": "ti-le-thuc",
+    "name": "Tỉ lệ thức",
+    "latex": "\\dfrac{a}{b} = \\dfrac{c}{d} \\iff ad = bc",
+    "category": "Đại số",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Tích chéo của hai phân số bằng nhau thì bằng nhau.",
+    "variables": [
+      {
+        "symbol": "a, b, c, d",
+        "meaning": "các số với b, d ≠ 0"
+      }
+    ],
+    "tags": [
+      "tỉ lệ thức",
+      "tích chéo"
+    ],
+    "lesson_slug": null,
+    "order_index": 10
+  },
+  {
+    "slug": "binh-phuong-cua-tong",
+    "name": "Bình phương của một tổng",
+    "latex": "(a + b)^2 = a^2 + 2ab + b^2",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Bình phương một tổng bằng tổng hai bình phương cộng hai lần tích.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng"
+      }
+    ],
+    "tags": [
+      "hằng đẳng thức",
+      "bình phương"
+    ],
+    "lesson_slug": "toan-8-hang-dang-thuc",
+    "order_index": 20
+  },
+  {
+    "slug": "binh-phuong-cua-hieu",
+    "name": "Bình phương của một hiệu",
+    "latex": "(a - b)^2 = a^2 - 2ab + b^2",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Bình phương một hiệu bằng tổng hai bình phương trừ hai lần tích.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng"
+      }
+    ],
+    "tags": [
+      "hằng đẳng thức",
+      "bình phương"
+    ],
+    "lesson_slug": "toan-8-hang-dang-thuc",
+    "order_index": 30
+  },
+  {
+    "slug": "hieu-hai-binh-phuong",
+    "name": "Hiệu hai bình phương",
+    "latex": "a^2 - b^2 = (a - b)(a + b)",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Hiệu hai bình phương phân tích thành tích của hiệu và tổng.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng"
+      }
+    ],
+    "tags": [
+      "hằng đẳng thức",
+      "phân tích"
+    ],
+    "lesson_slug": "toan-8-hang-dang-thuc",
+    "order_index": 40
+  },
+  {
+    "slug": "tong-hai-lap-phuong",
+    "name": "Tổng hai lập phương",
+    "latex": "a^3 + b^3 = (a + b)(a^2 - ab + b^2)",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Tổng hai lập phương phân tích thành tích của tổng và tam thức thiếu.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng"
+      }
+    ],
+    "tags": [
+      "hằng đẳng thức",
+      "lập phương"
+    ],
+    "lesson_slug": "toan-8-hang-dang-thuc",
+    "order_index": 50
+  },
+  {
+    "slug": "hieu-hai-lap-phuong",
+    "name": "Hiệu hai lập phương",
+    "latex": "a^3 - b^3 = (a - b)(a^2 + ab + b^2)",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Hiệu hai lập phương phân tích thành tích của hiệu và tam thức thiếu.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng"
+      }
+    ],
+    "tags": [
+      "hằng đẳng thức",
+      "lập phương"
+    ],
+    "lesson_slug": "toan-8-hang-dang-thuc",
+    "order_index": 60
+  },
+  {
+    "slug": "rut-gon-phan-thuc",
+    "name": "Rút gọn phân thức",
+    "latex": "\\dfrac{A \\cdot M}{B \\cdot M} = \\dfrac{A}{B}",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Chia cả tử và mẫu cho nhân tử chung, giữ nguyên điều kiện xác định ban đầu.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "các đa thức"
+      },
+      {
+        "symbol": "M",
+        "meaning": "nhân tử chung khác 0"
+      }
+    ],
+    "tags": [
+      "phân thức",
+      "rút gọn"
+    ],
+    "lesson_slug": "toan-8-phan-thuc",
+    "order_index": 70
+  },
+  {
+    "slug": "phuong-trinh-bac-nhat",
+    "name": "Phương trình bậc nhất một ẩn",
+    "latex": "ax + b = 0 \\iff x = -\\dfrac{b}{a}\\quad (a \\ne 0)",
+    "category": "Đại số",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Chuyển vế và chia hai vế cho hệ số a để tìm nghiệm duy nhất.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "hệ số khác 0"
+      },
+      {
+        "symbol": "b",
+        "meaning": "hệ số tự do"
+      }
+    ],
+    "tags": [
+      "phương trình",
+      "bậc nhất"
+    ],
+    "lesson_slug": null,
+    "order_index": 80
+  },
+  {
+    "slug": "he-phuong-trinh-cramer",
+    "name": "Giải hệ hai phương trình bằng định thức",
+    "latex": "D = a_1b_2 - a_2b_1,\\quad x = \\dfrac{D_x}{D},\\quad y = \\dfrac{D_y}{D}",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Dùng định thức để giải hệ hai phương trình bậc nhất hai ẩn khi D ≠ 0.",
+    "variables": [
+      {
+        "symbol": "D",
+        "meaning": "định thức hệ số"
+      },
+      {
+        "symbol": "Dₓ, D_y",
+        "meaning": "định thức thay cột"
+      }
+    ],
+    "tags": [
+      "hệ phương trình",
+      "định thức"
+    ],
+    "lesson_slug": null,
+    "order_index": 90
+  },
+  {
+    "slug": "ham-so-bac-nhat",
+    "name": "Hàm số bậc nhất",
+    "latex": "y = ax + b",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Đồ thị là đường thẳng; đồng biến khi a > 0, nghịch biến khi a < 0.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "hệ số góc"
+      },
+      {
+        "symbol": "b",
+        "meaning": "tung độ gốc"
+      }
+    ],
+    "tags": [
+      "hàm số",
+      "đồ thị"
+    ],
+    "lesson_slug": "toan-9-ham-so-bac-nhat",
+    "order_index": 100
+  },
+  {
+    "slug": "he-so-goc-duong-thang",
+    "name": "Hệ số góc của đường thẳng",
+    "latex": "a = \\dfrac{y_2 - y_1}{x_2 - x_1}",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Hệ số góc bằng độ thay đổi của y chia cho độ thay đổi của x.",
+    "variables": [
+      {
+        "symbol": "(x₁; y₁), (x₂; y₂)",
+        "meaning": "hai điểm trên đường thẳng"
+      }
+    ],
+    "tags": [
+      "hệ số góc",
+      "đường thẳng"
+    ],
+    "lesson_slug": "toan-9-ham-so-bac-nhat",
+    "order_index": 110
+  },
+  {
+    "slug": "hai-duong-thang-song-song",
+    "name": "Điều kiện hai đường thẳng song song",
+    "latex": "a = a',\\quad b \\ne b'",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Hai đường thẳng y = ax + b và y = a'x + b' song song khi cùng hệ số góc và khác tung độ gốc.",
+    "variables": [
+      {
+        "symbol": "a, a'",
+        "meaning": "hai hệ số góc"
+      },
+      {
+        "symbol": "b, b'",
+        "meaning": "hai tung độ gốc"
+      }
+    ],
+    "tags": [
+      "song song",
+      "đường thẳng"
+    ],
+    "lesson_slug": "toan-9-ham-so-bac-nhat",
+    "order_index": 120
+  },
+  {
+    "slug": "hai-duong-thang-vuong-goc",
+    "name": "Điều kiện hai đường thẳng vuông góc",
+    "latex": "a \\cdot a' = -1",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Tích hai hệ số góc bằng −1 thì hai đường thẳng vuông góc.",
+    "variables": [
+      {
+        "symbol": "a, a'",
+        "meaning": "hai hệ số góc khác 0"
+      }
+    ],
+    "tags": [
+      "vuông góc",
+      "hệ số góc"
+    ],
+    "lesson_slug": "toan-9-ham-so-bac-nhat",
+    "order_index": 130
+  },
+  {
+    "slug": "phuong-trinh-bac-hai",
+    "name": "Phương trình bậc hai",
+    "latex": "ax^2 + bx + c = 0\\quad (a \\ne 0)",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Dạng tổng quát của phương trình bậc hai một ẩn.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "hệ số bậc hai khác 0"
+      },
+      {
+        "symbol": "b, c",
+        "meaning": "các hệ số còn lại"
+      }
+    ],
+    "tags": [
+      "phương trình bậc hai"
+    ],
+    "lesson_slug": null,
+    "order_index": 140
+  },
+  {
+    "slug": "cong-thuc-nghiem-bac-hai",
+    "name": "Công thức nghiệm bậc hai",
+    "latex": "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Công thức nghiệm của phương trình bậc hai khi biệt thức không âm.",
+    "variables": [
+      {
+        "symbol": "Δ = b² − 4ac",
+        "meaning": "biệt thức"
+      },
+      {
+        "symbol": "a, b, c",
+        "meaning": "các hệ số"
+      }
+    ],
+    "tags": [
+      "phương trình bậc hai",
+      "nghiệm"
+    ],
+    "lesson_slug": null,
+    "order_index": 150
+  },
+  {
+    "slug": "dinh-ly-viet",
+    "name": "Định lý Viète",
+    "latex": "x_1 + x_2 = -\\dfrac{b}{a},\\quad x_1x_2 = \\dfrac{c}{a}",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Quan hệ giữa tổng, tích hai nghiệm và các hệ số của phương trình bậc hai.",
+    "variables": [
+      {
+        "symbol": "x₁, x₂",
+        "meaning": "hai nghiệm"
+      },
+      {
+        "symbol": "a, b, c",
+        "meaning": "các hệ số"
+      }
+    ],
+    "tags": [
+      "Viète",
+      "nghiệm"
+    ],
+    "lesson_slug": null,
+    "order_index": 160
+  },
+  {
+    "slug": "biet-thuc-delta",
+    "name": "Biệt thức của phương trình bậc hai",
+    "latex": "\\Delta = b^2 - 4ac",
+    "category": "Đại số",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Dấu của Δ quyết định số nghiệm của phương trình bậc hai.",
+    "variables": [
+      {
+        "symbol": "Δ",
+        "meaning": "biệt thức"
+      },
+      {
+        "symbol": "a, b, c",
+        "meaning": "các hệ số"
+      }
+    ],
+    "tags": [
+      "delta",
+      "biệt thức"
+    ],
+    "lesson_slug": null,
+    "order_index": 170
+  },
+  {
+    "slug": "parabol-truc-doi-xung",
+    "name": "Trục đối xứng của parabol",
+    "latex": "x = -\\dfrac{b}{2a}",
+    "category": "Đại số",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Parabol y = ax² + bx + c nhận đường thẳng x = −b/(2a) làm trục đối xứng.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "hệ số bậc hai khác 0"
+      },
+      {
+        "symbol": "b",
+        "meaning": "hệ số bậc nhất"
+      }
+    ],
+    "tags": [
+      "parabol",
+      "trục đối xứng"
+    ],
+    "lesson_slug": "toan-10-parabol",
+    "order_index": 180
+  },
+  {
+    "slug": "toa-do-dinh-parabol",
+    "name": "Tọa độ đỉnh của parabol",
+    "latex": "I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)",
+    "category": "Đại số",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Đỉnh của parabol là điểm thấp nhất hoặc cao nhất trên đồ thị.",
+    "variables": [
+      {
+        "symbol": "I",
+        "meaning": "đỉnh parabol"
+      },
+      {
+        "symbol": "Δ = b² − 4ac",
+        "meaning": "biệt thức"
+      }
+    ],
+    "tags": [
+      "parabol",
+      "đỉnh"
+    ],
+    "lesson_slug": "toan-10-parabol",
+    "order_index": 190
+  },
+  {
+    "slug": "dau-tam-thuc-bac-hai",
+    "name": "Dấu của tam thức bậc hai",
+    "latex": "\\Delta < 0 \\Rightarrow af(x) > 0,\\ \\forall x",
+    "category": "Đại số",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Khi Δ < 0, tam thức cùng dấu với hệ số a với mọi x.",
+    "variables": [
+      {
+        "symbol": "f(x) = ax² + bx + c",
+        "meaning": "tam thức bậc hai"
+      },
+      {
+        "symbol": "Δ",
+        "meaning": "biệt thức"
+      }
+    ],
+    "tags": [
+      "tam thức",
+      "xét dấu"
+    ],
+    "lesson_slug": "toan-10-dau-tam-thuc",
+    "order_index": 200
+  },
+  {
+    "slug": "cap-so-cong",
+    "name": "Số hạng tổng quát của cấp số cộng",
+    "latex": "u_n = u_1 + (n - 1)d",
+    "category": "Đại số",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Mỗi số hạng bằng số hạng đầu cộng (n − 1) lần công sai.",
+    "variables": [
+      {
+        "symbol": "uₙ",
+        "meaning": "số hạng thứ n"
+      },
+      {
+        "symbol": "u₁",
+        "meaning": "số hạng đầu"
+      },
+      {
+        "symbol": "d",
+        "meaning": "công sai"
+      }
+    ],
+    "tags": [
+      "cấp số cộng",
+      "dãy số"
+    ],
+    "lesson_slug": null,
+    "order_index": 210
+  },
+  {
+    "slug": "tong-cap-so-cong",
+    "name": "Tổng n số hạng đầu của cấp số cộng",
+    "latex": "S_n = \\dfrac{n(u_1 + u_n)}{2}",
+    "category": "Đại số",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Tổng bằng số số hạng nhân trung bình cộng của số hạng đầu và cuối.",
+    "variables": [
+      {
+        "symbol": "Sₙ",
+        "meaning": "tổng n số hạng"
+      },
+      {
+        "symbol": "n",
+        "meaning": "số số hạng"
+      },
+      {
+        "symbol": "u₁, uₙ",
+        "meaning": "số hạng đầu và cuối"
+      }
+    ],
+    "tags": [
+      "cấp số cộng",
+      "tổng"
+    ],
+    "lesson_slug": null,
+    "order_index": 220
+  },
+  {
+    "slug": "cap-so-nhan",
+    "name": "Số hạng tổng quát của cấp số nhân",
+    "latex": "u_n = u_1 q^{n-1}",
+    "category": "Đại số",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Mỗi số hạng bằng số hạng đầu nhân với công bội mũ (n − 1).",
+    "variables": [
+      {
+        "symbol": "uₙ",
+        "meaning": "số hạng thứ n"
+      },
+      {
+        "symbol": "u₁",
+        "meaning": "số hạng đầu"
+      },
+      {
+        "symbol": "q",
+        "meaning": "công bội"
+      }
+    ],
+    "tags": [
+      "cấp số nhân",
+      "dãy số"
+    ],
+    "lesson_slug": null,
+    "order_index": 230
+  },
+  {
+    "slug": "tong-cap-so-nhan",
+    "name": "Tổng n số hạng đầu của cấp số nhân",
+    "latex": "S_n = u_1\\dfrac{1 - q^n}{1 - q}\\quad (q \\ne 1)",
+    "category": "Đại số",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Công thức tính tổng khi công bội khác 1.",
+    "variables": [
+      {
+        "symbol": "Sₙ",
+        "meaning": "tổng n số hạng"
+      },
+      {
+        "symbol": "u₁",
+        "meaning": "số hạng đầu"
+      },
+      {
+        "symbol": "q",
+        "meaning": "công bội"
+      },
+      {
+        "symbol": "n",
+        "meaning": "số số hạng"
+      }
+    ],
+    "tags": [
+      "cấp số nhân",
+      "tổng"
+    ],
+    "lesson_slug": null,
+    "order_index": 240
+  },
+  {
+    "slug": "nhi-thuc-newton",
+    "name": "Khai triển nhị thức Newton",
+    "latex": "(a + b)^n = \\sum_{k=0}^{n} C_n^k a^{n-k}b^k",
+    "category": "Đại số",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Khai triển lũy thừa của một tổng thành tổng các số hạng chứa tổ hợp.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số mũ nguyên dương"
+      },
+      {
+        "symbol": "Cₙᵏ",
+        "meaning": "tổ hợp chập k của n"
+      }
+    ],
+    "tags": [
+      "nhị thức Newton",
+      "tổ hợp"
+    ],
+    "lesson_slug": null,
+    "order_index": 250
+  },
+  {
+    "slug": "so-phuc-module",
+    "name": "Môđun của số phức",
+    "latex": "|z| = \\sqrt{a^2 + b^2}",
+    "category": "Đại số",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Môđun là khoảng cách từ điểm biểu diễn số phức đến gốc tọa độ.",
+    "variables": [
+      {
+        "symbol": "z = a + bi",
+        "meaning": "số phức"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "phần thực và phần ảo"
+      }
+    ],
+    "tags": [
+      "số phức",
+      "môđun"
+    ],
+    "lesson_slug": null,
+    "order_index": 260
+  },
+  {
+    "slug": "so-phuc-nhan",
+    "name": "Phép nhân hai số phức",
+    "latex": "(a + bi)(c + di) = (ac - bd) + (ad + bc)i",
+    "category": "Đại số",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Nhân như đa thức và thay i² = −1.",
+    "variables": [
+      {
+        "symbol": "a, b, c, d",
+        "meaning": "các số thực"
+      }
+    ],
+    "tags": [
+      "số phức",
+      "phép nhân"
+    ],
+    "lesson_slug": null,
+    "order_index": 270
+  },
+  {
+    "slug": "so-phuc-luong-giac",
+    "name": "Dạng lượng giác của số phức",
+    "latex": "z = r(\\cos\\varphi + i\\sin\\varphi)",
+    "category": "Đại số",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Biểu diễn số phức theo môđun r và góc φ.",
+    "variables": [
+      {
+        "symbol": "r",
+        "meaning": "môđun"
+      },
+      {
+        "symbol": "φ",
+        "meaning": "argument của số phức"
+      }
+    ],
+    "tags": [
+      "số phức",
+      "lượng giác"
+    ],
+    "lesson_slug": null,
+    "order_index": 280
+  }
+]

@@ -1,0 +1,441 @@
+[
+  {
+    "slug": "gioi-han-day-nghich-dao",
+    "name": "Giới hạn của dãy nghịch đảo",
+    "latex": "\\lim_{n \\to \\infty} \\dfrac{1}{n} = 0",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Khi n càng lớn, 1/n càng nhỏ và tiến dần về 0.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số nguyên dương"
+      }
+    ],
+    "tags": [
+      "giới hạn",
+      "dãy số"
+    ],
+    "lesson_slug": null,
+    "order_index": 10
+  },
+  {
+    "slug": "dao-ham-luy-thua",
+    "name": "Đạo hàm",
+    "latex": "(x^n)' = nx^{n-1}",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của x mũ n bằng n nhân x mũ (n − 1).",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số mũ"
+      },
+      {
+        "symbol": "x",
+        "meaning": "biến số"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "lũy thừa"
+    ],
+    "lesson_slug": null,
+    "order_index": 20
+  },
+  {
+    "slug": "dao-ham-tong",
+    "name": "Đạo hàm của tổng",
+    "latex": "(u + v)' = u' + v'",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của tổng bằng tổng các đạo hàm.",
+    "variables": [
+      {
+        "symbol": "u, v",
+        "meaning": "các hàm số khả vi"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "tổng"
+    ],
+    "lesson_slug": null,
+    "order_index": 30
+  },
+  {
+    "slug": "dao-ham-tich",
+    "name": "Đạo hàm của tích",
+    "latex": "(uv)' = u'v + uv'",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của tích theo quy tắc tích.",
+    "variables": [
+      {
+        "symbol": "u, v",
+        "meaning": "các hàm số khả vi"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 40
+  },
+  {
+    "slug": "dao-ham-thuong",
+    "name": "Đạo hàm của thương",
+    "latex": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của thương theo quy tắc thương, với v khác 0.",
+    "variables": [
+      {
+        "symbol": "u, v",
+        "meaning": "các hàm số khả vi"
+      },
+      {
+        "symbol": "v",
+        "meaning": "mẫu khác 0"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "thương"
+    ],
+    "lesson_slug": null,
+    "order_index": 50
+  },
+  {
+    "slug": "dao-ham-ham-hop",
+    "name": "Đạo hàm của hàm hợp",
+    "latex": "y'_x = y'_u \\cdot u'_x",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Đạo hàm hàm hợp bằng tích đạo hàm ngoài và đạo hàm trong.",
+    "variables": [
+      {
+        "symbol": "y",
+        "meaning": "hàm hợp y = f(u(x))"
+      },
+      {
+        "symbol": "u",
+        "meaning": "hàm bên trong"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "hàm hợp"
+    ],
+    "lesson_slug": null,
+    "order_index": 60
+  },
+  {
+    "slug": "dao-ham-sin",
+    "name": "Đạo hàm của sin",
+    "latex": "(\\sin x)' = \\cos x",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của sin x là cos x.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "biến số, tính bằng radian"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "sin"
+    ],
+    "lesson_slug": null,
+    "order_index": 70
+  },
+  {
+    "slug": "dao-ham-cos",
+    "name": "Đạo hàm của côsin",
+    "latex": "(\\cos x)' = -\\sin x",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của cos x là trừ sin x.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "biến số, tính bằng radian"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "cos"
+    ],
+    "lesson_slug": null,
+    "order_index": 80
+  },
+  {
+    "slug": "dao-ham-tan",
+    "name": "Đạo hàm của tang",
+    "latex": "(\\tan x)' = \\dfrac{1}{\\cos^2 x}",
+    "category": "Giải tích",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Đạo hàm của tan x bằng nghịch đảo bình phương cos x.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "biến số, cos x ≠ 0"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "tang"
+    ],
+    "lesson_slug": null,
+    "order_index": 90
+  },
+  {
+    "slug": "dao-ham-e",
+    "name": "Đạo hàm của hàm mũ cơ số e",
+    "latex": "(e^x)' = e^x",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Hàm e mũ x có đạo hàm bằng chính nó.",
+    "variables": [
+      {
+        "symbol": "e",
+        "meaning": "số Ơ-le, e ≈ 2,718"
+      },
+      {
+        "symbol": "x",
+        "meaning": "biến số"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "hàm mũ"
+    ],
+    "lesson_slug": null,
+    "order_index": 100
+  },
+  {
+    "slug": "dao-ham-ln",
+    "name": "Đạo hàm của logarit tự nhiên",
+    "latex": "(\\ln x)' = \\dfrac{1}{x}",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Đạo hàm của ln x bằng 1/x, với x > 0.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "biến số dương"
+      }
+    ],
+    "tags": [
+      "đạo hàm",
+      "logarit"
+    ],
+    "lesson_slug": null,
+    "order_index": 110
+  },
+  {
+    "slug": "phuong-trinh-tiep-tuyen",
+    "name": "Phương trình tiếp tuyến",
+    "latex": "y = f'(x_0)(x - x_0) + f(x_0)",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Tiếp tuyến của đồ thị tại điểm có hoành độ x₀.",
+    "variables": [
+      {
+        "symbol": "x₀",
+        "meaning": "hoành độ tiếp điểm"
+      },
+      {
+        "symbol": "f'(x₀)",
+        "meaning": "hệ số góc tiếp tuyến"
+      }
+    ],
+    "tags": [
+      "tiếp tuyến",
+      "đạo hàm"
+    ],
+    "lesson_slug": null,
+    "order_index": 120
+  },
+  {
+    "slug": "dieu-kien-cuc-tri",
+    "name": "Điều kiện cực trị của hàm số",
+    "latex": "f'(x_0) = 0,\\quad f' \\text{ đổi dấu tại } x_0",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Đạo hàm bằng 0 và đổi dấu tại x₀ thì hàm số đạt cực trị tại đó.",
+    "variables": [
+      {
+        "symbol": "x₀",
+        "meaning": "điểm tới hạn"
+      },
+      {
+        "symbol": "f'",
+        "meaning": "đạo hàm"
+      }
+    ],
+    "tags": [
+      "cực trị",
+      "đạo hàm"
+    ],
+    "lesson_slug": "toan-12-don-dieu-cuc-tri",
+    "order_index": 130
+  },
+  {
+    "slug": "tiem-can-ngang",
+    "name": "Tiệm cận ngang",
+    "latex": "\\lim_{x \\to \\pm\\infty} f(x) = L \\Rightarrow y = L",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Nếu hàm số tiến tới L khi x ra vô cực thì y = L là tiệm cận ngang.",
+    "variables": [
+      {
+        "symbol": "L",
+        "meaning": "giới hạn hữu hạn"
+      }
+    ],
+    "tags": [
+      "tiệm cận",
+      "giới hạn"
+    ],
+    "lesson_slug": "toan-12-tiem-can-khao-sat",
+    "order_index": 140
+  },
+  {
+    "slug": "tiem-can-dung",
+    "name": "Tiệm cận đứng",
+    "latex": "\\lim_{x \\to x_0} f(x) = \\pm\\infty \\Rightarrow x = x_0",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Nếu hàm số tiến tới vô cực khi x tiến tới x₀ thì x = x₀ là tiệm cận đứng.",
+    "variables": [
+      {
+        "symbol": "x₀",
+        "meaning": "điểm hàm số không xác định hoặc tiến tới vô cực"
+      }
+    ],
+    "tags": [
+      "tiệm cận",
+      "giới hạn"
+    ],
+    "lesson_slug": "toan-12-tiem-can-khao-sat",
+    "order_index": 150
+  },
+  {
+    "slug": "nguyen-ham-luy-thua",
+    "name": "Nguyên hàm của lũy thừa",
+    "latex": "\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Công thức nguyên hàm cơ bản của x mũ n với n ≠ −1.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số mũ khác −1"
+      },
+      {
+        "symbol": "C",
+        "meaning": "hằng số tích phân"
+      }
+    ],
+    "tags": [
+      "nguyên hàm",
+      "lũy thừa"
+    ],
+    "lesson_slug": null,
+    "order_index": 160
+  },
+  {
+    "slug": "tich-phan-newton-leibniz",
+    "name": "Công thức Newton – Leibniz",
+    "latex": "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Tích phân xác định bằng hiệu giá trị nguyên hàm tại hai cận.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "một nguyên hàm của f"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "hai cận tích phân"
+      }
+    ],
+    "tags": [
+      "tích phân",
+      "Newton"
+    ],
+    "lesson_slug": null,
+    "order_index": 170
+  },
+  {
+    "slug": "dien-tich-hinh-phang",
+    "name": "Diện tích hình phẳng",
+    "latex": "S = \\int_a^b |f(x)|\\,dx",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Diện tích hình phẳng giới hạn bởi đồ thị hàm số và trục hoành.",
+    "variables": [
+      {
+        "symbol": "f(x)",
+        "meaning": "hàm số liên tục"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "hai cận"
+      }
+    ],
+    "tags": [
+      "tích phân",
+      "diện tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 180
+  },
+  {
+    "slug": "the-tich-vat-the",
+    "name": "Thể tích vật thể tròn xoay",
+    "latex": "V = \\pi\\int_a^b f^2(x)\\,dx",
+    "category": "Giải tích",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Thể tích khi quay hình phẳng quanh trục hoành.",
+    "variables": [
+      {
+        "symbol": "f(x)",
+        "meaning": "hàm số không âm"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "hai cận"
+      }
+    ],
+    "tags": [
+      "tích phân",
+      "thể tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 190
+  }
+]

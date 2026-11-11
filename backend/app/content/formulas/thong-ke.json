@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "trung-binh-cong",
+    "name": "Số trung bình cộng",
+    "latex": "\\bar{x} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}",
+    "category": "Thống kê",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Trung bình cộng bằng tổng các giá trị chia cho số giá trị.",
+    "variables": [
+      {
+        "symbol": "xᵢ",
+        "meaning": "các giá trị"
+      },
+      {
+        "symbol": "n",
+        "meaning": "số giá trị"
+      }
+    ],
+    "tags": [
+      "trung bình cộng",
+      "thống kê"
+    ],
+    "lesson_slug": "toan-4-trung-binh-cong",
+    "order_index": 10
+  },
+  {
+    "slug": "so-trung-vi",
+    "name": "Số trung vị",
+    "latex": "M_e = x_{\\frac{n+1}{2}}",
+    "category": "Thống kê",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Với mẫu đã sắp xếp và n lẻ, trung vị là giá trị ở chính giữa.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số giá trị, n lẻ"
+      },
+      {
+        "symbol": "x₍ₖ₎",
+        "meaning": "giá trị sau khi sắp xếp"
+      }
+    ],
+    "tags": [
+      "trung vị",
+      "thống kê"
+    ],
+    "lesson_slug": null,
+    "order_index": 20
+  },
+  {
+    "slug": "so-mot",
+    "name": "Mốt của mẫu số liệu",
+    "latex": "M_o = \\text{giá trị có tần số lớn nhất}",
+    "category": "Thống kê",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Mốt là giá trị xuất hiện nhiều nhất trong mẫu số liệu.",
+    "variables": [
+      {
+        "symbol": "Mₒ",
+        "meaning": "mốt"
+      },
+      {
+        "symbol": "tần số",
+        "meaning": "số lần xuất hiện"
+      }
+    ],
+    "tags": [
+      "mốt",
+      "thống kê"
+    ],
+    "lesson_slug": null,
+    "order_index": 30
+  },
+  {
+    "slug": "khoang-bien-thien",
+    "name": "Khoảng biến thiên",
+    "latex": "R = x_{\\max} - x_{\\min}",
+    "category": "Thống kê",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Khoảng biến thiên là hiệu giữa giá trị lớn nhất và nhỏ nhất.",
+    "variables": [
+      {
+        "symbol": "x_max, x_min",
+        "meaning": "giá trị lớn nhất và nhỏ nhất"
+      }
+    ],
+    "tags": [
+      "khoảng biến thiên",
+      "thống kê"
+    ],
+    "lesson_slug": null,
+    "order_index": 40
+  },
+  {
+    "slug": "phuong-sai-mau",
+    "name": "Phương sai của mẫu số liệu",
+    "latex": "s^2 = \\dfrac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2",
+    "category": "Thống kê",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Phương sai là trung bình bình phương độ lệch so với số trung bình.",
+    "variables": [
+      {
+        "symbol": "xᵢ",
+        "meaning": "các giá trị"
+      },
+      {
+        "symbol": "x̄",
+        "meaning": "trung bình cộng"
+      },
+      {
+        "symbol": "n",
+        "meaning": "số giá trị"
+      }
+    ],
+    "tags": [
+      "phương sai",
+      "thống kê"
+    ],
+    "lesson_slug": null,
+    "order_index": 50
+  },
+  {
+    "slug": "do-lech-chuan-mau",
+    "name": "Độ lệch chuẩn của mẫu số liệu",
+    "latex": "s = \\sqrt{s^2}",
+    "category": "Thống kê",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Độ lệch chuẩn là căn bậc hai của phương sai, cùng đơn vị với dữ liệu.",
+    "variables": [
+      {
+        "symbol": "s²",
+        "meaning": "phương sai mẫu"
+      }
+    ],
+    "tags": [
+      "độ lệch chuẩn",
+      "thống kê"
+    ],
+    "lesson_slug": null,
+    "order_index": 60
+  }
+]

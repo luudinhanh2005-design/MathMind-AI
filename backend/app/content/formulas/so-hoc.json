@@ -1,0 +1,535 @@
+[
+  {
+    "slug": "dem-so-luong",
+    "name": "Đếm số lượng",
+    "latex": "1,\\ 2,\\ 3,\\ \\ldots,\\ 10",
+    "category": "Số học",
+    "grade": 0,
+    "stage": "mam_non",
+    "description": "Mỗi đồ vật chỉ được đếm một lần; đếm theo thứ tự và kiểm tra lại để chắc chắn.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số lượng đồ vật đếm được"
+      }
+    ],
+    "tags": [
+      "đếm",
+      "mầm non"
+    ],
+    "lesson_slug": "mam-non-dem-1-10",
+    "order_index": 10
+  },
+  {
+    "slug": "so-sanh-nhieu-it",
+    "name": "So sánh nhiều hơn, ít hơn",
+    "latex": "5 > 3,\\qquad 2 < 4,\\qquad 6 = 6",
+    "category": "Số học",
+    "grade": 0,
+    "stage": "mam_non",
+    "description": "Dấu > nghĩa là lớn hơn, dấu < nghĩa là nhỏ hơn, dấu = nghĩa là bằng nhau.",
+    "variables": [
+      {
+        "symbol": ">",
+        "meaning": "lớn hơn"
+      },
+      {
+        "symbol": "<",
+        "meaning": "nhỏ hơn"
+      },
+      {
+        "symbol": "=",
+        "meaning": "bằng nhau"
+      }
+    ],
+    "tags": [
+      "so sánh",
+      "mầm non"
+    ],
+    "lesson_slug": "mam-non-so-sanh-nhieu-it",
+    "order_index": 20
+  },
+  {
+    "slug": "cong-giao-hoan",
+    "name": "Tính giao hoán của phép cộng",
+    "latex": "a + b = b + a",
+    "category": "Số học",
+    "grade": 1,
+    "stage": "tieu_hoc",
+    "description": "Đổi chỗ hai số hạng thì tổng không thay đổi, giúp tính nhanh hơn.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai số hạng bất kỳ"
+      }
+    ],
+    "tags": [
+      "phép cộng",
+      "giao hoán"
+    ],
+    "lesson_slug": "toan-1-cong-tru-20",
+    "order_index": 30
+  },
+  {
+    "slug": "phep-tru",
+    "name": "Quan hệ giữa phép cộng và phép trừ",
+    "latex": "a - b = c \\iff a = b + c",
+    "category": "Số học",
+    "grade": 1,
+    "stage": "tieu_hoc",
+    "description": "Muốn kiểm tra phép trừ, cộng hiệu với số trừ để được số bị trừ ban đầu.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số bị trừ"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số trừ"
+      },
+      {
+        "symbol": "c",
+        "meaning": "hiệu"
+      }
+    ],
+    "tags": [
+      "phép trừ",
+      "kiểm tra"
+    ],
+    "lesson_slug": null,
+    "order_index": 40
+  },
+  {
+    "slug": "doc-viet-so-hai-chu-so",
+    "name": "Cấu tạo số có hai chữ số",
+    "latex": "\\overline{ab} = 10a + b",
+    "category": "Số học",
+    "grade": 1,
+    "stage": "tieu_hoc",
+    "description": "Chữ số hàng chục có giá trị gấp mười lần chữ số hàng đơn vị.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "chữ số hàng chục, a ≠ 0"
+      },
+      {
+        "symbol": "b",
+        "meaning": "chữ số hàng đơn vị"
+      }
+    ],
+    "tags": [
+      "số có hai chữ số",
+      "hàng chục"
+    ],
+    "lesson_slug": "toan-1-doc-viet-so",
+    "order_index": 50
+  },
+  {
+    "slug": "nhan-giao-hoan",
+    "name": "Tính giao hoán của phép nhân",
+    "latex": "a \\times b = b \\times a",
+    "category": "Số học",
+    "grade": 2,
+    "stage": "tieu_hoc",
+    "description": "Đổi chỗ hai thừa số thì tích không đổi, thuận tiện khi học bảng nhân.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai thừa số"
+      }
+    ],
+    "tags": [
+      "phép nhân",
+      "giao hoán"
+    ],
+    "lesson_slug": "toan-2-bang-nhan-2-5",
+    "order_index": 60
+  },
+  {
+    "slug": "chia-co-du",
+    "name": "Phép chia có dư",
+    "latex": "a = bq + r,\\quad 0 \\le r < b",
+    "category": "Số học",
+    "grade": 3,
+    "stage": "tieu_hoc",
+    "description": "Số dư luôn nhỏ hơn số chia; khi r = 0 ta có phép chia hết.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số bị chia"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số chia, b ≠ 0"
+      },
+      {
+        "symbol": "q",
+        "meaning": "thương"
+      },
+      {
+        "symbol": "r",
+        "meaning": "số dư"
+      }
+    ],
+    "tags": [
+      "chia có dư",
+      "số dư"
+    ],
+    "lesson_slug": "toan-3-nhan-so-co-ba-chu-so",
+    "order_index": 70
+  },
+  {
+    "slug": "phan-so-bang-nhau",
+    "name": "Phân số bằng nhau",
+    "latex": "\\dfrac{a}{b} = \\dfrac{a \\cdot m}{b \\cdot m}\\quad (m \\ne 0)",
+    "category": "Số học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Nhân cả tử và mẫu với cùng một số khác 0 thì được phân số bằng phân số ban đầu.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "tử và mẫu"
+      },
+      {
+        "symbol": "m",
+        "meaning": "số nhân chung khác 0"
+      }
+    ],
+    "tags": [
+      "phân số bằng nhau",
+      "rút gọn"
+    ],
+    "lesson_slug": "toan-4-phan-so",
+    "order_index": 80
+  },
+  {
+    "slug": "cong-phan-so",
+    "name": "Cộng hai phân số",
+    "latex": "\\dfrac{a}{b} + \\dfrac{c}{d} = \\dfrac{ad + bc}{bd}",
+    "category": "Số học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Quy đồng mẫu rồi cộng tử; kết quả nên rút gọn về phân số tối giản.",
+    "variables": [
+      {
+        "symbol": "a, c",
+        "meaning": "các tử số"
+      },
+      {
+        "symbol": "b, d",
+        "meaning": "các mẫu số khác 0"
+      }
+    ],
+    "tags": [
+      "cộng phân số",
+      "quy đồng"
+    ],
+    "lesson_slug": "toan-4-cong-tru-phan-so",
+    "order_index": 90
+  },
+  {
+    "slug": "nhan-phan-so",
+    "name": "Nhân hai phân số",
+    "latex": "\\dfrac{a}{b} \\cdot \\dfrac{c}{d} = \\dfrac{ac}{bd}",
+    "category": "Số học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Nhân tử với tử, mẫu với mẫu rồi rút gọn kết quả.",
+    "variables": [
+      {
+        "symbol": "a, c",
+        "meaning": "các tử số"
+      },
+      {
+        "symbol": "b, d",
+        "meaning": "các mẫu số khác 0"
+      }
+    ],
+    "tags": [
+      "nhân phân số"
+    ],
+    "lesson_slug": null,
+    "order_index": 100
+  },
+  {
+    "slug": "chia-phan-so",
+    "name": "Chia hai phân số",
+    "latex": "\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c}",
+    "category": "Số học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Chia cho một phân số là nhân với phân số nghịch đảo của nó.",
+    "variables": [
+      {
+        "symbol": "a, c",
+        "meaning": "các tử số"
+      },
+      {
+        "symbol": "b, d",
+        "meaning": "các mẫu số khác 0"
+      }
+    ],
+    "tags": [
+      "chia phân số",
+      "nghịch đảo"
+    ],
+    "lesson_slug": null,
+    "order_index": 110
+  },
+  {
+    "slug": "so-thap-phan",
+    "name": "Số thập phân viết dưới dạng phân số",
+    "latex": "0{,}25 = \\dfrac{25}{100} = \\dfrac{1}{4}",
+    "category": "Số học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Đếm số chữ số sau dấu phẩy để chọn mẫu số 10, 100, 1000… rồi rút gọn.",
+    "variables": [
+      {
+        "symbol": "0,25",
+        "meaning": "số thập phân có hai chữ số sau dấu phẩy"
+      }
+    ],
+    "tags": [
+      "số thập phân",
+      "phân số"
+    ],
+    "lesson_slug": "toan-5-so-thap-phan",
+    "order_index": 120
+  },
+  {
+    "slug": "nhan-so-thap-phan-voi-10",
+    "name": "Nhân số thập phân với 10",
+    "latex": "1{,}25 \\times 10 = 12{,}5",
+    "category": "Số học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Nhân với 10 chỉ cần dời dấu phẩy sang phải một chữ số.",
+    "variables": [
+      {
+        "symbol": "10",
+        "meaning": "lũy thừa của 10"
+      }
+    ],
+    "tags": [
+      "số thập phân",
+      "nhân nhẩm"
+    ],
+    "lesson_slug": "toan-5-so-thap-phan",
+    "order_index": 130
+  },
+  {
+    "slug": "ti-so-phan-tram",
+    "name": "Tỉ số phần trăm",
+    "latex": "\\dfrac{a}{b} = \\dfrac{a \\cdot 100}{b}\\,\\%",
+    "category": "Số học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Muốn đổi tỉ số sang phần trăm, nhân tỉ số với 100 rồi viết kí hiệu %.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "đại lượng được so sánh"
+      },
+      {
+        "symbol": "b",
+        "meaning": "đại lượng gốc, b ≠ 0"
+      }
+    ],
+    "tags": [
+      "phần trăm",
+      "tỉ số"
+    ],
+    "lesson_slug": "toan-5-ti-so-phan-tram",
+    "order_index": 140
+  },
+  {
+    "slug": "phan-tram-cua-mot-so",
+    "name": "Tìm phần trăm của một số",
+    "latex": "a\\% \\text{ của } b = \\dfrac{a \\cdot b}{100}",
+    "category": "Số học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Lấy số đó nhân với phần trăm rồi chia 100, thường dùng khi tính giảm giá.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số phần trăm"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số ban đầu"
+      }
+    ],
+    "tags": [
+      "phần trăm",
+      "giảm giá"
+    ],
+    "lesson_slug": "toan-5-ti-so-phan-tram",
+    "order_index": 150
+  },
+  {
+    "slug": "cong-so-nguyen-khac-dau",
+    "name": "Cộng hai số nguyên khác dấu",
+    "latex": "a + (-b) = a - b",
+    "category": "Số học",
+    "grade": 6,
+    "stage": "thcs",
+    "description": "Cộng với số âm tương đương trừ đi giá trị tuyệt đối của nó.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số nguyên thứ nhất"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số nguyên dương"
+      }
+    ],
+    "tags": [
+      "số nguyên",
+      "cộng trừ"
+    ],
+    "lesson_slug": "toan-6-so-nguyen",
+    "order_index": 160
+  },
+  {
+    "slug": "gia-tri-tuyet-doi",
+    "name": "Giá trị tuyệt đối",
+    "latex": "|a| = \\begin{cases} a & a \\ge 0 \\\\ -a & a < 0 \\end{cases}",
+    "category": "Số học",
+    "grade": 6,
+    "stage": "thcs",
+    "description": "Giá trị tuyệt đối là khoảng cách từ số đến 0 nên luôn không âm.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số thực bất kỳ"
+      }
+    ],
+    "tags": [
+      "giá trị tuyệt đối",
+      "số nguyên"
+    ],
+    "lesson_slug": null,
+    "order_index": 170
+  },
+  {
+    "slug": "so-huu-ti",
+    "name": "Tập hợp số hữu tỉ",
+    "latex": "\\mathbb{Q} = \\left\\{ \\dfrac{a}{b} \\mid a, b \\in \\mathbb{Z},\\ b \\ne 0 \\right\\}",
+    "category": "Số học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Số hữu tỉ là số viết được dưới dạng phân số với tử và mẫu nguyên, mẫu khác 0.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "tử số nguyên"
+      },
+      {
+        "symbol": "b",
+        "meaning": "mẫu số nguyên khác 0"
+      }
+    ],
+    "tags": [
+      "số hữu tỉ",
+      "tập hợp"
+    ],
+    "lesson_slug": "toan-7-so-huu-ti",
+    "order_index": 180
+  },
+  {
+    "slug": "nhan-luy-thua",
+    "name": "Nhân hai lũy thừa cùng cơ số",
+    "latex": "a^m \\cdot a^n = a^{m+n}",
+    "category": "Số học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Giữ nguyên cơ số và cộng các số mũ khi nhân hai lũy thừa cùng cơ số.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số khác 0"
+      },
+      {
+        "symbol": "m, n",
+        "meaning": "các số mũ"
+      }
+    ],
+    "tags": [
+      "lũy thừa",
+      "số mũ"
+    ],
+    "lesson_slug": "toan-7-luy-thua-can-bac-hai",
+    "order_index": 190
+  },
+  {
+    "slug": "chia-luy-thua",
+    "name": "Chia hai lũy thừa cùng cơ số",
+    "latex": "\\dfrac{a^m}{a^n} = a^{m-n}\\quad (a \\ne 0,\\ m \\ge n)",
+    "category": "Số học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Giữ nguyên cơ số và trừ số mũ khi chia hai lũy thừa cùng cơ số.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số khác 0"
+      },
+      {
+        "symbol": "m, n",
+        "meaning": "các số mũ, m ≥ n"
+      }
+    ],
+    "tags": [
+      "lũy thừa",
+      "chia"
+    ],
+    "lesson_slug": null,
+    "order_index": 200
+  },
+  {
+    "slug": "can-bac-hai-so-hoc",
+    "name": "Căn bậc hai số học",
+    "latex": "\\sqrt{a^2} = |a|",
+    "category": "Số học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Căn bậc hai số học luôn không âm, nên phải lấy giá trị tuyệt đối.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "số thực bất kỳ"
+      }
+    ],
+    "tags": [
+      "căn bậc hai",
+      "giá trị tuyệt đối"
+    ],
+    "lesson_slug": "toan-7-luy-thua-can-bac-hai",
+    "order_index": 210
+  },
+  {
+    "slug": "can-thuc-tich",
+    "name": "Khai căn một tích",
+    "latex": "\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}\\quad (a, b \\ge 0)",
+    "category": "Số học",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Căn của tích bằng tích các căn khi các biểu thức dưới căn không âm.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "các số không âm"
+      }
+    ],
+    "tags": [
+      "căn thức",
+      "rút gọn"
+    ],
+    "lesson_slug": "toan-9-can-bac-hai",
+    "order_index": 220
+  }
+]

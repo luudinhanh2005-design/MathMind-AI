@@ -1,0 +1,813 @@
+[
+  {
+    "slug": "chu-vi-hinh-vuong",
+    "name": "Chu vi hình vuông",
+    "latex": "P = 4a",
+    "category": "Hình học",
+    "grade": 3,
+    "stage": "tieu_hoc",
+    "description": "Chu vi hình vuông bằng độ dài một cạnh nhân bốn.",
+    "variables": [
+      {
+        "symbol": "P",
+        "meaning": "chu vi"
+      },
+      {
+        "symbol": "a",
+        "meaning": "độ dài cạnh"
+      }
+    ],
+    "tags": [
+      "chu vi",
+      "hình vuông"
+    ],
+    "lesson_slug": "toan-3-chu-vi",
+    "order_index": 10
+  },
+  {
+    "slug": "chu-vi-hinh-chu-nhat",
+    "name": "Chu vi hình chữ nhật",
+    "latex": "P = 2(a + b)",
+    "category": "Hình học",
+    "grade": 3,
+    "stage": "tieu_hoc",
+    "description": "Chu vi hình chữ nhật bằng hai lần tổng chiều dài và chiều rộng.",
+    "variables": [
+      {
+        "symbol": "P",
+        "meaning": "chu vi"
+      },
+      {
+        "symbol": "a",
+        "meaning": "chiều dài"
+      },
+      {
+        "symbol": "b",
+        "meaning": "chiều rộng"
+      }
+    ],
+    "tags": [
+      "chu vi",
+      "hình chữ nhật"
+    ],
+    "lesson_slug": "toan-3-chu-vi",
+    "order_index": 20
+  },
+  {
+    "slug": "dien-tich-hinh-vuong",
+    "name": "Diện tích hình vuông",
+    "latex": "S = a^2",
+    "category": "Hình học",
+    "grade": 3,
+    "stage": "tieu_hoc",
+    "description": "Diện tích hình vuông bằng cạnh nhân với chính nó.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "a",
+        "meaning": "độ dài cạnh"
+      }
+    ],
+    "tags": [
+      "diện tích",
+      "hình vuông"
+    ],
+    "lesson_slug": "toan-3-dien-tich",
+    "order_index": 30
+  },
+  {
+    "slug": "dien-tich-hinh-chu-nhat",
+    "name": "Diện tích hình chữ nhật",
+    "latex": "S = ab",
+    "category": "Hình học",
+    "grade": 3,
+    "stage": "tieu_hoc",
+    "description": "Diện tích hình chữ nhật bằng chiều dài nhân chiều rộng.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "a",
+        "meaning": "chiều dài"
+      },
+      {
+        "symbol": "b",
+        "meaning": "chiều rộng"
+      }
+    ],
+    "tags": [
+      "diện tích",
+      "hình chữ nhật"
+    ],
+    "lesson_slug": "toan-3-dien-tich",
+    "order_index": 40
+  },
+  {
+    "slug": "dien-tich-hinh-binh-hanh",
+    "name": "Diện tích hình bình hành",
+    "latex": "S = ah",
+    "category": "Hình học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Diện tích hình bình hành bằng cạnh đáy nhân chiều cao tương ứng.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "a",
+        "meaning": "cạnh đáy"
+      },
+      {
+        "symbol": "h",
+        "meaning": "chiều cao"
+      }
+    ],
+    "tags": [
+      "hình bình hành",
+      "diện tích"
+    ],
+    "lesson_slug": "toan-4-hinh-binh-hanh-thoi",
+    "order_index": 50
+  },
+  {
+    "slug": "dien-tich-hinh-thoi",
+    "name": "Diện tích hình thoi",
+    "latex": "S = \\dfrac{1}{2} d_1 d_2",
+    "category": "Hình học",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Diện tích hình thoi bằng nửa tích hai đường chéo.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "d₁, d₂",
+        "meaning": "hai đường chéo"
+      }
+    ],
+    "tags": [
+      "hình thoi",
+      "diện tích"
+    ],
+    "lesson_slug": "toan-4-hinh-binh-hanh-thoi",
+    "order_index": 60
+  },
+  {
+    "slug": "chu-vi-hinh-tron",
+    "name": "Chu vi hình tròn",
+    "latex": "C = 2\\pi r",
+    "category": "Hình học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Chu vi hình tròn bằng hai lần số pi nhân bán kính.",
+    "variables": [
+      {
+        "symbol": "C",
+        "meaning": "chu vi"
+      },
+      {
+        "symbol": "r",
+        "meaning": "bán kính"
+      },
+      {
+        "symbol": "π ≈ 3,14",
+        "meaning": "hằng số pi"
+      }
+    ],
+    "tags": [
+      "hình tròn",
+      "chu vi"
+    ],
+    "lesson_slug": "toan-5-hinh-tron",
+    "order_index": 70
+  },
+  {
+    "slug": "dien-tich-hinh-tron",
+    "name": "Diện tích hình tròn",
+    "latex": "S = \\pi r^2",
+    "category": "Hình học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Diện tích hình tròn bán kính r.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "r",
+        "meaning": "bán kính"
+      },
+      {
+        "symbol": "π ≈ 3,14",
+        "meaning": "hằng số pi"
+      }
+    ],
+    "tags": [
+      "hình tròn",
+      "diện tích"
+    ],
+    "lesson_slug": "toan-5-hinh-tron",
+    "order_index": 80
+  },
+  {
+    "slug": "the-tich-hinh-hop-chu-nhat",
+    "name": "Thể tích hình hộp chữ nhật",
+    "latex": "V = abc",
+    "category": "Hình học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Thể tích hình hộp chữ nhật bằng tích ba kích thước.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "thể tích"
+      },
+      {
+        "symbol": "a, b, c",
+        "meaning": "ba kích thước"
+      }
+    ],
+    "tags": [
+      "thể tích",
+      "hình hộp"
+    ],
+    "lesson_slug": "toan-5-the-tich",
+    "order_index": 90
+  },
+  {
+    "slug": "the-tich-hinh-lap-phuong",
+    "name": "Thể tích hình lập phương",
+    "latex": "V = a^3",
+    "category": "Hình học",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Thể tích hình lập phương bằng cạnh mũ ba.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "thể tích"
+      },
+      {
+        "symbol": "a",
+        "meaning": "độ dài cạnh"
+      }
+    ],
+    "tags": [
+      "thể tích",
+      "lập phương"
+    ],
+    "lesson_slug": "toan-5-the-tich",
+    "order_index": 100
+  },
+  {
+    "slug": "tong-ba-goc-tam-giac",
+    "name": "Tổng ba góc của một tam giác",
+    "latex": "\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ",
+    "category": "Hình học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Tổng số đo ba góc trong của mọi tam giác luôn bằng 180 độ.",
+    "variables": [
+      {
+        "symbol": "A, B, C",
+        "meaning": "ba góc trong tam giác"
+      }
+    ],
+    "tags": [
+      "tam giác",
+      "tổng góc"
+    ],
+    "lesson_slug": "toan-7-tong-goc-tam-giac",
+    "order_index": 110
+  },
+  {
+    "slug": "goc-ngoai-tam-giac",
+    "name": "Góc ngoài của tam giác",
+    "latex": "\\widehat{ACx} = \\widehat{A} + \\widehat{B}",
+    "category": "Hình học",
+    "grade": 7,
+    "stage": "thcs",
+    "description": "Góc ngoài bằng tổng hai góc trong không kề với nó.",
+    "variables": [
+      {
+        "symbol": "ACx",
+        "meaning": "góc ngoài tại đỉnh C"
+      },
+      {
+        "symbol": "A, B",
+        "meaning": "hai góc trong không kề"
+      }
+    ],
+    "tags": [
+      "góc ngoài",
+      "tam giác"
+    ],
+    "lesson_slug": "toan-7-tong-goc-tam-giac",
+    "order_index": 120
+  },
+  {
+    "slug": "dinh-ly-thales",
+    "name": "Định lý Thales",
+    "latex": "\\dfrac{AM}{MB} = \\dfrac{AN}{NC}",
+    "category": "Hình học",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Đường thẳng song song với một cạnh tam giác chia hai cạnh còn lại thành các đoạn tỉ lệ.",
+    "variables": [
+      {
+        "symbol": "AM, MB",
+        "meaning": "các đoạn trên cạnh AB"
+      },
+      {
+        "symbol": "AN, NC",
+        "meaning": "các đoạn trên cạnh AC"
+      }
+    ],
+    "tags": [
+      "Thales",
+      "tỉ lệ"
+    ],
+    "lesson_slug": "toan-8-thales",
+    "order_index": 130
+  },
+  {
+    "slug": "tam-giac-dong-dang",
+    "name": "Tỉ số đồng dạng",
+    "latex": "\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'} = \\dfrac{CA}{C'A'} = k",
+    "category": "Hình học",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Hai tam giác đồng dạng có các cạnh tương ứng tỉ lệ với cùng tỉ số k.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "tỉ số đồng dạng"
+      }
+    ],
+    "tags": [
+      "đồng dạng",
+      "tỉ số"
+    ],
+    "lesson_slug": "toan-8-thales",
+    "order_index": 140
+  },
+  {
+    "slug": "ti-so-dien-tich-dong-dang",
+    "name": "Tỉ số diện tích hai tam giác đồng dạng",
+    "latex": "\\dfrac{S_{ABC}}{S_{A'B'C'}} = k^2",
+    "category": "Hình học",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Diện tích hai tam giác đồng dạng tỉ lệ với bình phương tỉ số đồng dạng.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "k",
+        "meaning": "tỉ số đồng dạng"
+      }
+    ],
+    "tags": [
+      "đồng dạng",
+      "diện tích"
+    ],
+    "lesson_slug": "toan-8-thales",
+    "order_index": 150
+  },
+  {
+    "slug": "dinh-ly-pythagoras",
+    "name": "Định lý Pythagoras",
+    "latex": "a^2 + b^2 = c^2",
+    "category": "Hình học",
+    "grade": 8,
+    "stage": "thcs",
+    "description": "Trong tam giác vuông, tổng bình phương hai cạnh góc vuông bằng bình phương cạnh huyền.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai cạnh góc vuông"
+      },
+      {
+        "symbol": "c",
+        "meaning": "cạnh huyền"
+      }
+    ],
+    "tags": [
+      "Pythagoras",
+      "tam giác vuông"
+    ],
+    "lesson_slug": null,
+    "order_index": 160
+  },
+  {
+    "slug": "he-thuc-canh-goc-vuong",
+    "name": "Hệ thức cạnh góc vuông và hình chiếu",
+    "latex": "b^2 = ab',\\quad c^2 = ac'",
+    "category": "Hình học",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Bình phương mỗi cạnh góc vuông bằng cạnh huyền nhân hình chiếu của nó.",
+    "variables": [
+      {
+        "symbol": "b, c",
+        "meaning": "hai cạnh góc vuông"
+      },
+      {
+        "symbol": "a",
+        "meaning": "cạnh huyền"
+      },
+      {
+        "symbol": "b', c'",
+        "meaning": "hình chiếu tương ứng"
+      }
+    ],
+    "tags": [
+      "hệ thức lượng",
+      "hình chiếu"
+    ],
+    "lesson_slug": "toan-9-he-thuc-luong",
+    "order_index": 170
+  },
+  {
+    "slug": "he-thuc-duong-cao",
+    "name": "Hệ thức đường cao",
+    "latex": "h^2 = b'c'",
+    "category": "Hình học",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Bình phương đường cao ứng với cạnh huyền bằng tích hai hình chiếu.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "đường cao"
+      },
+      {
+        "symbol": "b', c'",
+        "meaning": "hai hình chiếu"
+      }
+    ],
+    "tags": [
+      "hệ thức lượng",
+      "đường cao"
+    ],
+    "lesson_slug": "toan-9-he-thuc-luong",
+    "order_index": 180
+  },
+  {
+    "slug": "he-thuc-nghich-dao-duong-cao",
+    "name": "Hệ thức nghịch đảo của đường cao",
+    "latex": "\\dfrac{1}{h^2} = \\dfrac{1}{b^2} + \\dfrac{1}{c^2}",
+    "category": "Hình học",
+    "grade": 9,
+    "stage": "thcs",
+    "description": "Nghịch đảo bình phương đường cao bằng tổng nghịch đảo bình phương hai cạnh góc vuông.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "đường cao"
+      },
+      {
+        "symbol": "b, c",
+        "meaning": "hai cạnh góc vuông"
+      }
+    ],
+    "tags": [
+      "hệ thức lượng",
+      "đường cao"
+    ],
+    "lesson_slug": "toan-9-he-thuc-luong",
+    "order_index": 190
+  },
+  {
+    "slug": "dinh-ly-cosin",
+    "name": "Hệ thức lượng trong tam giác",
+    "latex": "a^2 = b^2 + c^2 - 2bc\\cos A",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Định lý côsin trong tam giác, dùng khi biết hai cạnh và góc xen giữa.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cạnh đối góc A"
+      },
+      {
+        "symbol": "b, c",
+        "meaning": "hai cạnh kề góc A"
+      },
+      {
+        "symbol": "A",
+        "meaning": "góc xen giữa b và c"
+      }
+    ],
+    "tags": [
+      "côsin",
+      "tam giác"
+    ],
+    "lesson_slug": "toan-10-cosin-sin",
+    "order_index": 200
+  },
+  {
+    "slug": "dinh-ly-sin",
+    "name": "Định lý sin",
+    "latex": "\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Tỉ số giữa mỗi cạnh và sin góc đối diện bằng hai lần bán kính đường tròn ngoại tiếp.",
+    "variables": [
+      {
+        "symbol": "a, b, c",
+        "meaning": "ba cạnh"
+      },
+      {
+        "symbol": "A, B, C",
+        "meaning": "các góc đối diện"
+      },
+      {
+        "symbol": "R",
+        "meaning": "bán kính ngoại tiếp"
+      }
+    ],
+    "tags": [
+      "định lý sin",
+      "tam giác"
+    ],
+    "lesson_slug": "toan-10-cosin-sin",
+    "order_index": 210
+  },
+  {
+    "slug": "dien-tich-tam-giac",
+    "name": "Diện tích tam giác theo hai cạnh và góc",
+    "latex": "S = \\dfrac{1}{2}ab\\sin C",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Diện tích tam giác bằng nửa tích hai cạnh nhân sin góc xen giữa.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "hai cạnh"
+      },
+      {
+        "symbol": "C",
+        "meaning": "góc xen giữa"
+      }
+    ],
+    "tags": [
+      "diện tích",
+      "tam giác"
+    ],
+    "lesson_slug": "toan-10-cosin-sin",
+    "order_index": 220
+  },
+  {
+    "slug": "dien-tich-heron",
+    "name": "Công thức Heron",
+    "latex": "S = \\sqrt{p(p-a)(p-b)(p-c)}",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Tính diện tích tam giác khi biết ba cạnh thông qua nửa chu vi.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "a, b, c",
+        "meaning": "ba cạnh"
+      },
+      {
+        "symbol": "p",
+        "meaning": "nửa chu vi"
+      }
+    ],
+    "tags": [
+      "Heron",
+      "diện tích"
+    ],
+    "lesson_slug": "toan-10-cosin-sin",
+    "order_index": 230
+  },
+  {
+    "slug": "do-dai-vecto",
+    "name": "Độ dài vectơ",
+    "latex": "|\\vec{u}| = \\sqrt{x^2 + y^2}",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Độ dài vectơ trong mặt phẳng tọa độ tính theo định lý Pythagoras.",
+    "variables": [
+      {
+        "symbol": "u",
+        "meaning": "vectơ có tọa độ (x; y)"
+      }
+    ],
+    "tags": [
+      "vectơ",
+      "tọa độ"
+    ],
+    "lesson_slug": null,
+    "order_index": 240
+  },
+  {
+    "slug": "tich-vo-huong",
+    "name": "Tích vô hướng hai vectơ",
+    "latex": "\\vec{a} \\cdot \\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\cos\\alpha",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Tích vô hướng bằng tích độ dài hai vectơ nhân côsin góc giữa chúng.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai vectơ"
+      },
+      {
+        "symbol": "α",
+        "meaning": "góc giữa hai vectơ"
+      }
+    ],
+    "tags": [
+      "vectơ",
+      "tích vô hướng"
+    ],
+    "lesson_slug": null,
+    "order_index": 250
+  },
+  {
+    "slug": "phuong-trinh-duong-tron",
+    "name": "Phương trình đường tròn",
+    "latex": "(x - a)^2 + (y - b)^2 = R^2",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Đường tròn tâm I(a; b) bán kính R có phương trình chính tắc như trên.",
+    "variables": [
+      {
+        "symbol": "I(a; b)",
+        "meaning": "tâm đường tròn"
+      },
+      {
+        "symbol": "R",
+        "meaning": "bán kính"
+      }
+    ],
+    "tags": [
+      "đường tròn",
+      "phương trình"
+    ],
+    "lesson_slug": null,
+    "order_index": 260
+  },
+  {
+    "slug": "khoang-cach-diem-duong-thang",
+    "name": "Khoảng cách từ điểm đến đường thẳng",
+    "latex": "d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}",
+    "category": "Hình học",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Khoảng cách từ M(x₀; y₀) đến đường thẳng ax + by + c = 0.",
+    "variables": [
+      {
+        "symbol": "M(x₀; y₀)",
+        "meaning": "điểm cần tính"
+      },
+      {
+        "symbol": "Δ: ax + by + c = 0",
+        "meaning": "đường thẳng"
+      }
+    ],
+    "tags": [
+      "khoảng cách",
+      "đường thẳng"
+    ],
+    "lesson_slug": null,
+    "order_index": 270
+  },
+  {
+    "slug": "the-tich-khoi-chop",
+    "name": "Thể tích khối chóp",
+    "latex": "V = \\dfrac{1}{3}Bh",
+    "category": "Hình học",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Thể tích khối chóp bằng một phần ba diện tích đáy nhân chiều cao.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "thể tích"
+      },
+      {
+        "symbol": "B",
+        "meaning": "diện tích đáy"
+      },
+      {
+        "symbol": "h",
+        "meaning": "chiều cao"
+      }
+    ],
+    "tags": [
+      "khối chóp",
+      "thể tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 280
+  },
+  {
+    "slug": "the-tich-khoi-lang-tru",
+    "name": "Thể tích khối lăng trụ",
+    "latex": "V = Bh",
+    "category": "Hình học",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Thể tích khối lăng trụ bằng diện tích đáy nhân chiều cao.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "thể tích"
+      },
+      {
+        "symbol": "B",
+        "meaning": "diện tích đáy"
+      },
+      {
+        "symbol": "h",
+        "meaning": "chiều cao"
+      }
+    ],
+    "tags": [
+      "lăng trụ",
+      "thể tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 290
+  },
+  {
+    "slug": "dien-tich-mat-cau",
+    "name": "Diện tích mặt cầu",
+    "latex": "S = 4\\pi R^2",
+    "category": "Hình học",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Diện tích mặt cầu bằng bốn lần pi nhân bình phương bán kính.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "diện tích"
+      },
+      {
+        "symbol": "R",
+        "meaning": "bán kính"
+      }
+    ],
+    "tags": [
+      "mặt cầu",
+      "diện tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 300
+  },
+  {
+    "slug": "the-tich-khoi-cau",
+    "name": "Thể tích khối cầu",
+    "latex": "V = \\dfrac{4}{3}\\pi R^3",
+    "category": "Hình học",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Thể tích khối cầu bằng bốn phần ba pi nhân lập phương bán kính.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "thể tích"
+      },
+      {
+        "symbol": "R",
+        "meaning": "bán kính"
+      }
+    ],
+    "tags": [
+      "khối cầu",
+      "thể tích"
+    ],
+    "lesson_slug": null,
+    "order_index": 310
+  }
+]

@@ -1,0 +1,350 @@
+[
+  {
+    "slug": "he-thuc-luong-giac-co-ban",
+    "name": "Hệ thức lượng giác cơ bản",
+    "latex": "\\sin^2\\alpha + \\cos^2\\alpha = 1",
+    "category": "Lượng giác",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Tổng bình phương sin và côsin của cùng một góc luôn bằng 1.",
+    "variables": [
+      {
+        "symbol": "α",
+        "meaning": "góc lượng giác"
+      }
+    ],
+    "tags": [
+      "sin",
+      "cos"
+    ],
+    "lesson_slug": "toan-10-gia-tri-luong-giac",
+    "order_index": 10
+  },
+  {
+    "slug": "tan-dinh-nghia",
+    "name": "Định nghĩa tang",
+    "latex": "\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}",
+    "category": "Lượng giác",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Tang là tỉ số giữa sin và côsin, xác định khi côsin khác 0.",
+    "variables": [
+      {
+        "symbol": "α",
+        "meaning": "góc lượng giác"
+      }
+    ],
+    "tags": [
+      "tang",
+      "tỉ số"
+    ],
+    "lesson_slug": "toan-10-gia-tri-luong-giac",
+    "order_index": 20
+  },
+  {
+    "slug": "cot-dinh-nghia",
+    "name": "Định nghĩa côtang",
+    "latex": "\\cot\\alpha = \\dfrac{\\cos\\alpha}{\\sin\\alpha}",
+    "category": "Lượng giác",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Côtang là tỉ số giữa côsin và sin, xác định khi sin khác 0.",
+    "variables": [
+      {
+        "symbol": "α",
+        "meaning": "góc lượng giác"
+      }
+    ],
+    "tags": [
+      "côtang",
+      "tỉ số"
+    ],
+    "lesson_slug": "toan-10-gia-tri-luong-giac",
+    "order_index": 30
+  },
+  {
+    "slug": "cung-lien-bu-sin",
+    "name": "Sin của hai góc bù nhau",
+    "latex": "\\sin(180^\\circ - \\alpha) = \\sin\\alpha",
+    "category": "Lượng giác",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Hai góc bù nhau có sin bằng nhau.",
+    "variables": [
+      {
+        "symbol": "α",
+        "meaning": "góc nhọn bất kỳ"
+      }
+    ],
+    "tags": [
+      "góc bù",
+      "sin"
+    ],
+    "lesson_slug": "toan-10-gia-tri-luong-giac",
+    "order_index": 40
+  },
+  {
+    "slug": "cung-lien-bu-cos",
+    "name": "Côsin của hai góc bù nhau",
+    "latex": "\\cos(180^\\circ - \\alpha) = -\\cos\\alpha",
+    "category": "Lượng giác",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Hai góc bù nhau có côsin đối nhau.",
+    "variables": [
+      {
+        "symbol": "α",
+        "meaning": "góc nhọn bất kỳ"
+      }
+    ],
+    "tags": [
+      "góc bù",
+      "cos"
+    ],
+    "lesson_slug": "toan-10-gia-tri-luong-giac",
+    "order_index": 50
+  },
+  {
+    "slug": "cong-thuc-cong-sin",
+    "name": "Công thức cộng của sin",
+    "latex": "\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Sin của tổng hoặc hiệu bằng sin cos cộng trừ cos sin.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai góc"
+      }
+    ],
+    "tags": [
+      "công thức cộng",
+      "sin"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 60
+  },
+  {
+    "slug": "cong-thuc-cong-cos",
+    "name": "Công thức cộng của côsin",
+    "latex": "\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Côsin của tổng bằng cos cos trừ sin sin; của hiệu thì ngược dấu.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai góc"
+      }
+    ],
+    "tags": [
+      "công thức cộng",
+      "cos"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 70
+  },
+  {
+    "slug": "cong-thuc-cong-tan",
+    "name": "Công thức cộng của tang",
+    "latex": "\\tan(a \\pm b) = \\dfrac{\\tan a \\pm \\tan b}{1 \\mp \\tan a\\tan b}",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Công thức cộng của tang, cần kiểm tra điều kiện xác định.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai góc"
+      }
+    ],
+    "tags": [
+      "công thức cộng",
+      "tang"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 80
+  },
+  {
+    "slug": "cong-thuc-nhan-doi-sin",
+    "name": "Công thức nhân đôi của sin",
+    "latex": "\\sin 2a = 2\\sin a\\cos a",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Sin của góc gấp đôi bằng hai lần sin nhân côsin.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "góc bất kỳ"
+      }
+    ],
+    "tags": [
+      "nhân đôi",
+      "sin"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 90
+  },
+  {
+    "slug": "cong-thuc-nhan-doi-cos",
+    "name": "Công thức nhân đôi của côsin",
+    "latex": "\\cos 2a = \\cos^2 a - \\sin^2 a",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Côsin góc gấp đôi bằng hiệu bình phương côsin và sin.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "góc bất kỳ"
+      }
+    ],
+    "tags": [
+      "nhân đôi",
+      "cos"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 100
+  },
+  {
+    "slug": "cong-thuc-ha-bac-sin",
+    "name": "Công thức hạ bậc của sin",
+    "latex": "\\sin^2 a = \\dfrac{1 - \\cos 2a}{2}",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Biến đổi bình phương sin thành biểu thức bậc nhất theo côsin góc đôi.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "góc bất kỳ"
+      }
+    ],
+    "tags": [
+      "hạ bậc",
+      "sin"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 110
+  },
+  {
+    "slug": "cong-thuc-ha-bac-cos",
+    "name": "Công thức hạ bậc của côsin",
+    "latex": "\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Biến đổi bình phương côsin thành biểu thức bậc nhất theo côsin góc đôi.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "góc bất kỳ"
+      }
+    ],
+    "tags": [
+      "hạ bậc",
+      "cos"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 120
+  },
+  {
+    "slug": "bien-doi-tich-thanh-tong",
+    "name": "Biến đổi tích thành tổng",
+    "latex": "\\cos a\\cos b = \\dfrac{1}{2}\\left[\\cos(a-b) + \\cos(a+b)\\right]",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Tích hai côsin viết thành nửa tổng của hai côsin.",
+    "variables": [
+      {
+        "symbol": "a, b",
+        "meaning": "hai góc"
+      }
+    ],
+    "tags": [
+      "biến đổi",
+      "tích"
+    ],
+    "lesson_slug": "toan-11-cong-thuc-luong-giac",
+    "order_index": 130
+  },
+  {
+    "slug": "nghiem-phuong-trinh-sin",
+    "name": "Nghiệm phương trình sin",
+    "latex": "\\sin x = \\sin\\alpha \\iff x = \\alpha + k2\\pi \\ \\text{hoặc}\\ x = \\pi - \\alpha + k2\\pi",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Phương trình sin có hai họ nghiệm đối xứng qua trục tung.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "số nguyên"
+      },
+      {
+        "symbol": "α",
+        "meaning": "góc thỏa mãn"
+      }
+    ],
+    "tags": [
+      "phương trình lượng giác",
+      "sin"
+    ],
+    "lesson_slug": "toan-11-phuong-trinh-luong-giac",
+    "order_index": 140
+  },
+  {
+    "slug": "nghiem-phuong-trinh-cos",
+    "name": "Nghiệm phương trình côsin",
+    "latex": "\\cos x = \\cos\\alpha \\iff x = \\pm\\alpha + k2\\pi",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Phương trình côsin có hai họ nghiệm đối nhau.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "số nguyên"
+      },
+      {
+        "symbol": "α",
+        "meaning": "góc thỏa mãn"
+      }
+    ],
+    "tags": [
+      "phương trình lượng giác",
+      "cos"
+    ],
+    "lesson_slug": "toan-11-phuong-trinh-luong-giac",
+    "order_index": 150
+  },
+  {
+    "slug": "nghiem-phuong-trinh-tan",
+    "name": "Nghiệm phương trình tang",
+    "latex": "\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi",
+    "category": "Lượng giác",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Tang tuần hoàn với chu kì π nên chỉ có một họ nghiệm.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "số nguyên"
+      },
+      {
+        "symbol": "α",
+        "meaning": "góc thỏa mãn"
+      }
+    ],
+    "tags": [
+      "phương trình lượng giác",
+      "tang"
+    ],
+    "lesson_slug": "toan-11-phuong-trinh-luong-giac",
+    "order_index": 160
+  }
+]

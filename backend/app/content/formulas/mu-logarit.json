@@ -1,0 +1,248 @@
+[
+  {
+    "slug": "logarit-dinh-nghia",
+    "name": "Định nghĩa logarit",
+    "latex": "\\log_a b = x \\iff a^x = b",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Logarit cơ số a của b là số mũ x sao cho a mũ x bằng b.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số dương khác 1"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "định nghĩa"
+    ],
+    "lesson_slug": "toan-12-luy-thua-logarit",
+    "order_index": 10
+  },
+  {
+    "slug": "logarit-tich",
+    "name": "Logarit của một tích",
+    "latex": "\\log_a(bc) = \\log_a b + \\log_a c",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Logarit của tích bằng tổng các logarit.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số dương khác 1"
+      },
+      {
+        "symbol": "b, c",
+        "meaning": "các số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "tích"
+    ],
+    "lesson_slug": "toan-12-luy-thua-logarit",
+    "order_index": 20
+  },
+  {
+    "slug": "logarit-thuong",
+    "name": "Logarit của một thương",
+    "latex": "\\log_a\\dfrac{b}{c} = \\log_a b - \\log_a c",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Logarit của thương bằng hiệu các logarit.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số dương khác 1"
+      },
+      {
+        "symbol": "b, c",
+        "meaning": "các số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "thương"
+    ],
+    "lesson_slug": "toan-12-luy-thua-logarit",
+    "order_index": 30
+  },
+  {
+    "slug": "logarit-luy-thua",
+    "name": "Logarit của một lũy thừa",
+    "latex": "\\log_a b^n = n\\log_a b",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Đưa số mũ ra ngoài thành hệ số nhân với logarit.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số mũ"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "lũy thừa"
+    ],
+    "lesson_slug": "toan-12-luy-thua-logarit",
+    "order_index": 40
+  },
+  {
+    "slug": "doi-co-so-logarit",
+    "name": "Đổi cơ số logarit",
+    "latex": "\\log_a b = \\dfrac{\\log_c b}{\\log_c a}",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Chuyển logarit về cơ số c để tính hoặc so sánh.",
+    "variables": [
+      {
+        "symbol": "a, c",
+        "meaning": "các cơ số dương khác 1"
+      },
+      {
+        "symbol": "b",
+        "meaning": "số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "đổi cơ số"
+    ],
+    "lesson_slug": "toan-12-luy-thua-logarit",
+    "order_index": 50
+  },
+  {
+    "slug": "mu-bang-nhau",
+    "name": "Hai lũy thừa cùng cơ số bằng nhau",
+    "latex": "a^m = a^n \\iff m = n\\quad (a > 0,\\ a \\ne 1)",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Với cùng cơ số dương khác 1, hai lũy thừa bằng nhau khi số mũ bằng nhau.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số dương khác 1"
+      },
+      {
+        "symbol": "m, n",
+        "meaning": "các số mũ"
+      }
+    ],
+    "tags": [
+      "phương trình mũ",
+      "cơ số"
+    ],
+    "lesson_slug": "toan-12-phuong-trinh-mu-logarit",
+    "order_index": 60
+  },
+  {
+    "slug": "phuong-trinh-logarit-co-ban",
+    "name": "Phương trình logarit cơ bản",
+    "latex": "\\log_a x = m \\iff x = a^m",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Mũ hóa hai vế để giải phương trình logarit, nhớ điều kiện x > 0.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số dương khác 1"
+      },
+      {
+        "symbol": "m",
+        "meaning": "số thực"
+      }
+    ],
+    "tags": [
+      "phương trình logarit",
+      "mũ hóa"
+    ],
+    "lesson_slug": "toan-12-phuong-trinh-mu-logarit",
+    "order_index": 70
+  },
+  {
+    "slug": "logarit-tu-nhien",
+    "name": "Logarit tự nhiên",
+    "latex": "\\ln x = \\log_e x",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Logarit tự nhiên là logarit cơ số e.",
+    "variables": [
+      {
+        "symbol": "e",
+        "meaning": "số Ơ-le, e ≈ 2,718"
+      },
+      {
+        "symbol": "x",
+        "meaning": "số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "ln"
+    ],
+    "lesson_slug": null,
+    "order_index": 80
+  },
+  {
+    "slug": "mu-am",
+    "name": "Lũy thừa với số mũ âm",
+    "latex": "a^{-n} = \\dfrac{1}{a^n}",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Lũy thừa với số mũ âm bằng nghịch đảo lũy thừa dương tương ứng.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "cơ số khác 0"
+      },
+      {
+        "symbol": "n",
+        "meaning": "số nguyên dương"
+      }
+    ],
+    "tags": [
+      "lũy thừa",
+      "số mũ âm"
+    ],
+    "lesson_slug": null,
+    "order_index": 90
+  },
+  {
+    "slug": "logarit-co-so-10",
+    "name": "Logarit thập phân",
+    "latex": "\\log x = \\log_{10} x",
+    "category": "Mũ & Logarit",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Khi không ghi cơ số, log x hiểu là logarit cơ số 10.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "số dương"
+      }
+    ],
+    "tags": [
+      "logarit",
+      "cơ số 10"
+    ],
+    "lesson_slug": null,
+    "order_index": 100
+  }
+]

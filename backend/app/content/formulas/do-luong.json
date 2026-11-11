@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "dm-cm",
+    "name": "Đề-xi-mét và xăng-ti-mét",
+    "latex": "1\\ \\text{dm} = 10\\ \\text{cm}",
+    "category": "Đo lường",
+    "grade": 2,
+    "stage": "tieu_hoc",
+    "description": "Mỗi đề-xi-mét bằng mười xăng-ti-mét.",
+    "variables": [
+      {
+        "symbol": "dm",
+        "meaning": "đề-xi-mét"
+      },
+      {
+        "symbol": "cm",
+        "meaning": "xăng-ti-mét"
+      }
+    ],
+    "tags": [
+      "độ dài",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": "toan-2-dm-m",
+    "order_index": 10
+  },
+  {
+    "slug": "m-cm",
+    "name": "Mét và xăng-ti-mét",
+    "latex": "1\\ \\text{m} = 100\\ \\text{cm}",
+    "category": "Đo lường",
+    "grade": 2,
+    "stage": "tieu_hoc",
+    "description": "Mỗi mét bằng một trăm xăng-ti-mét.",
+    "variables": [
+      {
+        "symbol": "m",
+        "meaning": "mét"
+      },
+      {
+        "symbol": "cm",
+        "meaning": "xăng-ti-mét"
+      }
+    ],
+    "tags": [
+      "độ dài",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": "toan-2-dm-m",
+    "order_index": 20
+  },
+  {
+    "slug": "kg-g",
+    "name": "Ki-lô-gam và gam",
+    "latex": "1\\ \\text{kg} = 1000\\ \\text{g}",
+    "category": "Đo lường",
+    "grade": 2,
+    "stage": "tieu_hoc",
+    "description": "Mỗi ki-lô-gam bằng một nghìn gam; khi tính phải đổi về cùng đơn vị.",
+    "variables": [
+      {
+        "symbol": "kg",
+        "meaning": "ki-lô-gam"
+      },
+      {
+        "symbol": "g",
+        "meaning": "gam"
+      }
+    ],
+    "tags": [
+      "khối lượng",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": "toan-2-kg-lit",
+    "order_index": 30
+  },
+  {
+    "slug": "gio-phut",
+    "name": "Giờ và phút",
+    "latex": "1\\ \\text{giờ} = 60\\ \\text{phút}",
+    "category": "Đo lường",
+    "grade": 2,
+    "stage": "tieu_hoc",
+    "description": "Mỗi giờ có 60 phút, dùng khi tính thời gian học hoặc thời gian đi lại.",
+    "variables": [
+      {
+        "symbol": "giờ",
+        "meaning": "đơn vị thời gian lớn"
+      },
+      {
+        "symbol": "phút",
+        "meaning": "đơn vị thời gian nhỏ"
+      }
+    ],
+    "tags": [
+      "thời gian",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": null,
+    "order_index": 40
+  },
+  {
+    "slug": "m2-dm2",
+    "name": "Mét vuông và đề-xi-mét vuông",
+    "latex": "1\\ \\text{m}^2 = 100\\ \\text{dm}^2",
+    "category": "Đo lường",
+    "grade": 4,
+    "stage": "tieu_hoc",
+    "description": "Mỗi mét vuông bằng một trăm đề-xi-mét vuông; đơn vị diện tích có mũ 2.",
+    "variables": [
+      {
+        "symbol": "m²",
+        "meaning": "mét vuông"
+      },
+      {
+        "symbol": "dm²",
+        "meaning": "đề-xi-mét vuông"
+      }
+    ],
+    "tags": [
+      "diện tích",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": null,
+    "order_index": 50
+  },
+  {
+    "slug": "m3-dm3",
+    "name": "Mét khối và đề-xi-mét khối",
+    "latex": "1\\ \\text{m}^3 = 1000\\ \\text{dm}^3",
+    "category": "Đo lường",
+    "grade": 5,
+    "stage": "tieu_hoc",
+    "description": "Mỗi mét khối bằng một nghìn đề-xi-mét khối; đơn vị thể tích có mũ 3.",
+    "variables": [
+      {
+        "symbol": "m³",
+        "meaning": "mét khối"
+      },
+      {
+        "symbol": "dm³",
+        "meaning": "đề-xi-mét khối"
+      }
+    ],
+    "tags": [
+      "thể tích",
+      "đổi đơn vị"
+    ],
+    "lesson_slug": "toan-5-the-tich",
+    "order_index": 60
+  }
+]

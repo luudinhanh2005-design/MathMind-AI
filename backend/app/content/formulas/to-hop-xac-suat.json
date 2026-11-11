@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "quy-tac-cong",
+    "name": "Quy tắc cộng",
+    "latex": "|A \\cup B| = |A| + |B|",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Nếu hai tập hợp rời nhau, số phần tử của hợp bằng tổng số phần tử mỗi tập.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "hai tập hợp rời nhau"
+      }
+    ],
+    "tags": [
+      "quy tắc cộng",
+      "tập hợp"
+    ],
+    "lesson_slug": null,
+    "order_index": 10
+  },
+  {
+    "slug": "quy-tac-nhan",
+    "name": "Quy tắc nhân",
+    "latex": "|A \\times B| = |A| \\cdot |B|",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 10,
+    "stage": "thpt",
+    "description": "Một công việc gồm hai bước độc lập thì số cách bằng tích số cách mỗi bước.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "các tập lựa chọn"
+      }
+    ],
+    "tags": [
+      "quy tắc nhân",
+      "đếm"
+    ],
+    "lesson_slug": null,
+    "order_index": 20
+  },
+  {
+    "slug": "hoan-vi",
+    "name": "Số hoán vị",
+    "latex": "P_n = n!",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Số cách sắp xếp n phần tử phân biệt là n giai thừa.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số phần tử"
+      },
+      {
+        "symbol": "n!",
+        "meaning": "tích 1·2·…·n"
+      }
+    ],
+    "tags": [
+      "hoán vị",
+      "giai thừa"
+    ],
+    "lesson_slug": "toan-11-hoan-vi-chinh-hop",
+    "order_index": 30
+  },
+  {
+    "slug": "chinh-hop",
+    "name": "Số chỉnh hợp",
+    "latex": "A_n^k = \\dfrac{n!}{(n-k)!}",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Số cách chọn k phần tử từ n phần tử và sắp xếp thứ tự.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số phần tử"
+      },
+      {
+        "symbol": "k",
+        "meaning": "số phần tử được chọn"
+      }
+    ],
+    "tags": [
+      "chỉnh hợp",
+      "sắp xếp"
+    ],
+    "lesson_slug": "toan-11-hoan-vi-chinh-hop",
+    "order_index": 40
+  },
+  {
+    "slug": "to-hop",
+    "name": "Tổ hợp",
+    "latex": "C_n^k = \\dfrac{n!}{k!(n-k)!}",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Số tổ hợp chập k của n phần tử, không quan tâm thứ tự.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "số phần tử"
+      },
+      {
+        "symbol": "k",
+        "meaning": "số phần tử được chọn"
+      }
+    ],
+    "tags": [
+      "tổ hợp",
+      "chọn"
+    ],
+    "lesson_slug": "toan-11-hoan-vi-chinh-hop",
+    "order_index": 50
+  },
+  {
+    "slug": "xac-suat-co-dien",
+    "name": "Xác suất cổ điển",
+    "latex": "P(A) = \\dfrac{n(A)}{n(\\Omega)}",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Xác suất bằng số kết quả thuận lợi chia số kết quả đồng khả năng.",
+    "variables": [
+      {
+        "symbol": "A",
+        "meaning": "biến cố"
+      },
+      {
+        "symbol": "Ω",
+        "meaning": "không gian mẫu"
+      }
+    ],
+    "tags": [
+      "xác suất",
+      "cổ điển"
+    ],
+    "lesson_slug": "toan-11-xac-suat-co-dien",
+    "order_index": 60
+  },
+  {
+    "slug": "xac-suat-bien-co-doi",
+    "name": "Xác suất của biến cố đối",
+    "latex": "P(\\bar{A}) = 1 - P(A)",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Xác suất biến cố đối bằng 1 trừ xác suất biến cố ban đầu.",
+    "variables": [
+      {
+        "symbol": "A",
+        "meaning": "biến cố"
+      },
+      {
+        "symbol": "Ā",
+        "meaning": "biến cố đối"
+      }
+    ],
+    "tags": [
+      "xác suất",
+      "biến cố đối"
+    ],
+    "lesson_slug": "toan-11-xac-suat-co-dien",
+    "order_index": 70
+  },
+  {
+    "slug": "xac-suat-hop",
+    "name": "Xác suất của hợp hai biến cố",
+    "latex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Cộng xác suất hai biến cố rồi trừ phần giao để tránh đếm hai lần.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "hai biến cố"
+      }
+    ],
+    "tags": [
+      "xác suất",
+      "hợp"
+    ],
+    "lesson_slug": null,
+    "order_index": 80
+  },
+  {
+    "slug": "xac-suat-giao-doc-lap",
+    "name": "Xác suất của hai biến cố độc lập",
+    "latex": "P(A \\cap B) = P(A) \\cdot P(B)",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 11,
+    "stage": "thpt",
+    "description": "Hai biến cố độc lập thì xác suất giao bằng tích các xác suất.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "hai biến cố độc lập"
+      }
+    ],
+    "tags": [
+      "xác suất",
+      "độc lập"
+    ],
+    "lesson_slug": null,
+    "order_index": 90
+  },
+  {
+    "slug": "ky-vong",
+    "name": "Kỳ vọng của biến ngẫu nhiên",
+    "latex": "E(X) = \\sum_{i} x_i p_i",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Kỳ vọng là tổng các giá trị nhân xác suất tương ứng.",
+    "variables": [
+      {
+        "symbol": "xᵢ",
+        "meaning": "giá trị của X"
+      },
+      {
+        "symbol": "pᵢ",
+        "meaning": "xác suất tương ứng"
+      }
+    ],
+    "tags": [
+      "kỳ vọng",
+      "xác suất"
+    ],
+    "lesson_slug": null,
+    "order_index": 100
+  },
+  {
+    "slug": "phuong-sai-bien-ngau-nhien",
+    "name": "Phương sai của biến ngẫu nhiên",
+    "latex": "V(X) = \\sum_{i} (x_i - \\mu)^2 p_i",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Phương sai đo mức độ phân tán quanh kỳ vọng μ.",
+    "variables": [
+      {
+        "symbol": "μ = E(X)",
+        "meaning": "kỳ vọng"
+      },
+      {
+        "symbol": "xᵢ, pᵢ",
+        "meaning": "giá trị và xác suất"
+      }
+    ],
+    "tags": [
+      "phương sai",
+      "xác suất"
+    ],
+    "lesson_slug": null,
+    "order_index": 110
+  },
+  {
+    "slug": "do-lech-chuan-bien-ngau-nhien",
+    "name": "Độ lệch chuẩn của biến ngẫu nhiên",
+    "latex": "\\sigma = \\sqrt{V(X)}",
+    "category": "Tổ hợp & Xác suất",
+    "grade": 12,
+    "stage": "thpt",
+    "description": "Độ lệch chuẩn là căn bậc hai của phương sai.",
+    "variables": [
+      {
+        "symbol": "V(X)",
+        "meaning": "phương sai"
+      }
+    ],
+    "tags": [
+      "độ lệch chuẩn",
+      "xác suất"
+    ],
+    "lesson_slug": null,
+    "order_index": 120
+  }
+]
