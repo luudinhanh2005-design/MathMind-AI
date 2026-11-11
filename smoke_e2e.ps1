@@ -88,9 +88,61 @@ Step "GET /api/practice/stats" {
     if ($r.total_attempts -lt 1) { throw "chưa ghi nhận lượt làm bài" }
 }
 
-Step "GET /api/courses" {
-    $r = Invoke-RestMethod -Uri "$Base/api/courses" -Method Get -TimeoutSec 15
-    if ($r.Count -eq 0) { throw "chưa có khóa học (seed không chạy?)" }
+# --- Khóa học: 13 khóa, bài học, luyện tập gắn bài, XP idempotent ---
+$script:lessonId = $null
+
+Step "GET /api/courses (13 khóa)" {
+    $r = Invoke-RestMethod -Uri "$Base/api/courses" -Method Get -TimeoutSec 20
+    if ($r.Count -ne 13) { throw "phải có 13 khóa học, nhận: $($r.Count)" }
+    $bad = @($r | Where-Object { $_.lessons_count -ne 4 })
+    if ($bad.Count -gt 0) { throw "mỗi khóa phải có 4 bài" }
+}
+
+Step "GET /api/courses/toan-1" {
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/toan-1" -Method Get -TimeoutSec 15
+    if ($r.chapters.Count -ne 2) { throw "phải có 2 chương, nhận: $($r.chapters.Count)" }
+    if ($r.lessons_count -ne 4) { throw "phải có 4 bài, nhận: $($r.lessons_count)" }
+    if (-not $r.next_lesson_slug) { throw "không có next_lesson_slug" }
+    $script:lessonId = $r.chapters[0].lessons[0].id
+}
+
+Step "GET /api/courses/lessons/{slug}" {
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/lessons/toan-1-doc-viet-so" -Method Get -TimeoutSec 15
+    if (-not $r.content) { throw "bài học không có nội dung" }
+    if ($r.formulas.Count -lt 2) { throw "phải có ít nhất 2 công thức" }
+    if ($r.examples.Count -lt 2) { throw "phải có ít nhất 2 ví dụ" }
+    if ($r.practice.mode -ne "generator") { throw "Toán 1 phải dùng generator" }
+}
+
+Step "POST /api/courses/lessons/{id}/complete (+10, idempotent)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $first = Invoke-RestMethod -Uri "$Base/api/courses/lessons/$($script:lessonId)/complete" -Method Post -Headers $h -TimeoutSec 20
+    if ($first.xp_awarded -ne 10) { throw "lần đầu phải +10 XP, nhận: $($first.xp_awarded)" }
+    $second = Invoke-RestMethod -Uri "$Base/api/courses/lessons/$($script:lessonId)/complete" -Method Post -Headers $h -TimeoutSec 20
+    if ($second.xp_awarded -ne 0) { throw "lần hai không được cộng XP, nhận: $($second.xp_awarded)" }
+    if ($second.total_xp -ne $first.total_xp) { throw "tổng XP bị thay đổi khi hoàn thành lại" }
+}
+
+Step "GET /api/courses/toan-1 (tiến độ 25%)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/toan-1" -Method Get -Headers $h -TimeoutSec 15
+    if ($r.completed_lessons -ne 1) { throw "phải có 1 bài hoàn thành, nhận: $($r.completed_lessons)" }
+    if ([math]::Round($r.progress_percent) -ne 25) { throw "tiến độ phải là 25%, nhận: $($r.progress_percent)" }
+}
+
+Step "POST /api/courses/lessons/{id}/complete (lớp 6: +15)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $upper = Invoke-RestMethod -Uri "$Base/api/courses/lessons/toan-6-so-nguyen" -Method Get -TimeoutSec 15
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/lessons/$($upper.id)/complete" -Method Post -Headers $h -TimeoutSec 20
+    if ($r.xp_awarded -ne 15) { throw "lớp 6 phải +15 XP, nhận: $($r.xp_awarded)" }
+}
+
+Step "POST /api/practice/generate?lesson_id (generator)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $r = Invoke-RestMethod -Uri "$Base/api/practice/generate?lesson_id=$($script:lessonId)&question_type=trac_nghiem" -Method Post -Headers $h -TimeoutSec 30
+    if ($r.source -ne "generator") { throw "bài lớp 1 phải sinh câu hỏi, nhận: $($r.source)" }
+    if ($r.options.Count -ne 4) { throw "trắc nghiệm phải có 4 phương án" }
+    if (-not $r.question_id) { throw "không có question_id" }
 }
 
 Step "GET /api/admin/stats (admin)" {
