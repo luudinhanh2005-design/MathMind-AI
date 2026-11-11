@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Bot,
   Sigma,
-  Triangle,
   LineChart,
   Dumbbell,
   BookOpen,
@@ -35,8 +34,7 @@ const navGroups = [
   {
     title: "Công cụ",
     items: [
-      { to: "/graphing", label: "Đồ thị", icon: LineChart },
-      { to: "/geometry", label: "Hình học 2D", icon: Triangle },
+      { to: "/studio", label: "Math Studio", icon: LineChart },
       { to: "/vision", label: "Đọc ảnh", icon: Sigma },
       { to: "/error-check", label: "Sửa lỗi", icon: FlaskConical },
     ],

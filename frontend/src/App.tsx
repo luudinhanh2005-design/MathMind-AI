@@ -13,12 +13,11 @@ import { ToastHost } from "./components/Toast";
 const Chat = lazy(() => import("./pages/Chat"));
 const Practice = lazy(() => import("./pages/Practice"));
 const Profile = lazy(() => import("./pages/Profile"));
-const GeometryStudio = lazy(() => import("./pages/GeometryStudio"));
+const MathStudio = lazy(() => import("./pages/MathStudio"));
 const VisionOCR = lazy(() => import("./pages/VisionOCR"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const LearningAnalytics = lazy(() => import("./pages/LearningAnalytics"));
 const ErrorDetection = lazy(() => import("./pages/ErrorDetection"));
-const GraphingCalculator = lazy(() => import("./pages/GraphingCalculator"));
 const Courses = lazy(() => import("./pages/Courses"));
 const Lesson = lazy(() => import("./pages/Lesson"));
 const FormulaLibrary = lazy(() => import("./pages/FormulaLibrary"));
@@ -48,9 +47,10 @@ function App() {
             <Route path="/chat" element={<Chat />} />
             <Route path="/practice" element={<Practice />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/geometry" element={<GeometryStudio />} />
+            <Route path="/studio" element={<MathStudio />} />
+            <Route path="/geometry" element={<MathStudio />} />
             <Route path="/vision" element={<VisionOCR />} />
-            <Route path="/graphing" element={<GraphingCalculator />} />
+            <Route path="/graphing" element={<MathStudio />} />
             <Route path="/analytics" element={<LearningAnalytics />} />
             <Route path="/error-check" element={<ErrorDetection />} />
             <Route path="/courses" element={<Courses />} />

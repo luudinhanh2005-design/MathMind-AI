@@ -78,4 +78,22 @@
   .kbd {
     @apply inline-flex items-center justify-center px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-[10px] font-mono text-slate-600 dark:text-slate-300;
   }
+
+  /* Canvas Mafs: khớp bảng màu sáng/tối với giao diện chung */
+  .math-canvas .MafsView {
+    --mafs-bg: #ffffff;
+    --mafs-fg: #334155;
+    --mafs-origin-color: #0f172a;
+    --mafs-line-color: #e2e8f0;
+    --grid-line-subdivision-color: #f1f5f9;
+    --mafs-axis-stroke-width: 1.5px;
+    background: var(--mafs-bg);
+  }
+  .dark .math-canvas .MafsView {
+    --mafs-bg: #1e293b;
+    --mafs-fg: #e2e8f0;
+    --mafs-origin-color: #e2e8f0;
+    --mafs-line-color: #475569;
+    --grid-line-subdivision-color: #334155;
+  }
 }
