@@ -27,6 +27,7 @@ from app.models.gamification import UserBadge, UserStats  # noqa: E402
 from app.models.practice import PracticeAttempt  # noqa: E402
 from app.models.user import User  # noqa: E402
 from app.services.course_content import upsert_courses  # noqa: E402
+from app.services.formula_content import upsert_formulas  # noqa: E402
 from app.services.question_token import decode_question  # noqa: E402
 
 engine = create_engine(
@@ -60,6 +61,7 @@ session.add(
     )
 )
 session.commit()
+upsert_formulas(session)
 
 client = TestClient(app)
 
@@ -333,4 +335,8 @@ def test_formulas_library_lists_seeded_formulas():
     response = client.get("/api/courses/formulas/list")
     assert response.status_code == 200, response.text
     formulas = response.json()
-    assert any(item["name"] == "Định lý Pythagoras" for item in formulas)
+    assert len(formulas) >= 120
+    pythagoras = next(item for item in formulas if item["name"] == "Định lý Pythagoras")
+    assert pythagoras["slug"] == "dinh-ly-pythagoras"
+    assert pythagoras["category"] == "Hình học"
+    assert pythagoras["variables"]

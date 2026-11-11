@@ -145,6 +145,54 @@ Step "POST /api/practice/generate?lesson_id (generator)" {
     if (-not $r.question_id) { throw "không có question_id" }
 }
 
+Step "GET /api/courses/formulas/list (>=120)" {
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/formulas/list" -Method Get -TimeoutSec 30
+    if ($r.Count -lt 120) { throw "phải có ít nhất 120 công thức, nhận: $($r.Count)" }
+    $sample = $r | Where-Object { $_.slug -eq "dinh-ly-pythagoras" } | Select-Object -First 1
+    if (-not $sample) { throw "thiếu công thức Pythagoras" }
+    if (-not $sample.variables -or -not $sample.tags) { throw "thiếu ký hiệu hoặc tag" }
+    if ($sample.grade -ne 8 -or $sample.stage -ne "thcs") { throw "phân loại Pythagoras sai" }
+}
+
+Step "GET /api/courses/formulas/list?stage + category" {
+    $thcs = Invoke-RestMethod -Uri "$Base/api/courses/formulas/list?stage=thcs" -Method Get -TimeoutSec 20
+    if ($thcs.Count -lt 20) { throw "THCS phải có nhiều công thức, nhận: $($thcs.Count)" }
+    $bad = @($thcs | Where-Object { $_.stage -ne "thcs" })
+    if ($bad.Count -gt 0) { throw "lọc stage trả về sai cấp học" }
+
+    $cat = [uri]::EscapeDataString("Hình học")
+    $hinh = Invoke-RestMethod -Uri "$Base/api/courses/formulas/list?category=$cat" -Method Get -TimeoutSec 20
+    if ($hinh.Count -lt 20) { throw "Hình học phải có nhiều công thức, nhận: $($hinh.Count)" }
+    $expectedCat = $hinh[0].category
+    if (-not $expectedCat) { throw "kết quả thiếu category" }
+    $badCat = @($hinh | Where-Object { $_.category -ne $expectedCat })
+    if ($badCat.Count -gt 0) { throw "lọc category trả về sai chủ đề" }
+}
+
+Step "GET /api/courses/formulas/list?q (không dấu)" {
+    $q = [uri]::EscapeDataString("phuong trinh bac hai")
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/formulas/list?q=$q" -Method Get -TimeoutSec 20
+    if ($r.Count -lt 1) { throw "tìm kiếm không dấu không trả về kết quả" }
+    $slugs = @($r | ForEach-Object { $_.slug })
+    if ($slugs -notcontains "cong-thuc-nghiem-bac-hai") { throw "thiếu công thức nghiệm bậc hai" }
+}
+
+Step "GET /api/courses/formulas/{slug} (bài liên quan)" {
+    $r = Invoke-RestMethod -Uri "$Base/api/courses/formulas/to-hop" -Method Get -TimeoutSec 15
+    if ($r.slug -ne "to-hop") { throw "sai công thức" }
+    if ($r.lesson.slug -ne "toan-11-hoan-vi-chinh-hop") { throw "sai bài học liên quan" }
+    if ($r.lesson.course_slug -ne "toan-11") { throw "sai khóa học liên quan" }
+}
+
+Step "GET /api/courses/formulas/{slug} (404)" {
+    try {
+        Invoke-RestMethod -Uri "$Base/api/courses/formulas/khong-ton-tai" -Method Get -TimeoutSec 15 | Out-Null
+        throw "phải trả về 404"
+    } catch {
+        if ($_.Exception.Response.StatusCode.value__ -ne 404) { throw }
+    }
+}
+
 Step "GET /api/admin/stats (admin)" {
     # Tài khoản smoke vừa tạo không phải user ĐẦU TIÊN nên không phải admin -> 403 là ĐÚNG.
     # Chỉ chấp nhận: 403 (đúng logic) hoặc 200 (nếu đây là admin).
