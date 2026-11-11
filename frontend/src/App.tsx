@@ -20,6 +20,7 @@ const LearningAnalytics = lazy(() => import("./pages/LearningAnalytics"));
 const ErrorDetection = lazy(() => import("./pages/ErrorDetection"));
 const GraphingCalculator = lazy(() => import("./pages/GraphingCalculator"));
 const Courses = lazy(() => import("./pages/Courses"));
+const Lesson = lazy(() => import("./pages/Lesson"));
 const FormulaLibrary = lazy(() => import("./pages/FormulaLibrary"));
 
 function PageFallback() {
@@ -53,6 +54,8 @@ function App() {
             <Route path="/analytics" element={<LearningAnalytics />} />
             <Route path="/error-check" element={<ErrorDetection />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/:courseSlug" element={<Courses />} />
+            <Route path="/courses/:courseSlug/lessons/:lessonSlug" element={<Lesson />} />
             <Route path="/formulas" element={<FormulaLibrary />} />
 
             {/* Admin */}
