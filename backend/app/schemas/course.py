@@ -52,6 +52,31 @@ class FormulaItem(BaseModel):
     note: Optional[str] = None
 
 
+class FormulaVariable(BaseModel):
+    symbol: str
+    meaning: str = ""
+
+
+class FormulaLessonOut(BaseModel):
+    slug: str
+    title: str
+    course_slug: Optional[str] = None
+
+
+class FormulaOut(BaseModel):
+    id: int
+    slug: Optional[str] = None
+    name: str
+    latex: str
+    category: Optional[str] = None
+    description: Optional[str] = None
+    grade: Optional[int] = None
+    stage: Optional[str] = None
+    variables: list[FormulaVariable] = []
+    tags: list[str] = []
+    lesson: Optional[FormulaLessonOut] = None
+
+
 class ExampleItem(BaseModel):
     prompt: str
     solution: str = ""

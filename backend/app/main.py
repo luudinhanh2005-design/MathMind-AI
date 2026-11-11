@@ -42,8 +42,9 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
-    _seed_courses_if_empty()
+    _seed_badges_if_empty()
     _sync_course_content()
+    _sync_formula_content()
     # Nạp FAISS/embedding ở nền để request đầu tiên không phải chờ 10-30s.
     threading.Thread(target=_warmup_pipeline, daemon=True).start()
 
@@ -57,25 +58,13 @@ def _warmup_pipeline() -> None:
         pass
 
 
-def _seed_courses_if_empty() -> None:
-    """Seed công thức và huy hiệu nếu DB trống (nội dung khóa học nằm ở JSON)."""
+def _seed_badges_if_empty() -> None:
+    """Seed huy hiệu nếu DB trống (nội dung khóa học/công thức nằm ở JSON)."""
     from app.db.database import SessionLocal
-    from app.models.course import Formula
     from app.models.gamification import Badge
 
     db = SessionLocal()
     try:
-        if db.query(Formula).count() == 0:
-            formulas = [
-                Formula(name="Công thức nghiệm bậc hai", latex=r"x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}", category="Đại số", description="Công thức nghiệm của phương trình bậc hai"),
-                Formula(name="Định lý Pythagoras", latex=r"a^2 + b^2 = c^2", category="Hình học", description="Trong tam giác vuông, tổng bình phương hai cạnh góc vuông bằng bình phương cạnh huyền"),
-                Formula(name="Diện tích hình tròn", latex=r"S = \pi r^2", category="Hình học", description="Diện tích hình tròn bán kính r"),
-                Formula(name="Hệ thức lượng trong tam giác", latex=r"a^2 = b^2 + c^2 - 2bc\cos A", category="Hình học", description="Định lý côsin trong tam giác"),
-                Formula(name="Đạo hàm", latex=r"(x^n)' = nx^{n-1}", category="Giải tích", description="Đạo hàm của x mũ n"),
-                Formula(name="Tổ hợp", latex=r"C_n^k = \frac{n!}{k!(n-k)!}", category="Tổ hợp", description="Số tổ hợp chập k của n"),
-            ]
-            db.add_all(formulas)
-
         if db.query(Badge).count() == 0:
             badges = [
                 Badge(name="Người mới bắt đầu", description="Bắt đầu hành trình học toán", icon="🌱", xp_required=0),
@@ -99,6 +88,18 @@ def _sync_course_content() -> None:
     db = SessionLocal()
     try:
         upsert_courses(db)
+    finally:
+        db.close()
+
+
+def _sync_formula_content() -> None:
+    """Đồng bộ thư viện công thức từ JSON vào DB."""
+    from app.db.database import SessionLocal
+    from app.services.formula_content import upsert_formulas
+
+    db = SessionLocal()
+    try:
+        upsert_formulas(db)
     finally:
         db.close()
 

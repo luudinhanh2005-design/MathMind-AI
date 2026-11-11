@@ -95,4 +95,12 @@ class Formula(Base):
     latex: Mapped[str] = mapped_column(Text, nullable=False)
     category: Mapped[str] = mapped_column(String(100), nullable=True)
     description: Mapped[str] = mapped_column(Text, nullable=True)
+    slug: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
+    grade: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 0 = mầm non
+    stage: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    variables_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tags_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    lesson_slug: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    order_index: Mapped[int] = mapped_column(Integer, default=0)
+    is_published: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

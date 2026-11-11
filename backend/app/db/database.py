@@ -89,6 +89,16 @@ _COURSE_COLUMNS = {
         "practice_json": "TEXT",
         "estimated_minutes": "INTEGER",
     },
+    "formulas": {
+        "slug": "VARCHAR(160)",
+        "grade": "INTEGER",
+        "stage": "VARCHAR(20)",
+        "variables_json": "TEXT",
+        "tags_json": "TEXT",
+        "lesson_slug": "VARCHAR(160)",
+        "order_index": "INTEGER DEFAULT 0",
+        "is_published": "BOOLEAN DEFAULT 1",
+    },
 }
 
 
@@ -109,5 +119,8 @@ def _ensure_course_columns() -> None:
                     )
         connection.exec_driver_sql(
             "CREATE INDEX IF NOT EXISTS ix_courses_slug ON courses (slug)"
+        )
+        connection.exec_driver_sql(
+            "CREATE INDEX IF NOT EXISTS ix_formulas_slug ON formulas (slug)"
         )
 

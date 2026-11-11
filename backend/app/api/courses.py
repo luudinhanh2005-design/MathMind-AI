@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from datetime import datetime
 from typing import List, Optional
 
@@ -17,6 +18,7 @@ from app.schemas.course import (
     CourseOut,
     ExampleItem,
     FormulaItem,
+    FormulaOut,
     LessonBrief,
     LessonCompleteOut,
     LessonOut,
@@ -36,6 +38,54 @@ def _lesson_xp(grade: Optional[int]) -> int:
     if grade is not None and grade <= 5:
         return XP_LESSON_LOWER
     return XP_LESSON_UPPER
+
+
+def _normalize_text(value: str) -> str:
+    """Chuẩn hoá tiếng Việt để tìm kiếm không phân biệt dấu."""
+    text = unicodedata.normalize("NFD", str(value or ""))
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+    return text.replace("đ", "d").replace("Đ", "D").lower()
+
+
+def _formula_lesson(db: Session, lesson_slug: Optional[str], cache: dict) -> Optional[dict]:
+    if not lesson_slug:
+        return None
+    if lesson_slug in cache:
+        return cache[lesson_slug]
+    lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
+    payload = None
+    if lesson is not None:
+        chapter = lesson.chapter
+        course = chapter.course if chapter is not None else None
+        payload = {
+            "slug": lesson.slug,
+            "title": lesson.title,
+            "course_slug": course.slug if course is not None else None,
+        }
+    cache[lesson_slug] = payload
+    return payload
+
+
+def _formula_out(db: Session, formula: Formula, cache: dict) -> dict:
+    variables = [
+        variable
+        for variable in safe_json(formula.variables_json, [])
+        if isinstance(variable, dict) and variable.get("symbol")
+    ]
+    tags = [tag for tag in safe_json(formula.tags_json, []) if isinstance(tag, str)]
+    return {
+        "id": formula.id,
+        "slug": formula.slug,
+        "name": formula.name,
+        "latex": formula.latex,
+        "category": formula.category,
+        "description": formula.description,
+        "grade": formula.grade,
+        "stage": formula.stage,
+        "variables": variables,
+        "tags": tags,
+        "lesson": _formula_lesson(db, formula.lesson_slug, cache),
+    }
 
 
 def _ordered_lessons(course: Course) -> list[Lesson]:
@@ -302,14 +352,62 @@ def get_course(
 
 
 @router.get("/formulas/list", tags=["courses"])
-def list_formulas(db=Depends(get_db)):
-    return [
-        {
-            "id": f.id,
-            "name": f.name,
-            "latex": f.latex,
-            "category": f.category,
-            "description": f.description,
-        }
-        for f in db.query(Formula).all()
-    ]
+def list_formulas(
+    q: Optional[str] = Query(None, description="Từ khoá tên, mô tả, tag, LaTeX"),
+    category: Optional[str] = Query(None),
+    stage: Optional[str] = Query(None),
+    grade: Optional[int] = Query(None, ge=0, le=12),
+    db=Depends(get_db),
+):
+    """Danh sách công thức, lọc theo từ khoá / chủ đề / cấp học / lớp."""
+    query = db.query(Formula).filter(Formula.is_published.is_(True))
+
+    if category:
+        query = query.filter(Formula.category == category)
+    if stage:
+        query = query.filter(Formula.stage == stage)
+    if grade is not None:
+        query = query.filter(Formula.grade == grade)
+
+    formulas = query.order_by(
+        Formula.order_index,
+        Formula.grade,
+        Formula.name,
+    ).all()
+
+    lesson_cache: dict[str, Optional[dict]] = {}
+    results = [_formula_out(db, formula, lesson_cache) for formula in formulas]
+
+    term = _normalize_text(q or "")
+    if term:
+        results = [
+            item
+            for item in results
+            if term
+            in _normalize_text(
+                " ".join(
+                    [
+                        item["name"],
+                        item["category"] or "",
+                        item["description"] or "",
+                        item["latex"],
+                        " ".join(item["tags"]),
+                        " ".join(variable["symbol"] for variable in item["variables"]),
+                    ]
+                )
+            )
+        ]
+
+    return results
+
+
+@router.get("/formulas/{slug}", response_model=FormulaOut, tags=["courses"])
+def get_formula(slug: str, db=Depends(get_db)):
+    formula = (
+        db.query(Formula)
+        .filter(Formula.slug == slug, Formula.is_published.is_(True))
+        .first()
+    )
+    if formula is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy công thức")
+    return _formula_out(db, formula, {})
