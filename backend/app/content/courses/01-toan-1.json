@@ -1,0 +1,182 @@
+{
+  "slug": "toan-1",
+  "title": "Toán 1",
+  "description": "Làm quen số đến 100, cộng trừ trong phạm vi 20 và những hình học đầu tiên.",
+  "subject": "Toán",
+  "level": "Lớp 1",
+  "grade": 1,
+  "stage": "tieu_hoc",
+  "order_index": 1,
+  "chapters": [
+    {
+      "slug": "toan-1-so-den-100",
+      "title": "Số đến 100 và phép tính",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-1-doc-viet-so",
+          "title": "Đọc, viết số đến 100",
+          "summary": "Nhận biết chục, đơn vị và cách đọc số có hai chữ số.",
+          "objectives": [
+            "Đọc và viết được các số từ 1 đến 100",
+            "Xác định được chục và đơn vị của một số"
+          ],
+          "estimated_minutes": 10,
+          "content": "Mỗi số có hai chữ số gồm chữ số hàng chục đứng trước và chữ số hàng đơn vị đứng sau. Ví dụ số 47 gồm 4 chục và 7 đơn vị, đọc là bốn mươi bảy.\n\n#### Các số tròn chục\n10, 20, 30, 40, 50, 60, 70, 80, 90 là các số tròn chục. Các số này có chữ số hàng đơn vị bằng 0.\n\n#### So sánh số có hai chữ số\nTa so sánh chữ số hàng chục trước. Nếu hàng chục bằng nhau thì so sánh hàng đơn vị. Vì vậy 35 bé hơn 53 dù hai số có cùng các chữ số.\n\n#### Ghi nhớ\nKhi viết số có hai chữ số, ta viết chữ số hàng chục trước rồi đến hàng đơn vị. Các số 11, 12, 13 có cách đọc đặc biệt: mười một, mười hai, mười ba. Riêng 15 đọc là mười lăm, không đọc là mười năm.",
+          "formulas": [
+            {
+              "name": "Cấu tạo số",
+              "latex": "47 = 4 \\times 10 + 7"
+            },
+            {
+              "name": "Số tròn chục",
+              "latex": "10, 20, 30, \\ldots, 90"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Số 68 gồm mấy chục và mấy đơn vị?",
+              "solution": "Chữ số hàng chục là 6, hàng đơn vị là 8.",
+              "answer": "6 chục và 8 đơn vị"
+            },
+            {
+              "prompt": "So sánh 72 và 69.",
+              "solution": "Hàng chục: 7 lớn hơn 6 nên 72 > 69.",
+              "answer": ">"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 1,
+            "strand": "compare",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-1-cong-tru-20",
+          "title": "Cộng, trừ trong phạm vi 20",
+          "summary": "Tính nhẩm cộng trừ đến 20 bằng cách đếm thêm và đếm bớt.",
+          "objectives": [
+            "Cộng, trừ nhẩm trong phạm vi 20",
+            "Biết đặt tính thẳng hàng"
+          ],
+          "estimated_minutes": 12,
+          "content": "Khi cộng hai số, ta có thể đếm thêm từ số lớn hơn. Ví dụ $8 + 5$: đếm thêm 5 bước từ 8 được 13.\n\n#### Đặt tính\nViết số thứ nhất, viết số thứ hai sao cho hàng đơn vị thẳng hàng đơn vị. Tính từ phải sang trái. Kết quả viết dưới gạch ngang.\n\n#### Trừ bằng cách đếm bớt\nVới $14 - 6$, ta đếm bớt 6 bước từ 14: 13, 12, 11, 10, 9, 8. Vậy $14 - 6 = 8$.\n\nTrong phép cộng, đổi chỗ hai số không đổi kết quả: $3 + 9 = 9 + 3 = 12$.\n\n#### Ghi nhớ\nKhi đặt tính, các chữ số cùng hàng phải thẳng cột. Tính xong, bé kiểm tra lại bằng cách đếm hoặc dùng que tính. Nếu kết quả lớn hơn 20 thì đã tính sai vì bài chỉ trong phạm vi 20.",
+          "formulas": [
+            {
+              "name": "Tính chất giao hoán",
+              "latex": "a + b = b + a"
+            },
+            {
+              "name": "Quan hệ cộng trừ",
+              "latex": "a + b = c \\Rightarrow c - b = a"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $9 + 7$.",
+              "solution": "Đếm thêm 7 bước từ 9: 10, 11, 12, 13, 14, 15, 16.",
+              "answer": "16"
+            },
+            {
+              "prompt": "Tính $15 - 8$.",
+              "solution": "Vì $8 + 7 = 15$ nên $15 - 8 = 7$.",
+              "answer": "7"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 1,
+            "strand": "add_sub",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-1-hinh-va-do-luong",
+      "title": "Hình học và đo lường",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-1-hinh-co-ban",
+          "title": "Hình vuông, hình tròn, hình tam giác, hình chữ nhật",
+          "summary": "Gọi tên và phân biệt bốn hình cơ bản.",
+          "objectives": [
+            "Nhận dạng bốn hình cơ bản",
+            "Đếm được số cạnh của mỗi hình"
+          ],
+          "estimated_minutes": 10,
+          "content": "Hình vuông có 4 cạnh bằng nhau. Hình chữ nhật có 4 cạnh, trong đó hai cạnh dài bằng nhau và hai cạnh ngắn bằng nhau. Hình tam giác có 3 cạnh. Hình tròn không có cạnh thẳng.\n\n#### Phân biệt nhanh\nĐếm số cạnh trước: 3 cạnh là tam giác, 4 cạnh là vuông hoặc chữ nhật, không có cạnh là hình tròn. Sau đó so sánh các cạnh để phân biệt vuông và chữ nhật.\n\n#### Ví dụ trong lớp học\nBảng đen thường là hình chữ nhật, viên gạch hình vuông, cái ê-ke hình tam giác, mặt đồng hồ treo tường hình tròn.\n\n#### Ghi nhớ\nMỗi hình có số cạnh và số góc khác nhau. Bé có thể dùng bút chì tô theo đường bao để nhớ hình lâu hơn. Hình tròn là hình duy nhất không có cạnh thẳng và không có góc.",
+          "formulas": [
+            {
+              "name": "Số cạnh",
+              "latex": "\\text{Tam giác } 3,\\ \\text{vuông } 4,\\ \\text{chữ nhật } 4"
+            },
+            {
+              "name": "Hình chữ nhật",
+              "latex": "\\text{2 cạnh dài bằng nhau, 2 cạnh ngắn bằng nhau}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình có bốn cạnh bằng nhau là hình gì?",
+              "solution": "Bốn cạnh bằng nhau và bốn góc vuông.",
+              "answer": "Hình vuông"
+            },
+            {
+              "prompt": "Hình nào có ba cạnh?",
+              "solution": "Đếm số cạnh: một, hai, ba.",
+              "answer": "Hình tam giác"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 1,
+            "strand": "compare",
+            "count": 3
+          }
+        },
+        {
+          "slug": "toan-1-do-do-dai",
+          "title": "Đo độ dài bằng xăng-ti-mét",
+          "summary": "Dùng thước có vạch chia xăng-ti-mét để đo đồ vật.",
+          "objectives": [
+            "Đặt thước đúng cách khi đo",
+            "Đọc được kết quả đo theo cm"
+          ],
+          "estimated_minutes": 10,
+          "content": "Xăng-ti-mét là đơn vị đo độ dài, viết tắt là cm. Trên thước có các vạch chia, vạch số 0 là điểm bắt đầu.\n\n#### Cách đo\nĐặt vạch số 0 trùng với một đầu vật, giữ thước thẳng, mắt nhìn vuông góc. Đầu kia của vật trùng với vạch nào thì độ dài là số ở vạch đó.\n\n#### Lưu ý\nKhông đặt vật lệch khỏi vạch 0, nếu không kết quả sẽ sai. Ví dụ bút chì dài 12 cm nghĩa là từ vạch 0 đến vạch 12.\n\n#### Ghi nhớ\nKhi đo, mắt phải nhìn thẳng phía trên vạch chia để tránh sai số. Nếu vật dài hơn thước, bé đo từng đoạn rồi cộng các kết quả lại. Ghi kèm đơn vị cm sau mỗi số đo.",
+          "formulas": [
+            {
+              "name": "Đơn vị",
+              "latex": "1\\ \\text{cm} = 10\\ \\text{mm}"
+            },
+            {
+              "name": "Quy đổi",
+              "latex": "1\\ \\text{dm} = 10\\ \\text{cm}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Đoạn thẳng dài từ vạch 0 đến vạch 7. Đoạn thẳng dài bao nhiêu?",
+              "solution": "Đầu mút trùng vạch 7 nên độ dài là 7 cm.",
+              "answer": "7 cm"
+            },
+            {
+              "prompt": "Bút chì dài 8 cm, thước kẻ dài 12 cm. Thước dài hơn bút bao nhiêu?",
+              "solution": "$12 - 8 = 4$.",
+              "answer": "4 cm"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 1,
+            "strand": "add_sub",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

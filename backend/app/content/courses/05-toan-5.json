@@ -1,0 +1,182 @@
+{
+  "slug": "toan-5",
+  "title": "Toán 5",
+  "description": "Số thập phân, tỉ số phần trăm và hình học không gian cơ bản.",
+  "subject": "Toán",
+  "level": "Lớp 5",
+  "grade": 5,
+  "stage": "tieu_hoc",
+  "order_index": 5,
+  "chapters": [
+    {
+      "slug": "toan-5-so-thap-phan",
+      "title": "Số thập phân và tỉ số phần trăm",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-5-so-thap-phan",
+          "title": "Số thập phân và bốn phép tính",
+          "summary": "Đọc, viết và tính toán với số thập phân.",
+          "objectives": [
+            "Đọc viết số thập phân",
+            "Cộng, trừ số thập phân đúng hàng"
+          ],
+          "estimated_minutes": 12,
+          "content": "Số thập phân gồm phần nguyên và phần thập phân, cách nhau bởi dấu phẩy. Ví dụ 3,75 đọc là ba phẩy bảy mươi lăm.\n\n#### Cộng trừ\nĐặt tính sao cho các dấu phẩy thẳng cột, các hàng thẳng hàng rồi tính như số tự nhiên. Ví dụ $3{,}5 + 1{,}25 = 4{,}75$.\n\n#### Nhân chia\nNhân hai số thập phân thì nhân như số tự nhiên rồi đếm tổng số chữ số ở phần thập phân để đặt dấu phẩy. Chia cho 10, 100, 1000 thì dời dấu phẩy sang trái 1, 2, 3 chữ số.\n\n#### So sánh\nSo sánh phần nguyên trước, nếu bằng nhau thì so sánh từng chữ số ở phần thập phân.\n\n#### Ghi nhớ\nKhi cộng trừ số thập phân, các dấu phẩy phải thẳng cột với nhau. Có thể viết thêm chữ số 0 vào bên phải phần thập phân để các số có cùng số chữ số rồi tính cho dễ. Số 0 thêm vào không làm đổi giá trị.",
+          "formulas": [
+            {
+              "name": "Dời dấu phẩy",
+              "latex": "a : 10 = a \\text{ dời phẩy sang trái 1 chữ số}"
+            },
+            {
+              "name": "Nhân chia 10",
+              "latex": "a \\times 10 = a \\text{ dời phẩy sang phải 1 chữ số}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $4{,}7 + 2{,}35$.",
+              "solution": "Đặt thẳng dấu phẩy: $4{,}70 + 2{,}35 = 7{,}05$.",
+              "answer": "7,05"
+            },
+            {
+              "prompt": "Tính $12{,}5 : 10$.",
+              "solution": "Dời dấu phẩy sang trái một chữ số.",
+              "answer": "1,25"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 5,
+            "strand": "decimal",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-5-ti-so-phan-tram",
+          "title": "Tỉ số phần trăm",
+          "summary": "Tính phần trăm của một số và tìm tỉ số phần trăm.",
+          "objectives": [
+            "Hiểu ý nghĩa tỉ số phần trăm",
+            "Tính phần trăm của một số"
+          ],
+          "estimated_minutes": 12,
+          "content": "Tỉ số phần trăm cho biết một phần được lấy trong 100 phần bằng nhau. Kí hiệu là %.\n\n#### Cách tính\nMuốn tìm $p\\%$ của số $a$, ta lấy $a$ nhân $p$ rồi chia 100. Ví dụ $20\\%$ của 150 là $150 \\times 20 : 100 = 30$.\n\n#### Tìm tỉ số\nMuốn biết $a$ chiếm bao nhiêu phần trăm của $b$, ta lấy $a$ chia $b$ rồi nhân 100 và thêm kí hiệu %. Ví dụ 15 trên 60 là $25\\%$.\n\n#### Ứng dụng\nGiảm giá 10% nghĩa là trả 90% giá ban đầu. Tăng 25% nghĩa là giá mới bằng 125% giá cũ.\n\n#### Ghi nhớ\nTỉ số phần trăm có thể lớn hơn 100 nếu đại lượng được so sánh lớn hơn đại lượng gốc. Khi tính giảm giá, giá mới bằng giá cũ nhân với phần trăm còn lại. Ghi kèm kí hiệu % trong kết quả tỉ số.",
+          "formulas": [
+            {
+              "name": "Phần trăm của một số",
+              "latex": "p\\% \\text{ của } a = a \\times \\dfrac{p}{100}"
+            },
+            {
+              "name": "Tỉ số phần trăm",
+              "latex": "\\dfrac{a}{b} \\times 100\\%"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính 25% của 240.",
+              "solution": "$240 \\times 25 : 100 = 60$.",
+              "answer": "60"
+            },
+            {
+              "prompt": "Một áo giá 400 000 đồng, giảm 10%. Giá mới là bao nhiêu?",
+              "solution": "Giảm $10\\%$ của 400 000 là 40 000, giá mới là 360 000.",
+              "answer": "360000"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 5,
+            "strand": "percent",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-5-hinh-hoc",
+      "title": "Hình tròn và hình hộp",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-5-hinh-tron",
+          "title": "Chu vi và diện tích hình tròn",
+          "summary": "Dùng số pi để tính chu vi, diện tích hình tròn.",
+          "objectives": [
+            "Nêu công thức chu vi, diện tích hình tròn",
+            "Tính với $\\pi \\approx 3{,}14$"
+          ],
+          "estimated_minutes": 12,
+          "content": "Hình tròn có bán kính là khoảng cách từ tâm đến một điểm trên đường tròn. Đường kính bằng hai lần bán kính.\n\n#### Chu vi\nChu vi bằng đường kính nhân với số pi, hoặc bán kính nhân 2 rồi nhân pi.\n\n#### Diện tích\nDiện tích bằng bán kính nhân bán kính rồi nhân pi. Trong chương trình lớp 5, thường lấy $\\pi \\approx 3{,}14$.\n\n#### Lưu ý\nĐơn vị chu vi là cm, đơn vị diện tích là cm². Không nhầm bán kính với đường kính khi thay số.\n\n#### Ghi nhớ\nMuốn tính chu vi khi biết bán kính, nhân bán kính với 2 rồi nhân 3,14. Muốn tính diện tích, nhân bán kính với chính nó rồi nhân 3,14. Kết quả nên làm tròn đến hai chữ số thập phân nếu đề yêu cầu.",
+          "formulas": [
+            {
+              "name": "Chu vi",
+              "latex": "C = d \\times 3{,}14 = r \\times 2 \\times 3{,}14"
+            },
+            {
+              "name": "Diện tích",
+              "latex": "S = r \\times r \\times 3{,}14"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình tròn bán kính 4 cm. Tính chu vi.",
+              "solution": "$4 \\times 2 \\times 3{,}14 = 25{,}12$.",
+              "answer": "25,12 cm"
+            },
+            {
+              "prompt": "Hình tròn bán kính 5 cm. Tính diện tích.",
+              "solution": "$5 \\times 5 \\times 3{,}14 = 78{,}5$.",
+              "answer": "78,5 cm²"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 5,
+            "strand": "geometry",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-5-the-tich",
+          "title": "Thể tích hình hộp chữ nhật",
+          "summary": "Tính thể tích bằng tích ba kích thước.",
+          "objectives": [
+            "Nêu công thức thể tích hình hộp chữ nhật",
+            "Tính thể tích với đơn vị cm³"
+          ],
+          "estimated_minutes": 10,
+          "content": "Thể tích cho biết hình chiếm bao nhiêu khối lập phương đơn vị. Với hình hộp chữ nhật, thể tích bằng chiều dài nhân chiều rộng nhân chiều cao.\n\n#### Ví dụ\nHộp có ba kích thước 5 cm, 4 cm, 3 cm thì thể tích là $5 \\times 4 \\times 3 = 60\\ \\text{cm}^3$.\n\n#### Đơn vị\n1 dm³ bằng 1000 cm³. Khi đổi đơn vị thể tích, mỗi bậc gấp hoặc kém 1000 lần, khác với đơn vị độ dài chỉ 10 lần.\n\n#### Ghi nhớ\nThể tích đo phần không gian hình chiếm chỗ nên đơn vị có mũ 3, ví dụ cm³. Ba kích thước phải cùng đơn vị trước khi nhân. Khi đổi từ dm³ sang cm³, mỗi bậc nhân hoặc chia 1000, không phải 10.",
+          "formulas": [
+            {
+              "name": "Thể tích",
+              "latex": "V = a \\times b \\times c"
+            },
+            {
+              "name": "Quy đổi",
+              "latex": "1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hộp dài 6 cm, rộng 4 cm, cao 5 cm. Tính thể tích.",
+              "solution": "$6 \\times 4 \\times 5 = 120$.",
+              "answer": "120 cm³"
+            },
+            {
+              "prompt": "Hộp lập phương cạnh 4 cm. Tính thể tích.",
+              "solution": "$4 \\times 4 \\times 4 = 64$.",
+              "answer": "64 cm³"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 5,
+            "strand": "geometry",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

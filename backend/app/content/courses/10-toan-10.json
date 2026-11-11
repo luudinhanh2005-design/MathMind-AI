@@ -1,0 +1,190 @@
+{
+  "slug": "toan-10",
+  "title": "Toán 10",
+  "description": "Hàm số bậc hai và hệ thức lượng trong tam giác — mở đầu chương trình THPT.",
+  "subject": "Toán",
+  "level": "Lớp 10",
+  "grade": 10,
+  "stage": "thpt",
+  "order_index": 10,
+  "chapters": [
+    {
+      "slug": "toan-10-ham-so-bac-hai",
+      "title": "Hàm số bậc hai",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-10-parabol",
+          "title": "Đồ thị hàm số bậc hai",
+          "summary": "Xác định đỉnh, trục đối xứng và vẽ parabol.",
+          "objectives": [
+            "Tìm tọa độ đỉnh và trục đối xứng",
+            "Xác định chiều bề lõm và vẽ parabol"
+          ],
+          "estimated_minutes": 18,
+          "content": "Hàm số bậc hai có dạng $y = ax^2 + bx + c$ với $a \\ne 0$. Đồ thị là một parabol.\n\n#### Bề lõm và đỉnh\nNếu $a > 0$ parabol bề lõm hướng lên và có giá trị nhỏ nhất tại đỉnh. Nếu $a < 0$ bề lõm hướng xuống và có giá trị lớn nhất tại đỉnh.\n\n#### Tọa độ đỉnh\nHoành độ đỉnh là $x = -\\dfrac{b}{2a}$, tung độ tính bằng cách thay $x$ vào hàm số. Trục đối xứng là đường thẳng $x = -\\dfrac{b}{2a}$.\n\n#### Cách vẽ\nXác định đỉnh, trục đối xứng, giao điểm với trục tung $(0; c)$, giao điểm với trục hoành (nếu có). Lấy thêm hai điểm đối xứng qua trục rồi vẽ đường cong mềm.\n\n#### Ghi nhớ\nParabol nhận trục đối xứng là đường thẳng đi qua đỉnh. Hai điểm có hoành độ cách đều trục đối xứng thì có cùng tung độ. Dùng tính chất đối xứng để lấy thêm điểm khi vẽ đồ thị cho chính xác.",
+          "formulas": [
+            {
+              "name": "Hàm bậc hai",
+              "latex": "y = ax^2 + bx + c"
+            },
+            {
+              "name": "Hoành độ đỉnh",
+              "latex": "x_I = -\\dfrac{b}{2a}"
+            },
+            {
+              "name": "Tung độ đỉnh",
+              "latex": "y_I = -\\dfrac{\\Delta}{4a}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tìm đỉnh của parabol $y = x^2 - 4x + 3$.",
+              "solution": "$x = -\\dfrac{-4}{2} = 2$, $y = 4 - 8 + 3 = -1$.",
+              "answer": "I(2; -1)"
+            },
+            {
+              "prompt": "Parabol $y = -2x^2 + 4x$ có giá trị lớn nhất hay nhỏ nhất?",
+              "solution": "$a = -2 < 0$ nên bề lõm hướng xuống, có giá trị lớn nhất.",
+              "answer": "Giá trị lớn nhất"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-10-dau-tam-thuc",
+          "title": "Dấu của tam thức bậc hai",
+          "summary": "Xét dấu tam thức và giải bất phương trình bậc hai.",
+          "objectives": [
+            "Xét dấu tam thức dựa vào biệt thức",
+            "Giải bất phương trình bậc hai"
+          ],
+          "estimated_minutes": 18,
+          "content": "Tam thức bậc hai là biểu thức $f(x) = ax^2 + bx + c$ với $a \\ne 0$. Dấu của tam thức phụ thuộc vào dấu của $a$ và biệt thức $\\Delta = b^2 - 4ac$.\n\n#### Quy tắc xét dấu\nNếu $\\Delta < 0$, tam thức cùng dấu với $a$ với mọi $x$. Nếu $\\Delta = 0$, tam thức cùng dấu với $a$ trừ tại nghiệm kép. Nếu $\\Delta > 0$, tam thức trái dấu với $a$ trong khoảng hai nghiệm và cùng dấu bên ngoài.\n\n#### Giải bất phương trình\nTìm nghiệm của phương trình, lập bảng xét dấu, chọn khoảng thỏa mãn dấu yêu cầu. Nhớ kết luận tập nghiệm.\n\n#### Ví dụ\n$x^2 - 5x + 6 < 0$ có hai nghiệm 2 và 3, hệ số $a = 1 > 0$ nên nghiệm là $2 < x < 3$.",
+          "formulas": [
+            {
+              "name": "Biệt thức",
+              "latex": "\\Delta = b^2 - 4ac"
+            },
+            {
+              "name": "Nghiệm",
+              "latex": "x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Giải $x^2 - 4 > 0$.",
+              "solution": "Nghiệm của $x^2 - 4 = 0$ là $\\pm 2$, $a > 0$ nên lấy phần ngoài.",
+              "answer": "x < -2 hoặc x > 2"
+            },
+            {
+              "prompt": "Tam thức $x^2 + x + 1$ mang dấu gì với mọi $x$?",
+              "solution": "$\\Delta = 1 - 4 = -3 < 0$ và $a = 1 > 0$ nên luôn dương.",
+              "answer": "Luôn dương"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-10-he-thuc-luong",
+      "title": "Hệ thức lượng trong tam giác",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-10-gia-tri-luong-giac",
+          "title": "Giá trị lượng giác của một góc",
+          "summary": "Mở rộng sin, cos, tan cho góc từ $0^\\circ$ đến $180^\\circ$.",
+          "objectives": [
+            "Tính giá trị lượng giác của góc tù",
+            "Dùng hệ thức cơ bản giữa sin và cos"
+          ],
+          "estimated_minutes": 16,
+          "content": "Với góc $\\alpha$ từ $0^\\circ$ đến $180^\\circ$, ta xác định điểm trên nửa đường tròn đơn vị để định nghĩa sin và cos. Khác với tam giác vuông, cos của góc tù có thể âm.\n\n#### Giá trị đặc biệt\n$\\sin 30^\\circ = \\dfrac{1}{2}$, $\\cos 60^\\circ = \\dfrac{1}{2}$, $\\sin 90^\\circ = 1$, $\\cos 90^\\circ = 0$. Với góc bù: $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$ và $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$.\n\n#### Hệ thức cơ bản\n$\\sin^2\\alpha + \\cos^2\\alpha = 1$ với mọi góc. Từ đó suy ra $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$ khi $\\cos\\alpha \\ne 0$.\n\n#### Ghi nhớ\nVới góc tù, sin vẫn dương nhưng cos và tan âm. Với góc nhọn, cả ba giá trị đều dương. Dấu của các giá trị lượng giác giúp loại nhanh đáp án sai trong bài trắc nghiệm.",
+          "formulas": [
+            {
+              "name": "Hệ thức cơ bản",
+              "latex": "\\sin^2\\alpha + \\cos^2\\alpha = 1"
+            },
+            {
+              "name": "Góc bù",
+              "latex": "\\cos(180^\\circ - \\alpha) = -\\cos\\alpha"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\cos 120^\\circ$.",
+              "solution": "$\\cos 120^\\circ = -\\cos 60^\\circ = -\\dfrac{1}{2}$.",
+              "answer": "-1/2"
+            },
+            {
+              "prompt": "Biết $\\sin\\alpha = \\dfrac{3}{5}$ và $\\alpha$ nhọn. Tính $\\cos\\alpha$.",
+              "solution": "$\\cos^2\\alpha = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$.",
+              "answer": "4/5"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Lượng giác & Giải tích",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-10-cosin-sin",
+          "title": "Định lý côsin, định lý sin và diện tích tam giác",
+          "summary": "Giải tam giác bằng ba định lý cơ bản.",
+          "objectives": [
+            "Áp dụng định lý côsin và định lý sin",
+            "Tính diện tích tam giác"
+          ],
+          "estimated_minutes": 18,
+          "content": "Định lý côsin mở rộng định lý Pythagoras cho tam giác bất kỳ, cho phép tính cạnh thứ ba khi biết hai cạnh và góc xen giữa.\n\n#### Định lý sin\nTỉ số giữa một cạnh và sin của góc đối diện bằng đường kính đường tròn ngoại tiếp. Nhờ đó tính được cạnh hoặc góc còn lại.\n\n#### Diện tích\nDiện tích tam giác bằng nửa tích hai cạnh nhân sin góc xen giữa. Ngoài ra có thể dùng công thức Heron khi biết ba cạnh.\n\n#### Lưu ý\nKhi dùng định lý sin để tìm góc, có thể có hai nghiệm (góc nhọn và góc tù). Kiểm tra tổng ba góc bằng $180^\\circ$ để chọn nghiệm đúng.\n\n#### Ghi nhớ\nĐịnh lý côsin dùng khi biết hai cạnh và góc xen giữa, hoặc biết ba cạnh để tìm góc. Định lý sin dùng khi biết một cạnh và góc đối diện. Chọn đúng định lý giúp bài giải ngắn hơn nhiều.",
+          "formulas": [
+            {
+              "name": "Định lý côsin",
+              "latex": "a^2 = b^2 + c^2 - 2bc\\cos A"
+            },
+            {
+              "name": "Định lý sin",
+              "latex": "\\dfrac{a}{\\sin A} = 2R"
+            },
+            {
+              "name": "Diện tích",
+              "latex": "S = \\dfrac{1}{2}bc\\sin A"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tam giác có $b = 5$, $c = 8$, góc $A = 60^\\circ$. Tính cạnh $a$.",
+              "solution": "$a^2 = 25 + 64 - 2 \\cdot 5 \\cdot 8 \\cdot \\dfrac{1}{2} = 49$.",
+              "answer": "7"
+            },
+            {
+              "prompt": "Tam giác có $b = 6$, $c = 4$, góc $A = 30^\\circ$. Tính diện tích.",
+              "solution": "$S = \\dfrac{1}{2} \\cdot 6 \\cdot 4 \\cdot \\dfrac{1}{2} = 6$.",
+              "answer": "6"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "mam-non",
+  "title": "Làm quen với toán",
+  "description": "Bé nhận biết số, tập đếm, so sánh và làm quen với các hình dạng qua hình ảnh và trò chơi.",
+  "subject": "Toán",
+  "level": "Mầm non",
+  "grade": 0,
+  "stage": "mam_non",
+  "order_index": 0,
+  "chapters": [
+    {
+      "slug": "mam-non-so-1-10",
+      "title": "Số 1–10, đếm và so sánh",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "mam-non-dem-1-10",
+          "title": "Đếm từ 1 đến 10",
+          "summary": "Bé đếm các đồ vật quen thuộc và đọc đúng số lượng.",
+          "objectives": [
+            "Đếm được từ 1 đến 10",
+            "Nối mỗi đồ vật với một số khi đếm"
+          ],
+          "estimated_minutes": 8,
+          "content": "Bé hãy chỉ vào từng đồ vật và đếm to lên: một, hai, ba... Mỗi đồ vật chỉ đếm một lần.\n\n#### Cách đếm\nĐếm từ trái sang phải, từ trên xuống dưới. Khi đếm đến đồ vật cuối cùng, số vừa đọc chính là số lượng của cả nhóm.\n\n#### Ví dụ\nCó ba quả táo: 🍎🍎🍎. Bé đếm: một, hai, ba. Vậy có 3 quả táo.\n\nSố 1 đứng trước số 2, số 2 đứng trước số 3. Các số được xếp theo thứ tự: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.\n\n#### Ghi nhớ\nKhi đếm, mỗi đồ vật chỉ được đếm một lần. Nếu đếm lại theo thứ tự khác mà vẫn ra cùng một số thì bé đã đếm đúng. Bé có thể đếm xuôi từ trái sang phải rồi đếm ngược để kiểm tra.",
+          "formulas": [
+            {
+              "name": "Dãy số",
+              "latex": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10"
+            },
+            {
+              "name": "Đếm lại",
+              "latex": "\\text{Đếm lại vẫn được cùng một số lượng}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Có bao nhiêu ngôi sao: ⭐⭐⭐⭐",
+              "solution": "Bé đếm lần lượt: một, hai, ba, bốn.",
+              "answer": "4"
+            },
+            {
+              "prompt": "Số nào đứng ngay sau số 6?",
+              "solution": "Đếm tiếp sau 6 là 7.",
+              "answer": "7"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 0,
+            "strand": "count",
+            "count": 4
+          }
+        },
+        {
+          "slug": "mam-non-so-sanh-nhieu-it",
+          "title": "Nhiều hơn, ít hơn, bằng nhau",
+          "summary": "Bé so sánh hai nhóm đồ vật mà không cần đếm.",
+          "objectives": [
+            "Nhận biết nhóm nào nhiều hơn, ít hơn",
+            "Nhận biết hai nhóm bằng nhau"
+          ],
+          "estimated_minutes": 8,
+          "content": "Bé nhìn hai nhóm đồ vật và ghép từng đôi một. Nhóm nào còn thừa đồ vật thì nhóm đó nhiều hơn.\n\n#### Ba từ cần nhớ\nNhiều hơn nghĩa là có số lượng lớn hơn. Ít hơn nghĩa là có số lượng bé hơn. Bằng nhau nghĩa là hai nhóm có cùng số lượng.\n\n#### Ví dụ\nNhóm A có 🍎🍎🍎, nhóm B có 🍎🍎. Ghép đôi thì nhóm A thừa một quả, vậy nhóm A nhiều hơn nhóm B.\n\nKhi hai nhóm bằng nhau, ta dùng dấu $=$. Khi nhóm bên trái nhiều hơn, ta dùng dấu $>$. Khi nhóm bên trái ít hơn, ta dùng dấu $<$.\n\n#### Ghi nhớ\nBé có thể so sánh bằng cách ghép đôi. Nếu ghép hết mà một nhóm vẫn còn đồ vật thì nhóm đó nhiều hơn. Cách này giúp bé so sánh đúng ngay cả khi chưa biết đọc số.",
+          "formulas": [
+            {
+              "name": "Dấu so sánh",
+              "latex": ">,\\ <,\\ ="
+            },
+            {
+              "name": "Ví dụ so sánh",
+              "latex": "5 > 3,\\quad 2 < 4,\\quad 6 = 6"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "So sánh: 8 và 5",
+              "solution": "8 lớn hơn 5 nên ta viết 8 > 5.",
+              "answer": ">"
+            },
+            {
+              "prompt": "So sánh: 4 và 4",
+              "solution": "Hai số bằng nhau nên ta viết 4 = 4.",
+              "answer": "="
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 0,
+            "strand": "compare",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mam-non-hinh-dang",
+      "title": "Hình dạng quanh bé",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "mam-non-hinh-tron-vuong",
+          "title": "Hình tròn và hình vuông",
+          "summary": "Bé nhận ra hình tròn, hình vuông trong đồ vật quanh mình.",
+          "objectives": [
+            "Gọi đúng tên hình tròn, hình vuông",
+            "Tìm được đồ vật có dạng hình tròn, hình vuông"
+          ],
+          "estimated_minutes": 7,
+          "content": "Hình tròn không có góc, đường bao quanh cong đều. Hình vuông có bốn cạnh bằng nhau và bốn góc.\n\n#### Tìm hình trong đời sống\nBánh xe, mặt trăng, cái đĩa có dạng hình tròn. Ô cửa sổ, viên gạch lát nhà, mặt đồng hồ vuông có dạng hình vuông.\n\n#### Cách phân biệt\nBé dùng ngón tay chạy theo đường bao: nếu không gặp góc nào thì đó là hình tròn. Nếu có bốn góc và bốn cạnh bằng nhau thì đó là hình vuông.\n\n#### Ghi nhớ\nBé hãy tìm hình tròn và hình vuông trong nhà: mặt đồng hồ, bánh xe, ô cửa, viên gạch. Khi đã quen, bé có thể chỉ ra hình nào lăn được và hình nào không lăn được.",
+          "formulas": [
+            {
+              "name": "Số cạnh",
+              "latex": "\\text{Hình tròn: } 0 \\text{ cạnh},\\ \\text{Hình vuông: } 4 \\text{ cạnh}"
+            },
+            {
+              "name": "Hình vuông",
+              "latex": "\\text{4 cạnh bằng nhau, 4 góc vuông}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Bánh xe đạp có dạng hình gì?",
+              "solution": "Bánh xe không có góc, đường bao cong đều.",
+              "answer": "Hình tròn"
+            },
+            {
+              "prompt": "Viên gạch lát nền có bốn cạnh bằng nhau có dạng hình gì?",
+              "solution": "Bốn cạnh bằng nhau và bốn góc vuông.",
+              "answer": "Hình vuông"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 0,
+            "strand": "count",
+            "count": 3
+          }
+        },
+        {
+          "slug": "mam-non-hinh-tam-giac",
+          "title": "Hình tam giác",
+          "summary": "Bé nhận biết hình tam giác có ba cạnh.",
+          "objectives": [
+            "Đếm đúng ba cạnh của hình tam giác",
+            "Nhận ra hình tam giác trong đồ vật"
+          ],
+          "estimated_minutes": 7,
+          "content": "Hình tam giác có ba cạnh và ba góc. Khi tô màu, bé tô từ một đỉnh xuống cạnh đối diện để không bị lem ra ngoài.\n\n#### Đếm cạnh\nBé đặt ngón tay lên một đỉnh, lần theo từng cạnh và đếm: một, hai, ba. Đủ ba cạnh là hình tam giác.\n\n#### Ví dụ\nMái nhà, cái ê-ke, miếng bánh pizza cắt ba góc đều có dạng hình tam giác.\n\n#### Ghi nhớ\nBé thử xếp ba que tính thành hình tam giác. Nếu một que quá dài hoặc quá ngắn thì ba que không khép kín được. Nhờ vậy bé hiểu ba cạnh phải nối liền nhau.",
+          "formulas": [
+            {
+              "name": "Số cạnh",
+              "latex": "\\text{Hình tam giác: } 3 \\text{ cạnh}"
+            },
+            {
+              "name": "Đỉnh và cạnh",
+              "latex": "\\text{3 đỉnh, 3 cạnh, 3 góc}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình tam giác có mấy cạnh?",
+              "solution": "Đếm lần lượt ba cạnh của hình.",
+              "answer": "3"
+            },
+            {
+              "prompt": "Mái nhà có dạng hình gì?",
+              "solution": "Mái nhà có ba cạnh và ba góc.",
+              "answer": "Hình tam giác"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 0,
+            "strand": "compare",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "toan-2",
+  "title": "Toán 2",
+  "description": "Cộng trừ có nhớ trong phạm vi 100, làm quen phép nhân chia và các đơn vị đo thường gặp.",
+  "subject": "Toán",
+  "level": "Lớp 2",
+  "grade": 2,
+  "stage": "tieu_hoc",
+  "order_index": 2,
+  "chapters": [
+    {
+      "slug": "toan-2-phep-tinh",
+      "title": "Cộng trừ có nhớ và phép nhân chia",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-2-cong-tru-co-nho",
+          "title": "Cộng, trừ có nhớ trong phạm vi 100",
+          "summary": "Đặt tính và thực hiện phép tính có nhớ một lần.",
+          "objectives": [
+            "Đặt tính thẳng hàng",
+            "Thực hiện cộng trừ có nhớ chính xác"
+          ],
+          "estimated_minutes": 12,
+          "content": "Khi cộng hai số có một chữ số mà tổng lớn hơn 9, ta viết chữ số hàng đơn vị và nhớ 1 sang hàng chục.\n\n#### Ví dụ cộng có nhớ\nTính $47 + 25$. Hàng đơn vị: $7 + 5 = 12$, viết 2 nhớ 1. Hàng chục: $4 + 2 + 1 = 7$. Kết quả là 72.\n\n#### Ví dụ trừ có nhớ\nTính $52 - 27$. Hàng đơn vị: 2 không trừ được 7, mượn 1 chục thành 12, $12 - 7 = 5$. Hàng chục còn 4, $4 - 2 = 2$. Kết quả là 25.\n\nSau khi tính, ta có thể kiểm tra bằng phép cộng ngược: $25 + 27 = 52$.\n\n#### Ghi nhớ\nKhi mượn 1 chục, nhớ trừ đi 1 ở hàng chục để kết quả không bị lệch. Cách kiểm tra nhanh là cộng ngược: hiệu cộng số trừ phải bằng số bị trừ ban đầu.",
+          "formulas": [
+            {
+              "name": "Kiểm tra kết quả",
+              "latex": "a - b = c \\Rightarrow c + b = a"
+            },
+            {
+              "name": "Cộng có nhớ",
+              "latex": "47 + 25 = 72\\ (7 + 5 = 12,\\ \\text{nhớ } 1)"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $38 + 46$.",
+              "solution": "Đơn vị: $8 + 6 = 14$, viết 4 nhớ 1. Chục: $3 + 4 + 1 = 8$.",
+              "answer": "84"
+            },
+            {
+              "prompt": "Tính $71 - 35$.",
+              "solution": "Mượn 1 chục: $11 - 5 = 6$. Chục còn 6: $6 - 3 = 3$.",
+              "answer": "36"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 2,
+            "strand": "add_sub",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-2-bang-nhan-2-5",
+          "title": "Bảng nhân, bảng chia 2 và 5",
+          "summary": "Học thuộc bảng nhân 2, 5 và dùng để chia.",
+          "objectives": [
+            "Đọc thuộc bảng nhân 2 và 5",
+            "Chuyển đổi giữa phép nhân và phép chia"
+          ],
+          "estimated_minutes": 12,
+          "content": "Phép nhân là cách cộng nhiều lần cùng một số. $3 \\times 4$ nghĩa là lấy 3 cộng 4 lần: $3 + 3 + 3 + 3 = 12$.\n\n#### Bảng nhân 2\n$2, 4, 6, 8, 10, 12, 14, 16, 18, 20$.\n\n#### Bảng nhân 5\n$5, 10, 15, 20, 25, 30, 35, 40, 45, 50$.\n\n#### Từ nhân suy ra chia\nNếu $5 \\times 6 = 30$ thì $30 : 5 = 6$ và $30 : 6 = 5$. Muốn tìm một thừa số, ta lấy tích chia cho thừa số kia.\n\n#### Ghi nhớ\nBảng nhân 2 có kết quả là các số chẵn, bảng nhân 5 có kết quả tận cùng là 0 hoặc 5. Dựa vào quy luật này, bé có thể đoán nhanh kết quả và kiểm tra lại khi đã học thuộc.",
+          "formulas": [
+            {
+              "name": "Bảng nhân 5",
+              "latex": "5 \\times n = 5, 10, 15, \\ldots, 50"
+            },
+            {
+              "name": "Quan hệ nhân chia",
+              "latex": "a \\times b = c \\Rightarrow c : a = b"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $5 \\times 7$.",
+              "solution": "Đếm thêm 5 bảy lần: 5, 10, 15, 20, 25, 30, 35.",
+              "answer": "35"
+            },
+            {
+              "prompt": "Tính $18 : 2$.",
+              "solution": "Vì $2 \\times 9 = 18$ nên $18 : 2 = 9$.",
+              "answer": "9"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 2,
+            "strand": "mul_div",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-2-do-luong",
+      "title": "Đo lường",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-2-dm-m",
+          "title": "Đề-xi-mét và mét",
+          "summary": "Đổi đơn vị đo độ dài giữa dm, m và cm.",
+          "objectives": [
+            "Nắm được 1 dm = 10 cm, 1 m = 10 dm",
+            "Đổi đơn vị đo độ dài đơn giản"
+          ],
+          "estimated_minutes": 10,
+          "content": "Đề-xi-mét viết tắt là dm, mét viết tắt là m. Mỗi đơn vị lớn gấp 10 lần đơn vị bé liền kề.\n\n#### Quy đổi cần nhớ\n$1\\ \\text{m} = 10\\ \\text{dm}$, $1\\ \\text{dm} = 10\\ \\text{cm}$, vì vậy $1\\ \\text{m} = 100\\ \\text{cm}$.\n\n#### Áp dụng\nKhi đổi từ đơn vị lớn sang đơn vị bé, ta nhân 10. Khi đổi từ bé sang lớn, ta chia 10. Ví dụ $3\\ \\text{m} = 30\\ \\text{dm}$ và $40\\ \\text{cm} = 4\\ \\text{dm}$.\n\n#### Ghi nhớ\nKhi đổi đơn vị, bé nên viết thành dãy m, dm, cm rồi đếm số bước nhảy. Mỗi bước nhảy ứng với một lần nhân hoặc chia 10. Cách này tránh nhầm khi bài có nhiều đơn vị khác nhau.",
+          "formulas": [
+            {
+              "name": "Quy đổi",
+              "latex": "1\\ \\text{m} = 10\\ \\text{dm} = 100\\ \\text{cm}"
+            },
+            {
+              "name": "Từ cm ra m",
+              "latex": "100\\ \\text{cm} = 1\\ \\text{m}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Đổi $5\\ \\text{m}$ ra đề-xi-mét.",
+              "solution": "$5 \\times 10 = 50$.",
+              "answer": "50 dm"
+            },
+            {
+              "prompt": "Đổi $60\\ \\text{cm}$ ra đề-xi-mét.",
+              "solution": "$60 : 10 = 6$.",
+              "answer": "6 dm"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 2,
+            "strand": "add_sub",
+            "count": 3
+          }
+        },
+        {
+          "slug": "toan-2-kg-lit",
+          "title": "Ki-lô-gam và lít",
+          "summary": "Đọc và tính toán với đơn vị khối lượng, thể tích.",
+          "objectives": [
+            "Đọc số đo khối lượng theo kg",
+            "Tính toán đơn giản với lít"
+          ],
+          "estimated_minutes": 10,
+          "content": "Ki-lô-gam dùng để đo khối lượng, viết tắt là kg. Lít dùng để đo lượng chất lỏng, viết tắt là l.\n\n#### Cách tính\nKhi mua thêm hoặc bớt, ta cộng hoặc trừ số đo cùng đơn vị. Ví dụ có 3 kg gạo, mua thêm 2 kg thì có $3 + 2 = 5$ kg.\n\n#### Lưu ý\nChỉ cộng trừ khi hai số cùng đơn vị đo. Không được viết $3\\ \\text{kg} + 2\\ \\text{l}$ vì khối lượng và thể tích là hai đại lượng khác nhau.\n\n#### Ghi nhớ\nKhi giải bài toán có lời văn, bé ghi rõ đơn vị ở mỗi bước tính và ở đáp số. Nếu đề cho hai đơn vị khác nhau như kg và g, phải đổi về cùng một đơn vị trước khi cộng trừ.",
+          "formulas": [
+            {
+              "name": "Cùng đơn vị",
+              "latex": "3\\ \\text{kg} + 2\\ \\text{kg} = 5\\ \\text{kg}"
+            },
+            {
+              "name": "Cùng đơn vị",
+              "latex": "1\\ \\text{kg} = 1000\\ \\text{g}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Can có 12 lít nước, rót ra 5 lít. Còn bao nhiêu lít?",
+              "solution": "$12 - 5 = 7$.",
+              "answer": "7 lít"
+            },
+            {
+              "prompt": "Túi gạo 4 kg và túi gạo 6 kg nặng tất cả bao nhiêu?",
+              "solution": "$4 + 6 = 10$.",
+              "answer": "10 kg"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 2,
+            "strand": "mul_div",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

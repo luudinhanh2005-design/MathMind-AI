@@ -43,6 +43,7 @@ app.add_middleware(
 def on_startup() -> None:
     init_db()
     _seed_courses_if_empty()
+    _sync_course_content()
     # Nạp FAISS/embedding ở nền để request đầu tiên không phải chờ 10-30s.
     threading.Thread(target=_warmup_pipeline, daemon=True).start()
 
@@ -57,33 +58,13 @@ def _warmup_pipeline() -> None:
 
 
 def _seed_courses_if_empty() -> None:
-    """Seed dữ liệu khóa học và công thức nếu DB trống."""
+    """Seed công thức và huy hiệu nếu DB trống (nội dung khóa học nằm ở JSON)."""
     from app.db.database import SessionLocal
-    from app.models.course import Course, Chapter, Lesson, Formula
+    from app.models.course import Formula
     from app.models.gamification import Badge
 
     db = SessionLocal()
     try:
-        if db.query(Course).count() == 0:
-            course = Course(
-                title="Toán THPT Cơ bản",
-                description="Kiến thức nền tảng từ lớp 10 đến lớp 12",
-                subject="Toán",
-                level="THPT",
-            )
-            db.add(course)
-            db.flush()
-            ch1 = Chapter(course_id=course.id, title="Hàm số và đồ thị", order_index=0)
-            ch2 = Chapter(course_id=course.id, title="Phương trình - bất phương trình", order_index=1)
-            db.add_all([ch1, ch2])
-            db.flush()
-            lessons = [
-                Lesson(chapter_id=ch1.id, title="Khái niệm hàm số", content="Hàm số là quy tắc đặt \"tương ứng\" mỗi giá trị thuộc tập xác định với một giá trị duy nhất thuộc tập giá trị.", order_index=0),
-                Lesson(chapter_id=ch1.id, title="Đồ thị hàm số bậc nhất", content="Đồ thị hàm số $y=ax+b$ là đường thẳng. Hàm số đồng biến khi $a>0$, nghịch biến khi $a<0$.", order_index=1),
-                Lesson(chapter_id=ch2.id, title="Phương trình bậc hai", content="Phương trình $ax^2+bx+c=0$ ($a≠0$): $\Delta = b^2-4ac$. Nếu $\Delta>0$ có 2 nghiệm, nếu $\Delta=0$ có nghiệm kép, nếu $\Delta<0$ vô nghiệm.", order_index=0),
-            ]
-            db.add_all(lessons)
-
         if db.query(Formula).count() == 0:
             formulas = [
                 Formula(name="Công thức nghiệm bậc hai", latex=r"x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}", category="Đại số", description="Công thức nghiệm của phương trình bậc hai"),
@@ -106,6 +87,18 @@ def _seed_courses_if_empty() -> None:
             db.add_all(badges)
 
         db.commit()
+    finally:
+        db.close()
+
+
+def _sync_course_content() -> None:
+    """Đồng bộ 13 khóa học (mầm non → lớp 12) từ JSON vào DB."""
+    from app.db.database import SessionLocal
+    from app.services.course_content import upsert_courses
+
+    db = SessionLocal()
+    try:
+        upsert_courses(db)
     finally:
         db.close()
 

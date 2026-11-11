@@ -1,0 +1,140 @@
+{
+  "slug": "toan-12",
+  "title": "Toán 12",
+  "description": "Ứng dụng đạo hàm để khảo sát hàm số và chuyên đề mũ – logarit, trọng tâm thi tốt nghiệp THPT.",
+  "subject": "Toán",
+  "level": "Lớp 12",
+  "grade": 12,
+  "stage": "thpt",
+  "order_index": 12,
+  "chapters": [
+    {
+      "slug": "toan-12-ung-dung-dao-ham",
+      "title": "Ứng dụng đạo hàm",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-12-don-dieu-cuc-tri",
+          "title": "Tính đơn điệu và cực trị của hàm số",
+          "summary": "Xét dấu đạo hàm để tìm khoảng đồng biến, nghịch biến và cực trị.",
+          "objectives": [
+            "Tìm khoảng đồng biến, nghịch biến từ dấu đạo hàm",
+            "Xác định điểm cực đại, cực tiểu của hàm số"
+          ],
+          "estimated_minutes": 20,
+          "content": "Đạo hàm là công cụ chính để khảo sát chiều biến thiên của hàm số. Nếu $f'(x) > 0$ trên một khoảng thì hàm số đồng biến trên khoảng đó; nếu $f'(x) < 0$ thì hàm số nghịch biến.\n\n#### Cực trị\nĐiểm mà đạo hàm đổi dấu là điểm cực trị. Nếu $f'$ đổi từ dương sang âm thì hàm số đạt cực đại tại đó; đổi từ âm sang dương thì đạt cực tiểu. Trường hợp $f'(x_0) = 0$ nhưng đạo hàm không đổi dấu thì $x_0$ không phải điểm cực trị.\n\n#### Quy trình xét\nTính đạo hàm, tìm nghiệm của $f'(x) = 0$ và các điểm đạo hàm không xác định, lập bảng xét dấu rồi kết luận khoảng đồng biến, nghịch biến và các điểm cực trị.\n\n#### Ví dụ\nVới $y = x^3 - 3x$, ta có $y' = 3x^2 - 3 = 3(x - 1)(x + 1)$. Đạo hàm dương ngoài khoảng $(-1; 1)$ nên hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$, nghịch biến trên $(-1; 1)$. Hàm số đạt cực đại tại $x = -1$ và cực tiểu tại $x = 1$.",
+          "formulas": [
+            { "name": "Điều kiện đồng biến", "latex": "f'(x) > 0 \\Rightarrow f \\text{ đồng biến}" },
+            { "name": "Điều kiện cực trị", "latex": "f'(x_0) = 0 \\text{ và } f' \\text{ đổi dấu tại } x_0" }
+          ],
+          "examples": [
+            {
+              "prompt": "Tìm khoảng nghịch biến của $y = x^2 - 4x + 1$.",
+              "solution": "$y' = 2x - 4$, $y' < 0$ khi $x < 2$.",
+              "answer": "(-∞; 2)"
+            },
+            {
+              "prompt": "Tìm điểm cực tiểu của $y = x^3 - 3x$.",
+              "solution": "$y' = 3x^2 - 3 = 0$ tại $x = \\pm 1$; đạo hàm đổi từ âm sang dương tại $x = 1$.",
+              "answer": "x = 1"
+            }
+          ],
+          "practice": { "mode": "bank", "topic": "Lượng giác & Giải tích", "difficulty": "Trung bình", "count": 4 }
+        },
+        {
+          "slug": "toan-12-tiem-can-khao-sat",
+          "title": "Tiệm cận và khảo sát hàm số",
+          "summary": "Tìm tiệm cận đứng, ngang và đọc dáng điệu đồ thị.",
+          "objectives": [
+            "Xác định tiệm cận đứng và tiệm cận ngang",
+            "Lập bảng biến thiên và phác họa đồ thị"
+          ],
+          "estimated_minutes": 20,
+          "content": "Tiệm cận mô tả hành vi của đồ thị ở gần điểm đặc biệt hoặc ở rất xa gốc tọa độ.\n\n#### Tiệm cận đứng\nNếu hàm số tiến tới vô cực khi $x$ tiến tới $x_0$ thì đường thẳng $x = x_0$ là tiệm cận đứng. Với hàm phân thức, ứng viên là nghiệm của mẫu mà không là nghiệm của tử.\n\n#### Tiệm cận ngang\nNếu $f(x)$ tiến tới $L$ khi $x \\to +\\infty$ hoặc $x \\to -\\infty$ thì $y = L$ là tiệm cận ngang. Với phân thức, so sánh bậc của tử và mẫu: bậc tử nhỏ hơn thì tiệm cận ngang $y = 0$, bậc bằng nhau thì tỉ số hệ số bậc cao nhất.\n\n#### Khảo sát\nCác bước gồm tìm tập xác định, xét chiều biến thiên, tìm cực trị và tiệm cận, lập bảng biến thiên, sau đó xác định giao điểm với các trục và vẽ đồ thị.\n\n#### Ví dụ\nHàm số $y = \\dfrac{2x + 1}{x - 1}$ có tiệm cận đứng $x = 1$ và tiệm cận ngang $y = 2$ vì tỉ số hệ số bậc cao nhất là $\\dfrac{2}{1}$.",
+          "formulas": [
+            { "name": "Tiệm cận đứng", "latex": "\\lim_{x \\to x_0} f(x) = \\pm\\infty \\Rightarrow x = x_0" },
+            { "name": "Tiệm cận ngang", "latex": "\\lim_{x \\to \\pm\\infty} f(x) = L \\Rightarrow y = L" }
+          ],
+          "examples": [
+            {
+              "prompt": "Tìm tiệm cận đứng của $y = \\dfrac{3x - 2}{x + 4}$.",
+              "solution": "Mẫu bằng 0 tại $x = -4$ và tử khác 0 tại đó.",
+              "answer": "x = -4"
+            },
+            {
+              "prompt": "Tìm tiệm cận ngang của $y = \\dfrac{5x + 1}{2x - 3}$.",
+              "solution": "Bậc tử bằng bậc mẫu nên tiệm cận ngang là tỉ số hệ số: $\\dfrac{5}{2}$.",
+              "answer": "y = 5/2"
+            }
+          ],
+          "practice": { "mode": "bank", "topic": "Lượng giác & Giải tích", "difficulty": "Khó", "count": 4 }
+        }
+      ]
+    },
+    {
+      "slug": "toan-12-mu-logarit",
+      "title": "Hàm số mũ và logarit",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-12-luy-thua-logarit",
+          "title": "Lũy thừa và logarit",
+          "summary": "Nắm định nghĩa, tính chất và quy tắc tính logarit.",
+          "objectives": [
+            "Hiểu định nghĩa logarit",
+            "Vận dụng các quy tắc logarit để biến đổi biểu thức"
+          ],
+          "estimated_minutes": 18,
+          "content": "Logarit cơ số $a$ của $b$ là số mũ $x$ sao cho $a^x = b$. Điều kiện là $a > 0$, $a \\ne 1$ và $b > 0$. Kí hiệu $\\log_a b$.\n\n#### Quy tắc tính\nLogarit của tích bằng tổng các logarit, logarit của thương bằng hiệu, logarit của lũy thừa bằng số mũ nhân logarit. Nhờ đó biến phép nhân thành phép cộng.\n\n#### Đổi cơ số\n$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$. Công thức này cho phép chuyển mọi logarit về cùng cơ số để so sánh hoặc rút gọn.\n\n#### Giá trị đặc biệt\n$\\log_a 1 = 0$ và $\\log_a a = 1$. Ngoài ra $a^{\\log_a b} = b$ với mọi $b > 0$.\n\n#### Ví dụ\n$\\log_2 8 = 3$ vì $2^3 = 8$. Còn $\\log_2 12 = \\log_2 4 + \\log_2 3 = 2 + \\log_2 3$.",
+          "formulas": [
+            { "name": "Định nghĩa", "latex": "\\log_a b = x \\Leftrightarrow a^x = b" },
+            { "name": "Logarit của tích", "latex": "\\log_a(bc) = \\log_a b + \\log_a c" },
+            { "name": "Đổi cơ số", "latex": "\\log_a b = \\dfrac{\\log_c b}{\\log_c a}" }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\log_3 81$.",
+              "solution": "$3^4 = 81$ nên logarit bằng 4.",
+              "answer": "4"
+            },
+            {
+              "prompt": "Rút gọn $\\log_2 16 - \\log_2 4$.",
+              "solution": "$\\log_2 \\dfrac{16}{4} = \\log_2 4 = 2$.",
+              "answer": "2"
+            }
+          ],
+          "practice": { "mode": "bank", "topic": "Đại số", "difficulty": "Khó", "count": 4 }
+        },
+        {
+          "slug": "toan-12-phuong-trinh-mu-logarit",
+          "title": "Phương trình mũ và logarit",
+          "summary": "Giải bằng cách đưa về cùng cơ số hoặc đặt ẩn phụ.",
+          "objectives": [
+            "Giải phương trình mũ cơ bản",
+            "Giải phương trình logarit và kiểm tra điều kiện"
+          ],
+          "estimated_minutes": 20,
+          "content": "Phương trình mũ là phương trình có ẩn ở số mũ. Cách phổ biến nhất là đưa hai vế về cùng cơ số rồi cho hai số mũ bằng nhau.\n\n#### Đặt ẩn phụ\nVới phương trình chứa $a^{2x}$, ta đặt $t = a^x$ với $t > 0$, đưa về phương trình bậc hai theo $t$. Sau khi giải phải loại nghiệm $t \\le 0$.\n\n#### Phương trình logarit\nĐặt điều kiện cho biểu thức trong logarit dương. Có thể đưa về cùng cơ số, hoặc mũ hóa hai vế: $\\log_a x = m \\Leftrightarrow x = a^m$.\n\n#### Kiểm tra\nMọi nghiệm tìm được đều phải thỏa điều kiện xác định. Nghiệm ngoại lai thường xuất hiện khi biến đổi làm mất điều kiện ban đầu.\n\n#### Ví dụ\nGiải $2^{x+1} = 8$. Vì $8 = 2^3$ nên $x + 1 = 3$, suy ra $x = 2$. Với $\\log_2(x - 1) = 3$, điều kiện $x > 1$ và $x - 1 = 8$ nên $x = 9$.",
+          "formulas": [
+            { "name": "Cùng cơ số", "latex": "a^m = a^n \\Leftrightarrow m = n" },
+            { "name": "Mũ hóa", "latex": "\\log_a x = m \\Leftrightarrow x = a^m" },
+            { "name": "Ẩn phụ", "latex": "t = a^x,\\ t > 0" }
+          ],
+          "examples": [
+            {
+              "prompt": "Giải $3^{2x - 1} = 27$.",
+              "solution": "$27 = 3^3$ nên $2x - 1 = 3$.",
+              "answer": "x = 2"
+            },
+            {
+              "prompt": "Giải $\\log_3(x + 2) = 2$.",
+              "solution": "Điều kiện $x > -2$; $x + 2 = 9$.",
+              "answer": "x = 7"
+            }
+          ],
+          "practice": { "mode": "bank", "topic": "Đại số", "difficulty": "Khó", "count": 4 }
+        }
+      ]
+    }
+  ]
+}

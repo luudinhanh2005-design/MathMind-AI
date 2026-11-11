@@ -1,0 +1,182 @@
+{
+  "slug": "toan-6",
+  "title": "Toán 6",
+  "description": "Số nguyên, phân số và hình học phẳng — nền tảng của chương trình THCS.",
+  "subject": "Toán",
+  "level": "Lớp 6",
+  "grade": 6,
+  "stage": "thcs",
+  "order_index": 6,
+  "chapters": [
+    {
+      "slug": "toan-6-so-nguyen",
+      "title": "Số nguyên và phân số",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-6-so-nguyen",
+          "title": "Tập hợp số nguyên và phép cộng, trừ",
+          "summary": "Làm quen số âm, cộng trừ số nguyên trên trục số.",
+          "objectives": [
+            "Nhận biết số nguyên âm, số 0, số nguyên dương",
+            "Cộng trừ số nguyên thành thạo"
+          ],
+          "estimated_minutes": 15,
+          "content": "Số nguyên gồm các số nguyên âm, số 0 và các số nguyên dương. Trên trục số, số bên trái bé hơn số bên phải nên $-3 < -1 < 0 < 2$.\n\n#### Cộng hai số nguyên\nCùng dấu thì cộng giá trị tuyệt đối và giữ dấu chung. Khác dấu thì trừ hai giá trị tuyệt đối, kết quả mang dấu của số có giá trị tuyệt đối lớn hơn.\n\n#### Trừ hai số nguyên\nMuốn trừ số nguyên $b$, ta cộng với số đối của $b$: $a - b = a + (-b)$. Nhờ đó mọi phép trừ đều đưa về phép cộng.\n\n#### Ví dụ\n$(-7) + 4 = -3$ vì $7 - 4 = 3$ và số âm có giá trị tuyệt đối lớn hơn. Còn $5 - (-3) = 5 + 3 = 8$.",
+          "formulas": [
+            {
+              "name": "Trừ thành cộng",
+              "latex": "a - b = a + (-b)"
+            },
+            {
+              "name": "Nhân dấu",
+              "latex": "(-a) \\cdot (-b) = a \\cdot b"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $(-8) + 5$.",
+              "solution": "Hai số khác dấu: $8 - 5 = 3$, dấu của số có giá trị tuyệt đối lớn hơn là âm.",
+              "answer": "-3"
+            },
+            {
+              "prompt": "Tính $6 - (-4)$.",
+              "solution": "$6 + 4 = 10$.",
+              "answer": "10"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Số học",
+            "difficulty": "Dễ",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-6-phan-so",
+          "title": "Phân số và các phép tính",
+          "summary": "Rút gọn, so sánh, cộng trừ nhân chia phân số.",
+          "objectives": [
+            "Rút gọn và quy đồng phân số",
+            "Thực hiện bốn phép tính với phân số"
+          ],
+          "estimated_minutes": 15,
+          "content": "Phân số $\\dfrac{a}{b}$ với $a, b$ là số nguyên và $b \\ne 0$. Hai phân số bằng nhau khi tích chéo bằng nhau: $\\dfrac{a}{b} = \\dfrac{c}{d}$ khi $ad = bc$.\n\n#### Cộng trừ\nCùng mẫu thì cộng trừ tử. Khác mẫu thì quy đồng về mẫu chung rồi tính.\n\n#### Nhân chia\nNhân tử với tử, mẫu với mẫu. Chia cho một phân số là nhân với phân số nghịch đảo.\n\n#### Rút gọn\nChia cả tử và mẫu cho ước chung lớn nhất. Kết quả cuối cùng nên ở dạng tối giản và mẫu dương.\n\n#### Ghi nhớ\nKhi cộng trừ phân số, mẫu số phải khác 0 và nên đưa về mẫu dương. Kết quả cuối cùng viết dưới dạng tối giản. Nếu bài có nhiều phép tính, thực hiện trong ngoặc trước rồi mới nhân chia, cộng trừ.",
+          "formulas": [
+            {
+              "name": "Nhân phân số",
+              "latex": "\\dfrac{a}{b} \\cdot \\dfrac{c}{d} = \\dfrac{ac}{bd}"
+            },
+            {
+              "name": "Chia phân số",
+              "latex": "\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\dfrac{2}{3} \\cdot \\dfrac{9}{4}$.",
+              "solution": "$\\dfrac{2 \\cdot 9}{3 \\cdot 4} = \\dfrac{18}{12} = \\dfrac{3}{2}$.",
+              "answer": "3/2"
+            },
+            {
+              "prompt": "Tính $\\dfrac{3}{4} : \\dfrac{9}{8}$.",
+              "solution": "$\\dfrac{3}{4} \\cdot \\dfrac{8}{9} = \\dfrac{24}{36} = \\dfrac{2}{3}$.",
+              "answer": "2/3"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Số học",
+            "difficulty": "Dễ",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-6-hinh-phang",
+      "title": "Hình học phẳng",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-6-hinh-co-ban",
+          "title": "Tam giác đều, hình vuông, lục giác đều",
+          "summary": "Nhận biết các hình đều và tính chu vi.",
+          "objectives": [
+            "Mô tả cạnh, góc của các hình đều",
+            "Tính chu vi hình đều"
+          ],
+          "estimated_minutes": 12,
+          "content": "Tam giác đều có ba cạnh bằng nhau và ba góc bằng $60^\\circ$. Hình vuông có bốn cạnh bằng nhau và bốn góc vuông. Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng $120^\\circ$.\n\n#### Chu vi\nChu vi của hình có các cạnh bằng nhau bằng độ dài một cạnh nhân số cạnh. Tam giác đều cạnh $a$ có chu vi $3a$, hình vuông có chu vi $4a$, lục giác đều có chu vi $6a$.\n\n#### Ứng dụng\nGạch lát nền hình lục giác đều ghép kín mặt phẳng mà không chồng lên nhau vì $120^\\circ \\times 3 = 360^\\circ$.\n\n#### Ghi nhớ\nTổng các góc trong của đa giác $n$ cạnh bằng $(n-2) \\cdot 180^\\circ$. Nhờ công thức này, ta kiểm tra được số đo góc của tam giác đều, hình vuông và lục giác đều. Các hình đều có tâm đối xứng và nhiều trục đối xứng.",
+          "formulas": [
+            {
+              "name": "Chu vi tam giác đều",
+              "latex": "P = 3a"
+            },
+            {
+              "name": "Góc lục giác đều",
+              "latex": "\\dfrac{(6-2) \\cdot 180^\\circ}{6} = 120^\\circ"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tam giác đều cạnh 7 cm có chu vi bao nhiêu?",
+              "solution": "$7 \\times 3 = 21$.",
+              "answer": "21 cm"
+            },
+            {
+              "prompt": "Mỗi góc của lục giác đều bằng bao nhiêu độ?",
+              "solution": "Tổng góc trong là $4 \\times 180^\\circ = 720^\\circ$, chia 6.",
+              "answer": "120"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Dễ",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-6-doi-xung",
+          "title": "Đối xứng trục và đối xứng tâm",
+          "summary": "Nhận ra trục đối xứng, tâm đối xứng của hình.",
+          "objectives": [
+            "Xác định trục đối xứng của hình",
+            "Xác định tâm đối xứng của hình"
+          ],
+          "estimated_minutes": 12,
+          "content": "Hình có trục đối xứng khi gấp theo đường thẳng đó thì hai nửa trùng khít nhau. Hình có tâm đối xứng khi quay nửa vòng quanh điểm đó thì hình trùng với chính nó.\n\n#### Ví dụ\nHình vuông có 4 trục đối xứng và 1 tâm đối xứng. Hình tròn có vô số trục đối xứng và tâm là tâm đường tròn. Chữ A in hoa có trục đối xứng dọc, chữ S có tâm đối xứng.\n\n#### Lưu ý\nKhông phải hình nào cũng có đối xứng. Tam giác thường không có trục đối xứng, còn tam giác đều có 3 trục.\n\n#### Ghi nhớ\nMột hình có thể có nhiều trục đối xứng nhưng chỉ có tối đa một tâm đối xứng. Khi gấp theo trục, hai nửa phải trùng khít. Khi quay nửa vòng quanh tâm, toàn bộ hình phải trùng với chính nó.",
+          "formulas": [
+            {
+              "name": "Trục đối xứng hình vuông",
+              "latex": "4 \\text{ trục}"
+            },
+            {
+              "name": "Tâm đối xứng",
+              "latex": "\\text{Quay } 180^\\circ \\text{ hình trùng với chính nó}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình vuông có bao nhiêu trục đối xứng?",
+              "solution": "Hai đường chéo và hai đường nối trung điểm các cặp cạnh đối.",
+              "answer": "4"
+            },
+            {
+              "prompt": "Hình tròn có bao nhiêu trục đối xứng?",
+              "solution": "Mọi đường kính đều là trục đối xứng.",
+              "answer": "Vô số"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Dễ",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

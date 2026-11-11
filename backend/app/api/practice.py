@@ -5,15 +5,15 @@ from __future__ import annotations
 import json
 import random
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.api.gamification import _award_badges
 from app.core.engine import quick_text
 from app.core.security import get_current_user, get_db
+from app.models.course import Lesson
 from app.models.gamification import UserStats
 from app.models.practice import PracticeAttempt
 from app.models.user import User
@@ -26,6 +26,8 @@ from app.schemas.practice import (
     PracticeStatsOut,
 )
 from app.schemas.user import PracticeAttemptCreate, PracticeAttemptOut
+from app.services.basic_math import generate_basic_question
+from app.services.course_content import safe_json
 from app.services.practice_grading import deterministic_grade
 from app.services.question_bank import (
     LEVELS_BY_DIFFICULTY,
@@ -43,6 +45,7 @@ from app.services.question_token import (
     decode_question,
     encode_question,
 )
+from app.services.xp import award_xp as _award_xp
 
 router = APIRouter()
 
@@ -117,17 +120,57 @@ def generate_practice(
     question_type: str = "tu_luan",
     session_id: Optional[str] = None,
     use_bank: bool = True,
+    lesson_id: Optional[int] = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Tạo câu hỏi luyện tập.
 
     Ưu tiên ngân hàng câu hỏi có sẵn (0 quota, đáp án tin cậy); chỉ gọi LLM khi
-    ngân hàng thiếu câu phù hợp hoặc người dùng đã làm hết.
+    ngân hàng thiếu câu phù hợp hoặc người dùng đã làm hết. Khi có ``lesson_id``,
+    cấu hình luyện tập của bài học quyết định nguồn câu (bank hoặc generator
+    cho khối mầm non – lớp 5).
     """
     topic_name = normalize_topic(topic)
     difficulty_name = normalize_difficulty(difficulty)
     qtype = _canonical_type(question_type)
+
+    lesson = None
+    if lesson_id is not None:
+        lesson = db.query(Lesson).filter(Lesson.id == lesson_id).first()
+        if lesson is None:
+            raise HTTPException(status_code=404, detail="Không tìm thấy bài học")
+
+    practice_cfg = safe_json(lesson.practice_json, {}) if lesson else {}
+    if not isinstance(practice_cfg, dict):
+        practice_cfg = {}
+
+    if practice_cfg:
+        topic_name = normalize_topic(str(practice_cfg.get("topic") or topic_name))
+        difficulty_name = normalize_difficulty(
+            str(practice_cfg.get("difficulty") or difficulty_name)
+        )
+
+    if lesson is not None and str(practice_cfg.get("mode")) == "generator":
+        grade = practice_cfg.get("grade")
+        if grade is None:
+            grade = lesson.chapter.course.grade if lesson.chapter and lesson.chapter.course else 1
+        generated = generate_basic_question(
+            int(grade), practice_cfg.get("strand"), qtype
+        )
+        return _issue_question(
+            question=generated.question,
+            answer=generated.answer,
+            solution=generated.solution,
+            topic=generated.topic,
+            difficulty=generated.difficulty,
+            question_type=qtype,
+            options=list(generated.options),
+            verified=True,
+            source="generator",
+            question_hash=generated.hash,
+            session_id=session_id,
+        )
 
     recent_hashes = {
         row[0]
@@ -291,45 +334,6 @@ Toàn bộ nội dung bằng tiếng Việt."""
 # ---------------------------------------------------------------------------
 # Chấm điểm
 # ---------------------------------------------------------------------------
-def _get_or_create_stats(db: Session, user_id: int) -> UserStats:
-    stats = db.query(UserStats).filter(UserStats.user_id == user_id).first()
-    if stats is None:
-        stats = UserStats(user_id=user_id, xp=0, level=1, streak_days=0)
-        db.add(stats)
-        db.flush()
-    return stats
-
-
-def _level_for_xp(xp: int) -> int:
-    return max(1, xp // 100 + 1)
-
-
-def _award_xp(db: Session, user: User, amount: int, is_correct: bool) -> UserStats:
-    stats = _get_or_create_stats(db, user.id)
-    stats.xp += max(0, amount)
-    stats.level = _level_for_xp(stats.xp)
-    stats.total_solved += 1
-    if is_correct:
-        stats.total_correct += 1
-
-    today = date.today()
-    last = stats.last_activity_date.date() if stats.last_activity_date else None
-    if last is None:
-        stats.streak_days = 1
-    elif last == today:
-        pass
-    elif last == today - timedelta(days=1):
-        stats.streak_days += 1
-    else:
-        stats.streak_days = 1
-    stats.last_activity_date = datetime.utcnow()
-
-    db.commit()
-    db.refresh(stats)
-    _award_badges(db, user, stats)
-    return stats
-
-
 def _llm_grade(question: str, user_answer: str, correct_answer: str) -> dict:
     prompt = f"""Chấm bài làm của học sinh.
 Đề: {question}
@@ -460,7 +464,7 @@ def grade_practice(
     xp_awarded = 0
     if not already_done and source != "unclear":
         xp_awarded = XP_CORRECT if is_correct else XP_ATTEMPT
-    stats = _award_xp(db, current_user, xp_awarded, is_correct)
+    stats = _award_xp(db, current_user, xp_awarded, is_correct=is_correct)
 
     return PracticeGradeOut(
         attempt_id=attempt.id,

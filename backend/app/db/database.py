@@ -30,6 +30,7 @@ def init_db() -> None:
     import app.models  # noqa: F401 - import để đăng ký models vào Base.metadata
     Base.metadata.create_all(bind=engine)
     _ensure_practice_columns()
+    _ensure_course_columns()
 
 
 # Cột thêm sau (DB cũ đã có dữ liệu) -> ALTER TABLE idempotent thay vì xoá bảng.
@@ -67,3 +68,46 @@ def _ensure_practice_columns() -> None:
             "CREATE INDEX IF NOT EXISTS ix_practice_attempts_question_hash "
             "ON practice_attempts (question_hash)"
         )
+
+
+_COURSE_COLUMNS = {
+    "courses": {
+        "slug": "VARCHAR(120)",
+        "grade": "INTEGER",
+        "stage": "VARCHAR(20)",
+        "order_index": "INTEGER DEFAULT 0",
+    },
+    "chapters": {
+        "slug": "VARCHAR(140)",
+    },
+    "lessons": {
+        "slug": "VARCHAR(160)",
+        "summary": "TEXT",
+        "objectives_json": "TEXT",
+        "formulas_json": "TEXT",
+        "examples_json": "TEXT",
+        "practice_json": "TEXT",
+        "estimated_minutes": "INTEGER",
+    },
+}
+
+
+def _ensure_course_columns() -> None:
+    """Bổ sung cột mới cho bảng khóa học trên DB SQLite cũ (idempotent)."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return
+    with engine.begin() as connection:
+        for table, columns in _COURSE_COLUMNS.items():
+            rows = connection.exec_driver_sql(f"PRAGMA table_info({table})").fetchall()
+            if not rows:
+                continue
+            existing = {row[1] for row in rows}
+            for name, ddl in columns.items():
+                if name not in existing:
+                    connection.exec_driver_sql(
+                        f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"
+                    )
+        connection.exec_driver_sql(
+            "CREATE INDEX IF NOT EXISTS ix_courses_slug ON courses (slug)"
+        )
+

@@ -1,0 +1,182 @@
+{
+  "slug": "toan-4",
+  "title": "Toán 4",
+  "description": "Phân số, trung bình cộng và diện tích các hình bình hành, hình thoi.",
+  "subject": "Toán",
+  "level": "Lớp 4",
+  "grade": 4,
+  "stage": "tieu_hoc",
+  "order_index": 4,
+  "chapters": [
+    {
+      "slug": "toan-4-phan-so",
+      "title": "Phân số và phép tính",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-4-phan-so",
+          "title": "Khái niệm phân số và rút gọn",
+          "summary": "Hiểu tử số, mẫu số và cách rút gọn phân số.",
+          "objectives": [
+            "Đọc, viết phân số",
+            "Rút gọn phân số bằng ước chung"
+          ],
+          "estimated_minutes": 12,
+          "content": "Phân số $\\dfrac{a}{b}$ cho biết ta chia một cái gì đó thành $b$ phần bằng nhau và lấy $a$ phần. Số $a$ là tử số, số $b$ là mẫu số và $b \\ne 0$.\n\n#### Phân số bằng nhau\nNếu nhân hoặc chia cả tử và mẫu cho cùng một số khác 0, ta được phân số bằng phân số ban đầu. Ví dụ $\\dfrac{2}{3} = \\dfrac{4}{6}$.\n\n#### Rút gọn\nChia cả tử và mẫu cho ước chung lớn nhất. Với $\\dfrac{18}{24}$, cả hai cùng chia hết cho 6 nên $\\dfrac{18}{24} = \\dfrac{3}{4}$.\n\nMột phân số đã tối giản khi tử và mẫu không còn ước chung nào ngoài 1.\n\n#### Ghi nhớ\nMọi số tự nhiên đều viết được thành phân số có mẫu bằng 1. Khi rút gọn, nếu tử và mẫu cùng chia hết cho 2, 3 hoặc 5 thì nên chia ngay để tính nhanh hơn. Kết quả cuối cùng phải tối giản.",
+          "formulas": [
+            {
+              "name": "Tính chất cơ bản",
+              "latex": "\\dfrac{a}{b} = \\dfrac{a \\times k}{b \\times k}"
+            },
+            {
+              "name": "Rút gọn",
+              "latex": "\\dfrac{a \\times k}{b \\times k} = \\dfrac{a}{b}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Rút gọn $\\dfrac{12}{18}$.",
+              "solution": "Cả tử và mẫu chia hết cho 6: $12 : 6 = 2$, $18 : 6 = 3$.",
+              "answer": "2/3"
+            },
+            {
+              "prompt": "Điền số: $\\dfrac{3}{5} = \\dfrac{?}{20}$.",
+              "solution": "Mẫu nhân 4 nên tử cũng nhân 4: $3 \\times 4 = 12$.",
+              "answer": "12"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 4,
+            "strand": "fraction",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-4-cong-tru-phan-so",
+          "title": "Cộng, trừ phân số",
+          "summary": "Cộng trừ cùng mẫu và khác mẫu.",
+          "objectives": [
+            "Cộng trừ hai phân số cùng mẫu",
+            "Quy đồng mẫu số để cộng trừ khác mẫu"
+          ],
+          "estimated_minutes": 12,
+          "content": "Với hai phân số cùng mẫu, ta cộng hoặc trừ tử số và giữ nguyên mẫu số.\n\n#### Khác mẫu\nMuốn cộng $\\dfrac{1}{2}$ và $\\dfrac{1}{3}$, ta quy đồng mẫu số thành 6: $\\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$.\n\n#### Rút gọn kết quả\nSau khi tính, luôn kiểm tra xem kết quả đã tối giản chưa. Ví dụ $\\dfrac{2}{8} + \\dfrac{2}{8} = \\dfrac{4}{8} = \\dfrac{1}{2}$.\n\nKhi trừ phân số, kết quả có thể bằng 0 nếu hai phân số bằng nhau.\n\n#### Ghi nhớ\nMẫu số chung nhỏ nhất giúp bài tính gọn hơn. Sau khi cộng trừ, luôn kiểm tra xem kết quả đã tối giản chưa và mẫu có dương không. Nếu kết quả lớn hơn 1, có thể viết thành hỗn số.",
+          "formulas": [
+            {
+              "name": "Cùng mẫu",
+              "latex": "\\dfrac{a}{c} + \\dfrac{b}{c} = \\dfrac{a + b}{c}"
+            },
+            {
+              "name": "Khác mẫu",
+              "latex": "\\dfrac{a}{b} + \\dfrac{c}{d} = \\dfrac{ad + bc}{bd}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\dfrac{3}{7} + \\dfrac{2}{7}$.",
+              "solution": "Cộng tử, giữ mẫu: $\\dfrac{3 + 2}{7}$.",
+              "answer": "5/7"
+            },
+            {
+              "prompt": "Tính $\\dfrac{5}{6} - \\dfrac{1}{3}$.",
+              "solution": "Quy đồng: $\\dfrac{5}{6} - \\dfrac{2}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$.",
+              "answer": "1/2"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 4,
+            "strand": "fraction",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-4-trung-binh-va-hinh-hoc",
+      "title": "Trung bình cộng và hình học",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-4-trung-binh-cong",
+          "title": "Tìm số trung bình cộng",
+          "summary": "Tính trung bình cộng của nhiều số.",
+          "objectives": [
+            "Nêu được quy tắc tính trung bình cộng",
+            "Giải bài toán có lời văn đơn giản"
+          ],
+          "estimated_minutes": 10,
+          "content": "Muốn tìm trung bình cộng của nhiều số, ta tính tổng các số đó rồi chia cho số các số hạng.\n\n#### Ví dụ\nTrung bình cộng của 4, 6 và 8 là $(4 + 6 + 8) : 3 = 6$.\n\n#### Ứng dụng\nNếu biết trung bình cộng và số các số hạng, ta tìm được tổng: tổng bằng trung bình cộng nhân số các số hạng. Ví dụ trung bình cộng của 3 số là 10 thì tổng của chúng là 30.\n\nKhi bài toán cho các số đo khác đơn vị, đổi về cùng đơn vị trước khi tính.\n\n#### Ghi nhớ\nTrung bình cộng luôn nằm giữa số nhỏ nhất và số lớn nhất trong dãy. Dùng nhận xét này để kiểm tra kết quả có hợp lý không. Nếu trung bình cộng lớn hơn số lớn nhất thì chắc chắn tính sai.",
+          "formulas": [
+            {
+              "name": "Trung bình cộng",
+              "latex": "\\bar{x} = \\dfrac{a_1 + a_2 + \\ldots + a_n}{n}"
+            },
+            {
+              "name": "Từ trung bình ra tổng",
+              "latex": "a_1 + \\ldots + a_n = \\bar{x} \\times n"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tìm trung bình cộng của 12, 15 và 18.",
+              "solution": "Tổng là 45, chia 3 được 15.",
+              "answer": "15"
+            },
+            {
+              "prompt": "Ba bạn có số viên bi là 6, 8 và 10. Trung bình mỗi bạn có bao nhiêu viên?",
+              "solution": "Tổng là 24, chia 3 được 8.",
+              "answer": "8"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 4,
+            "strand": "average",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-4-hinh-binh-hanh-thoi",
+          "title": "Diện tích hình bình hành và hình thoi",
+          "summary": "Tính diện tích hai hình bằng độ dài đáy, chiều cao và hai đường chéo.",
+          "objectives": [
+            "Tính diện tích hình bình hành",
+            "Tính diện tích hình thoi"
+          ],
+          "estimated_minutes": 12,
+          "content": "Hình bình hành có hai cặp cạnh đối song song. Diện tích bằng độ dài đáy nhân chiều cao.\n\n#### Ví dụ\nHình bình hành đáy 8 cm, chiều cao 5 cm có diện tích $8 \\times 5 = 40\\ \\text{cm}^2$.\n\n#### Hình thoi\nHình thoi có bốn cạnh bằng nhau, hai đường chéo vuông góc và cắt nhau tại trung điểm. Diện tích bằng tích hai đường chéo chia 2.\n\n#### Lưu ý\nChiều cao của hình bình hành phải vuông góc với đáy, không phải độ dài cạnh bên.\n\n#### Ghi nhớ\nHình bình hành và hình thoi đều có hai cặp cạnh đối song song. Chiều cao của hình bình hành là khoảng cách vuông góc giữa hai đáy, không phải độ dài cạnh bên. Đơn vị diện tích luôn có chữ vuông.",
+          "formulas": [
+            {
+              "name": "Hình bình hành",
+              "latex": "S = a \\times h"
+            },
+            {
+              "name": "Hình thoi",
+              "latex": "S = \\dfrac{d_1 \\times d_2}{2}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình bình hành có đáy 10 cm, chiều cao 6 cm. Tính diện tích.",
+              "solution": "$10 \\times 6 = 60$.",
+              "answer": "60 cm²"
+            },
+            {
+              "prompt": "Hình thoi có hai đường chéo 8 cm và 6 cm. Tính diện tích.",
+              "solution": "$\\dfrac{8 \\times 6}{2} = 24$.",
+              "answer": "24 cm²"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 4,
+            "strand": "geometry",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

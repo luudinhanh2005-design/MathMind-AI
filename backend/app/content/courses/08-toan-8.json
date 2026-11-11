@@ -1,0 +1,186 @@
+{
+  "slug": "toan-8",
+  "title": "Toán 8",
+  "description": "Bảy hằng đẳng thức, phân thức đại số, tứ giác và định lý Thales.",
+  "subject": "Toán",
+  "level": "Lớp 8",
+  "grade": 8,
+  "stage": "thcs",
+  "order_index": 8,
+  "chapters": [
+    {
+      "slug": "toan-8-dai-so",
+      "title": "Hằng đẳng thức và phân thức",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-8-hang-dang-thuc",
+          "title": "Bảy hằng đẳng thức đáng nhớ",
+          "summary": "Khai triển và phân tích đa thức bằng hằng đẳng thức.",
+          "objectives": [
+            "Nhớ và áp dụng bảy hằng đẳng thức",
+            "Phân tích đa thức thành nhân tử"
+          ],
+          "estimated_minutes": 15,
+          "content": "Hằng đẳng thức giúp khai triển nhanh mà không cần nhân từng hạng tử. Ba hằng đẳng thức đầu là bình phương của tổng, bình phương của hiệu và hiệu hai bình phương.\n\n#### Nhóm tiếp theo\nLập phương của tổng, lập phương của hiệu, tổng hai lập phương và hiệu hai lập phương. Khi gặp dấu trừ ở giữa, cần chú ý dấu của các hạng tử.\n\n#### Ứng dụng phân tích\n$x^2 - 9 = (x - 3)(x + 3)$ nhờ hiệu hai bình phương. Biểu thức $x^2 + 6x + 9 = (x + 3)^2$ nhờ bình phương của tổng.\n\n#### Mẹo kiểm tra\nKhai triển lại kết quả để chắc chắn đúng. Với hiệu hai lập phương, hạng tử thứ hai của nhân tử bậc hai mang dấu cộng.",
+          "formulas": [
+            {
+              "name": "Bình phương của tổng",
+              "latex": "(a + b)^2 = a^2 + 2ab + b^2"
+            },
+            {
+              "name": "Hiệu hai bình phương",
+              "latex": "a^2 - b^2 = (a - b)(a + b)"
+            },
+            {
+              "name": "Hiệu hai lập phương",
+              "latex": "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Khai triển $(2x + 3)^2$.",
+              "solution": "$(2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2$.",
+              "answer": "4x^2 + 12x + 9"
+            },
+            {
+              "prompt": "Phân tích $x^2 - 16$.",
+              "solution": "Hiệu hai bình phương với $4^2 = 16$.",
+              "answer": "(x - 4)(x + 4)"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-8-phan-thuc",
+          "title": "Rút gọn và tính toán phân thức",
+          "summary": "Rút gọn, cộng trừ phân thức đại số.",
+          "objectives": [
+            "Tìm điều kiện xác định của phân thức",
+            "Rút gọn và cộng trừ phân thức"
+          ],
+          "estimated_minutes": 15,
+          "content": "Phân thức đại số có dạng $\\dfrac{A}{B}$ với $A, B$ là đa thức và $B \\ne 0$. Điều kiện xác định là $B \\ne 0$.\n\n#### Rút gọn\nPhân tích tử và mẫu thành nhân tử rồi chia cả hai cho nhân tử chung. Ví dụ $\\dfrac{x^2 - 1}{x + 1} = \\dfrac{(x-1)(x+1)}{x+1} = x - 1$ với $x \\ne -1$.\n\n#### Cộng trừ\nQuy đồng mẫu thức rồi cộng trừ tử. Mẫu chung nên chọn là mẫu thức chung đơn giản nhất.\n\n#### Lưu ý\nSau khi rút gọn vẫn phải giữ điều kiện xác định ban đầu. Không được chia cho biểu thức có thể bằng 0.\n\n#### Ghi nhớ\nTrước khi rút gọn, luôn tìm điều kiện xác định của phân thức. Sau khi rút gọn, kết quả có thể trông đơn giản hơn nhưng vẫn giữ nguyên điều kiện ban đầu. Đây là lỗi thường gặp khi làm bài thi.",
+          "formulas": [
+            {
+              "name": "Rút gọn",
+              "latex": "\\dfrac{A \\cdot C}{B \\cdot C} = \\dfrac{A}{B}\\ (C \\ne 0)"
+            },
+            {
+              "name": "Cộng phân thức",
+              "latex": "\\dfrac{A}{B} + \\dfrac{C}{D} = \\dfrac{AD + BC}{BD}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Rút gọn $\\dfrac{3x + 6}{3}$.",
+              "solution": "Tử có nhân tử chung 3: $\\dfrac{3(x + 2)}{3}$.",
+              "answer": "x + 2"
+            },
+            {
+              "prompt": "Tìm điều kiện xác định của $\\dfrac{5}{x - 2}$.",
+              "solution": "Mẫu khác 0: $x - 2 \\ne 0$.",
+              "answer": "x ≠ 2"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-8-hinh-hoc",
+      "title": "Tứ giác và định lý Thales",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-8-tu-giac",
+          "title": "Hình thang, hình bình hành, hình chữ nhật",
+          "summary": "Nhận biết và vận dụng dấu hiệu các tứ giác đặc biệt.",
+          "objectives": [
+            "Nêu dấu hiệu nhận biết các tứ giác",
+            "Tính góc và cạnh trong tứ giác"
+          ],
+          "estimated_minutes": 15,
+          "content": "Tứ giác có tổng bốn góc bằng $360^\\circ$. Hình thang có hai cạnh đối song song. Hình bình hành có hai cặp cạnh đối song song.\n\n#### Quan hệ giữa các hình\nHình chữ nhật là hình bình hành có một góc vuông. Hình thoi là hình bình hành có hai cạnh kề bằng nhau. Hình vuông vừa là hình chữ nhật vừa là hình thoi.\n\n#### Tính chất\nTrong hình bình hành, hai đường chéo cắt nhau tại trung điểm mỗi đường. Trong hình chữ nhật, hai đường chéo bằng nhau. Trong hình thoi, hai đường chéo vuông góc.\n\n#### Dấu hiệu\nTứ giác có hai đường chéo cắt nhau tại trung điểm mỗi đường là hình bình hành.\n\n#### Ghi nhớ\nHình thang cân có hai đường chéo bằng nhau và hai góc kề một đáy bằng nhau. Hình bình hành có các cặp góc đối bằng nhau. Dùng các tính chất này để tính góc nhanh mà không cần kẻ thêm đường phụ.",
+          "formulas": [
+            {
+              "name": "Tổng góc tứ giác",
+              "latex": "\\widehat{A} + \\widehat{B} + \\widehat{C} + \\widehat{D} = 360^\\circ"
+            },
+            {
+              "name": "Hình thang cân",
+              "latex": "\\text{Hai đường chéo bằng nhau}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tứ giác có ba góc $80^\\circ$, $100^\\circ$, $90^\\circ$. Góc còn lại bằng bao nhiêu?",
+              "solution": "$360^\\circ - 80^\\circ - 100^\\circ - 90^\\circ = 90^\\circ$.",
+              "answer": "90"
+            },
+            {
+              "prompt": "Hình bình hành có một góc $70^\\circ$. Góc kề với nó bằng bao nhiêu?",
+              "solution": "Hai góc kề bù nhau: $180^\\circ - 70^\\circ = 110^\\circ$.",
+              "answer": "110"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-8-thales",
+          "title": "Định lý Thales và tam giác đồng dạng",
+          "summary": "Tính độ dài đoạn thẳng nhờ tỉ lệ thức.",
+          "objectives": [
+            "Phát biểu định lý Thales",
+            "Vận dụng tỉ số đồng dạng"
+          ],
+          "estimated_minutes": 15,
+          "content": "Định lý Thales: nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.\n\n#### Hệ quả\nKhi đó tam giác nhỏ tạo thành đồng dạng với tam giác ban đầu. Tỉ số đồng dạng bằng tỉ số các cạnh tương ứng, và tỉ số diện tích bằng bình phương tỉ số đồng dạng.\n\n#### Cách trình bày\nViết tỉ lệ thức theo đúng thứ tự đỉnh tương ứng, thay số đã biết rồi giải phương trình tìm độ dài còn lại.\n\n#### Ứng dụng\nĐo chiều cao vật thể bằng bóng nắng, đo khoảng cách không tới được đều dựa trên tam giác đồng dạng.\n\n#### Ghi nhớ\nTỉ số đồng dạng $k$ là tỉ số hai cạnh tương ứng. Chu vi của hai tam giác đồng dạng cũng tỉ lệ với $k$, còn diện tích tỉ lệ với $k^2$. Ghi nhớ điều này để tránh nhầm khi tính diện tích.",
+          "formulas": [
+            {
+              "name": "Thales",
+              "latex": "\\dfrac{AM}{AB} = \\dfrac{AN}{AC}"
+            },
+            {
+              "name": "Tỉ số diện tích",
+              "latex": "\\dfrac{S_{AMN}}{S_{ABC}} = k^2"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tam giác ABC có MN song song BC, $AM = 3$, $AB = 5$, $AN = 6$. Tính $AC$.",
+              "solution": "$\\dfrac{3}{5} = \\dfrac{6}{AC}$ nên $AC = 10$.",
+              "answer": "10"
+            },
+            {
+              "prompt": "Tam giác ABC có MN song song BC, $AM = 2$, $MB = 3$, $AN = 4$. Tính $NC$.",
+              "solution": "$\\dfrac{2}{3} = \\dfrac{4}{NC}$ nên $NC = 6$.",
+              "answer": "6"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "toan-7",
+  "title": "Toán 7",
+  "description": "Số hữu tỉ, số thực và các định lý tam giác, đường thẳng song song.",
+  "subject": "Toán",
+  "level": "Lớp 7",
+  "grade": 7,
+  "stage": "thcs",
+  "order_index": 7,
+  "chapters": [
+    {
+      "slug": "toan-7-so-huu-ti",
+      "title": "Số hữu tỉ và số thực",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-7-so-huu-ti",
+          "title": "Cộng, trừ, nhân, chia số hữu tỉ",
+          "summary": "Biểu diễn số hữu tỉ và thực hiện bốn phép tính.",
+          "objectives": [
+            "Viết số hữu tỉ dưới dạng phân số",
+            "Thực hiện phép tính và so sánh số hữu tỉ"
+          ],
+          "estimated_minutes": 15,
+          "content": "Số hữu tỉ là số viết được dưới dạng $\\dfrac{a}{b}$ với $a, b \\in \\mathbb{Z}$ và $b \\ne 0$. Số nguyên, số thập phân hữu hạn, số thập phân vô hạn tuần hoàn đều là số hữu tỉ.\n\n#### Cộng trừ\nĐưa về cùng mẫu rồi cộng trừ tử. Với số âm, giữ dấu trừ ở tử hoặc trước phân số để tránh nhầm.\n\n#### Nhân chia\nNhân tử với tử, mẫu với mẫu; chia là nhân nghịch đảo. Trước khi nhân nên rút gọn để tính nhanh hơn.\n\n#### So sánh\nĐưa về cùng mẫu dương rồi so sánh tử, hoặc so sánh với số 0 và với 1 tùy bài toán.\n\n#### Ghi nhớ\nSố hữu tỉ có thể viết dưới nhiều dạng phân số khác nhau nhưng chỉ có một vị trí trên trục số. Khi tính toán với số âm, nên đặt dấu trừ trước phân số để tránh nhầm dấu ở tử và mẫu.",
+          "formulas": [
+            {
+              "name": "Nhân chia số hữu tỉ",
+              "latex": "\\dfrac{a}{b} \\cdot \\dfrac{c}{d} = \\dfrac{ac}{bd}"
+            },
+            {
+              "name": "So sánh",
+              "latex": "\\dfrac{a}{m} < \\dfrac{b}{m} \\Leftrightarrow a < b\\ (m > 0)"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\dfrac{-3}{5} + \\dfrac{7}{10}$.",
+              "solution": "Quy đồng mẫu 10: $\\dfrac{-6}{10} + \\dfrac{7}{10} = \\dfrac{1}{10}$.",
+              "answer": "1/10"
+            },
+            {
+              "prompt": "Tính $\\dfrac{4}{9} \\cdot \\dfrac{3}{8}$.",
+              "solution": "Rút gọn chéo: $\\dfrac{1}{3} \\cdot \\dfrac{1}{2} = \\dfrac{1}{6}$.",
+              "answer": "1/6"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Số học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-7-luy-thua-can-bac-hai",
+          "title": "Lũy thừa và căn bậc hai số học",
+          "summary": "Vận dụng quy tắc lũy thừa và tính căn bậc hai.",
+          "objectives": [
+            "Tính lũy thừa của số hữu tỉ",
+            "Tính căn bậc hai số học của số không âm"
+          ],
+          "estimated_minutes": 15,
+          "content": "Lũy thừa bậc $n$ của $x$ là tích của $n$ thừa số $x$. Với $x \\ne 0$, $x^0 = 1$ và $x^{-n} = \\dfrac{1}{x^n}$.\n\n#### Quy tắc cần nhớ\nKhi nhân hai lũy thừa cùng cơ số, ta cộng số mũ. Khi chia, ta trừ số mũ. Khi lũy thừa của lũy thừa, ta nhân số mũ.\n\n#### Căn bậc hai\nCăn bậc hai số học của số $a \\ge 0$ là số $x \\ge 0$ sao cho $x^2 = a$, kí hiệu $\\sqrt{a}$. Ví dụ $\\sqrt{49} = 7$ vì $7 \\ge 0$ và $7^2 = 49$.\n\n#### Lưu ý\n$\\sqrt{a}$ chỉ xác định khi $a \\ge 0$. Số âm không có căn bậc hai số học.\n\n#### Ghi nhớ\nLũy thừa với số mũ âm là nghịch đảo của lũy thừa dương tương ứng. Căn bậc hai số học luôn không âm, còn phương trình $x^2 = a$ có hai nghiệm $\\pm\\sqrt{a}$ khi $a > 0$. Cần phân biệt hai khái niệm này.",
+          "formulas": [
+            {
+              "name": "Nhân lũy thừa",
+              "latex": "x^m \\cdot x^n = x^{m+n}"
+            },
+            {
+              "name": "Căn bậc hai",
+              "latex": "\\sqrt{a} = x \\Leftrightarrow x \\ge 0,\\ x^2 = a"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $2^3 \\cdot 2^4$.",
+              "solution": "Cùng cơ số nên cộng số mũ: $2^{3+4} = 2^7$.",
+              "answer": "128"
+            },
+            {
+              "prompt": "Tính $\\sqrt{144}$.",
+              "solution": "$12^2 = 144$ và $12 \\ge 0$.",
+              "answer": "12"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-7-tam-giac",
+      "title": "Tam giác và đường thẳng song song",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-7-tong-goc-tam-giac",
+          "title": "Tổng ba góc của một tam giác",
+          "summary": "Dùng định lý tổng ba góc và tính chất tam giác cân.",
+          "objectives": [
+            "Tính góc còn lại của tam giác",
+            "Vận dụng tính chất tam giác cân"
+          ],
+          "estimated_minutes": 15,
+          "content": "Tổng ba góc trong của một tam giác luôn bằng $180^\\circ$. Nhờ đó, biết hai góc ta tính được góc thứ ba.\n\n#### Tam giác cân\nTam giác cân có hai cạnh bằng nhau và hai góc ở đáy bằng nhau. Nếu tam giác cân có một góc $60^\\circ$ thì nó là tam giác đều.\n\n#### Góc ngoài\nGóc ngoài của tam giác bằng tổng hai góc trong không kề với nó. Đây là cách kiểm tra nhanh kết quả.\n\n#### Ví dụ\nTam giác có hai góc $50^\\circ$ và $60^\\circ$ thì góc còn lại là $180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ$.\n\n#### Ghi nhớ\nTrong tam giác vuông, hai góc nhọn phụ nhau nên tổng bằng $90^\\circ$. Tam giác tù có một góc lớn hơn $90^\\circ$, tam giác nhọn có cả ba góc nhỏ hơn $90^\\circ$. Dùng tổng ba góc để kiểm tra loại tam giác.",
+          "formulas": [
+            {
+              "name": "Tổng ba góc",
+              "latex": "\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ"
+            },
+            {
+              "name": "Góc ngoài",
+              "latex": "\\widehat{ACx} = \\widehat{A} + \\widehat{B}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tam giác có hai góc $45^\\circ$ và $65^\\circ$. Góc thứ ba bằng bao nhiêu?",
+              "solution": "$180^\\circ - 45^\\circ - 65^\\circ = 70^\\circ$.",
+              "answer": "70"
+            },
+            {
+              "prompt": "Tam giác cân tại A có góc A bằng $40^\\circ$. Mỗi góc đáy bằng bao nhiêu?",
+              "solution": "Hai góc đáy bằng nhau: $(180^\\circ - 40^\\circ) : 2 = 70^\\circ$.",
+              "answer": "70"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-7-hai-duong-thang-song-song",
+          "title": "Hai đường thẳng song song",
+          "summary": "Nhận biết và vận dụng các cặp góc so le trong, đồng vị.",
+          "objectives": [
+            "Nhận biết cặp góc so le trong, đồng vị",
+            "Chứng minh hai đường thẳng song song"
+          ],
+          "estimated_minutes": 12,
+          "content": "Hai đường thẳng song song là hai đường thẳng không có điểm chung. Khi một đường thẳng cắt hai đường thẳng, nó tạo ra các cặp góc so le trong, đồng vị và trong cùng phía.\n\n#### Dấu hiệu nhận biết\nNếu hai góc so le trong bằng nhau, hoặc hai góc đồng vị bằng nhau, thì hai đường thẳng song song. Ngược lại, nếu hai đường thẳng song song thì các cặp góc so le trong bằng nhau.\n\n#### Góc trong cùng phía\nHai góc trong cùng phía bù nhau khi hai đường thẳng song song, tức tổng bằng $180^\\circ$.\n\n#### Ghi nhớ\nKhi chứng minh hai đường thẳng song song, chỉ cần chỉ ra một cặp góc so le trong bằng nhau hoặc một cặp góc đồng vị bằng nhau. Ghi rõ vị trí góc để lập luận chặt chẽ, tránh nhầm cặp góc.",
+          "formulas": [
+            {
+              "name": "So le trong",
+              "latex": "\\widehat{A_1} = \\widehat{B_1}"
+            },
+            {
+              "name": "Trong cùng phía",
+              "latex": "\\widehat{A_1} + \\widehat{B_2} = 180^\\circ"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hai đường thẳng song song, một góc so le trong bằng $75^\\circ$. Góc còn lại bằng bao nhiêu?",
+              "solution": "Hai góc so le trong bằng nhau.",
+              "answer": "75"
+            },
+            {
+              "prompt": "Hai góc trong cùng phía có một góc $110^\\circ$. Góc kia bằng bao nhiêu?",
+              "solution": "$180^\\circ - 110^\\circ = 70^\\circ$.",
+              "answer": "70"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Hình học",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

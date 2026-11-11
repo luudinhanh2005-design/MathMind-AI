@@ -1,0 +1,182 @@
+{
+  "slug": "toan-3",
+  "title": "Toán 3",
+  "description": "Bảng nhân chia đến 9, nhân chia số có nhiều chữ số và chu vi, diện tích hình chữ nhật, hình vuông.",
+  "subject": "Toán",
+  "level": "Lớp 3",
+  "grade": 3,
+  "stage": "tieu_hoc",
+  "order_index": 3,
+  "chapters": [
+    {
+      "slug": "toan-3-nhan-chia",
+      "title": "Nhân, chia số tự nhiên",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-3-bang-nhan-9",
+          "title": "Bảng nhân, bảng chia từ 2 đến 9",
+          "summary": "Học thuộc bảng nhân chia và vận dụng tính nhẩm.",
+          "objectives": [
+            "Thuộc bảng nhân chia 6, 7, 8, 9",
+            "Tính nhẩm nhanh trong phạm vi bảng"
+          ],
+          "estimated_minutes": 12,
+          "content": "Bảng nhân giúp tính nhanh thay vì cộng nhiều lần. Ví dụ $7 \\times 8 = 56$ vì $7 \\times 7 = 49$ rồi thêm 7.\n\n#### Mẹo nhớ bảng 9\nTích của 9 có tổng các chữ số bằng 9. Ví dụ $9 \\times 6 = 54$ và $5 + 4 = 9$.\n\n#### Quan hệ nhân chia\nMỗi phép nhân cho ta hai phép chia. Từ $8 \\times 6 = 48$ suy ra $48 : 8 = 6$ và $48 : 6 = 8$. Khi chia có dư, số dư luôn bé hơn số chia.\n\n#### Ghi nhớ\nKhi chia có dư, bé thử nhân thương với số chia rồi cộng số dư để kiểm tra. Nếu kết quả bằng số bị chia thì phép chia đúng. Số dư luôn nhỏ hơn số chia, không được bằng hoặc lớn hơn.",
+          "formulas": [
+            {
+              "name": "Phép chia có dư",
+              "latex": "a = b \\times q + r,\\ 0 \\le r < b"
+            },
+            {
+              "name": "Bảng nhân 9",
+              "latex": "9 \\times n = 9, 18, 27, \\ldots, 81"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $9 \\times 7$.",
+              "solution": "$9 \\times 7 = 63$ vì $6 + 3 = 9$.",
+              "answer": "63"
+            },
+            {
+              "prompt": "Tính $56 : 8$.",
+              "solution": "Vì $8 \\times 7 = 56$ nên $56 : 8 = 7$.",
+              "answer": "7"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 3,
+            "strand": "mul_div",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-3-nhan-so-co-ba-chu-so",
+          "title": "Nhân, chia số có ba chữ số cho số có một chữ số",
+          "summary": "Đặt tính và tính từ phải sang trái.",
+          "objectives": [
+            "Nhân số có ba chữ số với số có một chữ số",
+            "Chia số có ba chữ số cho số có một chữ số"
+          ],
+          "estimated_minutes": 12,
+          "content": "Khi nhân số có ba chữ số với số có một chữ số, ta nhân lần lượt từ hàng đơn vị, hàng chục rồi hàng trăm, nhớ sang hàng kế tiếp.\n\n#### Ví dụ nhân\nTính $213 \\times 3$. Hàng đơn vị: $3 \\times 3 = 9$. Hàng chục: $1 \\times 3 = 3$. Hàng trăm: $2 \\times 3 = 6$. Kết quả là 639.\n\n#### Ví dụ chia\nTính $486 : 2$. Ta chia từ trái sang phải: $4 : 2 = 2$, $8 : 2 = 4$, $6 : 2 = 3$. Kết quả là 243.\n\nNếu một lượt chia không hết, ta hạ chữ số tiếp theo xuống để chia tiếp.\n\n#### Ghi nhớ\nKhi chia, nếu chữ số đầu không đủ chia thì lấy hai chữ số đầu để chia. Mỗi lượt chỉ hạ một chữ số xuống. Ghi kết quả thẳng cột với chữ số vừa chia để tránh lệch hàng.",
+          "formulas": [
+            {
+              "name": "Nhân ba chữ số",
+              "latex": "\\overline{abc} \\times d"
+            },
+            {
+              "name": "Chia ba chữ số",
+              "latex": "\\overline{abc} : d"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $124 \\times 4$.",
+              "solution": "$4 \\times 4 = 16$ viết 6 nhớ 1; $2 \\times 4 + 1 = 9$; $1 \\times 4 = 4$.",
+              "answer": "496"
+            },
+            {
+              "prompt": "Tính $639 : 3$.",
+              "solution": "$6 : 3 = 2$, $3 : 3 = 1$, $9 : 3 = 3$.",
+              "answer": "213"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 3,
+            "strand": "mul_div",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-3-hinh-hoc",
+      "title": "Chu vi và diện tích",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-3-chu-vi",
+          "title": "Chu vi hình chữ nhật và hình vuông",
+          "summary": "Tính chu vi bằng cách cộng độ dài các cạnh.",
+          "objectives": [
+            "Nêu được quy tắc tính chu vi",
+            "Áp dụng tính chu vi hình chữ nhật, hình vuông"
+          ],
+          "estimated_minutes": 10,
+          "content": "Chu vi là tổng độ dài các cạnh bao quanh hình. Đơn vị của chu vi là đơn vị đo độ dài như cm, dm, m.\n\n#### Hình chữ nhật\nHình chữ nhật có hai cạnh dài bằng nhau và hai cạnh rộng bằng nhau. Chu vi bằng tổng chiều dài và chiều rộng rồi nhân 2.\n\n#### Hình vuông\nHình vuông có bốn cạnh bằng nhau nên chu vi bằng độ dài một cạnh nhân 4.\n\n#### Lưu ý\nTrước khi tính, kiểm tra các số đo đã cùng đơn vị chưa. Nếu khác đơn vị thì đổi về cùng đơn vị trước.\n\n#### Ghi nhớ\nChu vi là độ dài đường bao quanh nên đơn vị là cm, dm hoặc m. Trước khi tính, bé kiểm tra các số đo đã cùng đơn vị chưa. Nếu đề cho cạnh bằng mét và đề-xi-mét, phải đổi về cùng đơn vị.",
+          "formulas": [
+            {
+              "name": "Chu vi hình chữ nhật",
+              "latex": "P = (a + b) \\times 2"
+            },
+            {
+              "name": "Chu vi hình vuông",
+              "latex": "P = a \\times 4"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình chữ nhật có chiều dài 8 cm, chiều rộng 5 cm. Tính chu vi.",
+              "solution": "$(8 + 5) \\times 2 = 26$.",
+              "answer": "26 cm"
+            },
+            {
+              "prompt": "Hình vuông cạnh 7 cm. Tính chu vi.",
+              "solution": "$7 \\times 4 = 28$.",
+              "answer": "28 cm"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 3,
+            "strand": "geometry",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-3-dien-tich",
+          "title": "Diện tích hình chữ nhật và hình vuông",
+          "summary": "Tính diện tích theo số ô vuông đơn vị.",
+          "objectives": [
+            "Hiểu diện tích là số ô vuông đơn vị phủ kín hình",
+            "Tính diện tích hình chữ nhật, hình vuông"
+          ],
+          "estimated_minutes": 10,
+          "content": "Diện tích là phần mặt phẳng mà hình chiếm chỗ. Đơn vị diện tích thường là xăng-ti-mét vuông, viết là cm².\n\n#### Hình chữ nhật\nDiện tích bằng chiều dài nhân chiều rộng. Ví dụ hình chữ nhật 6 cm × 4 cm có diện tích $6 \\times 4 = 24\\ \\text{cm}^2$.\n\n#### Hình vuông\nDiện tích bằng cạnh nhân cạnh. Hình vuông cạnh 5 cm có diện tích $5 \\times 5 = 25\\ \\text{cm}^2$.\n\n#### Phân biệt chu vi và diện tích\nChu vi đo đường bao quanh, đơn vị là cm. Diện tích đo phần bên trong, đơn vị là cm². Không được viết lẫn hai đơn vị này.\n\n#### Ghi nhớ\nDiện tích đo phần mặt phẳng bên trong hình nên đơn vị có thêm chữ vuông, ví dụ cm². Bé có thể đếm số ô vuông 1 cm² phủ kín hình để kiểm tra lại công thức vừa tính.",
+          "formulas": [
+            {
+              "name": "Diện tích hình chữ nhật",
+              "latex": "S = a \\times b"
+            },
+            {
+              "name": "Diện tích hình vuông",
+              "latex": "S = a \\times a"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Hình chữ nhật dài 9 cm, rộng 4 cm. Tính diện tích.",
+              "solution": "$9 \\times 4 = 36$.",
+              "answer": "36 cm²"
+            },
+            {
+              "prompt": "Hình vuông cạnh 6 cm. Tính diện tích.",
+              "solution": "$6 \\times 6 = 36$.",
+              "answer": "36 cm²"
+            }
+          ],
+          "practice": {
+            "mode": "generator",
+            "grade": 3,
+            "strand": "geometry",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

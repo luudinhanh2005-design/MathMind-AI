@@ -1,0 +1,194 @@
+{
+  "slug": "toan-11",
+  "title": "Toán 11",
+  "description": "Lượng giác, phương trình lượng giác và tổ hợp – xác suất.",
+  "subject": "Toán",
+  "level": "Lớp 11",
+  "grade": 11,
+  "stage": "thpt",
+  "order_index": 11,
+  "chapters": [
+    {
+      "slug": "toan-11-luong-giac",
+      "title": "Lượng giác",
+      "order_index": 0,
+      "lessons": [
+        {
+          "slug": "toan-11-cong-thuc-luong-giac",
+          "title": "Công thức lượng giác",
+          "summary": "Công thức cộng, nhân đôi và biến đổi tích thành tổng.",
+          "objectives": [
+            "Nhớ công thức cộng và nhân đôi",
+            "Rút gọn biểu thức lượng giác"
+          ],
+          "estimated_minutes": 18,
+          "content": "Công thức cộng cho phép tính sin, cos của tổng hoặc hiệu hai góc từ giá trị lượng giác của từng góc.\n\n#### Công thức nhân đôi\nTừ công thức cộng với $a = b$, ta được $\\sin 2a = 2\\sin a\\cos a$ và $\\cos 2a = \\cos^2 a - \\sin^2 a = 1 - 2\\sin^2 a$.\n\n#### Hạ bậc và biến đổi tích\nCông thức hạ bậc giúp đưa bậc hai về bậc nhất, thường dùng khi tích phân hoặc giải phương trình. Công thức biến đổi tích thành tổng giúp rút gọn biểu thức phức tạp.\n\n#### Lưu ý dấu\nVới công thức cộng, dấu trong biểu thức ngược với dấu giữa hai góc. Ví dụ $\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$.\n\n#### Ghi nhớ\nCông thức biến đổi tổng thành tích thường dùng để đưa phương trình về dạng tích bằng 0. Công thức hạ bậc giúp giảm bậc khi gặp $\\sin^2$ hoặc $\\cos^2$. Ghi nhớ dấu trong công thức cộng để tránh sai dấu.",
+          "formulas": [
+            {
+              "name": "Công thức cộng",
+              "latex": "\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b"
+            },
+            {
+              "name": "Nhân đôi",
+              "latex": "\\cos 2a = 1 - 2\\sin^2 a"
+            },
+            {
+              "name": "Hạ bậc",
+              "latex": "\\sin^2 a = \\dfrac{1 - \\cos 2a}{2}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tính $\\sin 75^\\circ$.",
+              "solution": "$\\sin(45^\\circ + 30^\\circ) = \\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ$.",
+              "answer": "(√6 + √2)/4"
+            },
+            {
+              "prompt": "Biết $\\sin a = 0{,}6$. Tính $\\cos 2a$.",
+              "solution": "$\\cos 2a = 1 - 2 \\cdot 0{,}36 = 0{,}28$.",
+              "answer": "0,28"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Lượng giác & Giải tích",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-11-phuong-trinh-luong-giac",
+          "title": "Phương trình lượng giác cơ bản",
+          "summary": "Giải bốn dạng phương trình lượng giác cơ bản.",
+          "objectives": [
+            "Viết công thức nghiệm của phương trình sin, cos, tan, cot",
+            "Biến đổi phương trình về dạng cơ bản"
+          ],
+          "estimated_minutes": 20,
+          "content": "Phương trình $\\sin x = m$ có nghiệm khi $-1 \\le m \\le 1$. Khi đó $x = \\arcsin m + k2\\pi$ hoặc $x = \\pi - \\arcsin m + k2\\pi$.\n\n#### Phương trình cos\n$\\cos x = m$ có nghiệm khi $-1 \\le m \\le 1$, nghiệm là $x = \\pm\\arccos m + k2\\pi$. Với giá trị đặc biệt như $\\cos x = \\dfrac{1}{2}$, viết nghiệm qua góc $\\dfrac{\\pi}{3}$.\n\n#### Phương trình tan và cot\n$\\tan x = m$ có nghiệm $x = \\arctan m + k\\pi$. Phương trình $\\cot x = m$ có nghiệm $x = \\text{arccot}\\,m + k\\pi$. Hai phương trình này luôn có nghiệm với mọi $m$.\n\n#### Lưu ý\nPhải kiểm tra điều kiện xác định khi phương trình có mẫu chứa $\\tan$ hoặc $\\cot$. Kết luận nghiệm theo đơn vị radian nếu đề cho radian.",
+          "formulas": [
+            {
+              "name": "sin",
+              "latex": "\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi \\text{ hoặc } x = \\pi - \\alpha + k2\\pi"
+            },
+            {
+              "name": "cos",
+              "latex": "\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi"
+            },
+            {
+              "name": "tan",
+              "latex": "\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Giải $\\sin x = \\dfrac{1}{2}$.",
+              "solution": "$\\sin x = \\sin\\dfrac{\\pi}{6}$.",
+              "answer": "x = π/6 + k2π hoặc x = 5π/6 + k2π"
+            },
+            {
+              "prompt": "Giải $\\cos x = 0$.",
+              "solution": "$\\cos x = 0$ khi $x = \\dfrac{\\pi}{2} + k\\pi$.",
+              "answer": "x = π/2 + kπ"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Lượng giác & Giải tích",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toan-11-to-hop-xac-suat",
+      "title": "Tổ hợp và xác suất",
+      "order_index": 1,
+      "lessons": [
+        {
+          "slug": "toan-11-hoan-vi-chinh-hop",
+          "title": "Hoán vị, chỉnh hợp, tổ hợp",
+          "summary": "Đếm số cách sắp xếp và chọn phần tử.",
+          "objectives": [
+            "Phân biệt hoán vị, chỉnh hợp, tổ hợp",
+            "Tính số cách chọn trong bài toán thực tế"
+          ],
+          "estimated_minutes": 18,
+          "content": "Hoán vị là cách sắp xếp tất cả phần tử, số cách là $n!$. Chỉnh hợp là cách chọn $k$ phần tử từ $n$ phần tử và có quan tâm thứ tự. Tổ hợp là cách chọn không quan tâm thứ tự.\n\n#### Phân biệt nhanh\nNếu đổi chỗ hai phần tử mà kết quả khác nhau thì dùng chỉnh hợp. Nếu chỉ cần biết chọn những ai, không cần thứ tự thì dùng tổ hợp.\n\n#### Công thức\n$A_n^k = \\dfrac{n!}{(n-k)!}$ và $C_n^k = \\dfrac{n!}{k!(n-k)!}$. Hai tổ hợp đối xứng: $C_n^k = C_n^{n-k}$.\n\n#### Quy tắc cộng và nhân\nCác phương án loại trừ nhau thì cộng số cách. Các bước liên tiếp độc lập thì nhân số cách.\n\n#### Ghi nhớ\nSố hoán vị của $n$ phần tử là $n!$, tăng rất nhanh khi $n$ lớn. Khi bài toán có điều kiện đặc biệt, nên chia thành các trường hợp rồi cộng lại. Kiểm tra xem có quan tâm thứ tự hay không trước khi chọn công thức.",
+          "formulas": [
+            {
+              "name": "Chỉnh hợp",
+              "latex": "A_n^k = \\dfrac{n!}{(n-k)!}"
+            },
+            {
+              "name": "Tổ hợp",
+              "latex": "C_n^k = \\dfrac{n!}{k!(n-k)!}"
+            },
+            {
+              "name": "Tính chất",
+              "latex": "C_n^k = C_n^{n-k}"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Có bao nhiêu cách chọn 3 học sinh từ 10 học sinh?",
+              "solution": "Không quan tâm thứ tự: $C_{10}^3 = 120$.",
+              "answer": "120"
+            },
+            {
+              "prompt": "Có bao nhiêu cách xếp 4 bạn thành một hàng?",
+              "solution": "Sắp xếp tất cả nên dùng hoán vị: $4! = 24$.",
+              "answer": "24"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Tổ hợp & Xác suất",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        },
+        {
+          "slug": "toan-11-xac-suat-co-dien",
+          "title": "Xác suất cổ điển",
+          "summary": "Tính xác suất bằng tỉ số số kết quả thuận lợi.",
+          "objectives": [
+            "Xác định không gian mẫu",
+            "Tính xác suất của biến cố"
+          ],
+          "estimated_minutes": 18,
+          "content": "Phép thử ngẫu nhiên có tập hợp các kết quả có thể xảy ra gọi là không gian mẫu $\\Omega$. Biến cố là tập con của không gian mẫu.\n\n#### Công thức cổ điển\nKhi các kết quả đồng khả năng, xác suất của biến cố $A$ bằng số kết quả thuận lợi chia cho số kết quả của không gian mẫu.\n\n#### Tính chất\nXác suất luôn nằm trong đoạn từ 0 đến 1. Xác suất của biến cố chắc chắn bằng 1, biến cố không thể bằng 0. Xác suất của biến cố đối bằng 1 trừ xác suất biến cố ban đầu.\n\n#### Lưu ý\nĐếm đúng không gian mẫu là bước quyết định. Với bài tung xúc xắc hai lần, không gian mẫu có $6 \\times 6 = 36$ kết quả.",
+          "formulas": [
+            {
+              "name": "Xác suất",
+              "latex": "P(A) = \\dfrac{n(A)}{n(\\Omega)}"
+            },
+            {
+              "name": "Biến cố đối",
+              "latex": "P(\\overline{A}) = 1 - P(A)"
+            }
+          ],
+          "examples": [
+            {
+              "prompt": "Tung một con xúc xắc. Xác suất ra số chẵn là bao nhiêu?",
+              "solution": "Có 3 kết quả chẵn trong 6 kết quả.",
+              "answer": "1/2"
+            },
+            {
+              "prompt": "Tung hai đồng xu. Xác suất có đúng một mặt ngửa là bao nhiêu?",
+              "solution": "Không gian mẫu có 4 kết quả, 2 kết quả thuận lợi.",
+              "answer": "1/2"
+            }
+          ],
+          "practice": {
+            "mode": "bank",
+            "topic": "Tổ hợp & Xác suất",
+            "difficulty": "Trung bình",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}
