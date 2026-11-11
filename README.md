@@ -31,10 +31,12 @@ Câu hỏi
 
 ## Yêu cầu
 
-- Windows 10/11, Python 3.10+
+- Windows 10/11, **Python 3.10–3.12** (chưa hỗ trợ 3.13+)
+- **Node.js >= 18** (cho frontend)
 - RAM tối thiểu 4 GB (khuyến nghị 8 GB)
 - Không cần GPU
 - Khoảng 2 GB dung lượng cho model embedding + dữ liệu
+- Tuỳ chọn: [Ollama](https://ollama.com/download) nếu muốn chạy offline / đọc ảnh đề bài
 
 ## Cài đặt
 
@@ -43,13 +45,31 @@ cd D:\MathMind-AI
 .\setup.ps1
 ```
 
+`setup.ps1` tự làm: tạo `.venv` → cài torch CPU + `requirements.txt` → `npm install`
+cho frontend → tạo `.env` từ `.env.example` → tải trước model embedding (~470 MB)
+→ chạy `check_setup.py`.
+
+Tuỳ chọn:
+
+```powershell
+.\setup.ps1 -WithOllama    # kèm ollama pull qwen2.5:1.5b + gemma3:4b (OCR ảnh)
+.\setup.ps1 -SkipFrontend  # chỉ backend
+.\setup.ps1 -SkipModels    # không tải trước model embedding
+.\setup.ps1 -SkipCheck     # không chạy check_setup.py
+```
+
+> Nếu PowerShell chặn script:
+> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force`
+
 Hoặc làm thủ công:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cmd /c "cd frontend && npm install"
 Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -c "from sentence_transformers import SentenceTransformer; from config import EMBEDDING_MODEL; SentenceTransformer(EMBEDDING_MODEL)"
 ```
 
 Sau đó mở `.env` và điền ít nhất một key:
