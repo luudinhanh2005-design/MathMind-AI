@@ -1,4 +1,4 @@
-<#
+﻿<#
   smoke_e2e.ps1 - Smoke test nhanh cho MathMind AI (backend đang chạy).
   Dùng:  .\smoke_e2e.ps1 [-Base "http://127.0.0.1:8000"]
 #>
@@ -54,6 +54,38 @@ Step "GET /api/gamification/me" {
     $h = @{ Authorization = "Bearer $script:token" }
     $r = Invoke-RestMethod -Uri "$Base/api/gamification/me" -Method Get -Headers $h -TimeoutSec 15
     if ($null -eq $r.xp) { throw "không có xp" }
+}
+
+# --- Luyện tập: ngân hàng câu hỏi + chấm điểm server-side ---
+$script:practiceQuestionId = $null
+
+Step "GET /api/practice/topics" {
+    $r = Invoke-RestMethod -Uri "$Base/api/practice/topics" -Method Get -TimeoutSec 20
+    if ($r.topics.Count -eq 0) { throw "không có chủ đề" }
+}
+
+Step "POST /api/practice/generate (trắc nghiệm)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $topic = [uri]::EscapeDataString("Đại số")
+    $difficulty = [uri]::EscapeDataString("Trung bình")
+    $r = Invoke-RestMethod -Uri "$Base/api/practice/generate?topic=$topic&difficulty=$difficulty&question_type=trac_nghiem" -Method Post -Headers $h -TimeoutSec 30
+    if (-not $r.question_id) { throw "không có question_id" }
+    if ($r.options.Count -ne 4) { throw "không đủ 4 phương án" }
+    $script:practiceQuestionId = $r.question_id
+}
+
+Step "POST /api/practice/grade (chấm tất định)" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $body = @{ question_id = $script:practiceQuestionId; answer = "A" } | ConvertTo-Json
+    $r = Invoke-RestMethod -Uri "$Base/api/practice/grade" -Method Post -Body $body -ContentType "application/json" -Headers $h -TimeoutSec 30
+    if ($null -eq $r.is_correct) { throw "không có is_correct" }
+    if ($r.source -ne "deterministic") { throw "phải chấm tất định, nhận: $($r.source)" }
+}
+
+Step "GET /api/practice/stats" {
+    $h = @{ Authorization = "Bearer $script:token" }
+    $r = Invoke-RestMethod -Uri "$Base/api/practice/stats" -Method Get -Headers $h -TimeoutSec 15
+    if ($r.total_attempts -lt 1) { throw "chưa ghi nhận lượt làm bài" }
 }
 
 Step "GET /api/courses" {
