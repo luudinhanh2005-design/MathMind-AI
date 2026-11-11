@@ -22,7 +22,12 @@ function prepareSvg(container: HTMLElement | null, background: string): {
   width: number;
   height: number;
 } | null {
-  const source = container?.querySelector("svg.MafsView, svg") as SVGSVGElement | null;
+  const source =
+    container?.querySelector<SVGSVGElement>(".MafsView svg") ??
+    [...(container?.querySelectorAll<SVGSVGElement>("svg") ?? [])].find(
+      (svg) => svg.getBoundingClientRect().width > 200
+    ) ??
+    null;
   if (!source) return null;
 
   const rect = source.getBoundingClientRect();
@@ -33,6 +38,7 @@ function prepareSvg(container: HTMLElement | null, background: string): {
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.setAttribute("width", String(width));
   clone.setAttribute("height", String(height));
+  clone.setAttribute("class", "MafsView");
 
   const backgroundRect = document.createElementNS(
     "http://www.w3.org/2000/svg",
