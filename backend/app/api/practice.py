@@ -2,186 +2,491 @@
 
 from __future__ import annotations
 
+import json
+import random
 import re
+from datetime import date, datetime, timedelta
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.api.gamification import _award_badges
 from app.core.engine import quick_text
 from app.core.security import get_current_user, get_db
-from app.models.user import User
+from app.models.gamification import UserStats
 from app.models.practice import PracticeAttempt
+from app.models.user import User
+from app.schemas.practice import (
+    DayStat,
+    GroupStat,
+    PracticeGenerateOut,
+    PracticeGradeIn,
+    PracticeGradeOut,
+    PracticeStatsOut,
+)
 from app.schemas.user import PracticeAttemptCreate, PracticeAttemptOut
+from app.services.practice_grading import deterministic_grade
+from app.services.question_bank import (
+    LEVELS_BY_DIFFICULTY,
+    bank_size,
+    make_options,
+    make_true_false,
+    normalize_difficulty,
+    normalize_topic,
+    sample_question,
+    stable_hash,
+    topic_names,
+)
+from app.services.question_token import (
+    QuestionTokenError,
+    decode_question,
+    encode_question,
+)
 
 router = APIRouter()
 
+QUESTION_TYPES = [
+    {"id": "tu_luan", "label": "Tự luận"},
+    {"id": "trac_nghiem", "label": "Trắc nghiệm"},
+    {"id": "dung_sai", "label": "Đúng/Sai"},
+]
+
+_TYPE_ALIASES = {
+    "tu_luan": "tu_luan",
+    "tu luan": "tu_luan",
+    "tự luận": "tu_luan",
+    "essay": "tu_luan",
+    "trac_nghiem": "trac_nghiem",
+    "trắc nghiệm": "trac_nghiem",
+    "mcq": "trac_nghiem",
+    "multiple_choice": "trac_nghiem",
+    "dung_sai": "dung_sai",
+    "đúng/sai": "dung_sai",
+    "true_false": "dung_sai",
+}
+
+XP_CORRECT = 30
+XP_ATTEMPT = 5
+
+
+def _canonical_type(raw: str) -> str:
+    return _TYPE_ALIASES.get((raw or "").strip().lower(), "tu_luan")
+
 
 def _parse_question_and_answer(text: str) -> tuple[str, str]:
-    """Tách đề bài và đáp án từ đầu ra LLM."""
+    """Tách đề bài và đáp án từ đầu ra LLM dạng văn bản (fallback cũ)."""
     match = re.search(r"ĐỀ\s*:\s*(.+?)\s*ĐÁP ÁN\s*:\s*(.+)", text, re.S | re.I)
     if match:
         return match.group(1).strip(), match.group(2).strip()
     return text.strip(), ""
 
 
-def _answers_equivalent(user_answer: str, correct_answer: str) -> bool | None:
-    """So sánh đáp án theo cách tất định (không gọi LLM).
-
-    Trả về True khi chắc chắn đúng, False khi chắc chắn sai, None khi không
-    dám kết luận -> chuyển sang LLM chấm.
-    """
-    user = (user_answer or "").strip()
-    correct = (correct_answer or "").strip()
-    if not user or not correct:
-        return None
-    import math_utils
-
-    try:
-        if math_utils.answers_equivalent(user, correct):
-            return True
-    except Exception:  # noqa: BLE001 - đáp án lạ: để LLM quyết định
-        return None
-    # Nếu cả hai đều dạng số và chênh lệch rõ ràng, kết luận sai.
-    user_num = _parse_simple_number(user)
-    correct_num = _parse_simple_number(correct)
-    if user_num is not None and correct_num is not None:
-        return abs(user_num - correct_num) <= 1e-6 * max(1.0, abs(correct_num))
-    return None
-
-
-def _parse_simple_number(text: str) -> float | None:
-    cleaned = re.sub(r"[\$\s%]", "", str(text))
-    cleaned = cleaned.replace(",", ".")
-    match = re.fullmatch(r"-?\d+(\.\d+)?", cleaned)
-    if not match:
+def _extract_json(text: str) -> Optional[dict]:
+    """Lấy object JSON đầu tiên trong đầu ra LLM (bỏ code fence nếu có)."""
+    cleaned = re.sub(r"```(?:json)?", "", text or "").strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start == -1 or end <= start:
         return None
     try:
-        return float(cleaned)
-    except ValueError:
+        data = json.loads(cleaned[start : end + 1])
+    except json.JSONDecodeError:
         return None
+    return data if isinstance(data, dict) else None
 
 
-@router.post("/generate", tags=["practice"])
+# ---------------------------------------------------------------------------
+# Tạo câu hỏi
+# ---------------------------------------------------------------------------
+@router.get("/topics", tags=["practice"])
+def practice_topics():
+    """Danh sách chủ đề / độ khó / loại câu lấy từ ngân hàng thật."""
+    return {
+        "topics": topic_names(),
+        "difficulties": list(LEVELS_BY_DIFFICULTY.keys()),
+        "types": QUESTION_TYPES,
+        "bank_size": bank_size(),
+    }
+
+
+@router.post("/generate", response_model=PracticeGenerateOut, tags=["practice"])
 def generate_practice(
+    topic: str = "Đại số",
+    difficulty: str = "Trung bình",
+    question_type: str = "tu_luan",
+    session_id: Optional[str] = None,
+    use_bank: bool = True,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Tạo câu hỏi luyện tập.
+
+    Ưu tiên ngân hàng câu hỏi có sẵn (0 quota, đáp án tin cậy); chỉ gọi LLM khi
+    ngân hàng thiếu câu phù hợp hoặc người dùng đã làm hết.
+    """
+    topic_name = normalize_topic(topic)
+    difficulty_name = normalize_difficulty(difficulty)
+    qtype = _canonical_type(question_type)
+
+    recent_hashes = {
+        row[0]
+        for row in db.query(PracticeAttempt.question_hash)
+        .filter(
+            PracticeAttempt.user_id == current_user.id,
+            PracticeAttempt.question_hash.isnot(None),
+        )
+        .order_by(PracticeAttempt.created_at.desc())
+        .limit(300)
+        .all()
+        if row[0]
+    }
+
+    rng = random.Random()
+
+    if use_bank:
+        bank_question = sample_question(topic_name, difficulty_name, recent_hashes, rng)
+        if bank_question is not None:
+            options: list[dict[str, str]] = []
+            if qtype == "trac_nghiem":
+                made = make_options(bank_question, rng)
+                if made is not None:
+                    options, answer = made
+                    question_text = bank_question.question
+                else:
+                    bank_question = None
+            elif qtype == "dung_sai":
+                question_text, answer = make_true_false(bank_question, rng)
+            else:
+                question_text = bank_question.question
+                answer = bank_question.answer
+
+            if bank_question is not None:
+                return _issue_question(
+                    question=question_text,
+                    answer=answer,
+                    solution=bank_question.solution,
+                    topic=bank_question.topic,
+                    difficulty=bank_question.difficulty,
+                    question_type=qtype,
+                    options=options,
+                    verified=True,
+                    source="bank",
+                    question_hash=bank_question.hash,
+                    session_id=session_id,
+                )
+
+    # Fallback: sinh bằng LLM (đánh dấu verified=False vì chưa kiểm chứng)
+    generated = _generate_with_llm(topic_name, difficulty_name, qtype)
+    return _issue_question(
+        question=generated["question"],
+        answer=generated["answer"],
+        solution=generated.get("solution", ""),
+        topic=topic_name,
+        difficulty=difficulty_name,
+        question_type=qtype,
+        options=generated.get("options", []),
+        verified=False,
+        source="llm",
+        question_hash=stable_hash("llm", generated["question"], generated["answer"]),
+        session_id=session_id,
+    )
+
+
+def _issue_question(
+    *,
+    question: str,
+    answer: str,
+    solution: str,
     topic: str,
     difficulty: str,
-    question_type: str = "tu_luan",  # tu_luan | trac_nghiem | dung_sai
-    current_user: User = Depends(get_current_user),
-):
-    """Tạo câu hỏi luyện tập kèm đáp án."""
+    question_type: str,
+    options: list[dict[str, str]],
+    verified: bool,
+    source: str,
+    question_hash: str,
+    session_id: Optional[str],
+) -> PracticeGenerateOut:
+    payload = {
+        "q": question,
+        "a": answer,
+        "s": solution,
+        "t": topic,
+        "d": difficulty,
+        "y": question_type,
+        "o": options,
+        "v": verified,
+        "h": question_hash,
+        "sid": session_id or "",
+    }
+    return PracticeGenerateOut(
+        question_id=encode_question(payload),
+        question=question,
+        question_type=question_type,
+        topic=topic,
+        difficulty=difficulty,
+        options=options,
+        verified=verified,
+        source=source,
+    )
+
+
+def _generate_with_llm(topic: str, difficulty: str, qtype: str) -> dict:
     type_instruction = {
-        "tu_luan": "tự luận (viết lời giải ngắn gọn)",
-        "trac_nghiem": "trắc nghiệm (4 lựa chọn A/B/C/D)",
-        "dung_sai": "đúng/sai",
-    }.get(question_type, "tự luận")
+        "tu_luan": 'tự luận (options = [])',
+        "trac_nghiem": "trắc nghiệm 4 phương án A/B/C/D (answer là một trong A/B/C/D)",
+        "dung_sai": 'đúng/sai (answer là "true" hoặc "false")',
+    }[qtype]
 
     prompt = f"""Tạo một câu toán lớp THPT về chủ đề "{topic}", độ khó {difficulty}, loại {type_instruction}.
-Yêu cầu định dạng trả lời CHÍNH XÁC:
-ĐỀ: [đề bài]
-ĐÁP ÁN: [đáp án, nếu là trắc nghiệm thì ghi phương án A/B/C/D]
-Trả lời bằng tiếng Việt."""
+Chỉ trả về JSON đúng schema sau, không thêm chữ nào khác:
+{{"question": "đề bài (LaTeX trong $...$)", "answer": "đáp án ngắn", "solution": "lời giải ngắn gọn", "options": [{{"id": "A", "text": "..."}}]}}
+Toàn bộ nội dung bằng tiếng Việt."""
 
     result = quick_text(
         prompt,
-        system=(
-            "Bạn là trợ lý tạo bài tập toán THPT. Chỉ trả lời đúng định dạng "
-            "yêu cầu, không giải thích, không thêm chữ ngoài định dạng."
-        ),
+        system="Bạn là giáo viên toán THPT tạo đề luyện tập. Chỉ trả về JSON hợp lệ.",
         temperature=0.7,
-        max_tokens=800,
-        use_cache=True,
+        max_tokens=900,
+        use_cache=False,
     )
     raw = result.get("text", "")
     if not raw:
-        raise HTTPException(status_code=500, detail="LLM không trả về câu hỏi")
+        raise HTTPException(status_code=502, detail="Không tạo được câu hỏi, vui lòng thử lại")
 
-    question, answer = _parse_question_and_answer(raw)
+    data = _extract_json(raw)
+    if not data:
+        question, answer = _parse_question_and_answer(raw)
+        if not answer:
+            raise HTTPException(status_code=502, detail="Không tạo được câu hỏi, vui lòng thử lại")
+        return {"question": question, "answer": answer, "solution": "", "options": []}
+
+    question = str(data.get("question") or "").strip()
+    answer = str(data.get("answer") or "").strip()
+    if not question or not answer:
+        raise HTTPException(status_code=502, detail="Câu hỏi sinh ra không hợp lệ, vui lòng thử lại")
+
+    options: list[dict[str, str]] = []
+    if qtype == "trac_nghiem":
+        raw_options = data.get("options") or []
+        options = [
+            {"id": str(item.get("id", "")).strip().upper()[:1], "text": str(item.get("text", "")).strip()}
+            for item in raw_options
+            if isinstance(item, dict) and str(item.get("text", "")).strip()
+        ]
+        if len(options) != 4 or answer.upper()[:1] not in {"A", "B", "C", "D"}:
+            raise HTTPException(
+                status_code=502, detail="Không tạo được câu trắc nghiệm hợp lệ, vui lòng thử lại"
+            )
+        answer = answer.upper()[:1]
+
     return {
         "question": question,
         "answer": answer,
-        "question_type": question_type,
-        "topic": topic,
-        "difficulty": difficulty,
+        "solution": str(data.get("solution") or "").strip(),
+        "options": options,
     }
 
 
-@router.post("/grade", tags=["practice"])
-def grade_practice(
-    question: str,
-    user_answer: str,
-    correct_answer: str,
-    question_type: str,
-    current_user: User = Depends(get_current_user),
-):
-    """Chấm điểm câu trả lời của người học.
+# ---------------------------------------------------------------------------
+# Chấm điểm
+# ---------------------------------------------------------------------------
+def _get_or_create_stats(db: Session, user_id: int) -> UserStats:
+    stats = db.query(UserStats).filter(UserStats.user_id == user_id).first()
+    if stats is None:
+        stats = UserStats(user_id=user_id, xp=0, level=1, streak_days=0)
+        db.add(stats)
+        db.flush()
+    return stats
 
-    So sánh tất định trước; chỉ gọi LLM khi không chắc chắn.
-    """
-    if question_type != "dung_sai":
-        verdict = _answers_equivalent(user_answer, correct_answer)
-        if verdict is True:
-            return {
-                "is_correct": True,
-                "feedback": "Chính xác! Đáp án của bạn khớp với đáp án chuẩn.",
-                "score": 10,
-                "source": "equivalence",
-            }
-        if verdict is False:
-            return {
-                "is_correct": False,
-                "feedback": "Đáp án của bạn không khớp với đáp án chuẩn.",
-                "score": 0,
-                "source": "equivalence",
-            }
 
-    prompt = f"""Hãy chấm điểm câu trả lời sau:
+def _level_for_xp(xp: int) -> int:
+    return max(1, xp // 100 + 1)
+
+
+def _award_xp(db: Session, user: User, amount: int, is_correct: bool) -> UserStats:
+    stats = _get_or_create_stats(db, user.id)
+    stats.xp += max(0, amount)
+    stats.level = _level_for_xp(stats.xp)
+    stats.total_solved += 1
+    if is_correct:
+        stats.total_correct += 1
+
+    today = date.today()
+    last = stats.last_activity_date.date() if stats.last_activity_date else None
+    if last is None:
+        stats.streak_days = 1
+    elif last == today:
+        pass
+    elif last == today - timedelta(days=1):
+        stats.streak_days += 1
+    else:
+        stats.streak_days = 1
+    stats.last_activity_date = datetime.utcnow()
+
+    db.commit()
+    db.refresh(stats)
+    _award_badges(db, user, stats)
+    return stats
+
+
+def _llm_grade(question: str, user_answer: str, correct_answer: str) -> dict:
+    prompt = f"""Chấm bài làm của học sinh.
 Đề: {question}
-Đáp án đúng: {correct_answer}
-Câu trả lời của học sinh: {user_answer}
+Đáp án chuẩn: {correct_answer}
+Bài làm: {user_answer}
 
-Trả lời CHÍNH XÁC theo format:
-ĐÚNG/SAI: [TRUE hoặc FALSE]
-LÝ DO: [giải thích ngắn gọn bằng tiếng Việt]
-Điểm: [0-10]"""
+Quy tắc: chỉ chấp nhận khi kết quả cuối cùng tương đương đáp án chuẩn
+(khác cách viết, phân số/thập phân, thứ tự nghiệm... đều được).
+Nếu bài làm trống hoặc không thể xác định, dùng verdict "unclear".
+Trả về JSON: {{"verdict": "correct" | "incorrect" | "unclear", "score": 0-10, "reason": "giải thích ngắn bằng tiếng Việt"}}"""
 
     result = quick_text(
         prompt,
-        system=(
-            "Bạn là gia sư toán học chấm bài. Chỉ chấm dựa trên đề và đáp án "
-            "chuẩn. Trả lời đúng định dạng yêu cầu, không thêm nội dung khác."
-        ),
+        system="Bạn là giáo viên chấm toán công bằng và chính xác. Chỉ trả về JSON hợp lệ.",
         temperature=0.0,
-        max_tokens=600,
-        use_cache=True,
+        max_tokens=400,
+        use_cache=False,
     )
-
     raw = result.get("text", "")
-    match = re.search(r"ĐÚNG/SAI\s*[:：]\s*(TRUE|FALSE|ĐÚNG|SAI)", raw, re.I)
-    if match:
-        token = match.group(1).upper()
-        is_correct = token in {"TRUE", "ĐÚNG"}
+    data = _extract_json(raw)
+
+    verdict: Optional[bool] = None
+    reason = ""
+    score = 0.0
+    if data:
+        label = str(data.get("verdict", "")).strip().lower()
+        reason = str(data.get("reason", "")).strip()
+        try:
+            score = float(data.get("score", 0) or 0)
+        except (TypeError, ValueError):
+            score = 0.0
+        if label == "correct":
+            verdict = True
+        elif label == "incorrect":
+            verdict = False
     else:
-        # Không parse được: không dám kết luận -> coi là chưa đúng.
-        is_correct = False
+        match = re.search(r"ĐÚNG/SAI\s*[:：]\s*(TRUE|FALSE|ĐÚNG|SAI)", raw, re.I)
+        if match:
+            verdict = match.group(1).upper() in {"TRUE", "ĐÚNG"}
+            reason = raw.strip()
+            score = 10.0 if verdict else 0.0
 
-    score_match = re.search(r"Điểm\s*[:：]\s*(\d+(?:[.,]\d+)?)", raw, re.I)
-    score = int(float(score_match.group(1).replace(",", "."))) if score_match else (10 if is_correct else 0)
+    score = max(0.0, min(10.0, score))
+    return {"verdict": verdict, "reason": reason, "score": score}
 
-    return {
-        "is_correct": is_correct,
-        "feedback": raw,
-        "score": score,
-        "source": "llm",
-    }
+
+@router.post("/grade", response_model=PracticeGradeOut, tags=["practice"])
+def grade_practice(
+    payload: PracticeGradeIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Chấm câu trả lời. Đáp án đúng nằm trong token có chữ ký, không tin client."""
+    try:
+        question_payload = decode_question(payload.question_id)
+    except QuestionTokenError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    question = str(question_payload.get("q", ""))
+    correct_answer = str(question_payload.get("a", ""))
+    solution = str(question_payload.get("s", ""))
+    topic = str(question_payload.get("t", ""))
+    difficulty = str(question_payload.get("d", ""))
+    qtype = _canonical_type(str(question_payload.get("y", "tu_luan")))
+    options = question_payload.get("o") or []
+    verified = bool(question_payload.get("v", False))
+    question_hash = str(question_payload.get("h", "")) or None
+    session_id = payload.session_id or str(question_payload.get("sid", "")) or None
+
+    verdict = deterministic_grade(qtype, payload.answer, correct_answer, options)
+    source = "deterministic"
+    reason = ""
+    score = 0.0
+
+    if verdict is True:
+        reason = "Chính xác! Đáp án của bạn khớp với đáp án chuẩn."
+        score = 10.0
+    elif verdict is False:
+        reason = "Chưa đúng. Xem lời giải bên dưới để rút kinh nghiệm."
+        score = 0.0
+    else:
+        graded = _llm_grade(question, payload.answer, correct_answer)
+        verdict = graded["verdict"]
+        reason = graded["reason"]
+        score = graded["score"]
+        source = "llm" if verdict is not None else "unclear"
+        if verdict is None:
+            reason = "Chưa xác định được đáp án cuối cùng. Hãy đối chiếu với lời giải bên dưới."
+            score = 0.0
+
+    is_correct = bool(verdict)
+
+    # Chỉ cộng XP cho lần đầu làm câu này (chống farm XP bằng cách nộp lại).
+    already_done = False
+    if question_hash:
+        already_done = (
+            db.query(PracticeAttempt.id)
+            .filter(
+                PracticeAttempt.user_id == current_user.id,
+                PracticeAttempt.question_hash == question_hash,
+            )
+            .first()
+            is not None
+        )
+
+    attempt = PracticeAttempt(
+        user_id=current_user.id,
+        topic=topic,
+        difficulty=difficulty,
+        question=question,
+        user_answer=payload.answer,
+        correct_answer=correct_answer,
+        is_correct=is_correct,
+        explanation=solution,
+        question_type=qtype,
+        options_json=json.dumps(options, ensure_ascii=False) if options else None,
+        score=score,
+        time_spent_ms=payload.time_spent_ms,
+        session_id=session_id,
+        question_hash=question_hash,
+        verified=verified,
+        source=source,
+    )
+    db.add(attempt)
+    db.commit()
+    db.refresh(attempt)
+
+    xp_awarded = 0
+    if not already_done and source != "unclear":
+        xp_awarded = XP_CORRECT if is_correct else XP_ATTEMPT
+    stats = _award_xp(db, current_user, xp_awarded, is_correct)
+
+    return PracticeGradeOut(
+        attempt_id=attempt.id,
+        is_correct=is_correct,
+        score=score,
+        reason=reason,
+        solution=solution,
+        correct_answer=correct_answer,
+        source=source,
+        xp_awarded=xp_awarded,
+        total_xp=stats.xp,
+        level=stats.level,
+    )
 
 
 @router.post("/attempts", response_model=PracticeAttemptOut, tags=["practice"])
 def create_attempt(
     attempt_in: PracticeAttemptCreate,
     current_user: User = Depends(get_current_user),
-    db=Depends(get_db),
+    db: Session = Depends(get_db),
 ):
+    """Ghi nhận lượt làm bài (client cũ).
+
+    Không tin ``is_correct`` do client gửi: chỉ dùng để tương thích ngược,
+    XP đã được cộng ở ``/grade``.
+    """
     attempt = PracticeAttempt(
         user_id=current_user.id,
         topic=attempt_in.topic,
@@ -190,6 +495,8 @@ def create_attempt(
         user_answer=attempt_in.user_answer,
         correct_answer=attempt_in.correct_answer,
         is_correct=attempt_in.is_correct,
+        question_type=attempt_in.question_type or "tu_luan",
+        source="legacy",
     )
     db.add(attempt)
     db.commit()
@@ -200,31 +507,87 @@ def create_attempt(
 @router.get("/history", response_model=List[PracticeAttemptOut], tags=["practice"])
 @router.get("/attempts", response_model=List[PracticeAttemptOut], tags=["practice"])
 def list_attempts(
+    limit: int = 20,
+    offset: int = 0,
+    topic: Optional[str] = None,
+    question_type: Optional[str] = None,
+    session_id: Optional[str] = None,
     current_user: User = Depends(get_current_user),
-    db=Depends(get_db),
+    db: Session = Depends(get_db),
 ):
+    query = db.query(PracticeAttempt).filter(PracticeAttempt.user_id == current_user.id)
+    if topic:
+        query = query.filter(PracticeAttempt.topic == normalize_topic(topic))
+    if question_type:
+        query = query.filter(PracticeAttempt.question_type == _canonical_type(question_type))
+    if session_id:
+        query = query.filter(PracticeAttempt.session_id == session_id)
     return (
-        db.query(PracticeAttempt)
-        .filter(PracticeAttempt.user_id == current_user.id)
-        .order_by(PracticeAttempt.created_at.desc())
+        query.order_by(PracticeAttempt.created_at.desc())
+        .offset(max(0, offset))
+        .limit(max(1, min(limit, 100)))
         .all()
     )
 
 
-@router.get("/stats", tags=["practice"])
+@router.get("/stats", response_model=PracticeStatsOut, tags=["practice"])
 def practice_stats(
     current_user: User = Depends(get_current_user),
-    db=Depends(get_db),
+    db: Session = Depends(get_db),
 ):
-    """Thống kê luyện tập của người dùng."""
-    total = db.query(PracticeAttempt).filter(PracticeAttempt.user_id == current_user.id).count()
-    correct = db.query(PracticeAttempt).filter(
-        PracticeAttempt.user_id == current_user.id,
-        PracticeAttempt.is_correct == True,
-    ).count()
-    accuracy = (correct / total * 100) if total > 0 else 0
-    return {
-        "total_attempts": total,
-        "correct_attempts": correct,
-        "accuracy_percent": round(accuracy, 2),
-    }
+    """Thống kê luyện tập: tổng, theo chủ đề, theo loại câu, 7 ngày gần nhất."""
+    rows = (
+        db.query(PracticeAttempt)
+        .filter(PracticeAttempt.user_id == current_user.id)
+        .all()
+    )
+
+    total = len(rows)
+    correct = sum(1 for row in rows if row.is_correct)
+    accuracy = round(correct / total * 100, 2) if total else 0.0
+
+    def _group(key) -> list[GroupStat]:
+        buckets: dict[str, list[int]] = {}
+        for row in rows:
+            label = key(row) or "Khác"
+            entry = buckets.setdefault(label, [0, 0])
+            entry[0] += 1
+            entry[1] += 1 if row.is_correct else 0
+        result = [
+            GroupStat(
+                label=label,
+                total=counts[0],
+                correct=counts[1],
+                accuracy=round(counts[1] / counts[0] * 100, 2) if counts[0] else 0.0,
+            )
+            for label, counts in buckets.items()
+        ]
+        result.sort(key=lambda item: item.total, reverse=True)
+        return result
+
+    day_buckets: dict[str, list[int]] = {}
+    today = date.today()
+    for offset in range(6, -1, -1):
+        day_buckets[(today - timedelta(days=offset)).isoformat()] = [0, 0]
+    for row in rows:
+        if row.created_at is None:
+            continue
+        key = row.created_at.date().isoformat()
+        if key in day_buckets:
+            day_buckets[key][0] += 1
+            day_buckets[key][1] += 1 if row.is_correct else 0
+
+    stats = db.query(UserStats).filter(UserStats.user_id == current_user.id).first()
+
+    return PracticeStatsOut(
+        total_attempts=total,
+        correct_attempts=correct,
+        accuracy_percent=accuracy,
+        streak_days=stats.streak_days if stats else 0,
+        by_topic=_group(lambda row: row.topic),
+        by_type=_group(lambda row: row.question_type or "tu_luan"),
+        last7=[
+            DayStat(day=day, total=counts[0], correct=counts[1])
+            for day, counts in day_buckets.items()
+        ],
+    )

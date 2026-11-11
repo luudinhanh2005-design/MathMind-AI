@@ -74,6 +74,7 @@ class PracticeAttemptCreate(BaseModel):
     user_answer: Optional[str] = None
     correct_answer: Optional[str] = None
     is_correct: Optional[bool] = None
+    question_type: Optional[str] = None
 
 
 class PracticeAttemptOut(BaseModel):
@@ -85,6 +86,14 @@ class PracticeAttemptOut(BaseModel):
     correct_answer: Optional[str]
     is_correct: Optional[bool]
     explanation: Optional[str]
+    question_type: Optional[str] = None
+    options_json: Optional[str] = None
+    score: Optional[float] = None
+    time_spent_ms: Optional[int] = None
+    session_id: Optional[str] = None
+    question_hash: Optional[str] = None
+    verified: Optional[bool] = None
+    source: Optional[str] = None
     created_at: datetime
 
     class Config:
