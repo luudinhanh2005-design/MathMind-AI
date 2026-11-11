@@ -1,195 +1,310 @@
-import { useState, useEffect } from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Dumbbell, Play, Sparkles, Square, Target } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Button, Card, PageHeader, Badge, Textarea } from "../components/ui";
-
-const TOPICS = ["Đại số", "Hình học", "Số học", "Xác suất", "Lượng giác", "Tổ hợp"];
-const DIFFICULTIES = ["Dễ", "Trung bình", "Khó", "Nâng cao"];
-const TYPES = [
-  { id: "tu_luan", label: "Tự luận" },
-  { id: "trac_nghiem", label: "Trắc nghiệm" },
-  { id: "dung_sai", label: "Đúng/Sai" },
-];
+import { Badge, Button, Card, EmptyState, PageHeader, Skeleton } from "../components/ui";
+import { usePracticeSession } from "../hooks/usePracticeSession";
+import { QuestionCard } from "../components/practice/QuestionCard";
+import { ResultPanel } from "../components/practice/ResultPanel";
+import { SessionSummary } from "../components/practice/SessionSummary";
+import { StatsStrip } from "../components/practice/StatsStrip";
+import { HistoryList } from "../components/practice/HistoryList";
+import {
+  DIFFICULTY_ORDER,
+  GOAL_OPTIONS,
+  TYPE_LABEL,
+  type PracticeAttempt,
+  type PracticeConfig,
+  type PracticeStats,
+} from "../types/practice";
 
 export default function Practice() {
   const { baseUrl, token } = useAPI();
   const api = getApiClient(baseUrl, token);
-  const [topic, setTopic] = useState("Đại số");
-  const [difficulty, setDifficulty] = useState("Trung bình");
-  const [questionType, setQuestionType] = useState("tu_luan");
-  const [question, setQuestion] = useState("");
-  const [correctAnswer, setCorrectAnswer] = useState("");
-  const [userAnswer, setUserAnswer] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [grading, setGrading] = useState(false);
-  const [feedback, setFeedback] = useState<any>(null);
-  const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
-  const [stats, setStats] = useState<any>(null);
+
+  const [stats, setStats] = useState<PracticeStats | null>(null);
+  const [statsLoading, setStatsLoading] = useState(true);
+  const [me, setMe] = useState<{ xp: number; level: number } | null>(null);
+  const [history, setHistory] = useState<PracticeAttempt[]>([]);
+  const [historyLimit, setHistoryLimit] = useState(10);
+  const [historyLoading, setHistoryLoading] = useState(false);
+
+  const loadStats = useCallback(async () => {
+    try {
+      const [statsResponse, meResponse] = await Promise.all([
+        api.get<PracticeStats>("/api/practice/stats"),
+        api.get("/api/gamification/me").catch(() => null),
+      ]);
+      setStats(statsResponse.data);
+      if (meResponse) setMe({ xp: meResponse.data.xp, level: meResponse.data.level });
+    } catch {
+      // Không chặn luyện tập nếu thống kê lỗi.
+    } finally {
+      setStatsLoading(false);
+    }
+  }, [api]);
+
+  const loadHistory = useCallback(
+    async (limit: number) => {
+      setHistoryLoading(true);
+      try {
+        const response = await api.get<PracticeAttempt[]>("/api/practice/history", { params: { limit } });
+        setHistory(response.data);
+      } catch {
+        // Bỏ qua: lịch sử chỉ là phần phụ.
+      } finally {
+        setHistoryLoading(false);
+      }
+    },
+    [api]
+  );
+
+  const handleChanged = useCallback(() => {
+    void loadStats();
+    void loadHistory(historyLimit);
+  }, [historyLimit, loadHistory, loadStats]);
+
+  const {
+    config,
+    setConfig,
+    topicMeta,
+    phase,
+    session,
+    question,
+    result,
+    error,
+    answered,
+    goal,
+    start,
+    submit,
+    next,
+    retry,
+    finish,
+    reset,
+    reviewWrong,
+  } = usePracticeSession(handleChanged);
 
   useEffect(() => {
-    loadHistory();
-    loadStats();
-  }, []);
+    void loadStats();
+    void loadHistory(historyLimit);
+  }, [loadHistory, loadStats, historyLimit]);
 
-  const loadHistory = async () => {
-    try {
-      const res = await api.get("/api/practice/history");
-      setHistory(res.data || []);
-    } catch {}
-  };
+  const active = session !== null && phase !== "summary";
+  const topics = topicMeta?.topics ?? ["Đại số", "Hình học", "Số học", "Tổ hợp & Xác suất", "Lượng giác & Giải tích"];
+  const difficulties = topicMeta?.difficulties ?? DIFFICULTY_ORDER;
+  const typeOptions = topicMeta?.types ?? [
+    { id: "tu_luan" as const, label: "Tự luận" },
+    { id: "trac_nghiem" as const, label: "Trắc nghiệm" },
+    { id: "dung_sai" as const, label: "Đúng/Sai" },
+  ];
 
-  const loadStats = async () => {
-    try {
-      const res = await api.get("/api/practice/stats");
-      setStats(res.data);
-    } catch {}
-  };
-
-  const generateQuestion = async () => {
-    setLoading(true);
-    setError("");
-    setFeedback(null);
-    try {
-      const res = await api.post("/api/practice/generate", null, {
-        params: { topic, difficulty, question_type: questionType },
-      });
-      setQuestion(res.data.question || "");
-      setCorrectAnswer(res.data.answer || "");
-      setUserAnswer("");
-    } catch (err: any) {
-      setError(err.response?.data?.detail || "Không tạo được câu hỏi");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const submitAnswer = async () => {
-    if (!question) return;
-    setGrading(true);
-    try {
-      const res = await api.post("/api/practice/grade", null, {
-        params: {
-          question,
-          user_answer: userAnswer,
-          correct_answer: correctAnswer,
-          question_type: questionType,
-        },
-      });
-      setFeedback(res.data);
-      await api.post("/api/practice/attempts", {
-        topic,
-        difficulty,
-        question,
-        user_answer: userAnswer,
-        correct_answer: correctAnswer,
-        is_correct: res.data.is_correct,
-      });
-      const xp = res.data.is_correct ? 30 : 5;
-      try {
-        await api.post("/api/gamification/award-xp", null, {
-          params: { amount: xp, reason: res.data.is_correct ? "correct" : "solve" },
-        });
-      } catch {}
-      loadHistory();
-      loadStats();
-    } catch (err: any) {
-      setError(err.response?.data?.detail || "Lỗi");
-    } finally {
-      setGrading(false);
-    }
+  const setField = <K extends keyof PracticeConfig>(key: K, value: PracticeConfig[K]) => {
+    setConfig((current) => ({ ...current, [key]: value }));
   };
 
   return (
     <div className="max-w-6xl mx-auto">
       <PageHeader
         title="Luyện tập & Quiz"
-        subtitle="Tạo bài tập theo chủ đề, nộp và nhận chấm điểm tự động"
-        action={stats && (
-          <div className="flex items-center gap-4 text-sm">
-            <span className="text-slate-500">Tổng: <b className="text-slate-800 dark:text-slate-100">{stats.total_attempts}</b></span>
-            <span className="text-slate-500">Đúng: <b className="text-green-600">{stats.correct_attempts}</b></span>
-            <span className="text-primary-600 font-semibold">{stats.accuracy_percent}%</span>
-          </div>
-        )}
+        subtitle="Câu hỏi lấy từ ngân hàng đã kiểm chứng, chấm điểm tự động, không cần chờ AI"
+        action={
+          stats ? (
+            <div className="flex items-center gap-3 text-sm">
+              <Badge variant="success">{stats.accuracy_percent}% chính xác</Badge>
+              <span className="text-slate-500 dark:text-slate-400">
+                {stats.total_attempts} câu đã làm
+              </span>
+            </div>
+          ) : undefined
+        }
       />
 
+      <StatsStrip stats={stats} loading={statsLoading} xp={me?.xp} level={me?.level} />
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="p-5 h-fit">
-          <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4">Thiết lập</h3>
+        <Card className="p-5 h-fit lg:sticky lg:top-4">
+          <div className="flex items-center gap-2 mb-4">
+            <Dumbbell className="w-4 h-4 text-primary-600" />
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">Thiết lập</h3>
+          </div>
+
           <div className="space-y-4">
             <div>
-              <label className="block text-xs text-slate-500 mb-1.5">Chủ đề</label>
-              <select value={topic} onChange={(e) => setTopic(e.target.value)} className="input-base text-sm">
-                {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+              <label htmlFor="practice-topic" className="block text-xs text-slate-500 mb-1.5">Chủ đề</label>
+              <select
+                id="practice-topic"
+                value={config.topic}
+                disabled={active}
+                onChange={(event) => setField("topic", event.target.value)}
+                className="input-base text-sm disabled:opacity-60"
+              >
+                {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
               </select>
+              {topicMeta && (
+                <p className="text-[11px] text-slate-400 mt-1">
+                  {topicMeta.bank_size.toLocaleString("vi-VN")} câu có sẵn trong ngân hàng
+                </p>
+              )}
             </div>
+
             <div>
-              <label className="block text-xs text-slate-500 mb-1.5">Độ khó</label>
-              <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className="input-base text-sm">
-                {DIFFICULTIES.map((d) => <option key={d} value={d}>{d}</option>)}
+              <label htmlFor="practice-difficulty" className="block text-xs text-slate-500 mb-1.5">Độ khó</label>
+              <select
+                id="practice-difficulty"
+                value={config.difficulty}
+                disabled={active}
+                onChange={(event) => setField("difficulty", event.target.value)}
+                className="input-base text-sm disabled:opacity-60"
+              >
+                {difficulties.map((difficulty) => <option key={difficulty} value={difficulty}>{difficulty}</option>)}
               </select>
+              {session && session.difficulty !== config.difficulty && (
+                <p className="text-[11px] text-primary-600 mt-1">
+                  Tự điều chỉnh: {session.difficulty}
+                </p>
+              )}
             </div>
+
             <div>
-              <label className="block text-xs text-slate-500 mb-1.5">Loại</label>
-              <div className="flex flex-wrap gap-2">
-                {TYPES.map((t) => (
-                  <button key={t.id} onClick={() => setQuestionType(t.id)} className={`px-3 py-1.5 text-xs rounded-full border transition ${questionType === t.id ? "bg-primary-600 text-white border-primary-600" : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>{t.label}</button>
+              <span className="block text-xs text-slate-500 mb-1.5">Loại câu</span>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Loại câu hỏi">
+                {typeOptions.map((type) => (
+                  <button
+                    key={type.id}
+                    type="button"
+                    aria-pressed={config.questionType === type.id}
+                    disabled={active}
+                    onClick={() => setField("questionType", type.id)}
+                    className={`px-3 py-1.5 text-xs rounded-full border transition disabled:opacity-60 ${
+                      config.questionType === type.id
+                        ? "bg-primary-600 text-white border-primary-600"
+                        : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-primary-300"
+                    }`}
+                  >
+                    {type.label}
+                  </button>
                 ))}
               </div>
             </div>
-            <Button onClick={generateQuestion} disabled={loading} isLoading={loading} className="w-full">
-              {loading ? "Đang tạo..." : "Tạo câu hỏi"}
-            </Button>
+
+            <div>
+              <span className="block text-xs text-slate-500 mb-1.5">Số câu mỗi phiên</span>
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label="Số câu mỗi phiên">
+                {GOAL_OPTIONS.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={config.goal === value}
+                    disabled={active}
+                    onClick={() => setField("goal", value)}
+                    className={`py-2 text-sm rounded-lg border transition disabled:opacity-60 ${
+                      config.goal === value
+                        ? "bg-primary-50 dark:bg-primary-900/30 border-primary-500 text-primary-700 dark:text-primary-300 font-semibold"
+                        : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {active ? (
+              <div className="space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-500 dark:text-slate-400">
+                  Đang luyện: <b className="text-slate-700 dark:text-slate-200">{session?.config.topic}</b>
+                  {" • "}{TYPE_LABEL[session?.config.questionType ?? "tu_luan"]}
+                  <div className="mt-1">{answered}/{goal} câu đã nộp</div>
+                </div>
+                <Button variant="secondary" onClick={finish} className="w-full" disabled={answered === 0}>
+                  <Square className="w-3.5 h-3.5" /> Kết thúc phiên
+                </Button>
+              </div>
+            ) : (
+              <Button onClick={start} className="w-full">
+                <Play className="w-4 h-4" /> Bắt đầu luyện tập
+              </Button>
+            )}
           </div>
         </Card>
 
-        <div className="lg:col-span-2 space-y-6">
-          {error && <div className="p-4 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">{error}</div>}
-          {question ? (
+        <div className="lg:col-span-2 space-y-4">
+          {phase === "idle" && (
+            <Card className="p-8">
+              <EmptyState
+                icon={<Target className="w-10 h-10 mx-auto" />}
+                title="Chọn thiết lập rồi bắt đầu"
+                description={`Mỗi phiên gồm ${config.goal} câu ${TYPE_LABEL[config.questionType]} ở độ khó ${config.difficulty}. Hệ thống chấm ngay và tự tăng/giảm độ khó theo phong độ.`}
+                action={
+                  <Button onClick={start}>
+                    <Sparkles className="w-4 h-4" /> Bắt đầu {config.goal} câu
+                  </Button>
+                }
+              />
+            </Card>
+          )}
+
+          {phase === "loading" && (
+            <Card className="p-6 space-y-3">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-24 w-full" />
+              <Skeleton className="h-10 w-full" />
+            </Card>
+          )}
+
+          {phase === "error" && (
             <Card className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-slate-800 dark:text-slate-100">Câu hỏi</h3>
-                <Badge variant="info">{TYPES.find((t) => t.id === questionType)?.label}</Badge>
-              </div>
-              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 mb-4 whitespace-pre-wrap">{question}</div>
-              <Textarea rows={4} value={userAnswer} onChange={(e) => setUserAnswer(e.target.value)} placeholder="Nhập câu trả lời..." />
-              <Button onClick={submitAnswer} disabled={grading || !userAnswer.trim()} isLoading={grading} className="w-full mt-4">
-                {grading ? "Đang chấm..." : "Nộp bài"}
-              </Button>
-              {feedback && (
-                <div className={`mt-4 p-4 rounded-lg border ${feedback.is_correct ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800" : "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800"}`}>
-                  <div className={`flex items-center gap-2 font-semibold mb-2 ${feedback.is_correct ? "text-green-700 dark:text-green-400" : "text-amber-700 dark:text-amber-400"}`}>
-                    {feedback.is_correct ? <CheckCircle2 className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
-                    {feedback.is_correct ? "Chính xác" : "Cần xem lại"}
-                  </div>
-                  <p className="text-sm text-slate-700 dark:text-slate-200">{feedback.feedback}</p>
-                </div>
-              )}
+              <EmptyState
+                title="Chưa tạo được câu hỏi"
+                description={error || "Có lỗi khi kết nối máy chủ."}
+                action={<Button onClick={retry}>Thử lại</Button>}
+              />
             </Card>
-          ) : (
-            <Card className="p-10 text-center text-slate-500 dark:text-slate-400">
-              <p>Chọn chủ đề và nhấn "Tạo câu hỏi" để bắt đầu.</p>
-            </Card>
+          )}
+
+          {question && (phase === "answering" || phase === "grading" || phase === "feedback") && (
+            <QuestionCard
+              question={question}
+              index={phase === "feedback" ? answered : answered + 1}
+              total={goal}
+              startedAt={session?.questionStartedAt ?? Date.now()}
+              phase={phase}
+              error={error}
+              onSubmit={submit}
+              onRetry={retry}
+            />
+          )}
+
+          {phase === "feedback" && question && result && (
+            <ResultPanel
+              question={question}
+              result={result}
+              isLast={answered >= goal}
+              onNext={next}
+            />
+          )}
+
+          {phase === "summary" && session && (
+            <SessionSummary
+              session={session}
+              onReviewWrong={reviewWrong}
+              onRestart={() => {
+                reset();
+                start();
+              }}
+              onExit={reset}
+            />
           )}
         </div>
       </div>
 
-      {/* History */}
-      {history.length > 0 && (
-        <Card className="mt-6 p-5">
-          <h3 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">Lịch sử làm bài</h3>
-          <div className="space-y-2">
-            {history.slice(0, 5).map((item) => (
-              <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-                <div className="text-sm text-slate-700 dark:text-slate-200 truncate pr-4">{item.question?.slice(0, 100)}</div>
-                <Badge variant={item.is_correct ? "success" : "error"}>{item.is_correct ? "Đúng" : "Sai"}</Badge>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
+      <HistoryList
+        attempts={history}
+        loading={historyLoading}
+        hasMore={history.length >= historyLimit}
+        onLoadMore={() => setHistoryLimit((current) => current + 10)}
+      />
     </div>
   );
 }

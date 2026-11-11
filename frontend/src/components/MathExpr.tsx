@@ -1,4 +1,4 @@
-import { useMemo, type ReactElement } from "react";
+import { useMemo, type ReactElement, type ReactNode } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
@@ -40,11 +40,27 @@ export function MathExpr({ expr, displayMode = false, className = "" }: Props) {
 //   \[ ... \]   (display)
 //   $ ... $     (inline)
 //   \( ... \)   (inline)
-const MATH_SPLIT = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$)/g;
+const MATH_SPLIT =
+  /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$|\\begin\{[a-zA-Z*]+\}[\s\S]*?\\end\{[a-zA-Z*]+\})/g;
 
 function isDisplayFormula(part: string): boolean {
   return (part.startsWith("$$") && part.endsWith("$$")) ||
-    (part.startsWith("\\[") && part.endsWith("\\]"));
+    (part.startsWith("\\[") && part.endsWith("\\]")) ||
+    (part.startsWith("\\begin{") && /\\end\{[a-zA-Z*]+\}$/.test(part));
+}
+
+/** In đậm markdown đơn giản (**text**) trong phần văn bản thường. */
+function renderPlainText(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((chunk, index) => {
+    if (chunk.startsWith("**") && chunk.endsWith("**") && chunk.length > 4) {
+      return (
+        <strong key={index} className="font-semibold">
+          {chunk.slice(2, -2)}
+        </strong>
+      );
+    }
+    return chunk;
+  });
 }
 
 function stripDelimiters(part: string): string {
@@ -79,7 +95,7 @@ function renderParts(text: string): ReactElement[] {
     }
     return (
       <span key={i} className="whitespace-pre-wrap">
-        {part}
+        {renderPlainText(part)}
       </span>
     );
   });
