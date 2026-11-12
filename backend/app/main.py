@@ -46,32 +46,58 @@ def on_startup() -> None:
     _seed_badges_if_empty()
     _sync_course_content()
     _sync_formula_content()
-    # Nạp FAISS/embedding ở nền để request đầu tiên không phải chờ 10-30s.
-    threading.Thread(target=_warmup_pipeline, daemon=True).start()
+    # Nạp FAISS/embedding + model local ở nền để request đầu tiên không phải chờ.
+    # Hai việc này phải chạy TUẦN TỰ: cùng lúc sẽ tranh chấp cơ chế meta-device
+    # của accelerate và làm hỏng việc nạp 4-bit.
+    threading.Thread(target=_background_startup, daemon=True).start()
     _report_local_model()
+
+
+def _project_root_config():
+    """Import ``config.py`` ở thư mục gốc project (backend dùng sys.path riêng)."""
+    import sys
+    from pathlib import Path
+
+    project_root = Path(__file__).resolve().parents[2]
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+    import config as root_config
+
+    return root_config
+
+
+def _background_startup() -> None:
+    """Warmup RAG xong mới nạp model local (không chạy song song)."""
+    _warmup_pipeline()
+    try:
+        root_config = _project_root_config()
+        if not root_config.LOCAL_PRELOAD:
+            return
+        if str(root_config.LLM_PROVIDER).strip().lower() != "local":
+            return
+        from local_llm import is_available, preload
+
+        if is_available():
+            preload()
+    except Exception as error:  # noqa: BLE001 - preload lỗi không được làm chết app
+        logging.getLogger(__name__).warning("Không nạp trước model local: %s", error)
 
 
 def _report_local_model() -> None:
     """Log trạng thái model local để dễ chẩn đoán khi thiếu adapter/base."""
     try:
-        import sys
-        from pathlib import Path
-
-        project_root = Path(__file__).resolve().parents[2]
-        if str(project_root) not in sys.path:
-            sys.path.insert(0, str(project_root))
-
-        import config as root_config
-        from local_llm import preload, status
+        root_config = _project_root_config()
+        from local_llm import status
 
         info = status()
         primary = str(root_config.LLM_PROVIDER).strip().lower() == "local"
         if info["available"]:
             logging.getLogger(__name__).info(
-                "Model local sẵn sàng: %s (base=%s)", info["selected"], info["base"]
+                "Model local sẵn sàng: %s (base=%s)%s",
+                info["selected"],
+                info["base"],
+                " — đang nạp trước" if root_config.LOCAL_PRELOAD and primary else "",
             )
-            if root_config.LOCAL_PRELOAD and primary:
-                threading.Thread(target=preload, daemon=True).start()
         elif primary:
             logging.getLogger(__name__).warning(
                 "LLM_PROVIDER=local nhưng model chưa sẵn sàng "

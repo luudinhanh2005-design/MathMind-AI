@@ -18,6 +18,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import logging
+import sys
 import threading
 import time
 from dataclasses import dataclass, field
@@ -148,6 +149,47 @@ def _is_model_dir(path: Path) -> bool:
     return (path / "config.json").is_file()
 
 
+def _weight_files(path: Path) -> list[Path]:
+    """Các file trọng số mà model cần (theo index hoặc file đơn)."""
+    index = path / "model.safetensors.index.json"
+    if index.is_file():
+        try:
+            data = json.loads(index.read_text(encoding="utf-8"))
+            names = sorted({str(item) for item in data.get("weight_map", {}).values()})
+        except (OSError, json.JSONDecodeError):
+            names = []
+        if names:
+            return [path / name for name in names]
+    single = path / "model.safetensors"
+    if single.is_file():
+        return [single]
+    bins = sorted(path.glob("pytorch_model*.bin"))
+    if bins:
+        return bins
+    shards = sorted(path.glob("*.safetensors"))
+    return shards
+
+
+def missing_weight_files(path: Path | str) -> list[str]:
+    """Danh sách file còn thiếu/rỗng — rỗng nghĩa là base đã tải đủ."""
+    root = Path(path)
+    if not _is_model_dir(root):
+        return ["config.json"]
+    files = _weight_files(root)
+    if not files:
+        return ["model.safetensors (hoặc model.safetensors.index.json)"]
+    return [
+        item.name
+        for item in files
+        if not item.is_file() or item.stat().st_size == 0
+    ]
+
+
+def base_is_complete(path: Path | str) -> bool:
+    """Base dùng được hay chưa (đủ config.json + toàn bộ shard trọng số)."""
+    return not missing_weight_files(path)
+
+
 def resolve_base(
     adapter: AdapterInfo,
     override: str | None = None,
@@ -157,12 +199,12 @@ def resolve_base(
     override = (override if override is not None else LOCAL_BASE_MODEL).strip()
     if override:
         candidate = Path(override)
-        if candidate.is_absolute() and _is_model_dir(candidate):
+        if candidate.is_absolute() and base_is_complete(candidate):
             return BaseResolution(str(candidate), True)
         if not candidate.is_absolute():
             for root in (BASE_DIR, MODELS_DIR):
                 local = root / override
-                if _is_model_dir(local):
+                if base_is_complete(local):
                     return BaseResolution(str(local), True)
         return BaseResolution(override, False)
 
@@ -173,7 +215,7 @@ def resolve_base(
         candidates.append(root / adapter.base_model.replace("/", "--"))
     candidates.append(root / "qwen3-4b-base")
     for candidate in candidates:
-        if _is_model_dir(candidate):
+        if base_is_complete(candidate):
             return BaseResolution(str(candidate), True)
     return BaseResolution(adapter.base_model, False)
 
@@ -202,12 +244,20 @@ def status() -> dict[str, Any]:
     adapters = list_adapters()
     adapter = select_adapter()
     base = resolve_base(adapter) if adapter is not None else None
+    local_base_dir = None
+    if adapter is not None and base is not None:
+        local_base_dir = MODELS_DIR / _slugify(base.value)
     return {
         "models_dir": str(MODELS_DIR),
         "adapters": [item.name for item in adapters],
         "selected": adapter.name if adapter is not None else None,
         "base": base.value if base is not None else None,
         "base_is_local": base.is_local if base is not None else False,
+        "base_missing": (
+            missing_weight_files(local_base_dir)
+            if local_base_dir is not None and local_base_dir.is_dir()
+            else []
+        ),
         "missing_dependencies": missing_dependencies(),
         "available": is_available(),
         "loaded": _state is not None,
@@ -237,10 +287,27 @@ _state_lock = threading.Lock()
 _generate_lock = threading.Lock()
 
 
+def _from_pretrained(loader: Any, name: str, **kwargs: Any) -> Any:
+    """Gọi ``from_pretrained`` với tương thích xuôi/ngược giữa các bản transformers."""
+    try:
+        return loader.from_pretrained(name, **kwargs)
+    except TypeError as error:
+        message = str(error)
+        if "attn_implementation" in message:
+            kwargs.pop("attn_implementation", None)
+        elif "dtype" in message:
+            kwargs["torch_dtype"] = kwargs.pop("dtype")
+        else:
+            raise
+        return loader.from_pretrained(name, **kwargs)
+
+
 def _load_base(torch: Any, base_value: str, loader: Any) -> Any:
+    # sdpa nhanh hơn eager đáng kể (đo thực tế trên GTX 1660 Ti: ~2x).
     kwargs: dict[str, Any] = {
         "trust_remote_code": False,
         "low_cpu_mem_usage": True,
+        "attn_implementation": "sdpa",
     }
     if torch.cuda.is_available() and LOCAL_LOAD_IN_4BIT:
         try:
@@ -254,16 +321,22 @@ def _load_base(torch: Any, base_value: str, loader: Any) -> Any:
                     bnb_4bit_use_double_quant=True,
                 ),
                 device_map={"": 0},
-                torch_dtype=torch.float16,
+                dtype=torch.float16,
             )
             logger.info("Nạp base %s ở 4-bit NF4 trên GPU", base_value)
-            return loader.from_pretrained(base_value, **kwargs)
-        except Exception as error:  # noqa: BLE001 - fallback sang CPU
-            logger.warning("Không nạp được 4-bit (%s), chuyển sang CPU float32", error)
+            return _from_pretrained(loader, base_value, **kwargs)
+        except Exception as error:  # noqa: BLE001 - báo lỗi rõ thay vì chạy CPU ngầm
+            raise LocalModelError(
+                "Không nạp được 4-bit trên GPU: "
+                f"{type(error).__name__}: {error}. "
+                "Đặt LOCAL_LOAD_IN_4BIT=0 trong .env nếu muốn chạy CPU (rất chậm), "
+                "hoặc để router dùng provider cloud."
+            ) from error
 
-    kwargs.update(device_map="cpu", torch_dtype=torch.float32)
+    kwargs.pop("quantization_config", None)
+    kwargs.update(device_map="cpu", dtype=torch.float32)
     logger.warning("Chạy model local trên CPU float32 — sẽ rất chậm")
-    return loader.from_pretrained(base_value, **kwargs)
+    return _from_pretrained(loader, base_value, **kwargs)
 
 
 def _load_state() -> _State:
@@ -288,11 +361,21 @@ def _load_state() -> _State:
             )
 
         base = resolve_base(adapter)
-        if not base.is_local and not LOCAL_ALLOW_DOWNLOAD:
-            raise LocalModelError(
-                f"Chưa có base model cục bộ cho '{base.value}'. "
-                "Chạy setup_local_model.ps1 để tải base về models/."
-            )
+        if not base.is_local:
+            # Base đã có thư mục nhưng thiếu shard (tải dở) — báo rõ file nào thiếu.
+            local_dir = MODELS_DIR / _slugify(base.value)
+            if local_dir.is_dir():
+                missing_files = missing_weight_files(local_dir)
+                raise LocalModelError(
+                    f"Base {local_dir} chưa tải đủ, thiếu: "
+                    + ", ".join(missing_files[:5])
+                    + ". Chạy: python local_llm.py --download-base"
+                )
+            if not LOCAL_ALLOW_DOWNLOAD:
+                raise LocalModelError(
+                    f"Chưa có base model cục bộ cho '{base.value}'. "
+                    "Chạy setup_local_model.ps1 để tải base về models/."
+                )
 
         import torch
         from peft import PeftModel
@@ -324,6 +407,12 @@ def _load_state() -> _State:
 
         model.set_adapter(adapter.name)
         model.eval()
+        # use_cache=True là bắt buộc để decode nhanh; vài checkpoint train bằng
+        # gradient checkpointing lưu config với use_cache=False.
+        try:
+            model.config.use_cache = True
+        except Exception:  # noqa: BLE001 - config lạ không sao
+            pass
 
         _state = _State(
             model=model,
@@ -417,6 +506,17 @@ def _generation_kwargs(state: _State, max_new_tokens: int, temperature: float, t
     return kwargs
 
 
+def _resolve_max_new_tokens(max_tokens: int | None) -> int:
+    """Giới hạn token sinh ra: ``LOCAL_MAX_NEW_TOKENS`` là **cap cứng**.
+
+    Engine có thể xin 1800 token; trên máy chậm (~0.4-1.3s/token) thì đó là
+    hàng chục phút, nên luôn kẹp theo cấu hình trong ``.env``.
+    """
+    ceiling = max(32, int(LOCAL_MAX_NEW_TOKENS))
+    requested = int(max_tokens) if max_tokens else ceiling
+    return max(32, min(requested, ceiling))
+
+
 def generate(
     messages: Sequence[dict],
     *,
@@ -430,7 +530,7 @@ def generate(
     if adapter is None:
         raise LocalModelError("Không còn adapter nào trong models/.")
 
-    max_new_tokens = max(32, int(max_tokens or LOCAL_MAX_NEW_TOKENS))
+    max_new_tokens = _resolve_max_new_tokens(max_tokens)
     max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
 
     with _generate_lock:
@@ -476,7 +576,7 @@ def stream(
 
     from transformers import TextIteratorStreamer
 
-    max_new_tokens = max(32, int(max_tokens or LOCAL_MAX_NEW_TOKENS))
+    max_new_tokens = _resolve_max_new_tokens(max_tokens)
     max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
 
     with _generate_lock:
@@ -511,10 +611,100 @@ def stream(
             raise LocalModelError(str(errors[0]))
 
 
-if __name__ == "__main__":
-    import sys
+def download_base(repo_id: str, target: str | Path | None = None) -> Path:
+    """Tải base model từ HuggingFace Hub về ``models/<slug>``.
 
+    Chạy lại nhiều lần vẫn an toàn: file đã tải được giữ nguyên và phần còn
+    thiếu sẽ được tải tiếp.
+    """
+    destination = Path(target) if target else MODELS_DIR / _slugify(repo_id)
+    destination.mkdir(parents=True, exist_ok=True)
+
+    if base_is_complete(destination):
+        logger.info("Base đã đủ file tại %s, bỏ qua tải", destination)
+        return destination
+
+    missing = missing_weight_files(destination)
+    if missing and missing != ["config.json"]:
+        logger.info("Đang thiếu %d file, tải tiếp...", len(missing))
+
+    from huggingface_hub import snapshot_download
+
+    logger.info("Tải base %s về %s (có thể mất 5-15 phút)", repo_id, destination)
+    snapshot_download(repo_id=repo_id, local_dir=str(destination))
+
+    still_missing = missing_weight_files(destination)
+    if still_missing:
+        raise LocalModelError(
+            "Tải xong nhưng vẫn thiếu: "
+            + ", ".join(still_missing[:5])
+            + f" trong {destination}."
+        )
+    logger.info("Đã có base model tại %s", destination)
+    return destination
+
+
+def _cli_download(argv: list[str]) -> int:
+    """``--download-base [repo] [thư-mục]`` — repo mặc định lấy từ adapter."""
+    index = argv.index("--download-base")
+    rest = [item for item in argv[index + 1:] if not item.startswith("--")]
+    adapter = select_adapter()
+
+    repo = rest[0] if len(rest) > 0 else ""
+    if not repo:
+        repo = LOCAL_BASE_MODEL or (adapter.base_model if adapter else "")
+    if not repo:
+        print(
+            "Không biết tải base nào. Truyền tên repo, ví dụ:\n"
+            "  python local_llm.py --download-base Qwen/Qwen3-4B",
+            file=sys.stderr,
+        )
+        return 2
+
+    target = rest[1] if len(rest) > 1 else ""
+    try:
+        downloaded = download_base(repo, target or None)
+    except Exception as error:  # noqa: BLE001 - CLI báo lỗi gọn
+        print(f"Tải base thất bại: {error}", file=sys.stderr)
+        return 1
+    print(f"OK: {downloaded}")
+    return 0
+
+
+def _cli_check_base(argv: list[str]) -> int:
+    """``--check-base [thư-mục]`` — exit 0 nếu base đã tải đủ file."""
+    index = argv.index("--check-base")
+    rest = [item for item in argv[index + 1:] if not item.startswith("--")]
+    target = rest[0] if rest else ""
+
+    if not target:
+        adapter = select_adapter()
+        if adapter is None or not adapter.base_model:
+            print("Chưa có adapter để suy ra base.", file=sys.stderr)
+            return 2
+        target = str(MODELS_DIR / _slugify(adapter.base_model))
+
+    missing = missing_weight_files(target)
+    if missing:
+        print(
+            f"Thiếu {len(missing)} file trong {target}: "
+            + ", ".join(missing[:5]),
+            file=sys.stderr,
+        )
+        return 1
+    print(f"OK: {target}")
+    return 0
+
+
+if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+    if "--check-base" in sys.argv:
+        raise SystemExit(_cli_check_base(sys.argv))
+
+    if "--download-base" in sys.argv:
+        raise SystemExit(_cli_download(sys.argv))
+
     print(json.dumps(status(), ensure_ascii=False, indent=2))
     if "--selftest" in sys.argv:
         index = sys.argv.index("--selftest")
