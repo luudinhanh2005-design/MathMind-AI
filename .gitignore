@@ -47,3 +47,8 @@ backend_startup.log
 data/evaluation/regression_report.json
 data/evaluation/regression_baseline.json
 frontend/tsconfig.*.tsbuildinfo
+
+# Model weights local (chi giu README)
+models/*
+!models/README.md
+

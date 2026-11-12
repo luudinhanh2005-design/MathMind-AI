@@ -19,11 +19,17 @@ services:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
       CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      LOCAL_ADAPTER: ${LOCAL_ADAPTER:-}
+      LOCAL_BASE_MODEL: ${LOCAL_BASE_MODEL:-}
+      LOCAL_LOAD_IN_4BIT: ${LOCAL_LOAD_IN_4BIT:-1}
+      LOCAL_MAX_CONTEXT: ${LOCAL_MAX_CONTEXT:-8192}
       AUTO_PROVIDER_ORDER: ${AUTO_PROVIDER_ORDER:-groq,gemini,openrouter,mistral,cloudflare,qwen,ollama}
       RETRIEVAL_ONLY: ${RETRIEVAL_ONLY:-fallback}
     volumes:
       # Cung cấp FAISS index + tài liệu RAG và DB SQLite (nếu có)
       - ./data:/app/data
+      # Model local: cần image có torch CUDA + requirements-local.txt mới dùng được
+      - ./models:/app/models
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
       interval: 30s

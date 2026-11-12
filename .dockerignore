@@ -41,3 +41,7 @@ Thumbs.db
 # Docker
 Dockerfile
 docker-compose*.yml
+
+# Model weights local (mount luc chay, khong copy vao image)
+models/
+

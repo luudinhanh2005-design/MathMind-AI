@@ -85,3 +85,46 @@ def test_missing_cloudflare_raises_clear_error(monkeypatch):
     with pytest.raises(llm_client.ProviderError) as excinfo:
         llm_client.get_client("cloudflare")
     assert excinfo.value.kind == "missing_key"
+
+def test_local_provider_requires_adapter_and_deps(monkeypatch):
+    monkeypatch.setattr("local_llm.is_available", lambda: False)
+    assert llm_client.is_configured("local") is False
+    monkeypatch.setattr("local_llm.is_available", lambda: True)
+    assert llm_client.is_configured("local") is True
+
+
+def test_chat_local_uses_in_process_model(monkeypatch):
+    from local_llm import LocalResult
+
+    def fake_generate(messages, *, max_tokens=None, temperature=0.2, top_p=0.9):
+        assert messages[0]["content"] == "2+2"
+        return LocalResult(
+            text="4",
+            model="qwen3_4b_math_final",
+            latency=0.05,
+            prompt_tokens=3,
+            completion_tokens=1,
+        )
+
+    monkeypatch.setattr("local_llm.generate", fake_generate)
+    monkeypatch.setattr("local_llm.model_name", lambda: "qwen3_4b_math_final")
+
+    result = llm_client.chat(
+        "local", [{"role": "user", "content": "2+2"}], max_tokens=16
+    )
+    assert result.text == "4"
+    assert result.provider == "local"
+    assert result.model == "qwen3_4b_math_final"
+    assert result.usage["total_tokens"] == 4
+
+
+def test_stream_chat_local(monkeypatch):
+    monkeypatch.setattr("local_llm.stream", lambda *args, **kwargs: iter(["4", "2"]))
+    monkeypatch.setattr("local_llm.model_name", lambda: "qwen3_4b_math_final")
+
+    chunks = list(
+        llm_client.stream_chat(
+            "local", [{"role": "user", "content": "2+2"}], max_tokens=8
+        )
+    )
+    assert "".join(chunks) == "42"

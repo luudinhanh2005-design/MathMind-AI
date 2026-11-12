@@ -41,6 +41,7 @@ SUPPORTED_PROVIDERS = (
     "gemini",
     "mistral",
     "cloudflare",
+    "local",
 )
 
 
@@ -70,6 +71,11 @@ _clients: dict[str, OpenAI] = {}
 def is_configured(provider: str) -> bool:
     if provider not in SUPPORTED_PROVIDERS:
         return False
+    if provider == "local":
+        # Chỉ coi là sẵn sàng khi có adapter + đủ thư viện + base nằm sẵn trên đĩa.
+        from local_llm import is_available
+
+        return is_available()
     if provider == "ollama":
         return True  # kiểm tra thực tế khi gọi
     if provider == "cloudflare":
@@ -81,6 +87,10 @@ def is_configured(provider: str) -> bool:
 def resolve_model(provider: str, override: str | None = None) -> str:
     if override:
         return override
+    if provider == "local":
+        from local_llm import model_name
+
+        return model_name()
     if provider == "groq" and LLM_MODEL:
         return LLM_MODEL
     return PROVIDER_MODELS.get(provider, "")
@@ -152,6 +162,30 @@ def chat(
     if not chosen_model:
         raise ProviderError(provider, "unconfigured", "Chưa có model cho provider")
 
+    if provider == "local":
+        from local_llm import LocalModelError
+        from local_llm import generate as local_generate
+
+        started = time.perf_counter()
+        try:
+            output = local_generate(
+                messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+            )
+        except LocalModelError as error:
+            raise ProviderError(provider, "local_error", str(error)) from error
+        except Exception as error:  # noqa: BLE001 - lỗi runtime/VRAM/OOM
+            raise ProviderError(provider, "local_error", str(error)) from error
+        return ChatResult(
+            text=output.text,
+            provider=provider,
+            model=output.model or chosen_model,
+            latency=time.perf_counter() - started,
+            usage=output.usage,
+            finish_reason=output.finish_reason,
+        )
+
     client = get_client(provider)
     started = time.perf_counter()
     try:
@@ -218,6 +252,22 @@ def stream_chat(
     chosen_model = resolve_model(provider, model)
     if not chosen_model:
         raise ProviderError(provider, "unconfigured", "Chưa có model cho provider")
+
+    if provider == "local":
+        from local_llm import LocalModelError
+        from local_llm import stream as local_stream
+
+        try:
+            yield from local_stream(
+                messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+            )
+        except LocalModelError as error:
+            raise ProviderError(provider, "local_error", str(error)) from error
+        except Exception as error:  # noqa: BLE001 - lỗi runtime/VRAM/OOM
+            raise ProviderError(provider, "local_error", str(error)) from error
+        return
 
     client = get_client(provider)
     create_kwargs = {

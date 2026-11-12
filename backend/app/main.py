@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import threading
 
 from fastapi import FastAPI, Depends
@@ -47,6 +48,42 @@ def on_startup() -> None:
     _sync_formula_content()
     # Nạp FAISS/embedding ở nền để request đầu tiên không phải chờ 10-30s.
     threading.Thread(target=_warmup_pipeline, daemon=True).start()
+    _report_local_model()
+
+
+def _report_local_model() -> None:
+    """Log trạng thái model local để dễ chẩn đoán khi thiếu adapter/base."""
+    try:
+        import sys
+        from pathlib import Path
+
+        project_root = Path(__file__).resolve().parents[2]
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+
+        import config as root_config
+        from local_llm import preload, status
+
+        info = status()
+        primary = str(root_config.LLM_PROVIDER).strip().lower() == "local"
+        if info["available"]:
+            logging.getLogger(__name__).info(
+                "Model local sẵn sàng: %s (base=%s)", info["selected"], info["base"]
+            )
+            if root_config.LOCAL_PRELOAD and primary:
+                threading.Thread(target=preload, daemon=True).start()
+        elif primary:
+            logging.getLogger(__name__).warning(
+                "LLM_PROVIDER=local nhưng model chưa sẵn sàng "
+                "(adapters=%s, thiếu=%s, base_local=%s). "
+                "Chạy setup_local_model.ps1 hoặc thả adapter vào %s.",
+                info["adapters"],
+                info["missing_dependencies"],
+                info["base_is_local"],
+                info["models_dir"],
+            )
+    except Exception:  # noqa: BLE001 - chẩn đoán không được làm hỏng startup
+        pass
 
 
 def _warmup_pipeline() -> None:

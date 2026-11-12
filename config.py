@@ -19,6 +19,7 @@ load_dotenv(BASE_DIR / ".env")
 # Đường dẫn dữ liệu
 # ---------------------------------------------------------------------------
 DATA_DIR = BASE_DIR / "data"
+MODELS_DIR = BASE_DIR / "models"
 PROCESSED_DIR = DATA_DIR / "processed"
 VECTOR_DB_DIR = DATA_DIR / "vector_db"
 EVAL_DIR = DATA_DIR / "evaluation"
@@ -284,10 +285,25 @@ DAILY_REQUEST_LIMITS = {
     "qwen": int(os.getenv("QWEN_DAILY_REQUESTS", "900")),
     "openrouter": int(os.getenv("OPENROUTER_DAILY_REQUESTS", "45")),
     "ollama": 0,
+    "local": 0,
     "gemini": int(os.getenv("GEMINI_DAILY_REQUESTS", "250")),
     "mistral": int(os.getenv("MISTRAL_DAILY_REQUESTS", "250")),
     "cloudflare": int(os.getenv("CLOUDFLARE_DAILY_REQUESTS", "500")),
 }
+
+# --- Model local nạp trực tiếp (Qwen3-4B + LoRA adapter, không cần Ollama) ---
+# Chỉ cần thả thư mục adapter (adapter_config.json + adapter_model.safetensors)
+# vào MODELS_DIR; LOCAL_ADAPTER để trống nghĩa là tự dò.
+LOCAL_ADAPTER = os.getenv("LOCAL_ADAPTER", "").strip()
+LOCAL_BASE_MODEL = os.getenv("LOCAL_BASE_MODEL", "").strip()
+# Cho phép tải base từ HuggingFace ngay trong lần gọi đầu (mặc định tắt).
+LOCAL_ALLOW_DOWNLOAD = os.getenv("LOCAL_ALLOW_DOWNLOAD", "0") == "1"
+LOCAL_LOAD_IN_4BIT = os.getenv("LOCAL_LOAD_IN_4BIT", "1") == "1"
+LOCAL_MAX_CONTEXT = int(os.getenv("LOCAL_MAX_CONTEXT", "8192"))
+LOCAL_MAX_NEW_TOKENS = int(os.getenv("LOCAL_MAX_NEW_TOKENS", "1024"))
+LOCAL_ENABLE_THINKING = os.getenv("LOCAL_ENABLE_THINKING", "0") == "1"
+# Nạp sẵn model vào VRAM lúc backend khởi động (chậm khởi động nhưng request đầu nhanh).
+LOCAL_PRELOAD = os.getenv("LOCAL_PRELOAD", "0") == "1"
 
 # ---------------------------------------------------------------------------
 # Tiện ích
@@ -321,11 +337,13 @@ def runtime_config() -> dict:
         "solve_max_concurrency": SOLVE_MAX_CONCURRENCY,
         "solve_deadline_s": SOLVE_DEADLINE_S,
         "mode_max_tokens": MODE_MAX_TOKENS,
+        "local_max_context": LOCAL_MAX_CONTEXT,
+        "local_allow_download": LOCAL_ALLOW_DOWNLOAD,
     }
 
 
 def ensure_dirs() -> None:
-    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR, FIGURE_DIR):
+    for path in (PROCESSED_DIR, VECTOR_DB_DIR, EVAL_DIR, LOG_DIR, CACHE_DIR, FIGURE_DIR, MODELS_DIR):
         path.mkdir(parents=True, exist_ok=True)
 
 
