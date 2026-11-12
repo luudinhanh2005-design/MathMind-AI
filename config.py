@@ -305,6 +305,27 @@ LOCAL_ENABLE_THINKING = os.getenv("LOCAL_ENABLE_THINKING", "0") == "1"
 # Nạp sẵn model vào VRAM lúc backend khởi động (chậm khởi động nhưng request đầu nhanh).
 LOCAL_PRELOAD = os.getenv("LOCAL_PRELOAD", "0") == "1"
 
+# --- Backend suy luận: "gguf" (llama.cpp, nhanh hơn nhiều trên GPU không tensor
+# core) hay "hf" (transformers + bitsandbytes). Để trống = tự chọn.
+LOCAL_BACKEND = os.getenv("LOCAL_BACKEND", "").strip().lower()
+# File .gguf của base model (hoặc bản đã gộp LoRA); trống = tự dò trong MODELS_DIR.
+LOCAL_GGUF_MODEL = os.getenv("LOCAL_GGUF_MODEL", "").strip()
+# File LoRA GGUF; trống = tự dò *.lora.gguf. Không dùng khi model đã merged.
+LOCAL_LORA_GGUF = os.getenv("LOCAL_LORA_GGUF", "").strip()
+# Số layer đẩy lên GPU: -1 = tất cả (Qwen3-4B Q4_K_M vừa 6GB), 0 = CPU.
+LOCAL_N_GPU_LAYERS = int(os.getenv("LOCAL_N_GPU_LAYERS", "-1"))
+# llama-server (OpenAI-compatible) mà backend GGUF gọi tới.
+LOCAL_SERVER_PORT = int(os.getenv("LOCAL_SERVER_PORT", "8381"))
+LOCAL_SERVER_URL = os.getenv(
+    "LOCAL_SERVER_URL", f"http://127.0.0.1:{LOCAL_SERVER_PORT}"
+).rstrip("/")
+# Tự bật llama-server khi cần (1) hay bắt người dùng tự chạy (0).
+LOCAL_AUTO_START = os.getenv("LOCAL_AUTO_START", "1") == "1"
+# Đường dẫn llama-server.exe; trống = tự dò trong tools/gguf/bin/llama/ và models/bin/.
+LOCAL_SERVER_EXE = os.getenv("LOCAL_SERVER_EXE", "").strip()
+# Thời gian chờ server sẵn sàng (giây).
+LOCAL_SERVER_STARTUP_S = float(os.getenv("LOCAL_SERVER_STARTUP_S", "180"))
+
 # ---------------------------------------------------------------------------
 # Tiện ích
 # ---------------------------------------------------------------------------
@@ -339,6 +360,11 @@ def runtime_config() -> dict:
         "mode_max_tokens": MODE_MAX_TOKENS,
         "local_max_context": LOCAL_MAX_CONTEXT,
         "local_allow_download": LOCAL_ALLOW_DOWNLOAD,
+        "local_backend": LOCAL_BACKEND or "auto",
+        "local_gguf_model": LOCAL_GGUF_MODEL,
+        "local_n_gpu_layers": LOCAL_N_GPU_LAYERS,
+        "local_server_url": LOCAL_SERVER_URL,
+        "local_server_auto_start": LOCAL_AUTO_START,
     }
 
 

@@ -92,6 +92,7 @@ def test_resolve_base_tra_ve_hf_id_khi_thieu(tmp_path: Path) -> None:
 
 def test_is_available_false_khi_chua_co_adapter(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(local_llm, "MODELS_DIR", tmp_path)
+    monkeypatch.setattr(local_llm, "LOCAL_BACKEND", "hf")
     assert local_llm.is_available() is False
     assert local_llm.model_name() == "local"
 

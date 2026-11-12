@@ -1,7 +1,10 @@
-# Chỉ cần cho provider "local" (Qwen3-4B + LoRA adapter, không dùng Ollama).
+# Chỉ cần cho provider "local".
 #
-# torch PHẢI là bản CUDA, không phải bản CPU. setup_local_model.ps1 tự cài.
+# Backend hf (transformers): torch PHẢI là bản CUDA — setup_local_model.ps1 tự cài.
+# Backend gguf (llama.cpp): nhanh hơn nhiều trên GPU không tensor core, không cần
+# torch CUDA; chỉ cần sentencepiece để convert LoRA -> GGUF.
 peft>=0.13,<1.0
 accelerate>=0.34,<2.0
 bitsandbytes>=0.45,<1.0
 huggingface_hub>=0.25,<2.0
+sentencepiece>=0.2,<1.0

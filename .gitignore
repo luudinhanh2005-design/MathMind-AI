@@ -52,3 +52,8 @@ frontend/tsconfig.*.tsbuildinfo
 models/*
 !models/README.md
 
+
+# llama.cpp: binary build + bản clone repo + file trung gian
+tools/gguf/llama.cpp/
+tools/gguf/bin/
+tools/gguf/*.gguf

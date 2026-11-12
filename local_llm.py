@@ -1,16 +1,24 @@
-"""Inference trực tiếp trong backend: Qwen3-4B + LoRA adapter (không cần Ollama).
+"""Inference trực tiếp trong backend: Qwen3-4B (HF hoặc GGUF) + LoRA adapter.
+
+Có 2 backend, chọn bằng ``LOCAL_BACKEND`` (mặc định tự chọn ``gguf`` nếu có
+model GGUF + llama-server):
+
+- ``gguf``: ``llama-server`` (binary llama.cpp, OpenAI-compatible) chạy nền.
+  Nhanh hơn bitsandbytes rất nhiều trên GPU không có tensor core
+  (đo thực tế trên GTX 1660 Ti: ~8 tok/s với LoRA runtime, ~36 tok/s với
+  model đã merged).
+- ``hf``: transformers + bitsandbytes 4-bit NF4. Dự phòng khi không có GGUF.
 
 Cách dùng: chỉ cần thả thư mục adapter (chứa ``adapter_config.json`` và
-``adapter_model.safetensors``) vào ``models/``. Module tự dò adapter, tự tìm
-base model cục bộ, nạp 4-bit NF4 trên GPU rồi phục vụ như một provider bình
-thường của ``router``.
+``adapter_model.safetensors``) vào ``models/``.
 
 Thiết kế:
 
 - Mọi import nặng (torch/transformers/peft) đều nằm trong hàm, nhờ vậy backend
   vẫn khởi động được khi chưa cài hoặc chưa có model.
-- Nhiều adapter cùng base được nạp một lần, đổi bằng ``set_adapter`` (< 1s),
-  nên có thể mở rộng lên nhiều model chuyên biệt mà không tốn thêm VRAM.
+- Với backend ``hf``: nhiều adapter cùng base được nạp một lần, đổi bằng
+  ``set_adapter`` (< 1s), nên có thể mở rộng lên nhiều model chuyên biệt mà
+  không tốn thêm VRAM.
 """
 
 from __future__ import annotations
@@ -18,22 +26,34 @@ from __future__ import annotations
 import importlib.util
 import json
 import logging
+import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator, Sequence
+from urllib.parse import urlparse
 
 from config import (
     BASE_DIR,
     LOCAL_ADAPTER,
     LOCAL_ALLOW_DOWNLOAD,
+    LOCAL_AUTO_START,
+    LOCAL_BACKEND,
     LOCAL_BASE_MODEL,
     LOCAL_ENABLE_THINKING,
+    LOCAL_GGUF_MODEL,
+    LOCAL_LORA_GGUF,
     LOCAL_LOAD_IN_4BIT,
     LOCAL_MAX_CONTEXT,
     LOCAL_MAX_NEW_TOKENS,
+    LOCAL_N_GPU_LAYERS,
+    LOCAL_SERVER_EXE,
+    LOCAL_SERVER_STARTUP_S,
+    LOCAL_SERVER_URL,
     MODELS_DIR,
 )
 
@@ -225,7 +245,14 @@ def missing_dependencies() -> list[str]:
 
 
 def is_available() -> bool:
-    """True khi có adapter + đủ thư viện + base đã nằm sẵn trên đĩa."""
+    """True khi backend đang chọn có thể chạy trên máy này."""
+    if backend() == "gguf":
+        if gguf_model_path() is None:
+            return False
+        if LOCAL_AUTO_START:
+            return _gguf_server_exe() is not None
+        return _server_is_up(ttl=0.0)
+
     adapter = select_adapter()
     if adapter is None:
         return False
@@ -236,6 +263,8 @@ def is_available() -> bool:
 
 
 def model_name() -> str:
+    if backend() == "gguf":
+        return gguf_label()
     adapter = select_adapter()
     return adapter.name if adapter is not None else "local"
 
@@ -247,8 +276,14 @@ def status() -> dict[str, Any]:
     local_base_dir = None
     if adapter is not None and base is not None:
         local_base_dir = MODELS_DIR / _slugify(base.value)
+
+    gguf_model = gguf_model_path()
+    gguf_lora = gguf_lora_path()
+    exe = _gguf_server_exe()
+
     return {
         "models_dir": str(MODELS_DIR),
+        "backend": backend(),
         "adapters": [item.name for item in adapters],
         "selected": adapter.name if adapter is not None else None,
         "base": base.value if base is not None else None,
@@ -258,9 +293,16 @@ def status() -> dict[str, Any]:
             if local_base_dir is not None and local_base_dir.is_dir()
             else []
         ),
+        "gguf_model": str(gguf_model) if gguf_model else None,
+        "gguf_model_is_merged": bool(gguf_model and _is_merged_file(gguf_model)),
+        "gguf_lora": str(gguf_lora) if gguf_lora else None,
+        "gguf_server_exe": str(exe) if exe else None,
+        "gguf_server_started_by_us": _gguf_state["started_by_us"],
+        "server_url": LOCAL_SERVER_URL,
+        "server_running": _server_is_up() if backend() == "gguf" else False,
         "missing_dependencies": missing_dependencies(),
         "available": is_available(),
-        "loaded": _state is not None,
+        "loaded": _state is not None or _gguf_state["proc"] is not None,
         "max_context": LOCAL_MAX_CONTEXT,
         "load_in_4bit": LOCAL_LOAD_IN_4BIT,
         "thinking": LOCAL_ENABLE_THINKING,
@@ -431,6 +473,9 @@ def _load_state() -> _State:
 
 
 def preload() -> dict[str, Any]:
+    if backend() == "gguf":
+        _ensure_gguf_server()
+        return status()
     _load_state()
     return status()
 
@@ -439,6 +484,7 @@ def unload() -> None:
     global _state
     with _state_lock:
         _state = None
+    _stop_gguf_server()
     try:
         import torch
 
@@ -517,6 +563,307 @@ def _resolve_max_new_tokens(max_tokens: int | None) -> int:
     return max(32, min(requested, ceiling))
 
 
+# ---------------------------------------------------------------------------
+# Backend GGUF (llama.cpp) — nhanh hơn hẳn bitsandbytes trên GPU không tensor core
+#
+# Dùng ``llama-server`` (OpenAI-compatible, chạy nền). Không dùng llama-cpp-python:
+# wheel cu124 dùng lệnh AVX2/AVX512 mà các CPU rất cũ (vd Xeon E5-2670 v2)
+# không hỗ trợ → crash ``0xc000001d``.
+# ---------------------------------------------------------------------------
+
+_gguf_lock = threading.Lock()
+_gguf_state: dict[str, Any] = {"proc": None, "started_by_us": False}
+_server_probe = {"at": 0.0, "up": False}
+
+
+def _is_lora_file(path: Path) -> bool:
+    name = path.name.lower()
+    return ".lora.gguf" in name or name.endswith("-lora.gguf")
+
+
+def _is_merged_file(path: Path) -> bool:
+    return "merged" in path.name.lower()
+
+
+def gguf_model_path() -> Path | None:
+    """File GGUF của model; ưu tiên bản đã merged LoRA (nhanh hơn)."""
+    if LOCAL_GGUF_MODEL:
+        candidate = Path(LOCAL_GGUF_MODEL)
+        if candidate.is_dir():
+            found = sorted(
+                item for item in candidate.glob("*.gguf") if not _is_lora_file(item)
+            )
+            return found[0] if found else None
+        return candidate if candidate.is_file() else None
+
+    if not MODELS_DIR.is_dir():
+        return None
+    files = [p for p in MODELS_DIR.rglob("*.gguf") if not _is_lora_file(p)]
+    if not files:
+        return None
+    merged = [p for p in files if _is_merged_file(p)]
+    return sorted(merged or files, key=lambda p: p.name.lower())[0]
+
+
+def gguf_lora_path() -> Path | None:
+    """LoRA GGUF; chỉ dùng khi model đã chọn CHƯA merged."""
+    model = gguf_model_path()
+    if model is not None and _is_merged_file(model):
+        return None
+    if LOCAL_LORA_GGUF:
+        candidate = Path(LOCAL_LORA_GGUF)
+        return candidate if candidate.is_file() else None
+    if not MODELS_DIR.is_dir():
+        return None
+    found = sorted(p for p in MODELS_DIR.rglob("*.gguf") if _is_lora_file(p))
+    return found[0] if found else None
+
+
+def _gguf_server_exe() -> Path | None:
+    candidates: list[Path] = []
+    if LOCAL_SERVER_EXE:
+        candidates.append(Path(LOCAL_SERVER_EXE))
+    candidates.append(BASE_DIR / "tools" / "gguf" / "bin" / "llama" / "llama-server.exe")
+    candidates.append(MODELS_DIR / "bin" / "llama-server.exe")
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def backend() -> str:
+    """``gguf`` nếu có model GGUF + llama-server, ngược lại ``hf``."""
+    if LOCAL_BACKEND in {"gguf", "hf"}:
+        return LOCAL_BACKEND
+    has_model = gguf_model_path() is not None
+    has_server = _gguf_server_exe() is not None or _server_is_up()
+    return "gguf" if has_model and has_server else "hf"
+
+
+def gguf_label() -> str:
+    model = gguf_model_path()
+    if model is None:
+        return "gguf"
+    lora = gguf_lora_path()
+    return model.stem + (f"+{lora.stem}" if lora else "")
+
+
+def _server_health_url() -> str:
+    return f"{LOCAL_SERVER_URL}/health"
+
+
+def _server_chat_url() -> str:
+    return f"{LOCAL_SERVER_URL}/v1/chat/completions"
+
+
+def _server_is_up(ttl: float = 2.0) -> bool:
+    """Hỏi /health có cache ngắn (router gọi liên tục)."""
+    now = time.time()
+    if now - _server_probe["at"] < ttl:
+        return _server_probe["up"]
+    try:
+        with urllib.request.urlopen(_server_health_url(), timeout=2) as response:
+            up = 200 <= response.status < 300
+    except Exception:
+        up = False
+    _server_probe["at"] = now
+    _server_probe["up"] = up
+    return up
+
+
+def _ensure_gguf_server() -> Path:
+    """Bảo đảm llama-server đang chạy; tự bật nếu chưa và được phép."""
+    model = gguf_model_path()
+    if _server_is_up(ttl=0.0):
+        if model is None:
+            raise LocalModelError("llama-server đang chạy nhưng không dò được model GGUF.")
+        return model
+    if not LOCAL_AUTO_START:
+        raise LocalModelError(
+            f"llama-server chưa chạy (tại {LOCAL_SERVER_URL}). "
+            "Chạy setup_local_model.ps1 hoặc đặt LOCAL_AUTO_START=1."
+        )
+    if model is None:
+        raise LocalModelError(
+            f"Không thấy file .gguf nào trong {MODELS_DIR}. Chạy setup_local_model.ps1."
+        )
+    exe = _gguf_server_exe()
+    if exe is None:
+        raise LocalModelError(
+            "Không thấy llama-server.exe. Chạy setup_local_model.ps1 để tải"
+            " llama.cpp về tools/gguf/bin/llama/."
+        )
+
+    lora = gguf_lora_path()
+    port = 8381
+    try:
+        parsed_port = urlparse(LOCAL_SERVER_URL).port
+        if parsed_port:
+            port = int(parsed_port)
+    except ValueError:
+        pass
+
+    args = [
+        str(exe),
+        "-m", str(model),
+        "-ngl", str(LOCAL_N_GPU_LAYERS),
+        "--port", str(port),
+        "-c", str(LOCAL_MAX_CONTEXT),
+        "--alias", "local",
+        "--host", "127.0.0.1",
+    ]
+    if lora is not None:
+        args += ["--lora", str(lora)]
+
+    creationflags = 0
+    if sys.platform == "win32":
+        creationflags = (
+            getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+            | getattr(subprocess, "DETACHED_PROCESS", 0)
+        )
+    logger.info("Bật llama-server: %s (n_gpu_layers=%s)", " ".join(args), LOCAL_N_GPU_LAYERS)
+    proc = subprocess.Popen(
+        args,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        stdin=subprocess.DEVNULL,
+        creationflags=creationflags,
+    )
+    _gguf_state["proc"] = proc
+    _gguf_state["started_by_us"] = True
+
+    deadline = time.time() + LOCAL_SERVER_STARTUP_S
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            raise LocalModelError(
+                f"llama-server thoát ngay (code {proc.returncode}). "
+                "Chạy thử thủ công để xem lỗi."
+            )
+        if _server_is_up(ttl=0.0):
+            return model
+        time.sleep(0.5)
+    raise LocalModelError(
+        f"llama-server khởi động quá lâu (> {LOCAL_SERVER_STARTUP_S:.0f}s)."
+    )
+
+
+def _stop_gguf_server() -> None:
+    proc = _gguf_state.get("proc")
+    with _gguf_lock:
+        _gguf_state["proc"] = None
+        _gguf_state["started_by_us"] = False
+    if proc is not None and proc.poll() is None:
+        try:
+            proc.terminate()
+            proc.wait(timeout=5)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
+
+def _gguf_payload(
+    messages: Sequence[dict],
+    max_new_tokens: int,
+    temperature: float,
+    top_p: float,
+    stream: bool = False,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "model": "local",
+        "messages": list(messages),
+        "max_tokens": max_new_tokens,
+    }
+    if temperature and temperature > 0:
+        payload.update(temperature=float(temperature), top_p=float(top_p))
+    else:
+        payload["temperature"] = 0.0
+    if not LOCAL_ENABLE_THINKING:
+        # Qwen3 mặc định bật "thinking"; tắt để trả lời ngay.
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    if stream:
+        payload["stream"] = True
+    return payload
+
+
+def _gguf_http(payload: dict[str, Any], timeout: float = 600.0) -> urllib.request.Request:
+    return urllib.request.Request(
+        _server_chat_url(),
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json; charset=utf-8"},
+    )
+
+
+def _generate_gguf(
+    messages: Sequence[dict],
+    max_new_tokens: int,
+    temperature: float,
+    top_p: float,
+) -> LocalResult:
+    with _generate_lock:
+        model = _ensure_gguf_server()
+        payload = _gguf_payload(messages, max_new_tokens, temperature, top_p)
+        started = time.perf_counter()
+        try:
+            with urllib.request.urlopen(_gguf_http(payload), timeout=600) as response:
+                body = json.loads(response.read().decode("utf-8"))
+        except urllib.error.URLError as error:
+            raise LocalModelError(f"Không gọi được llama-server: {error}") from error
+        elapsed = time.perf_counter() - started
+
+    try:
+        text = str(body["choices"][0]["message"]["content"]).strip()
+    except (KeyError, IndexError, TypeError) as error:
+        raise LocalModelError(f"Phản hồi từ llama-server không hợp lệ: {error}") from error
+    if not text:
+        raise LocalModelError("Model GGUF trả về nội dung rỗng.")
+
+    usage = body.get("usage") or {}
+    return LocalResult(
+        text=text,
+        model=gguf_label(),
+        latency=elapsed,
+        prompt_tokens=int(usage.get("prompt_tokens", 0) or 0),
+        completion_tokens=int(usage.get("completion_tokens", 0) or 0),
+        finish_reason="stop",
+    )
+
+
+def _stream_gguf(
+    messages: Sequence[dict],
+    max_new_tokens: int,
+    temperature: float,
+    top_p: float,
+) -> Iterator[str]:
+    with _generate_lock:
+        _ensure_gguf_server()
+        payload = _gguf_payload(
+            messages, max_new_tokens, temperature, top_p, stream=True
+        )
+        try:
+            with urllib.request.urlopen(
+                _gguf_http(payload), timeout=600
+            ) as response:
+                for raw in response:
+                    line = raw.decode("utf-8", errors="ignore").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    body = line[5:].strip()
+                    if body == "[DONE]":
+                        break
+                    try:
+                        chunk = json.loads(body)
+                        delta = chunk.get("choices", [{}])[0].get("delta") or {}
+                        piece = delta.get("content")
+                    except (json.JSONDecodeError, IndexError, AttributeError):
+                        continue
+                    if piece:
+                        yield piece
+        except urllib.error.URLError as error:
+            raise LocalModelError(f"Không gọi được llama-server: {error}") from error
+
+
 def generate(
     messages: Sequence[dict],
     *,
@@ -525,13 +872,16 @@ def generate(
     top_p: float = 0.9,
 ) -> LocalResult:
     """Sinh câu trả lời đầy đủ (không stream)."""
+    max_new_tokens = _resolve_max_new_tokens(max_tokens)
+    max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
+
+    if backend() == "gguf":
+        return _generate_gguf(messages, max_new_tokens, temperature, top_p)
+
     state = _load_state()
     adapter = select_adapter()
     if adapter is None:
         raise LocalModelError("Không còn adapter nào trong models/.")
-
-    max_new_tokens = _resolve_max_new_tokens(max_tokens)
-    max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
 
     with _generate_lock:
         _activate(state, adapter)
@@ -569,15 +919,19 @@ def stream(
     top_p: float = 0.9,
 ) -> Iterator[str]:
     """Sinh câu trả lời theo stream (giữ lock trong suốt quá trình)."""
+    max_new_tokens = _resolve_max_new_tokens(max_tokens)
+    max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
+
+    if backend() == "gguf":
+        yield from _stream_gguf(messages, max_new_tokens, temperature, top_p)
+        return
+
     state = _load_state()
     adapter = select_adapter()
     if adapter is None:
         raise LocalModelError("Không còn adapter nào trong models/.")
 
     from transformers import TextIteratorStreamer
-
-    max_new_tokens = _resolve_max_new_tokens(max_tokens)
-    max_new_tokens = min(max_new_tokens, max(64, LOCAL_MAX_CONTEXT // 2))
 
     with _generate_lock:
         _activate(state, adapter)

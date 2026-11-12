@@ -93,10 +93,11 @@ def _report_local_model() -> None:
         primary = str(root_config.LLM_PROVIDER).strip().lower() == "local"
         if info["available"]:
             logging.getLogger(__name__).info(
-                "Model local sẵn sàng: %s (base=%s)%s",
-                info["selected"],
+                "Model local sẵn sàng: %s [%s] (gguf=%s, base=%s)",
+                info["selected"] or info["gguf_model"],
+                info["backend"],
+                info.get("gguf_model"),
                 info["base"],
-                " — đang nạp trước" if root_config.LOCAL_PRELOAD and primary else "",
             )
         elif primary:
             logging.getLogger(__name__).warning(
