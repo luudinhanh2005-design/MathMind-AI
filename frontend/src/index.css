@@ -50,9 +50,10 @@
 }
 
 @layer components {
+  /* KaTeX tự dùng font toán riêng. Ép mono ở wrapper chỉ khiến phần LaTeX
+     render lỗi (fallback) trông lệch hẳn so với văn bản xung quanh. */
   .math-wrapper {
     @apply overflow-x-auto;
-    font-family: 'JetBrains Mono', monospace;
   }
 
   .card {
@@ -96,4 +97,12 @@
     --mafs-line-color: #475569;
     --grid-line-subdivision-color: #334155;
   }
+}
+
+/* Ô `\boxed{...}` (đáp án cuối): Tailwind preflight đặt border-color mặc định
+   nên viền bị lệch màu. Cho viền theo màu chữ và bo nhẹ cho giống "chip đáp án". */
+.katex .fbox {
+  border-color: currentColor;
+  border-radius: 6px;
+  padding: 1px 5px;
 }

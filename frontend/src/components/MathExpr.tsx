@@ -1,6 +1,12 @@
-import { useMemo, type ReactElement, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import {
+  parseMathLines,
+  splitPendingMath,
+  type MathLine,
+  type MathSegment,
+} from "../lib/mathText";
 
 interface Props {
   expr: string;
@@ -35,20 +41,6 @@ export function MathExpr({ expr, displayMode = false, className = "" }: Props) {
   return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-// 4 kiểu delimiter phổ biến trong đầu ra LLM/OCR:
-//   $$ ... $$   (display)
-//   \[ ... \]   (display)
-//   $ ... $     (inline)
-//   \( ... \)   (inline)
-const MATH_SPLIT =
-  /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$|\\begin\{[a-zA-Z*]+\}[\s\S]*?\\end\{[a-zA-Z*]+\})/g;
-
-function isDisplayFormula(part: string): boolean {
-  return (part.startsWith("$$") && part.endsWith("$$")) ||
-    (part.startsWith("\\[") && part.endsWith("\\]")) ||
-    (part.startsWith("\\begin{") && /\\end\{[a-zA-Z*]+\}$/.test(part));
-}
-
 /** In đậm markdown đơn giản (**text**) trong phần văn bản thường. */
 function renderPlainText(text: string): ReactNode[] {
   return text.split(/(\*\*[^*\n]+\*\*)/g).map((chunk, index) => {
@@ -63,69 +55,85 @@ function renderPlainText(text: string): ReactNode[] {
   });
 }
 
-function stripDelimiters(part: string): string {
-  if (part.startsWith("$$") && part.endsWith("$$")) return part.slice(2, -2);
-  if (part.startsWith("\\[") && part.endsWith("\\]")) return part.slice(2, -2);
-  if (part.startsWith("\\(") && part.endsWith("\\)")) return part.slice(2, -2);
-  if (part.startsWith("$") && part.endsWith("$")) return part.slice(1, -1);
-  return part;
-}
-
-function renderParts(text: string): ReactElement[] {
-  const parts = text.split(MATH_SPLIT);
-  return parts.map((part, i) => {
-    const trimmed = part.trim();
-    const display = isDisplayFormula(trimmed);
-    if (display) {
+function renderSegments(segments: MathLine, keyPrefix: number): ReactNode[] {
+  return segments.map((segment: MathSegment, index: number) => {
+    const key = `${keyPrefix}-${index}`;
+    if (segment.kind === "display") {
       return (
-        <span key={i} className="math-wrapper block my-2 text-center overflow-x-auto">
-          <MathExpr expr={stripDelimiters(trimmed)} displayMode />
+        <span key={key} className="math-wrapper block my-2 text-center">
+          <MathExpr expr={segment.expr} displayMode />
         </span>
       );
     }
-    if (trimmed.startsWith("$") && trimmed.endsWith("$") && trimmed.length > 2) {
-      return (
-        <MathExpr key={i} expr={stripDelimiters(trimmed)} />
-      );
-    }
-    if (trimmed.startsWith("\\(") && trimmed.endsWith("\\)") && trimmed.length > 4) {
-      return (
-        <MathExpr key={i} expr={stripDelimiters(trimmed)} />
-      );
+    if (segment.kind === "inline") {
+      return <MathExpr key={key} expr={segment.expr} />;
     }
     return (
-      <span key={i} className="whitespace-pre-wrap">
-        {renderPlainText(part)}
+      <span key={key} className="whitespace-pre-wrap">
+        {renderPlainText(segment.text)}
       </span>
     );
   });
 }
 
-/** Chia một đoạn text thành các mảnh văn bản/công thức và render từng mảnh.
- * Nhận diện cả delimiter LaTeX từ LLM (\\[...\\], \\(...\\)) lẫn $...$ / $$...$$.
- * Các dòng bắt đầu bằng "#### " được hiển thị như tiêu đề. */
-export function MathText({ text, className = "" }: { text: string; className?: string }) {
-  const lines = text.split("\n");
+interface MathTextProps {
+  text: string;
+  className?: string;
+  /** Đang stream: ẩn phần LaTeX còn dở để không nhấp nháy chữ thô. */
+  streaming?: boolean;
+}
+
+/**
+ * Render văn bản có LaTeX của LLM.
+ *
+ * Khối display (`$$...$$`, `\[...\]`, `\begin{align*}...\end{align*}`) được
+ * tách TRƯỚC trên toàn văn bản nên công thức nhiều dòng vẫn render đúng;
+ * phần chữ còn lại mới tách theo dòng để xử lý heading/paragraph.
+ */
+export function MathText({ text, className = "", streaming = false }: MathTextProps) {
+  const source = streaming ? splitPendingMath(text).settled : text;
+  const lines = useMemo(() => parseMathLines(source), [source]);
+
   return (
     <div className={className}>
-      {lines.map((line, i) => {
-        const trimmed = line.trim();
-        if (/^#{1,4}\s/.test(trimmed)) {
-          // Markdown heading đơn giản (#### Bước 1 -> h4)
-          const content = trimmed.replace(/^#{1,4}\s+/, "");
+      {lines.map((segments, index) => {
+        const only = segments.length === 1 ? segments[0] : null;
+        if (only !== null && only.kind === "display") {
+          return (
+            <span key={index} className="math-wrapper block my-2 text-center">
+              <MathExpr expr={only.expr} displayMode />
+            </span>
+          );
+        }
+
+        const first = segments[0];
+        const heading =
+          first !== undefined && first.kind === "text"
+            ? /^(#{1,4})\s+/.exec(first.text.trim())
+            : null;
+        if (heading !== null && first !== undefined && first.kind === "text") {
+          const headingSegments: MathLine = [
+            { kind: "text", text: first.text.trim().replace(/^#{1,4}\s+/, "") },
+            ...segments.slice(1),
+          ];
           return (
             <h4
-              key={i}
+              key={index}
               className="font-semibold text-slate-900 dark:text-slate-100 mt-2 first:mt-0"
             >
-              {renderParts(content)}
+              {renderSegments(headingSegments, index)}
             </h4>
           );
         }
-        if (trimmed === "") return <div key={i} className="h-2" />;
+
+        const empty = segments.every(
+          (segment) => segment.kind === "text" && segment.text.trim() === ""
+        );
+        if (empty) return <div key={index} className="h-2" />;
+
         return (
-          <p key={i} className="leading-relaxed">
-            {renderParts(line)}
+          <p key={index} className="leading-relaxed">
+            {renderSegments(segments, index)}
           </p>
         );
       })}

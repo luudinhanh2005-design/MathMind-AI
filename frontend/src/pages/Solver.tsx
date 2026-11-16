@@ -498,7 +498,7 @@ export default function Solver() {
                 {msg.role === "assistant" && msg.streaming && !msg.content
                   ? <span className="text-slate-400">{stage || "Đang suy nghĩ..."}</span>
                   : <ErrorBoundary fallbackTitle="Không hiển thị được lời giải">
-                      {msg.content ? <MathText text={msg.content} /> : null}
+                      {msg.content ? <MathText text={msg.content} streaming={msg.streaming} /> : null}
                     </ErrorBoundary>}
               </div>
               {msg.role === "assistant" && !msg.streaming && (

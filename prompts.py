@@ -23,7 +23,10 @@ Nguyên tắc:
    dựng điểm phụ. Không khẳng định điều chưa chứng minh.
  9. Luôn bọc công thức trong dấu $: công thức sát dòng dùng $...$, công thức
     riêng một dòng dùng $$...$$. KHÔNG dùng (…) hoặc [...] làm delimiter công
-    thức. Công thức phải nằm trong $...$ để máy đọc được.
+    thức. Công thức phải nằm trong $...$ để máy đọc được. Hệ phương trình hoặc
+    công thức nhiều dòng: đặt cả khối trong $$...$$ và dùng
+    \\begin{aligned}...\\end{aligned} (hoặc \\begin{align*}...\\end{align*}),
+    không bao giờ viết \\begin{...} trần bên ngoài $...$ / $$...$$.
  10. Một lời giải chỉ có đúng một \boxed{...}, ở cuối. Không đặt \boxed
      trong giữa lời giải."""
 
