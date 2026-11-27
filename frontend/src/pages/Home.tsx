@@ -1,5 +1,8 @@
-import { Link } from "react-router-dom";
-import { Sigma, ArrowRight, Check, Brain, LineChart, ShieldCheck, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Sigma, ArrowRight, Check, Brain, LineChart, ShieldCheck, Sparkles, Loader2 } from "lucide-react";
+import { useAPI } from "../context/APIContext";
+import { GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 
 const features = [
   {
@@ -32,6 +35,36 @@ const steps = [
 ];
 
 export default function Home() {
+  const { baseUrl, setToken } = useAPI();
+  const navigate = useNavigate();
+  const [starting, setStarting] = useState(false);
+
+  // "Dùng thử miễn phí": tạo phiên khách ẩn danh rồi vào thẳng phần luyện tập,
+  // không cần form đăng ký. Nếu backend lỗi thì lùi về trang đăng ký.
+  const startGuest = async () => {
+    if (starting) return;
+    // Đã có phiên (khách hoặc user thật) thì dùng lại, không tạo tài khoản mới
+    // — tránh mất tiến độ/XP đang có.
+    if (localStorage.getItem(TOKEN_KEY)) {
+      navigate("/practice");
+      return;
+    }
+    setStarting(true);
+    try {
+      const res = await fetch(`${baseUrl}/api/auth/guest`, { method: "POST" });
+      if (!res.ok) throw new Error("guest_failed");
+      const data = await res.json();
+      localStorage.setItem(TOKEN_KEY, data.access_token);
+      localStorage.setItem(GUEST_FLAG_KEY, "1");
+      setToken(data.access_token);
+      navigate("/practice");
+    } catch {
+      navigate("/register");
+    } finally {
+      setStarting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
       {/* Navbar */}
@@ -42,7 +75,13 @@ export default function Home() {
           </Link>
           <div className="flex items-center gap-4">
             <Link to="/login" className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600">Đăng nhập</Link>
-            <Link to="/register" className="text-sm font-medium bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition">Dùng thử miễn phí</Link>
+            <button
+              onClick={startGuest}
+              disabled={starting}
+              className="text-sm font-medium bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition disabled:opacity-70"
+            >
+              {starting ? "Đang vào..." : "Dùng thử miễn phí"}
+            </button>
           </div>
         </div>
       </header>
@@ -63,9 +102,9 @@ export default function Home() {
               Learn, solve, visualize and understand mathematics with an intelligent AI learning companion.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link to="/register" className="btn-primary text-base px-6 py-3">
-                Bắt đầu miễn phí <ArrowRight className="w-5 h-5" />
-              </Link>
+              <button onClick={startGuest} disabled={starting} className="btn-primary text-base px-6 py-3">
+                {starting ? <><Loader2 className="w-5 h-5 animate-spin" /> Đang vào...</> : <>Bắt đầu miễn phí <ArrowRight className="w-5 h-5" /></>}
+              </button>
               <Link to="/solve" className="btn-secondary text-base px-6 py-3">
                 Xem demo
               </Link>

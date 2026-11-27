@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { TOKEN_EVENT, TOKEN_KEY, UNAUTHORIZED_EVENT } from "../services/api";
 
 interface APIContextType {
   baseUrl: string;
@@ -10,8 +11,22 @@ const APIContext = createContext<APIContextType | undefined>(undefined);
 
 export function APIProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(
-    typeof localStorage !== "undefined" ? localStorage.getItem("mathmind_token") : null
+    typeof localStorage !== "undefined" ? localStorage.getItem(TOKEN_KEY) : null
   );
+
+  // Đồng bộ token khi lớp api tự gia hạn phiên khách hoặc khi phiên hết hạn.
+  useEffect(() => {
+    const onToken = (event: Event) => {
+      setToken((event as CustomEvent<string>).detail ?? null);
+    };
+    const onUnauthorized = () => setToken(null);
+    window.addEventListener(TOKEN_EVENT, onToken);
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    return () => {
+      window.removeEventListener(TOKEN_EVENT, onToken);
+      window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    };
+  }, []);
 
   // Trong Docker/nginx: VITE_API_URL=/api (nginx proxy vào backend).
   // Mặc định local: trỏ thẳng tới backend dev.

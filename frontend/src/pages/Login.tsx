@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Sigma, Eye, EyeOff, Loader2 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
-import { getApiClient } from "../services/api";
+import { getApiClient, GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 
 export default function Login() {
   const { setToken, baseUrl } = useAPI();
@@ -21,7 +21,8 @@ export default function Login() {
       const api = getApiClient(baseUrl, null);
       const res = await api.post("/api/auth/login", { username, password });
       const token = res.data.access_token;
-      localStorage.setItem("mathmind_token", token);
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.removeItem(GUEST_FLAG_KEY);
       setToken(token);
       navigate("/solve");
     } catch (err: any) {

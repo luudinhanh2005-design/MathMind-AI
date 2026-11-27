@@ -61,12 +61,20 @@ def test_word_problem_is_not_solved():
     )
 
 
-def test_unsolvable_goes_to_llm():
-    # Hai bất phương trình trong một đề: solver không xử lý -> None.
-    assert (
-        solver_first.try_solve("Giải bất phương trình 2x + 1 > 7 và x < 20")
-        is None
-    )
+def test_multi_inequality_is_solved():
+    # Hai bất phương trình nối bằng "và" -> solver gộp về tập nghiệm giao.
+    result = solver_first.try_solve("Giải bất phương trình 2x + 1 > 7 và x < 20")
+    assert result is not None
+    assert result["kind"] == "inequality"
+    assert "3" in result["answer"] or "3.5" in result["answer"]
+
+
+def test_multi_inequality_intersects():
+    # (2, 11) = (x > 2) giao (x < 11); bai "x - 1 < 10" -> x < 11.
+    result = solver_first.try_solve("Giải bất phương trình x^2 - 4 > 0 và x - 1 < 10")
+    assert result is not None
+    assert result["kind"] == "inequality"
+    assert str(result["answer"]).startswith("(")
 
 
 def test_derivative_polynomial():

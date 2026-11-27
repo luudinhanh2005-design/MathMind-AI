@@ -13,6 +13,8 @@ from app.models.user import User
 from app.models.chat import ChatSession, ChatMessage
 from app.models.practice import PracticeAttempt
 from app.models.gamification import UserStats
+from app.models.parent import ParentChild
+from app.schemas.parent import ParentChildCreate
 from app.schemas.user import UserOut
 
 router = APIRouter()
@@ -53,6 +55,7 @@ def admin_list_users(
             "full_name": u.full_name,
             "is_active": u.is_active,
             "is_superuser": u.is_superuser,
+            "role": u.role or "student",
             "created_at": u.created_at,
         }
         for u in users
@@ -85,6 +88,25 @@ def admin_toggle_superuser(
     user.is_superuser = not user.is_superuser
     db.commit()
     return {"id": user.id, "is_superuser": user.is_superuser}
+
+
+@router.post("/users/{user_id}/role", tags=["admin"])
+def admin_set_role(
+    user_id: int,
+    body: dict,
+    _=Depends(_require_admin),
+    db: Session = Depends(get_db),
+):
+    """Gán vai trò cho user: student | teacher | parent | admin."""
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Không tìm thấy user")
+    role = str(body.get("role") or "student").strip().lower()
+    if role not in {"student", "teacher", "parent", "admin"}:
+        raise HTTPException(status_code=400, detail="Vai trò không hợp lệ")
+    user.role = role
+    db.commit()
+    return {"id": user.id, "role": user.role}
 
 
 @router.delete("/users/{user_id}", tags=["admin"])
@@ -121,3 +143,32 @@ def admin_list_sessions(
         }
         for s in sessions
     ]
+
+
+@router.post("/parent-links", tags=["admin"])
+def admin_create_parent_link(
+    payload: ParentChildCreate,
+    _=Depends(_require_admin),
+    db: Session = Depends(get_db),
+):
+    """Tạo liên kết phụ huynh ↔ học sinh (do admin tạo)."""
+    parent = db.query(User).filter(User.id == payload.parent_id).first()
+    if not parent:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phụ huynh")
+    student = db.query(User).filter(User.id == payload.student_id).first()
+    if not student:
+        raise HTTPException(status_code=404, detail="Không tìm thấy học sinh")
+    if payload.parent_id == payload.student_id:
+        raise HTTPException(status_code=400, detail="Không thể liên kết phụ huynh với chính mình")
+    existing = (
+        db.query(ParentChild)
+        .filter(ParentChild.parent_id == payload.parent_id, ParentChild.student_id == payload.student_id)
+        .first()
+    )
+    if existing:
+        raise HTTPException(status_code=400, detail="Liên kết này đã tồn tại")
+    link = ParentChild(parent_id=payload.parent_id, student_id=payload.student_id)
+    db.add(link)
+    db.commit()
+    db.refresh(link)
+    return {"id": link.id, "parent_id": link.parent_id, "student_id": link.student_id}

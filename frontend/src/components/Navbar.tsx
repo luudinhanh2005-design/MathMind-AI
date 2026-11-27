@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAPI } from "../context/APIContext";
+import { GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 
 export default function Navbar() {
   const { token, setToken } = useAPI();
@@ -16,12 +17,15 @@ export default function Navbar() {
     { path: "/analytics", label: "Tiến độ", requireAuth: true },
     { path: "/error-check", label: "Sửa lỗi", requireAuth: false },
     { path: "/courses", label: "Khóa học", requireAuth: false },
+    { path: "/teacher", label: "Giáo viên", requireAuth: true },
+    { path: "/parent", label: "Phụ huynh", requireAuth: true },
     { path: "/formulas", label: "Công thức", requireAuth: false },
     { path: "/profile", label: "Hồ sơ", requireAuth: true },
   ];
 
   const handleLogout = () => {
-    localStorage.removeItem("mathmind_token");
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(GUEST_FLAG_KEY);
     setToken(null);
     navigate("/login");
   };

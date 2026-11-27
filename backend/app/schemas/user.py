@@ -11,6 +11,8 @@ class UserCreate(BaseModel):
     email: EmailStr
     username: str
     password: str
+    full_name: Optional[str] = None
+    role: str = "student"
 
 
 class UserLogin(BaseModel):
@@ -25,6 +27,7 @@ class UserOut(BaseModel):
     full_name: Optional[str] = None
     is_active: bool
     is_superuser: bool
+    role: str = "student"
     created_at: datetime
 
     class Config:

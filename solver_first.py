@@ -15,6 +15,7 @@ bình thường.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 import sympy
 
@@ -240,36 +241,184 @@ def _fmt_solution_set(solution) -> str | None:
     return None
 
 
-def _solve_inequality(question: str) -> dict | None:
-    inequalities = _extract_inequalities(question)
-    if len(inequalities) != 1:
+def _intervals_of(solution) -> list:
+    if isinstance(solution, sympy.Interval):
+        return [solution]
+    if isinstance(solution, sympy.Union):
+        out = []
+        for arg in solution.args:
+            out.extend(_intervals_of(arg))
+        return out
+    return []
+
+
+def _intersect_interval(a, b):
+    left, left_open = a.left, a.left_open
+    if b.left > left or (b.left == left and b.left_open and not left_open):
+        left, left_open = b.left, b.left_open
+    right, right_open = a.right, a.right_open
+    if b.right < right or (b.right == right and b.right_open and not right_open):
+        right, right_open = b.right, b.right_open
+    if left is None or right is None or left >= right:
         return None
-    inequality = inequalities[0]
-    if len(inequality.symbols) != 1:
+    return sympy.Interval(left, right, left_open=left_open, right_open=right_open)
+
+
+def _solve_inequalities(inequalities: list) -> dict | None:
+    """Giai nhieu nhieu buong phuong trinh (AND) -> cap tap nghiem giao nhau."""
+    if not inequalities:
         return None
-    symbol = next(iter(inequality.symbols))
-    relation = _REL.get(inequality.op)
-    if relation is None:
-        return None
-    try:
-        solution = sympy.solve_univariate_inequality(
-            relation(inequality.expr, 0), symbol, relational=False
-        )
-    except Exception:  # noqa: BLE001 - không giải chắc chắn được: bỏ qua
-        return None
-    if solution == sympy.S.Reals or solution is True:
-        return {"kind": "inequality", "answer": "mọi số thực"}
-    if solution in (sympy.S.EmptySet, False):
-        return {"kind": "inequality", "answer": "vô nghiệm"}
-    text = _fmt_solution_set(solution)
+    solved: list = []
+    for ineq in inequalities:
+        if len(ineq.symbols) != 1:
+            return None
+        symbol = next(iter(ineq.symbols))
+        relation = _REL.get(ineq.op)
+        if relation is None:
+            return None
+        try:
+            solution = sympy.solve_univariate_inequality(
+                relation(ineq.expr, 0), symbol, relational=False
+            )
+        except Exception:  # noqa: BLE001 - khong giai duoc: bo qua
+            return None
+        if solution is True or solution == sympy.S.Reals:
+            return {"kind": "inequality", "answer": "moi so thuc"}
+        if solution in (sympy.S.EmptySet, False):
+            return {"kind": "inequality", "answer": "vo nghiem"}
+        intervals = _intervals_of(solution)
+        if not intervals:
+            return None
+        solved.append(intervals)
+
+    if len(solved) == 1:
+        intervals = solved[0]
+        if len(intervals) == 1:
+            text = _fmt_solution_set(intervals[0])
+        else:
+            text = " \u2214 ".join(_fmt_solution_set(item) for item in intervals if item)
+        if not text:
+            return None
+        return {"kind": "inequality", "answer": text}
+
+    current: list = []
+    for intervals in solved:
+        if not current:
+            current = list(intervals)
+            continue
+        merged: list = []
+        for a in current:
+            for b in intervals:
+                inter = _intersect_interval(a, b)
+                if inter is not None:
+                    merged.append(inter)
+        current = merged
+    if not current:
+        return {"kind": "inequality", "answer": "vo nghiem"}
+    first = current[0]
+    if len(current) == 1:
+        text = _fmt_solution_set(first)
+    else:
+        text = " \u2214 ".join(_fmt_solution_set(item) for item in current if item)
     if not text:
         return None
     return {"kind": "inequality", "answer": text}
 
 
+def _solve_inequality(question: str) -> dict | None:
+    """Giai bat phuong trinh (co the gom nhieu dieu kien)."""
+    return _solve_inequalities(_extract_inequalities(question))
+
+
+_GEOMETRY_WORDS = (
+    "dien tich",
+    "chu vi",
+    "hinh hoc",
+    "tam giac",
+    "hinh tron",
+    "hinh cau",
+    "hinh chu nhat",
+    "hinh hop",
+    "hinh chop",
+    "hinh thang",
+    "hinh vuong",
+)
+
+
+def _norm_key(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", str(text).lower())
+    cleaned = "".join(ch for ch in decomposed if ch.isascii() and (ch.isalnum() or ch == " "))
+    return " ".join(cleaned.split())
+
+
+def _fmt_number(value) -> str:
+    number = float(value)
+    if number == int(number):
+        return str(int(number))
+    return f"{number:.2f}"
+
+
+def _solve_geometry(question: str) -> dict | None:
+    """Giai bai toan hinh hoc co ban (dien tich / chu vi) bang dinh luat."""
+    text = str(question or "")
+    key = _norm_key(text)
+    if not any(w in key for w in _GEOMETRY_WORDS):
+        return None
+    nums: list = []
+    for match in re.finditer(r"\d+(?:\.\d+)?", text):
+        value = float(match.group())
+        if not nums or abs(nums[-1] - value) > 1e-9:
+            nums.append(value)
+    if not nums:
+        return None
+
+    def _num(idx: int):
+        return sympy.Rational(str(nums[idx])) if idx < len(nums) else None
+
+    wants_perimeter = "chu vi" in key
+    wants_area = "dien tich" in key
+
+    # Hinh tron / hinh cau: C = 2*pi*r, S = pi*r^2
+    if "hinh tron" in key or "hinh cau" in key:
+        radius = _num(0)
+        if radius is None:
+            return None
+        if wants_perimeter:
+            return {"kind": "geometry", "answer": _fmt_number(2 * sympy.pi * radius)}
+        return {"kind": "geometry", "answer": _fmt_number(sympy.pi * radius * radius)}
+
+    # Tam giac: chu vi = tong 3 canh; dien tich = c1 * c2 / 2
+    if "tam giac" in key:
+        if wants_perimeter and len(nums) >= 3:
+            return {"kind": "geometry", "answer": _fmt_number(sum(sympy.Rational(str(n)) for n in nums[:3]))}
+        if len(nums) >= 2:
+            base, height = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1]))
+            return {"kind": "geometry", "answer": _fmt_number(base * height / 2)}
+
+    # Hinh chu nhat / hinh vuong / hinh hop
+    if "hinh chu nhat" in key or "hinh vuong" in key or "hinh hop" in key:
+        if len(nums) < 2:
+            return None
+        a, b = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1]))
+        if wants_area:
+            return {"kind": "geometry", "answer": _fmt_number(a * b)}
+        if wants_perimeter:
+            return {"kind": "geometry", "answer": _fmt_number(2 * (a + b))}
+
+    # Hinh thang: S = (n + c) * cao / 2
+    if wants_area and "hinh thang" in key and len(nums) >= 3:
+        a, b, h = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1])), sympy.Rational(str(nums[2]))
+        return {"kind": "geometry", "answer": _fmt_number((a + b) * h / 2)}
+
+    return None
+
+
 def try_solve(question: str) -> dict | None:
     """Giải trực tiếp nếu parser chắc chắn, ngược lại trả ``None``."""
     text = str(question or "")
+    geometry_result = _solve_geometry(text)
+    if geometry_result is not None:
+        return geometry_result
     derivative = _solve_derivative(text)
     if derivative is not None:
         return derivative
@@ -290,7 +439,8 @@ def try_solve(question: str) -> dict | None:
                     return result
 
         if _is_inequality_request(text):
-            inequality_result = _solve_inequality(text)
+            inequalities = _extract_inequalities(text)
+            inequality_result = _solve_inequalities(inequalities)
             if inequality_result:
                 return inequality_result
 

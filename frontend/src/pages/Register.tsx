@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Sigma, Eye, EyeOff, Loader2 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
-import { getApiClient } from "../services/api";
+import { getApiClient, GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 
 export default function Register() {
   const { setToken, baseUrl } = useAPI();
@@ -15,6 +15,8 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const isGuest =
+    typeof localStorage !== "undefined" && localStorage.getItem(GUEST_FLAG_KEY) === "1";
 
   const passwordStrength = (() => {
     if (!password) return 0;
@@ -36,12 +38,18 @@ export default function Register() {
       return;
     }
     try {
-      const api = getApiClient(baseUrl, null);
-      const res = await api.post("/api/auth/register", { email, username, password, full_name: fullName });
+      // Đang ở chế độ khách: nâng cấp chính tài khoản đó để giữ XP/lịch sử.
+      const isGuest = localStorage.getItem(GUEST_FLAG_KEY) === "1";
+      const api = getApiClient(baseUrl, isGuest ? localStorage.getItem(TOKEN_KEY) : null);
+      const res = await api.post(
+        isGuest ? "/api/auth/upgrade" : "/api/auth/register",
+        { email, username, password, full_name: fullName }
+      );
       const token = res.data.access_token;
-      localStorage.setItem("mathmind_token", token);
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.removeItem(GUEST_FLAG_KEY);
       setToken(token);
-      navigate("/solve");
+      navigate(isGuest ? "/practice" : "/solve");
     } catch (err: any) {
       setError(err.response?.data?.detail || "Đăng ký thất bại");
     } finally {
@@ -76,6 +84,12 @@ export default function Register() {
           </Link>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Tạo tài khoản miễn phí</h2>
           <p className="text-slate-500 dark:text-slate-400 mb-8">Bắt đầu học cùng gia sư AI của bạn ngay hôm nay.</p>
+
+          {isGuest && (
+            <div className="mb-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-sm">
+              Bạn đang ở <b>chế độ khách</b>. Tạo tài khoản để giữ lại tiến độ, XP và lịch sử làm bài đã có.
+            </div>
+          )}
 
           {error && (
             <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">{error}</div>

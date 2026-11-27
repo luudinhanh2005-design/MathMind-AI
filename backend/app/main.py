@@ -23,6 +23,8 @@ from app.api import analytics as analytics_api
 from app.api import error_detection as error_detection_api
 from app.api import courses as courses_api
 from app.api import gamification as gamification_api
+from app.api import teacher as teacher_api
+from app.api import parent as parent_api
 from app.models.course import Course, Chapter, Lesson, Formula
 from app.models.gamification import Badge
 
@@ -180,6 +182,8 @@ app.include_router(analytics_api.router, prefix="/api/analytics", tags=["analyti
 app.include_router(error_detection_api.router, prefix="/api/error-detection", tags=["error_detection"])
 app.include_router(courses_api.router, prefix="/api/courses", tags=["courses"])
 app.include_router(gamification_api.router, prefix="/api/gamification", tags=["gamification"])
+app.include_router(teacher_api.router, prefix="/api/teacher", tags=["teacher"])
+app.include_router(parent_api.router, prefix="/api/parent", tags=["parent"])
 
 
 @app.get("/health", tags=["system"])
@@ -213,4 +217,5 @@ def read_me(current_user = Depends(get_current_user)):
         "full_name": current_user.full_name,
         "is_active": current_user.is_active,
         "is_superuser": current_user.is_superuser,
+        "role": current_user.role or "student",
     }

@@ -31,6 +31,7 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
     _ensure_practice_columns()
     _ensure_course_columns()
+    _ensure_user_columns()
 
 
 # Cột thêm sau (DB cũ đã có dữ liệu) -> ALTER TABLE idempotent thay vì xoá bảng.
@@ -68,6 +69,24 @@ def _ensure_practice_columns() -> None:
             "CREATE INDEX IF NOT EXISTS ix_practice_attempts_question_hash "
             "ON practice_attempts (question_hash)"
         )
+
+
+_USER_COLUMNS = {
+    "role": "VARCHAR(20) DEFAULT 'student'",
+}
+
+
+def _ensure_user_columns() -> None:
+    """Bổ sung cột `role` cho bảng users trên DB SQLite cũ (idempotent)."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return
+    with engine.begin() as connection:
+        rows = connection.exec_driver_sql("PRAGMA table_info(users)").fetchall()
+        if not rows:
+            return
+        existing = {row[1] for row in rows}
+        if "role" not in existing:
+            connection.exec_driver_sql("ALTER TABLE users ADD COLUMN role VARCHAR(20) DEFAULT 'student'")
 
 
 _COURSE_COLUMNS = {
