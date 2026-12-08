@@ -704,3 +704,43 @@ Chưa chạy `ollama serve` hoặc chưa pull model.
 
 Dữ liệu toán được chuyển ngữ phục vụ học tập/nghiên cứu. Kiểm tra license của dataset gốc
 trước khi phân phối lại hoặc dùng thương mại.
+
+
+## Ch?y tr?n m?y kh?c (Windows)
+
+1. **Clone project**
+   ```powershell
+   git clone https://github.com/luudinhanh2005-design/MathMind-AI.git
+   cd MathMind-AI
+   ```
+
+2. **C?i m?i tr??ng**
+   ```powershell
+   .\setup.ps1
+   ```
+   Script s? t?o `.venv`, c?i dependencies Python, `npm install` cho frontend, v? t?o `.env` t? `.env.example` (n?u ch?a c?).
+
+3. **T?i model GGUF m?c ??nh**
+   - T?i file: `Qwen3-4B-math-v5-merged-Q4_K_M.gguf` (~2.33 GB) t? link Drive/HuggingFace c?a nh?m.
+   - ??t v?o: `models\qwen3-4b-gguf\Qwen3-4B-math-v5-merged-Q4_K_M.gguf`
+
+4. **C?p nh?t `.env` theo m?y m?i**
+   - `LOCAL_GGUF_MODEL=<???ng d?n t?i file .gguf tr?n m?y m?i>`
+   - `LOCAL_MODEL_PATH=<???ng d?n t?i file .gguf tr?n m?y m?i>`
+   - `LOCAL_SERVER_EXE=<???ng d?n t?i llama-server.exe tr?n m?y m?i>`
+   - `LOCAL_LLAMA_SERVER_EXE=<???ng d?n t?i llama-server.exe tr?n m?y m?i>`
+
+   > Kh?ng gi? nguy?n ???ng d?n `E:\MathMind-AI\...` n?u m?y kh?c d?ng ?/th? m?c kh?c.
+
+5. **Ch?y project**
+   ```powershell
+   .\start_all.ps1
+   ```
+   Ho?c ch?y ri?ng:
+   ```powershell
+   .\start_backend.ps1
+   .\start_llama.ps1
+   cd frontend; npm run dev
+   ```
+
+**Ghi ch?:** Repo GitHub ch? ch?a source code (kh?ng ch?a model n?ng, `.env`, `datasets` l?n, `kaggle_out` artifacts). Model c?n t?i ri?ng.
