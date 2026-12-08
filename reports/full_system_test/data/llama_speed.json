@@ -1,0 +1,21 @@
+{
+  "pid": 15032,
+  "results": [
+    {
+      "prompt": "Tinh dao ham cua f(x)=x^3-3x^2+2x.",
+      "max_tokens": 128,
+      "latency_s": 30.51,
+      "completion_tokens": 128,
+      "tok_per_s": 4.2,
+      "content": "Chúng ta có\n\\begin{align*}\nf'(x) &= \\frac{d}{dx} (x^3-3x^2+2x) \\\\\n&= \\frac{d}{dx} (x^3) - 3 \\frac{d}{dx} (x^2) + 2 \\frac{d}{dx} (x) \\\\\n&= 3x^2 - 3(2x) + 2(1) \\\\\n&= 3x^2 - 6x + 2.\n\\end{align*}\n\n\\boxed{"
+    },
+    {
+      "prompt": "Giai phuong trinh x^2-5x+6=0.",
+      "max_tokens": 128,
+      "latency_s": 7.69,
+      "completion_tokens": 44,
+      "tok_per_s": 5.72,
+      "content": "Phương trình có thể phân tích thành $(x-2)(x-3)=0$, vì vậy các nghiệm là $x=2$ và $x=3$.\n\n\\boxed{2,3}"
+    }
+  ]
+}

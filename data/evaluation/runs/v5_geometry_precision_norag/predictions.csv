@@ -1,0 +1,534 @@
+﻿id,run_id,level,subject,has_diagram,question,reference,prediction,correct,correct_legacy,evaluator_verdict,evaluator_method,evaluator_detail,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+0,v5_geometry_precision_norag,Level 2,,False,"Một rạp chiếu phim có chỗ ngồi cho $100$ khán giả. Rạp chiếu phim đầy khách cho buổi chiếu phim lúc 5:00 chiều thứ Bảy. Vé người lớn được bán với giá $\$9.00$ mỗi vé và vé trẻ em được bán với giá $\$5.00$ mỗi vé. Nếu rạp chiếu phim thu được $\$640$ từ việc bán vé cho buổi chiếu phim lúc 5:00 chiều thứ Bảy, thì có bao nhiêu vé trẻ em đã được bán?",65 \text{ vé trẻ em },40,False,False,FAIL,numeric,"{""left"": ""40"", ""right"": ""65"", ""left_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""65 \\text{ vé trẻ em }"", ""angle"": false, ""unit"": ""vétrẻem"", ""unit_class"": ""other:vétrẻem""}, ""left_value"": 40.0, ""right_value"": 65.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,18.32,"Giả sử có $x$ vé trẻ em được bán. Điều đó có nghĩa là $100 - x$ vé người lớn được bán. Rạp chiếu phim thu được $5x + 9(100 - x) = 640$. Giải phương trình này cho $x$, chúng ta tìm thấy $x = 40$. Vậy, đã bán $40$ vé trẻ em.
+
+$\boxed{40}$",,False,hard,917,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+1,v5_geometry_precision_norag,Level 4,,False,Tôi cần tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{x^2+1}{x^2-x+c}$ có miền xác định là tất cả các số thực?,1,-1,False,False,FAIL,numeric,"{""left"": ""-1"", ""right"": ""1"", ""left_meta"": {""raw"": ""-1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -1.0, ""right_value"": 1.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.72,"Nếu $f(x)$ được định nghĩa cho tất cả các số thực, thì mẫu số $x^2-x+c$ phải khác không cho tất cả các số thực $x$. Để biểu thức này khác không cho tất cả các số thực $x$, nó phải không có nghiệm thực. Vì vậy, phương trình $x^2-x+c=0$ không thể có nghiệm thực. Phương trình này có nghiệm thực khi và chỉ khi biệt số của nó, $(-1)^2-4(1)(c)$, là không âm. Do đó, chúng ta phải có $1-4c>0$, hoặc $c<\frac{1}{4}$. Giá trị nguyên nhỏ nhất của $c$ thỏa mãn bất đẳng thức này là $c=-1$.
+
+$\boxed{-1}$",,False,hard,912,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+2,v5_geometry_precision_norag,Level 5,,False,"Nếu $\displaystyle{f(x)=x^{(x+1)}(x+2)^{(x+3)}}$, thì tìm giá trị của $f(0)+f(-1)+f(-2)+f(-3)$.",\frac{10}{9},"15,\!625",False,False,FAIL,numeric,"{""left"": ""15,\\!625"", ""right"": ""\\frac{10}{9}"", ""left_meta"": {""raw"": ""15,\\!625"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{10}{9}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 15625.0, ""right_value"": 1.1111111111111112, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.56,"Chúng ta có thể viết lại hàm số đã cho dưới dạng 
+\begin{align*}
+f(x) &= x^{x+1}(x+2)^{x+3} \\
+&= x^{x+1}(x+1+1)^{x+3} \\
+&= x^{x+1}(x+1)^{x+3}(1+1/(x+1))^{x+3}.
+\end{align*}Bây giờ, thay $x=0$, $x=-1$, $x=-2$, và $x=-3$ vào hàm số này và thêm các giá trị lại với nhau, chúng ta có 
+\begin{align*}
+f(0) + f(-1) + f(-2) + f(-3) &= 0^{1}(1+1)^{3}(1+1/2)^{3} \\
+&= 1^{2}(2+1)^{4}(1+1/3)^{4} \\
+&= 2^{3}(3+1)^{5}(1+1/4)^{5} \\
+&= 3^{4}(4+1)^{6}(1+1/5)^{6}.
+\end{align*}Chúng ta có thể đơn giản hóa biểu thức này bằng cách hủy các yếu tố chung, để lại cho chúng ta câu trả lời cuối cùng là $5^{6} = 15,\!625$.
+
+$\boxed{15,\!625}$",,False,easy,1075,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3,v5_geometry_precision_norag,Level 4,,False,"Nếu $h(y)=\dfrac{1+y}{2-y}$, thì giá trị của $h^{-1}(5)$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất.",\dfrac{3}{2},\frac{3}{2},True,True,PASS,exact,"{""left"": ""\\frac{3}{2}"", ""right"": ""\\dfrac{3}{2}"", ""left_meta"": {""raw"": ""\\frac{3}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\dfrac{3}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.77,"Chúng ta biết rằng $h^{-1}(5)$ là giá trị của $x$ sao cho $h(x)=5$. Do đó, chúng ta muốn giải $\dfrac{1+x}{2-x}=5$.
+
+Nhân cả hai vế với $2-x$ cho $1+x=5(2-x)$, điều này được đơn giản hóa thành $1+x=10-5x$. Di chuyển các thuật ngữ lại cho $6x=9$, vì vậy $x=\boxed{\frac{3}{2}}$.
+
+$\boxed{\frac{3}{2}}$",,False,hard,868,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+4,v5_geometry_precision_norag,Level 4,,False,Integer hai chữ số dương nhỏ nhất là gì sao cho tích của hai chữ số của nó là một nửa của số nguyên đó?,36,21,False,False,FAIL,numeric,"{""left"": ""21"", ""right"": ""36"", ""left_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""36"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 21.0, ""right_value"": 36.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,9.71,"Hãy để số nguyên hai chữ số là $10a+b$, nơi $a$ và $b$ là các chữ số.  Chúng ta biết rằng $ab=\frac{1}{2}(10a+b)$.  Nhân cả hai vế với $2$, chúng ta có $2ab=10a+b$.  Di chuyển tất cả các thuật ngữ sang một bên, chúng ta có $2ab-10a-b=0$.  Thêm $1$ vào cả hai vế, chúng ta có $2ab-10a-b+1=1$.  Phân tích biểu thức ở phía bên trái bằng cách nhóm các thuật ngữ, chúng ta có $(2ab-b)-(10a+1)=1$.  Lấy ra một $b$ từ thuật ngữ đầu tiên nhóm và một $-1$ từ thuật ngữ thứ hai nhóm, chúng ta có $b(2a-1)-(10a+1)=1$.  Thêm $10a+1$ vào cả hai vế, chúng ta có $b(2a-1)=10a+1$.  Chia cả hai vế cho $2a-1$, chúng ta có $b=\frac{10a+1}{2a-1}$.  Vì $a$ và $b$ là các số nguyên, chúng ta biết rằng $2a-1$ phải là một ước của $10a+1$.  Vì chúng ta đang tìm số nguyên dương nhỏ nhất, chúng ta bắt đầu với $a=1$ và kiểm tra xem $2a-1$ có phải là một ước của $10a+1$ hay không.  Vì $2a-1=1$ là một ước của $10a+1=11$, chúng ta có thể kết luận rằng $a=1$ là giá trị tốt nhất.  Thay thế giá trị này vào phương trình của chúng ta để giải cho $b$, chúng ta có $b=\frac{10a+1}{2a-1}=\frac{10(1)+1}{2(1)-1}=11$.  Vì vậy, số nguyên hai chữ số nhỏ nhất như vậy là $10a+b=10(1)+11=21$.
+
+$\boxed{21}$",,False,hard,1222,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+5,v5_geometry_precision_norag,Level 4,,False,"Cho \[f(n) = \left\{
+\begin{array}{cl}
+\lfloor n \rfloor & \text{ nếu }n \geq 4, \\
+\lceil n \rceil & \text{ nếu } n < 4.
+\end{array}
+\right.\]Tìm $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3})$.",12,11,False,False,FAIL,numeric,"{""left"": ""11"", ""right"": ""12"", ""left_meta"": {""raw"": ""11"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 11.0, ""right_value"": 12.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.09,"Vì $\frac{\pi}{3} < 4$, $f\left(\frac{\pi}{3}\right) = \left\lceil \frac{\pi}{3} \right\rceil = 1$.
+
+Vì $\sqrt{45} > 4$, $f(\sqrt{45}) = \lfloor \sqrt{45} \rfloor = 6$.
+
+Vì $8^{2/3} < 4$, $f(8^{2/3}) = \lceil 8^{2/3} \rceil = 4$.
+
+Do đó, $f\left(\frac{\pi}{3}\right) + f(\sqrt{45}) + f(8^{2/3}) = 1 + 6 + 4 = 11$.
+
+$\boxed{11}$",,False,hard,980,unverified,unverified,none,"Trích được 0 phương trình, cần đúng 1.",False
+6,v5_geometry_precision_norag,Level 1,,False,Hai hộp xanh giống hệt nhau cùng nặng bằng ba hộp đỏ giống hệt nhau cùng nhau. Mỗi hộp đỏ nặng 15.2 ounces. Một hộp xanh nặng bao nhiêu ounces?,22.8,22.8,True,True,PASS,exact,"{""left"": ""22.8"", ""right"": ""22.8"", ""left_meta"": {""raw"": ""22.8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""22.8"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.67,"Ba hộp đỏ nặng $3 \times \g<2>$ = 45.6 ounces.
+Hai hộp xanh nặng như ba hộp đỏ, vì vậy mỗi hộp xanh nặng 45.6/2 = 22.8 ounces.
+
+$\boxed{22.8}$",,False,easy,807,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+7,v5_geometry_precision_norag,Level 5,,False,"Chữ số khác không tận cùng bên phải trong 
+\begin{align*}
+&(1001001)(1010101)+(989899)(1001001)\\
+&\qquad -(1001)(989899)-(1010101)(1001)
+\end{align*}là $a$, và nó được theo sau bởi $b$ số không. Tìm cặp thứ tự $(a,b)$.","(2,12)","(0,6)",False,False,UNPARSEABLE,unparseable,"{""left"": ""(0,6)"", ""right"": ""(2,12)"", ""left_meta"": {""raw"": ""(0,6)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(2,12)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.05,"Chúng ta có thể phân tích yếu tố ở mỗi thuật ngữ ngoại trừ thứ hai để có 
+\begin{align*}
+&(1001001)(1010101)+(989899)(1001001)\\
+&\qquad -(1001)(989899)-(1010101)(1001)\\
+&=(1001)(1010101+989899-989899-1010101)\\
+&=1001000.
+\end{align*}Do đó, chữ số khác không $a$ là $0$ và số không $b$ là $6$.
+
+$\boxed{(0,6)}$",,False,hard,991,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+8,v5_geometry_precision_norag,Level 3,,False,"Trong bốn điểm $(2,2)$, $(9,11)$, $(5,7)$, và $(11,17)$, ba điểm nằm trên cùng một đường thẳng. Điểm nào không nằm trên đường thẳng?","(9,11)","(2,2)",False,False,UNPARSEABLE,unparseable,"{""left"": ""(2,2)"", ""right"": ""(9,11)"", ""left_meta"": {""raw"": ""(2,2)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(9,11)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.22,"Tính độ dốc giữa từng cặp điểm: 
+- Giữa $(2,2)$ và $(9,11)$: $m = \frac{11-2}{9-2} = 1$
+- Giữa $(9,11)$ và $(5,7)$: $m = \frac{7-11}{5-9} = 1$
+- Giữa $(5,7)$ và $(11,17)$: $m = \frac{17-7}{11-5} = 1$
+- Giữa $(2,2)$ và $(5,7)$: $m = \frac{7-2}{5-2} = \frac{5}{3}$
+- Giữa $(2,2)$ và $(11,17)$: $m = \frac{17-2}{11-2} = \frac{15}{9} = \frac{5}{3}$
+- Giữa $(9,11)$ và $(11,17)$: $m = \frac{17-11}{11-9} = 3$
+Vì ba điểm nằm trên cùng một đường thẳng, độ dốc giữa từng cặp điểm phải bằng nhau. Do đó, điểm $(2,2)$ và $(11,17)$ không nằm trên cùng một đường thẳng với hai điểm còn lại. 
+
+$\boxed{(2,2)}$",,False,easy,1056,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+9,v5_geometry_precision_norag,Level 3,,False,"Đỉnh của parabol được mô tả bởi phương trình $y=2x^2-4x+4$ là $(m,n)$. Giá trị của $m$ là bao nhiêu?",1,\frac{1}{2},False,False,FAIL,numeric,"{""left"": ""\\frac{1}{2}"", ""right"": ""1"", ""left_meta"": {""raw"": ""\\frac{1}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.5, ""right_value"": 1.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.12,"Đỉnh của một phương trình hàm số bậc hai có tọa độ $x$ là $-\frac{b}{2a}$, nơi $a$ và $b$ là các hệ số của phương trình. Trong trường hợp này, đỉnh có tọa độ $x$ là $-\frac{-4}{2(2)}=\frac{1}{2}$.
+
+$\boxed{\frac{1}{2}}$",,False,easy,829,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+10,v5_geometry_precision_norag,Level 3,,False,"Chủ sở hữu của Luray Caverns ở Virginia tổ chức các tour du lịch mỗi 20 phút. Mỗi ngày trong tháng Tư, tour du lịch đầu tiên bắt đầu vào lúc 9 giờ sáng, và tour du lịch cuối cùng bắt đầu vào lúc 6 giờ chiều. Có bao nhiêu tour du lịch mỗi ngày trong tháng Tư?",28,5,False,False,FAIL,numeric,"{""left"": ""5"", ""right"": ""28"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""28"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 5.0, ""right_value"": 28.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.33,"Từ 9:00 sáng đến 6:00 chiều là 9 giờ. 9 chia cho 20 là 4 với số dư là 20. Vì vậy, có 4 chuyến đi trong 4 giờ đầu tiên. Sau đó, có một chuyến đi nữa vào lúc 6:00 chiều. Tổng cộng, có $4+1=5$ chuyến đi trong tháng Tư.
+
+$\boxed{5}$",,False,hard,865,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+11,v5_geometry_precision_norag,Level 1,,False,"Nếu $70 + m + n - 20 = 80$ và $m = 2n$, thì giá trị của $n$ là bao nhiêu?",10,\frac{50}{3},False,False,FAIL,numeric,"{""left"": ""\\frac{50}{3}"", ""right"": ""10"", ""left_meta"": {""raw"": ""\\frac{50}{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 16.666666666666668, ""right_value"": 10.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.11,"Chúng ta có thể đơn giản hóa phương trình đầu tiên thành $m + n = 50$. Thay thế $2n$ cho $m$ trong phương trình này, chúng ta có $2n + n = 50$, vì vậy $3n = 50$. Do đó, $n = \boxed{\frac{50}{3}}$.
+
+$\boxed{\frac{50}{3}}$",,False,easy,826,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+12,v5_geometry_precision_norag,Level 5,,False,"Mở rộng tích $(x-2)^2(x+2)^2$. Tích của các hệ số khác không của biểu thức kết quả, bao gồm cả hạng tử hằng số là gì?",-128,-8,False,False,FAIL,numeric,"{""left"": ""-8"", ""right"": ""-128"", ""left_meta"": {""raw"": ""-8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-128"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -8.0, ""right_value"": -128.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.8,"Chúng ta có thể viết lại biểu thức đã cho dưới dạng $((x-2)(x+2))^2=(x^2-4)^2=x^4-8x^2+16$. Tích của các hệ số khác không là $1 \cdot -8 \cdot 1=-8$.
+
+$\boxed{-8}$",,False,easy,813,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+13,v5_geometry_precision_norag,Level 4,,False,"Nếu chúng ta viết $\sqrt{2}+\frac{1}{\sqrt{2}} + \sqrt{3} + \frac{1}{\sqrt{3}}$ dưới dạng $\dfrac{a\sqrt{2} + b\sqrt{3}}{c}$ sao cho $a$, $b$ và $c$ là các số nguyên dương và $c$ là nhỏ nhất có thể, thì $a+b+c$ là gì?",23,15,False,False,FAIL,numeric,"{""left"": ""15"", ""right"": ""23"", ""left_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""23"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 15.0, ""right_value"": 23.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.57,"Chúng ta có thể hợp các phân số bằng cách nhân cả tử và mẫu bởi $\sqrt{2}$, điều này cho 
+\[\frac{\sqrt{2}}{\sqrt{2}} + \frac{1}{\sqrt{2}} = \frac{\sqrt{2} + 1}{\sqrt{2}} = \frac{\sqrt{2}(\sqrt{2} + 1)}{2} = \frac{2 + \sqrt{2}}{2}.\]Tương tự, chúng ta có thể hợp các phân số bằng cách nhân cả tử và mẫu bởi $\sqrt{3}$, điều này cho 
+\[\frac{\sqrt{3}}{\sqrt{3}} + \frac{1}{\sqrt{3}} = \frac{\sqrt{3} + 1}{\sqrt{3}} = \frac{\sqrt{3}(\sqrt{3} + 1)}{3} = \frac{3 + \sqrt{3}}{3}.\]Do đó, 
+\begin{align*}
+\sqrt{2}+\frac{1}{\sqrt{2}} + \sqrt{3} + \frac{1}{\sqrt{3}} &= \frac{2 + \sqrt{2}}{2} + \frac{3 + \sqrt{3}}{3} \\
+&= \frac{6 + 3\sqrt{2} + 4 + 2\sqrt{3}}{6} \\
+&= \frac{10 + 3\sqrt{2} + 2\sqrt{3}}{6}.
+\end{align*}Do đó, $a+b+c=10+3+2=15$.
+
+$\boxed{15}$",,False,hard,1164,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+14,v5_geometry_precision_norag,Level 2,,False,Với bao nhiêu giá trị nguyên dương của $x$ thì $x^{-1}>x$?,0,0,True,True,PASS,exact,"{""left"": ""0"", ""right"": ""0"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.71,"Nếu $x=1$, thì $x^{-1}=1^{-1}=1$, vì vậy $x^{-1}=x$. Nếu $x>1$, thì $x^{-1}<x$, vì vậy không có giá trị nguyên dương nào của $x$ thỏa mãn $x^{-1}>x$.
+
+$\boxed{0}$",,False,easy,792,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+15,v5_geometry_precision_norag,Level 3,,False,"Tìm hiệu dương giữa tổng của 20 bội dương đầu tiên của 5 và tổng của 20 số nguyên dương, số chẵn đầu tiên?",630,1680,False,False,FAIL,numeric,"{""left"": ""1680"", ""right"": ""630"", ""left_meta"": {""raw"": ""1680"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""630"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1680.0, ""right_value"": 630.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.48,"Tổng của 20 bội số dương đầu tiên của 5 là $5+10+15+\cdots+100=5(1+2+3+\cdots+20)=5\cdot \frac{20\cdot 21}{2}=2100$.
+
+Tổng của 20 số nguyên dương chẵn đầu tiên là $2+4+6+\cdots+40=2(1+2+3+\cdots+20)=2\cdot \frac{20\cdot 21}{2}=420$.
+
+Hiệu dương giữa hai tổng là $2100-420=1680$.
+
+$\boxed{1680}$",,False,hard,898,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+16,v5_geometry_precision_norag,Level 5,,False,"Hãy lý tưởng hóa mẫu số: $\frac{1}{1 + \sqrt{2} - \sqrt{3}}$. Kết quả đơn giản hóa có thể được viết dưới dạng $\frac{\sqrt{2} + a + \sqrt{b}}{c}$, trong đó $a$, $b$ và $c$ là các số nguyên dương. Vậy $a + b + c$ là gì?",12,4,False,False,FAIL,numeric,"{""left"": ""4"", ""right"": ""12"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 4.0, ""right_value"": 12.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,34.64,"Chúng tôi nhân yếu tố của dạng $1 + \sqrt{2} - \sqrt{3}$ bằng nhau để có được 
+\[\frac{1}{1 + \sqrt{2} - \sqrt{3}} \cdot \frac{1 - \sqrt{2} + \sqrt{3}}{1 - \sqrt{2} + \sqrt{3}} = \frac{1 - \sqrt{2} + \sqrt{3}}{1 - 2 + 3} = \frac{1 - \sqrt{2} + \sqrt{3}}{2}.\]Do đó, câu trả lời là $\frac{\sqrt{2} + (-1) + \sqrt{3}}{2}$, và $a + b + c = -1 + 2 + 3 = 4$.
+
+$\boxed{4}$",,False,hard,968,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+17,v5_geometry_precision_norag,Level 5,,False,"Nếu \[\frac{x}{y} = \frac{4}{5}, \; \frac{y}{z} = \frac{3}{10}, \;\text{và} \; \frac{z}{w} = \frac{6}{7},\] giá trị của $\dfrac{x + y + w}{z}$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.",\frac{128}{75},\frac{211}{175},False,False,FAIL,numeric,"{""left"": ""\\frac{211}{175}"", ""right"": ""\\frac{128}{75}"", ""left_meta"": {""raw"": ""\\frac{211}{175}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{128}{75}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.2057142857142857, ""right_value"": 1.7066666666666668, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.73,"Nhân các phương trình đã cho, chúng ta có \[\frac{x}{y} \cdot \frac{y}{z} \cdot \frac{z}{w} = \frac{4}{5} \cdot \frac{3}{10} \cdot \frac{6}{7}.\]Giản hóa phía bên trái, chúng ta có $\frac{x}{w} = \frac{4 \cdot 3 \cdot 6}{5 \cdot 10 \cdot 7} = \frac{72}{350} = \frac{36}{175}$. Sau đó, thêm 1 vào mỗi bên, chúng ta có $1 + \frac{x}{w} = 1 + \frac{36}{175} = \frac{211}{175}$. Vì $\frac{x + w}{w} = \frac{x}{w} + 1$, chúng ta có \[\frac{x + w}{z} = \frac{x}{w} + \frac{z}{z} = \frac{36}{175} + 1 = \frac{211}{175}.\]
+
+$\boxed{\frac{211}{175}}$",,False,easy,1057,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+18,v5_geometry_precision_norag,Level 3,,False,Richard đang xây dựng một sân chơi hình chữ nhật từ 200 feet hàng rào. Hàng rào phải bao quanh hoàn toàn sân chơi. Diện tích tối đa của sân chơi này là gì?,2500,2500,True,True,PASS,exact,"{""left"": ""2500"", ""right"": ""2500"", ""left_meta"": {""raw"": ""2500"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2500"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,19.09,"Hãy để chiều dài của sân chơi là $l$ feet và chiều rộng là $w$ feet. Sau đó, diện tích của sân chơi là $lw$ feet vuông và chu vi của sân chơi là $2l+2w$ feet. Chúng ta biết rằng $2l+2w=200$, vì vậy $l+w=100$. Bình phương cả hai vế, chúng ta có $l^2+2lw+w^2=10000$. Diện tích của sân chơi là $lw$, vì vậy $l^2+2lw+w^2=10000$ có thể được viết lại thành $(lw)+l^2+lw+w^2=10000$. Diện tích của sân chơi được tối đa hóa khi $lw$ được tối đa hóa. Vì $l^2+lw+w^2$ là không đổi, $lw$ được tối đa hóa khi $l^2+w^2$ được tối thiểu hóa. Theo bất đẳng thức tam giác, $l+w\ge \sqrt{l^2+w^2}$, vì vậy $l^2+w^2$ được tối thiểu hóa khi $l=w$. Khi $l=w$, $2l+2w=200$ ngụ ý $l=w=50$. Diện tích của sân chơi là $lw=50\cdot 50=2500$ feet vuông.
+
+$\boxed{2500}$",,False,hard,1061,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+19,v5_geometry_precision_norag,Level 1,,False,"Cho x = 3 và y = 2, hãy tìm giá trị của biểu thức $\frac{4x^2}{9y^2}$",1,1,True,True,PASS,exact,"{""left"": ""1"", ""right"": ""1"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.73,"Thay thế x và y vào biểu thức, ta có: $\frac{4(3)^2}{9(2)^2}=\frac{4(9)}{9(4)}=\frac{36}{36}=1$
+
+$\boxed{1}$",,False,easy,787,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+20,v5_geometry_precision_norag,Level 4,,False,"Nếu $x \geq 0$ và $y \geq 0$, thì có bao nhiêu điểm lưới mà đường thẳng $y = -2x + 18$ đi qua? (Một điểm lưới là một điểm có tọa độ nguyên.)",10,10,True,True,PASS,exact,"{""left"": ""10"", ""right"": ""10"", ""left_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.94,"Nếu $x = 0$, thì $y = 18$. Nếu $x = 1$, thì $y = 16$. Nếu $x = 2$, thì $y = 14$. Nếu $x = 3$, thì $y = 12$. Nếu $x = 4$, thì $y = 10$. Nếu $x = 5$, thì $y = 8$. Nếu $x = 6$, thì $y = 6$. Nếu $x = 7$, thì $y = 4$. Nếu $x = 8$, thì $y = 2$. Nếu $x = 9$, thì $y = 0$. Vì $x$ và $y$ phải là số nguyên không âm, có $10$ điểm lưới mà đường thẳng đi qua.
+
+$\boxed{10}$",,False,hard,937,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+21,v5_geometry_precision_norag,Level 2,,False,"Tuổi của ông nội Andrew là tám lần tuổi của Andrew. Nếu ông nội của Andrew đã 56 tuổi khi Andrew sinh ra, thì Andrew bao nhiêu tuổi bây giờ?",8,392,False,False,FAIL,numeric,"{""left"": ""392"", ""right"": ""8"", ""left_meta"": {""raw"": ""392"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 392.0, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.94,"Tuổi của ông nội Andrew khi ông sinh ra là 56 tuổi. Vì ông nội của Andrew đã 56 tuổi khi Andrew sinh ra, nên tuổi của ông nội Andrew là 56 x 8 = 448 tuổi.
+Hiệu tuổi giữa ông nội Andrew và Andrew là 448 - 0 = 448 tuổi.
+Hiệu tuổi giữa ông nội Andrew và Andrew là 448 tuổi, nên tuổi của Andrew là 448 - 56 = 392 tuổi.
+Hiện tại, tuổi của Andrew là 392 tuổi.
+
+$\boxed{392}$",,False,easy,869,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+22,v5_geometry_precision_norag,Level 1,,False,Raymond thường có một món ăn nhẹ gồm mười chiếc bánh quy có 12 calo. Anh ấy phải ăn bao nhiêu chiếc bánh quy 20 calo để tiêu thụ cùng số lượng calo?,6,6,True,True,PASS,exact,"{""left"": ""6"", ""right"": ""6"", ""left_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.22,"Raymond ăn nhẹ với 10 chiếc bánh quy có 12 calo, tổng cộng là $10 \times \g<2>$ = 120 calo. Để tiêu thụ cùng số lượng calo, Raymond cần ăn 6 chiếc bánh quy có 20 calo, tổng cộng là $6 \times \g<2>$ = 120 calo.
+
+$\boxed{6}$",,False,easy,832,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+23,v5_geometry_precision_norag,Level 4,,False,"Tổng của $n$ số hạng đầu trong dãy cấp số nhân vô hạn $\left\{\frac{1}{4},\frac{1}{8},\frac{1}{16},\dots \right\}$ là $\frac{255}{512}$. Tìm $n$.",8,8,True,True,PASS,exact,"{""left"": ""8"", ""right"": ""8"", ""left_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.37,"Tổng của một dãy cấp số nhân vô hạn là 
+\[\frac{a}{1 - r},\]trong đó $a$ là số hạng đầu và $r$ là tỷ lệ chung.  Trong trường hợp này, $a = \frac{1}{4}$ và $r = \frac{1}{2}$, vì vậy tổng là 
+\[\frac{\frac{1}{4}}{1 - \frac{1}{2}} = \frac{\frac{1}{4}}{\frac{1}{2}} = \frac{1}{2}.\]Vì vậy, chúng ta có 
+\[\frac{1}{2} - \frac{255}{512} = \frac{1}{4} \cdot \frac{1 + \frac{1}{2} + \frac{1}{4} + \dots + \left(\frac{1}{2}\right)^{n - 2}}{\left(\frac{1}{2}\right)^n} = \frac{1}{2^n} \cdot \frac{1 - \left(\frac{1}{2}\right)^n}{1 - \frac{1}{2}} = \frac{1 - \left(\frac{1}{2}\right)^n}{2^{n - 1}}.\]Giải, chúng ta tìm thấy $n = 8$.
+
+$\boxed{8}$",,False,hard,1072,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+24,v5_geometry_precision_norag,Level 5,,False,"Sự khác biệt giữa các根 của phương trình bậc hai $x^2 + bx + c = 0$ là $|b - 2c|$. Nếu $c \neq 0$, thì tìm $c$ theo điều kiện của $b$.",b - 1,c = b - 1,True,True,PASS,list,"{""left"": ""c = b - 1"", ""right"": ""b - 1"", ""left_meta"": {""raw"": ""c = b - 1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""b - 1"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.58,"Nếu $r_1$ và $r_2$ là các nghiệm của phương trình bậc hai, thì $r_1 - r_2 = |b - 2c|$. Chúng ta cũng biết rằng $r_1 + r_2 = -b$ và $r_1r_2 = c$.
+
+Lấy bình phương của cả hai vế của phương trình đầu tiên, chúng ta có $(r_1 - r_2)^2 = (b - 2c)^2$. Phát triển vế phải, chúng ta có $(r_1 - r_2)^2 = b^2 - 4bc + 4c^2$.
+
+Nhưng $(r_1 - r_2)^2 = (r_1 + r_2)^2 - 4r_1r_2 = (-b)^2 - 4c = b^2 - 4c$. Do đó, $b^2 - 4c = b^2 - 4bc + 4c^2$.
+
+Sắp xếp lại, chúng ta có $4c^2 - 4bc + 4c = 0$. Phân tích một $4c$ từ ba thuật ngữ đầu tiên, chúng ta có $4c(c - b + 1) = 0$.
+
+Vì $c \neq 0$, thì $c - b + 1 = 0$, hoặc $c = b - 1$.
+
+$\boxed{c = b - 1}$",,False,hard,1075,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+25,v5_geometry_precision_norag,Level 3,,False,Thuật ngữ thứ ba của một dãy số cấp số cộng là $5$ và thuật ngữ thứ sáu là $-1.$ Tìm thuật ngữ thứ mười hai của dãy số này.,-13,-13,True,True,PASS,exact,"{""left"": ""-13"", ""right"": ""-13"", ""left_meta"": {""raw"": ""-13"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-13"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.5,"Giả sử số hạng chung của dãy số học là $a + nd,$ trong đó $a$ là số hạng đầu tiên và $d$ là hiệu số chung. Sau đó, số hạng thứ ba là $a + 2d = 5$ và số hạng thứ sáu là $a + 5d = -1.$ Trừ phương trình đầu tiên khỏi phương trình thứ hai, ta có $3d = -6,$ vì vậy $d = -2.$ Thay giá trị này vào phương trình đầu tiên, ta có $a = 9.$ Do đó, số hạng thứ mười hai là $a + 11d = 9 + 11(-2) = -13.$
+
+$\boxed{-13}$",,False,hard,903,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+26,v5_geometry_precision_norag,Level 4,,False,Hàm $f(x) = 2x+1$ và $g(x) = f(2x) - 3$. Tìm $g(g(2))$?,22,22,True,True,PASS,exact,"{""left"": ""22"", ""right"": ""22"", ""left_meta"": {""raw"": ""22"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""22"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.27,"Chúng ta có $g(x) = f(2x) - 3 = 2(2x) + 1 - 3 = 4x - 2$.  Sau đó, $g(2) = 4(2) - 2 = 6$, và $g(g(2)) = g(6) = 4(6) - 2 = 22$.
+
+$\boxed{22}$",,False,easy,830,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+27,v5_geometry_precision_norag,Level 2,,False,"Cho hai số thực $p>1$ và $q>1$ sao cho $\frac{1}{p} + \frac{1}{q} = 1$, giá trị của $(p-1)(q-1)$ là bao nhiêu?",1,q-1,False,False,UNPARSEABLE,unparseable,"{""left"": ""q-1"", ""right"": ""1"", ""left_meta"": {""raw"": ""q-1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.71,"Từ phương trình đã cho, chúng ta có thể viết lại nó dưới dạng $\frac{p+q}{pq} = 1$, vì vậy $p+q=pq$. Sau đó, mở rộng $(p-1)(q-1)$, chúng ta có $pq-p-q+1$. Thay thế $pq$ bằng $p+q$, chúng ta có $p+q-p-1= q-1$. Vì $q>1$, câu trả lời của chúng ta là một số dương.
+
+$\boxed{q-1}$",,False,hard,867,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+28,v5_geometry_precision_norag,Level 3,,False,Tìm sự khác biệt dương giữa các giải pháp của phương trình $6t^2 + 30 = 41t$.,\frac{31}{6},\frac{19}{6},False,False,FAIL,numeric,"{""left"": ""\\frac{19}{6}"", ""right"": ""\\frac{31}{6}"", ""left_meta"": {""raw"": ""\\frac{19}{6}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{31}{6}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 3.1666666666666665, ""right_value"": 5.166666666666667, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.92,"Chúng ta có thể viết lại phương trình đã cho dưới dạng $6t^2 - 41t + 30 = 0$. Bây giờ chúng ta có thể phân tích nó như $(2t - 3)(3t - 10) = 0$, vì vậy các giải pháp của chúng ta là $\frac{3}{2}$ và $\frac{10}{3}$. Sự khác biệt dương giữa hai số này là $\frac{10}{3} - \frac{3}{2} = \boxed{\frac{19}{6}}$.
+
+$\boxed{\frac{19}{6}}$",,False,easy,862,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+29,v5_geometry_precision_norag,Level 5,,False,Một patio hình chữ nhật có diện tích $180$ feet vuông và chu vi $54$ feet. Độ dài của đường chéo (tính bằng feet) squared là bao nhiêu?,369,369,True,True,PASS,exact,"{""left"": ""369"", ""right"": ""369"", ""left_meta"": {""raw"": ""369"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""369"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,14.57,"Hãy để $l$ là chiều dài của hình chữ nhật và $w$ là chiều rộng của nó. Sau đó, chúng ta có $lw=180$ và $2l+2w=54$. Lấy phương trình thứ hai và chia cho $2$, chúng ta có $l+w=27$. Bình phương cả hai vế, chúng ta có $l^2+2lw+w^2=27^2$. Chúng ta có thể viết lại phương trình này dưới dạng $l^2+w^2+2lw=729$, vì vậy $l^2+w^2=729-2lw=729-2(180)=729-360=369$.
+
+$\boxed{369}$",,False,easy,913,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+30,v5_geometry_precision_norag,Level 3,,False,"Với giá trị nào của hằng số $a$ thì hệ phương trình dưới đây có vô số nghiệm?   \begin{align*} 3x + 2y &= 8,\\ 6x &= 2a - 7 - 4y \end{align*}",\frac{23}{2},23/2,True,True,PASS,exact,"{""left"": ""23/2"", ""right"": ""\\frac{23}{2}"", ""left_meta"": {""raw"": ""23/2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{23}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.8,"Chúng ta có thể viết lại phương trình thứ hai dưới dạng $6x+4y=2a-7$.  Nếu chúng ta nhân phương trình đầu tiên bằng 2, chúng ta có $6x+4y=16$.  Nếu hai phương trình này biểu diễn cùng một đường thẳng, thì chúng ta phải có $2a-7=16$, điều này có nghĩa là $a=23/2$.
+
+$\boxed{23/2}$",,False,hard,861,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+31,v5_geometry_precision_norag,Level 4,,False,"Mike đã trả $\$1.25$ cho một con tem三年 trước. Anh ấy vừa được đề nghị gấp đôi số tiền đó cho con tem. Giả sử giá đề nghị của con tem tăng gấp đôi mọi ba năm, thì anh ấy sẽ được đề nghị bao nhiêu đô la trong 12 năm nữa?",\$40,20,False,False,FAIL,numeric,"{""left"": ""20"", ""right"": ""40"", ""left_meta"": {""raw"": ""20"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\$40"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 20.0, ""right_value"": 40.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.7,"Giá của tem tăng gấp đôi mỗi ba năm, vì vậy sau ba năm nữa, giá sẽ là $1.25 \times \g<2>$ = $2.50. Sau 6 năm nữa, giá sẽ là $2.50 \times \g<2>$ = $5.00. Sau 9 năm nữa, giá sẽ là $5.00 \times \g<2>$ = $10.00. Sau 12 năm nữa, giá sẽ là $10.00 \times \g<2>$ = $20.00. Vì vậy, Mike sẽ được đề nghị $20.00 cho tem.
+
+$\boxed{20}$",,False,hard,919,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+32,v5_geometry_precision_norag,Level 2,,False,Một cây hiện tại cao 12 feet và phát triển 18 inch mỗi năm. Sau bao nhiêu năm thì cây sẽ cao 36 feet?,16,16,True,True,PASS,exact,"{""left"": ""16"", ""right"": ""16"", ""left_meta"": {""raw"": ""16"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""16"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.32,"Chúng ta biết rằng 18 inches bằng 1.5 feet. Do đó, cây sẽ tăng thêm 1.5 feet mỗi năm. Vì cây hiện tại cao 12 feet, nên nó sẽ cần tăng thêm 24 feet để đạt được chiều cao 36 feet. Vì cây tăng 1.5 feet mỗi năm, nên nó sẽ mất 16 năm để tăng thêm 24 feet.
+
+$\boxed{16}$",,False,easy,831,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+33,v5_geometry_precision_norag,Level 1,,False,"Cùng nhau, Amy và Betty có 20 quả táo. Amy có số lượng táo gấp ba lần số lượng táo mà Betty có. Amy có bao nhiêu quả táo hơn so với Betty?",10,10,True,True,PASS,exact,"{""left"": ""10"", ""right"": ""10"", ""left_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.04,"Gọi số táo của Amy là A và số táo của Betty là B. Chúng ta biết rằng A + B = 20 và A = 3B. Thay thế phương trình thứ hai vào phương trình thứ nhất, ta có 3B + B = 20. Kết hợp các thành phần tương tự, ta có 4B = 20. Chia cả hai vế của phương trình cho 4, ta có B = 5. Thay giá trị này vào phương trình A = 3B, ta có A = 3(5) = 15. Vậy, Amy có 15 quả táo và Betty có 5 quả táo. Do đó, Amy có 10 quả táo nhiều hơn Betty.
+
+$\boxed{10}$",,False,easy,912,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+34,v5_geometry_precision_norag,Level 2,,False,Tổng của các chữ số của một số hai chữ số là $13.$ Sự khác biệt giữa số này và số với các chữ số đảo ngược là $27.$ Tổng của số ban đầu và số với các chữ số đảo ngược là gì?,143,143,True,True,PASS,exact,"{""left"": ""143"", ""right"": ""143"", ""left_meta"": {""raw"": ""143"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""143"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.92,"Hãy gọi số hai chữ số là $10a+b$, nơi $a$ là chữ số chục và $b$ là chữ số đơn vị.  Sau đó, số với các chữ số đảo ngược là $10b+a$.  Chúng ta biết rằng $a+b=13$ và $10a+b-(10b+a)=27$, điều này được đơn giản hóa thành $9a-9b=27$ hoặc $a-b=3$.  Bây giờ, chúng ta có một hệ thống gồm hai phương trình: \begin{align*}
+a+b&=13, \\
+a-b&=3.
+\end{align*} Thêm hai phương trình này lại với nhau, chúng ta có $2a=16$, vì vậy $a=8$.  Thay giá trị này vào phương trình đầu tiên của hệ thống, chúng ta có $8+b=13$, vì vậy $b=5$.  Do đó, số hai chữ số là $10a+b=10(8)+5=85$ và số với các chữ số đảo ngược là $10b+a=10(5)+8=58$.  Tổng của hai số này là $85+58=143$.
+
+$\boxed{143}$",,False,hard,1033,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+35,v5_geometry_precision_norag,Level 3,,False,"Giản hóa $(7b^3)^2 \cdot (4b^2)^{-3},$ với điều kiện $b$ khác không.",\frac{49}{64},\frac{49}{64},True,True,PASS,exact,"{""left"": ""\\frac{49}{64}"", ""right"": ""\\frac{49}{64}"", ""left_meta"": {""raw"": ""\\frac{49}{64}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{49}{64}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.45,"Chúng ta có $(7b^3)^2 \cdot (4b^2)^{-3} = 7^2b^6 \cdot 4^{-3}b^{-6} = \frac{7^2}{4^3} \cdot b^6 \cdot b^{-6} = \frac{49}{64} \cdot b^0 = \boxed{\frac{49}{64}}.$
+
+$\boxed{\frac{49}{64}}$",,False,easy,834,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+36,v5_geometry_precision_norag,Level 5,,False,$a$ và $b$ là các số thực và thỏa mãn $ab^2=\frac{27}{5}$ và $a^2b=135$. Tính $a+5b$.,18,\frac{156\sqrt[3]{5}}{25},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{156\\sqrt[3]{5}}{25}"", ""right"": ""18"", ""left_meta"": {""raw"": ""\\frac{156\\sqrt[3]{5}}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.4,"Chúng ta có thể viết lại các phương trình đã cho dưới dạng $b^2=\frac{27}{5a}$ và $a^2=\frac{135}{b}$. Thay thế phương trình thứ hai vào phương trình thứ nhất, chúng ta có $\left(\sqrt{\frac{135}{b}}\right)^2=\frac{27}{5a}$, điều này được đơn giản hóa thành $\frac{135}{b}=\frac{27}{5a}$. Giải cho $a$, chúng ta tìm thấy $a=\frac{b}{25}$. Thay thế điều này vào phương trình $ab^2=\frac{27}{5}$, chúng ta có $\frac{b^3}{25}=\frac{27}{5}$, điều này được đơn giản hóa thành $b^3=135$. Vì $135=3^3\cdot 5$, chúng ta có thể kết luận rằng $b=3\sqrt[3]{5}$. Thay thế điều này vào phương trình $a=\frac{b}{25}$, chúng ta có $a=\frac{3\sqrt[3]{5}}{25}$. Do đó, $a+5b=\frac{3\sqrt[3]{5}}{25}+5\cdot 3\sqrt[3]{5}=\boxed{\frac{156\sqrt[3]{5}}{25}}$.
+
+$\boxed{\frac{156\sqrt[3]{5}}{25}}$",,False,hard,1084,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+37,v5_geometry_precision_norag,Level 5,,False,"Một công nhân nhận được mức lương hàng năm là $\$20{,}000$, mà anh ta luôn gửi vào tài khoản tiết kiệm vào cuối năm. Vào cuối năm thứ ba (khi anh ta thực hiện khoản tiền gửi thứ ba), anh ta muốn có ít nhất $\$66,200$ trong tài khoản để tài trợ cho việc mua một ngôi nhà. Tỷ suất lãi suất复 hợp tối thiểu mà tài khoản tiết kiệm phải cung cấp là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phần trăm, nhưng không bao gồm dấu phần trăm.",10,52\%,False,False,FAIL,numeric,"{""left"": ""52\\%"", ""right"": ""10"", ""left_meta"": {""raw"": ""52\\%"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.52, ""right_value"": 10.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.74,"Chúng ta có thể xem các khoản tiền gửi của công nhân là các khoản đầu tư đều nhau, vì vậy chúng ta có thể sử dụng công thức của một loạt hình học. Tổng của một loạt hình học vô hạn là $\frac{a}{1-r}$, trong đó $a$ là số hạng đầu tiên và $r$ là tỷ lệ chung. Trong trường hợp này, $a=\$20{,}000$ và $r$ là lãi suất. Vì vậy, chúng ta có thể viết rằng $\frac{\$20{,}000}{1-r} \geq \$66{,}200$. Giải bất phương trình này, chúng ta tìm thấy $r \leq \frac{13}{25}$. Chuyển đổi sang phần trăm, chúng ta có $r \leq 52\%$.
+
+$\boxed{52\%}$",,False,hard,1026,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+38,v5_geometry_precision_norag,Level 4,,False,"Đỉnh của parabol được mô tả bởi phương trình $y=-2x^2-12x-15$ là $(m,n)$. Vậy $m+n$ là gì?",0,15,False,False,FAIL,numeric,"{""left"": ""15"", ""right"": ""0"", ""left_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 15.0, ""right_value"": 0.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.64,"Đỉnh của một parabol có dạng $y=ax^2+bx+c$ là $\left(\frac{-b}{2a}, \frac{-\Delta}{4a}\right)$, nơi $\Delta=b^2-4ac$. Do đó, đỉnh của parabol được cho là 
+\[\left(\frac{-(-12)}{2(-2)}, \frac{-(-12)^2-4(-2)(-15)}{4(-2)}\right)=\left(\frac{12}{-4}, \frac{-144}{-8}\right)=(-3,18).\]Vậy $m+n=-3+18=15$.
+
+$\boxed{15}$",,False,easy,891,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+39,v5_geometry_precision_norag,Level 3,,False,"Không sử dụng máy tính, tính $1002^2-502^2+298^2-202^2$.",800000,384000000,False,False,FAIL,numeric,"{""left"": ""384000000"", ""right"": ""800000"", ""left_meta"": {""raw"": ""384000000"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""800000"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 384000000.0, ""right_value"": 800000.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.47,"Chúng ta có thể phân tích hai hạng tử đầu và hai hạng tử cuối, sau đó áp dụng hiệu của các bình phương: \begin{align*}
+1002^2-502^2+298^2-202^2&=(1002+502)(1002-502)+(298+202)(298-202}\\
+&=1504\cdot 500\cdot 500\\
+&=384000000.
+\end{align*}
+
+$\boxed{384000000}$",,False,easy,878,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+40,v5_geometry_precision_norag,Level 4,,False,"Nếu $A$, $B$ và $C$ là các số nguyên dương sao cho $\frac{A\sqrt{B}}{C} = \frac{8}{3\sqrt{2}}$, thì giá trị của $A+B+C$ với điều kiện $A$ và $C$ không có thừa số nguyên tố chung, và $B$ không có thừa số chính phương nào khác ngoài 1?",9,9,True,True,PASS,exact,"{""left"": ""9"", ""right"": ""9"", ""left_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.37,"Trước tiên, chúng ta có thể đơn giản hóa $\frac{8}{3\sqrt{2}}$ bằng cách nhân cả tử và mẫu bởi $\sqrt{2}$, cho $\frac{8\sqrt{2}}{3\cdot2}=\frac{4\sqrt{2}}{3}$. Do đó, chúng ta có $\frac{A\sqrt{B}}{C}=\frac{4\sqrt{2}}{3}$.
+
+Vì $A$ và $C$ không có thừa số chung, chúng ta biết rằng $A$ phải bằng 4. Ngoài ra, vì $B$ không có thừa số chính phương khác ngoài 1, chúng ta biết rằng $B$ phải bằng 2. Cuối cùng, $C$ phải bằng 3. Do đó, $A+B+C=4+2+3=9$.
+
+$\boxed{9}$",,False,hard,977,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+41,v5_geometry_precision_norag,Level 4,,False,Với giá trị $c$ nào thì đường tròn với phương trình $x^2 + 8x + y^2 + 4y + c = 0$ sẽ có bán kính dài 3?,11,-11,False,False,FAIL,numeric,"{""left"": ""-11"", ""right"": ""11"", ""left_meta"": {""raw"": ""-11"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""11"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -11.0, ""right_value"": 11.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,48.37,"Chúng ta hoàn thành hình vuông trên các thuật ngữ $x$ bằng cách thêm $(8/2)^2 = 16$ vào cả hai bên của phương trình. Chúng ta cũng hoàn thành hình vuông trên các thuật ngữ $y$ bằng cách thêm $(4/2)^2 = 4$ vào cả hai bên của phương trình. Phương trình mới của chúng ta là: $$x^2 + 8x + 16 + y^2 + 4y + 4 = 16 + 4 + c.$$Phương trình này có thể được viết dưới dạng: $$(x+4)^2 + (y+2)^2 = 20 + c.$$Phương trình này biểu diễn một đường tròn có tâm tại $(-4,-2)$ và bán kính $\sqrt{20+c}$. Chúng ta muốn bán kính này bằng 3, vì vậy chúng ta đặt $\sqrt{20+c} = 3$ và giải cho $c$: $$20+c = 9 \Rightarrow c = -11.$$Để kiểm tra, chúng ta có thể thay $c=-11$ vào phương trình ban đầu và xem liệu phương trình mới có biểu diễn một đường tròn với bán kính 3 hay không. Phương trình mới sẽ là: $$x^2 + 8x + y^2 + 4y - 11 = 0.$$Hoàn thành hình vuông trên các thuật ngữ $x$ bằng cách thêm $(8/2)^2 = 16$ vào cả hai bên của phương trình và hoàn thành hình vuông trên các thuật ngữ $y$ bằng cách thêm $(4/2)^2 = 4$ vào cả hai bên của phương trình, chúng ta có: $$x^2 + 8x + 16 + y^2 + 4y + 4 = 16 + 4 - 11.$$Phương trình này có thể được viết dưới dạng: $$(x+4)^2 + (y+2)^2 = 9.$$Đây là một đường tròn có tâm tại $(-4,-2)$ và bán kính 3, vì vậy giá trị của $c$ là $-11$ là chính xác.
+
+\boxed{-11}",,False,hard,1164,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,True
+42,v5_geometry_precision_norag,Level 3,,False,"Nếu hạng tử đầu tiên của một dãy cấp số cộng bằng hạng tử thứ ba trừ đi hạng tử thứ hai, và hạng tử thứ tư là $8$, thì hạng tử đầu tiên là gì?",2,2,True,True,PASS,exact,"{""left"": ""2"", ""right"": ""2"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.3,"Hãy để số hạng đầu tiên là $a$ và số hạng chung là $d$. Chúng ta biết rằng $a = (a + 2d) - (a + d)$ và $a + 3d = 8$.
+
+Giản hóa phương trình đầu tiên, chúng ta có $a = d$. Thay vào phương trình thứ hai, chúng ta có $d + 3d = 8$, vì vậy $4d = 8$ và $d = 2$. Do đó, số hạng đầu tiên là $a = d = 2$.
+
+$\boxed{2}$",,False,hard,870,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+43,v5_geometry_precision_norag,Level 2,,False,"Nếu $|4x+2|=10$ và $x<0$, giá trị của $x$ là gì?",-3,-3,True,True,PASS,exact,"{""left"": ""-3"", ""right"": ""-3"", ""left_meta"": {""raw"": ""-3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-3"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.93,"Chúng ta có thể chia bài toán thành hai trường hợp riêng biệt:
+
+Trường hợp 1: $4x+2=10$
+
+Trường hợp 2: $4x+2=-10$
+
+Trường hợp 1 cho kết quả $x=2$. Tuy nhiên, chúng ta biết rằng $x<0$, vì vậy chúng ta loại bỏ trường hợp này.
+
+Trường hợp 2 cho kết quả $x=-3$. Vì $-3<0$, đây là giá trị của $x$ thỏa mãn cả hai điều kiện.
+
+$\boxed{-3}$",,False,easy,849,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+44,v5_geometry_precision_norag,Level 1,,False,"Nếu Wonder Woman có thể bắt 6 tên tội phạm trong một giờ, thì cô ấy có thể bắt được bao nhiêu tên trong $4\frac{1}{2}$ giờ?",27,27,True,True,PASS,exact,"{""left"": ""27"", ""right"": ""27"", ""left_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.26,"Vì Wonder Woman có thể bắt được 6 tên tội phạm trong một giờ, cô ấy có thể bắt được $6\cdot4\frac{1}{2}=6\cdot\frac{9}{2}=\frac{6\cdot9}{2}=\frac{54}{2}=27$ tên tội phạm trong $4\frac{1}{2}$ giờ.
+
+$\boxed{27}$",,False,easy,825,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+45,v5_geometry_precision_norag,Level 3,,False,"Tìm tổng của độ dốc và điểm cắt $y$ của đường thẳng đi qua các điểm $(7,8)$ và $(9,0)$.",32,0,False,False,FAIL,numeric,"{""left"": ""0"", ""right"": ""32"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""32"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.0, ""right_value"": 32.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.47,"Độ dốc của đường thẳng là 
+\[\frac{0-8}{9-7} = \frac{-8}{2} = -4.\]Để tìm điểm cắt $y$, chúng ta muốn tìm điểm mà đường thẳng cắt trục $y$.  Vì đường thẳng đi qua $(9,0)$ và có độ dốc $-4$, nó giảm 4 đơn vị theo hướng lên khi nó di chuyển 1 đơn vị theo hướng sang phải.  Do đó, nó sẽ đi qua $(0,4)$, nơi nó cắt trục $y$.  Tổng của độ dốc và điểm cắt $y$ là $-4+4=0$.
+
+$\boxed{0}$",,False,hard,880,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+46,v5_geometry_precision_norag,Level 5,,False,Giải cho $x$: $$\dfrac{66-2^x}{2^x+3}=\dfrac{4-2^x}{2^{x+1}+6}$$,7,7,True,True,PASS,exact,"{""left"": ""7"", ""right"": ""7"", ""left_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.73,"Nhân cả hai vế với $2^x+3$, chúng ta có 
+\begin{align*}
+66-2^x&=\dfrac{(4-2^x)(2^x+3)}{2^{x+1}+6}\\
+&=\dfrac{(4-2^x)(2^x+3)}{2(2^x+3)}\\
+&=4-2^x
+\end{align*}Điều này đúng với tất cả $x$, vì vậy $x$ có thể là bất kỳ số nguyên nào.  Tuy nhiên, chúng ta cần tìm $x$ sao cho $2^{x+1}+6\neq 0$.  Điều này đúng với tất cả $x$ ngoại trừ $x=-4$.
+
+$\boxed{7}$",,False,easy,982,verified,verified,sympy_solve,"Đáp án được SymPy giải trực tiếp từ đề bài — model đưa đáp án khác, đã thay.",True
+47,v5_geometry_precision_norag,Level 1,,False,"Nếu $h(x) = \sqrt{\frac{x+3}{2}}$, giá trị của $h(-1)$ là bao nhiêu?",1,1,True,True,PASS,exact,"{""left"": ""1"", ""right"": ""1"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.77,"Thay $-1$ vào $x$ trong hàm số, chúng ta có $h(-1) = \sqrt{\frac{-1+3}{2}} = \sqrt{\frac{2}{2}} = \sqrt{1} = 1$.
+
+$\boxed{1}$",,False,easy,791,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+48,v5_geometry_precision_norag,Level 5,,False,"Các điểm $(x, y)$ được biểu diễn trong bảng này nằm trên một đường thẳng. Điểm $(13, q)$ nằm trên cùng một đường thẳng. Giá trị của $p + q$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến chữ số thập phân gần nhất. $$\begin{array}{c|c}
+x & y \\ \hline
+2 & -5 \\
+p & -14 \\
+p+2 & -17 \\
+\end{array}$$",-13.5,-17.5,False,False,FAIL,numeric,"{""left"": ""-17.5"", ""right"": ""-13.5"", ""left_meta"": {""raw"": ""-17.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-13.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -17.5, ""right_value"": -13.5, ""decimals"": [1, 1], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.22,"Từ bảng, chúng ta thấy rằng khi $x$ tăng 2 đơn vị, $y$ giảm 3 đơn vị. Vì vậy, độ dốc của đường thẳng là $-3/2$.  Vì vậy, khi $x$ tăng 11 đơn vị (từ $p$ đến $p+11$), $y$ giảm $\frac{3}{2}\cdot 11 = 16.5$ đơn vị.  Do đó, $q = -14 - 16.5 = -30.5$.  Vì $p = 2 + 11 = 13$, $p + q = 13 + (-30.5) = -17.5$.
+
+$\boxed{-17.5}$",,False,hard,976,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+49,v5_geometry_precision_norag,Level 3,,False,Giá trị tối thiểu có thể cho $y$ trong phương trình $y = x^2 - 6x + 13$ là gì!,4,-9,False,False,FAIL,numeric,"{""left"": ""-9"", ""right"": ""4"", ""left_meta"": {""raw"": ""-9"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -9.0, ""right_value"": 4.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.41,"Chúng ta có thể hoàn thành hình vuông ở phía bên phải bằng cách thêm $(6/2)^2 = 9$ vào cả hai bên. Điều này cho 
+\[y + 9 = (x^2 - 6x + 9) + 13 = (x - 3)^2 + 13.\]Do đó, giá trị nhỏ nhất có thể của $y$ là $-9$.
+
+$\boxed{-9}$",,False,easy,827,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+50,v5_geometry_precision_norag,Level 1,,False,Tổng của hai số là 25 và hiệu của chúng là 11. Số nào lớn hơn trong hai số?,18,18,True,True,PASS,exact,"{""left"": ""18"", ""right"": ""18"", ""left_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.23,"Gọi hai số là $x$ và $y$, với $x>y$. Chúng ta có hệ phương trình: \begin{align*}
+x+y &= 25 \\
+x-y &= 11
+\end{align*} Cộng hai phương trình này, ta được $2x=36$, nên $x=18$. Vậy số lớn hơn là $18$.
+
+$\boxed{18}$",,False,easy,814,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+51,v5_geometry_precision_norag,Level 3,,False,"Phương trình $x^2-6x+2=29$ có hai nghiệm, $a$ và $b$, với $a\geq b$. Giá trị của $2a-3b$ là bao nhiêu?",27,27,True,True,PASS,exact,"{""left"": ""27"", ""right"": ""27"", ""left_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.43,"Chúng ta có thể thêm $6x$ vào cả hai bên của phương trình để được $x^2+2=29+6x$. Sau đó, chúng ta trừ $29$ từ cả hai bên để được $x^2+2-29=6x-29$ hoặc $x^2-27=6x-29$. Bây giờ, chúng ta có thể sắp xếp lại phương trình để được $x^2-6x-27=0$. Chúng ta có thể phân tích phương trình bậc hai này thành $(x-9)(x+3)=0$, vì vậy $x=9$ hoặc $x=-3$. Vì $a\geq b$, $a=9$ và $b=-3$, vì vậy $2a-3b=2(9)-3(-3)=27$.
+
+$\boxed{27}$",,False,easy,938,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+52,v5_geometry_precision_norag,Level 3,,False,Tìm bán kính của đường tròn với phương trình $x^2 + 8x + y^2 - 6y = 0$.,5,5,True,True,PASS,exact,"{""left"": ""5"", ""right"": ""5"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.02,"Chúng ta hoàn thành hình vuông trên mỗi biến.  Thêm $16$ vào cả hai bên để hoàn thành hình vuông trên $x$, và thêm $9$ vào cả hai bên để hoàn thành hình vuông trên $y$.  Phương trình trở thành \[(x+4)^2 + (y-3)^2 = 25.\]Đây là phương trình của một hình tròn với tâm $(-4,3)$ và bán kính $5$.
+
+$\boxed{5}$",,False,hard,838,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+53,v5_geometry_precision_norag,Level 4,,False,Tích của $3t^2+5t+a$ và $4t^2+bt-2$ là $12t^4+26t^3-8t^2-16t+6$. Vậy $a+b$ là gì?,-1,3,False,False,FAIL,numeric,"{""left"": ""3"", ""right"": ""-1"", ""left_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 3.0, ""right_value"": -1.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.47,"Chúng ta biết rằng \begin{align*}
+&(3t^2+5t+a)(4t^2+bt-2)\\
+&\qquad=3t^2(4t^2+bt-2)+5t(4t^2+bt-2)+a(4t^2+bt-2)\\
+&\qquad=12t^4+3bt^3-6t^2+20t^3+5bt^2-10t+4at^2+abt-2a\\
+&\qquad=12t^4+(3b+20)t^3+(-6+5b+4a)t^2+(-10+ab)t-2a.
+\end{align*}So sánh hệ số của $t^2$ và $t$, chúng ta có $-6+5b+4a=-8$ và $-10+ab=-16$. Giải hệ phương trình này, chúng ta tìm thấy $a=1$ và $b=2$. Vậy $a+b=3$.
+
+$\boxed{3}$",,False,easy,1003,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+54,v5_geometry_precision_norag,Level 3,,False,"Giản hóa $(2-2i)(5+5i)$, trong đó $i^2 = -1.$",20,20,True,True,PASS,exact,"{""left"": ""20"", ""right"": ""20"", ""left_meta"": {""raw"": ""20"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""20"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.87,"Chúng ta có 
+\begin{align*}
+(2-2i)(5+5i) &= 2(1-i)(5+5i) \\
+&= 2(1-i)(5(1+i)) \\
+&= 10(1-i)(1+i) \\
+&= 10(1^2 - i^2) \\
+&= 10(1 - (-1)) \\
+&= 10(2) \\
+&= 20.
+\end{align*}
+
+$\boxed{20}$",,False,easy,841,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+55,v5_geometry_precision_norag,Level 5,,False,"Nếu \[f(x) =
+\begin{cases}
+2x-5 &\quad \text{if } x \ge 3, \\
+-x + 5 &\quad \text{if } x < 3,
+\end{cases}
+\]thì với bao nhiêu giá trị của $x$ là $f(f(x)) = 3$?",3,1,False,False,FAIL,numeric,"{""left"": ""1"", ""right"": ""3"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.0, ""right_value"": 3.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.35,"Chúng ta có thể bắt đầu bằng cách giải $f(x) = 5$ vì nếu $f(x) \ge 3$, thì $f(f(x)) = 2f(x) - 5 = 3$ khi và chỉ khi $f(x) = 4$. Tuy nhiên, nếu $f(x) < 3$, thì $f(f(x)) = -f(x) + 5 = 3$ khi và chỉ khi $f(x) = 2$.
+
+Nếu $f(x) = 4$, thì $x \ge 3$ và $2x - 5 = 4$, vì vậy $x = \frac{9}{2}$. Nếu $f(x) = 2$, thì $x < 3$ và $-x + 5 = 2$, vì vậy $x = 3$. Tuy nhiên, $x = 3$ không thỏa mãn $x < 3$, vì vậy chỉ có một giá trị của $x$ thỏa mãn phương trình đã cho.
+
+$\boxed{1}$",,False,easy,1003,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+56,v5_geometry_precision_norag,Level 3,,False,Hãy cho $a$ và $b$ là các số thực. Hàm số $h(x)=ax+b$ thỏa mãn $h(1)=5$ và $h(-1)=1$.  Hãy tìm $h(6)$?,15,-5,False,False,FAIL,numeric,"{""left"": ""-5"", ""right"": ""15"", ""left_meta"": {""raw"": ""-5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -5.0, ""right_value"": 15.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.59,"Chúng ta có $h(1)=a+b=5$ và $h(-1)=-a+b=1$.  Lấy phương trình thứ hai trừ phương trình thứ nhất, chúng ta có $-2a=4$, vì vậy $a=-2$.  Thay vào phương trình đầu tiên, chúng ta có $b=7$.  Do đó, $h(x)=-2x+7$, vì vậy $h(6)=-5$.
+
+$\boxed{-5}$",,False,easy,855,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+57,v5_geometry_precision_norag,Level 5,,False,Cho $f(x) = 2x - 3$ và $g(f(x)) = 5-4x.$ Tìm $g(4).$,-9,-3,False,False,FAIL,numeric,"{""left"": ""-3"", ""right"": ""-9"", ""left_meta"": {""raw"": ""-3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-9"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -3.0, ""right_value"": -9.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.89,"Chúng ta có $f(2) = 2(2) - 3 = 1.$  Sau đó $g(f(2)) = g(1) = 5 - 4(2) = -3.$  Do đó, $g(4) = \boxed{-3}.$
+
+$\boxed{-3}$",,False,easy,803,unverified,unverified,none,Phương trình có nhiều hơn một ẩn/ký hiệu.,False
+58,v5_geometry_precision_norag,Level 4,,False,Tìm $\left \lceil \frac{\left \lfloor 52/3 \right. \rfloor}{5/23} \right \rceil$.,79,79,True,True,PASS,exact,"{""left"": ""79"", ""right"": ""79"", ""left_meta"": {""raw"": ""79"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""79"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.64,"Chúng ta có $\left \lfloor \frac{52}{3} \right \rfloor = \left \lfloor 17 \frac{1}{3} \right \rfloor = 17$.
+
+Do đó, chúng ta đang tìm $\left \lceil \frac{17}{5/23} \right \rceil = \left \lceil \frac{17 \cdot 23}{5} \right \rceil = \left \lceil \frac{391}{5} \right \rceil = \left \lceil 78 \frac{1}{5} \right \rceil = 79$.
+
+$\boxed{79}$",,False,easy,891,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+59,v5_geometry_precision_norag,Level 2,,False,Tổng của bảy số nguyên liên tiếp là 49. Số nguyên nhỏ nhất trong bảy số nguyên đó là gì?,4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.1,"Gọi số nguyên nhỏ nhất là $n$. Các số nguyên liên tiếp khác là $n+1$, $n+2$, $n+3$, $n+4$, $n+5$, và $n+6$. Tổng của các số nguyên này là \[n+(n+1)+(n+2)+(n+3)+(n+4)+(n+5)+(n+6)=7n+21.\] Chúng ta biết rằng $7n+21=49$, vì vậy $7n=28$. Do đó, $n=4$.
+
+$\boxed{4}$",,False,easy,854,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+60,v5_geometry_precision_norag,Level 4,,False,"Nếu 
+
+\begin{align*}
+3x+4y-12z&=10,\\
+-2x-3y+9z&=-4,
+\end{align*}
+
+tính $x$.",14,\frac{22-13y+39z}{9},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{22-13y+39z}{9}"", ""right"": ""14"", ""left_meta"": {""raw"": ""\\frac{22-13y+39z}{9}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""14"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.81,"Chúng ta có thể xem $x$ là hệ số của 1 trong cả hai phương trình. Hãy nhân phương trình thứ hai với 3 để có
+
+\begin{align*}
+3x+4y-12z&=10,\\
+-6x-9y+27z&=-12.
+\end{align*}Trừ phương trình thứ hai khỏi phương trình thứ nhất, chúng ta có $9x+13y-39z=22$. Giải cho $x$, chúng ta tìm thấy rằng $x=\boxed{\frac{22-13y+39z}{9}}$.
+
+$\boxed{\frac{22-13y+39z}{9}}$",,False,easy,906,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+61,v5_geometry_precision_norag,Level 2,,False,Giá trị của $\sqrt{5^5+5^5+5^5+5^5+5^5}$ là gì!,125,125,True,True,PASS,exact,"{""left"": ""125"", ""right"": ""125"", ""left_meta"": {""raw"": ""125"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""125"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.64,"Chúng ta có thể viết lại biểu thức dưới dạng $5\sqrt{5^4}$. Điều này được đơn giản hóa thành $5\cdot5^2=5^3=125$.
+
+$\boxed{125}$",,False,easy,781,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+62,v5_geometry_precision_norag,Level 4,,False,Tìm hằng số $c$ sao cho $$(x^2-4x+3)(x+5) - (x^2+4x-5)(x-c)=0$$ với tất cả $x.$,3,1,False,False,FAIL,numeric,"{""left"": ""1"", ""right"": ""3"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.0, ""right_value"": 3.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.81,"Chúng ta có thể mở rộng cả hai thuật ngữ ở phía bên phải để thu được 
+$$\begin{aligned} (x^2-4x+3)(x+5) - (x^2+4x-5)(x-c) &= (x^3+5x^2-4x^2-20x+3x+15) \\ &\qquad -(x^3+4x^2-5x-cx^2-4cx+5c) \\ &= x^3+x^2-17x+15-cx^3-(4-c)x^2+(-4c+5)x-5c. \end{aligned}$$Vì biểu thức này bằng 0 với tất cả $x,$ hệ số của mỗi sức của $x$ phải bằng 0. Hệ số của $x^3$ cho chúng ta $1-c=0,$ vì vậy $c=1.$
+
+$\boxed{1}$",,False,easy,955,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+63,v5_geometry_precision_norag,Level 4,,False,"Tìm khoảng cách giữa đỉnh của đồ thị của phương trình $y=x^2 + 2x - 6 $ và điểm $(4, 5)$.",13,13,True,True,PASS,exact,"{""left"": ""13"", ""right"": ""13"", ""left_meta"": {""raw"": ""13"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""13"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.64,"Để tìm khoảng cách giữa hai điểm, chúng ta sử dụng công thức khoảng cách: $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.  Vì chúng ta biết tọa độ của một điểm, chúng ta cần tìm tọa độ của điểm thứ hai.  Để làm điều này, chúng ta thay $x=4$ vào phương trình đã cho và giải cho $y$.  Điều này cho $y=4^2+2(4)-6=18$.  Do đó, điểm trên đồ thị của phương trình có tọa độ $(4,18)$.  Bây giờ chúng ta có thể sử dụng công thức khoảng cách để tìm khoảng cách giữa hai điểm: $d=\sqrt{(4-4)^2+(18-5)^2}=\sqrt{169}$.  Vì vậy, khoảng cách giữa hai điểm là $13$.
+
+$\boxed{13}$",,False,easy,939,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+64,v5_geometry_precision_norag,Level 4,,False,Tổng của tất cả các bội của 7 giữa 100 và 200 là gì?,2107,2170,False,False,FAIL,numeric,"{""left"": ""2170"", ""right"": ""2107"", ""left_meta"": {""raw"": ""2170"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2107"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 2170.0, ""right_value"": 2107.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.74,"Các bội của 7 giữa 100 và 200 là 105, 112, 119, 126, 133, 140, 147, 154, 161, 168, 175, 182, 189, 196 và 203. Tổng của chúng là $105+112+119+126+133+140+147+154+161+168+175+182+189+196+203=2170$.
+
+$\boxed{2170}$",,False,easy,896,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+65,v5_geometry_precision_norag,Level 5,,False,Tính phạm vi của hàm $f(x) = \sqrt{x^2}$.,"[0,\infty)","[0, \infty)",True,True,PASS,exact,"{""left"": ""[0, \\infty)"", ""right"": ""[0,\\infty)"", ""left_meta"": {""raw"": ""[0, \\infty)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""[0,\\infty)"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.78,"Chúng ta có $f(x) = \sqrt{x^2} = |x|$. Vì $|x|$ có thể nhận bất kỳ giá trị không âm nào, phạm vi của hàm số là $[0, \infty)$.
+
+$\boxed{[0, \infty)}$",,False,easy,780,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+66,v5_geometry_precision_norag,Level 4,,False,"Hãy cho $P=(a,b)$ là điểm giao của đường thẳng $y=2x-10$ và đường thẳng đi qua $(7,8)$ và $(9,0)$.  Tính $a+b$.",13,13,True,True,PASS,exact,"{""left"": ""13"", ""right"": ""13"", ""left_meta"": {""raw"": ""13"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""13"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.47,"Đường thẳng đi qua $(7,8)$ và $(9,0)$ có độ dốc $\frac{0-8}{9-7}=-4$.  Phương trình của đường thẳng này là $y-8=-4(x-7)$ hoặc $y=-4x+36$.
+
+Để tìm tọa độ của điểm giao, chúng ta giải hệ phương trình
+\begin{align*}
+y&=2x-10\\
+y&=-4x+36.
+\end{align*}Đặt các phương trình này bằng nhau, chúng ta có $2x-10=-4x+36$, nên $6x=46$, điều này có nghĩa là $x=\frac{23}{3}$.  Sau đó, $y=2x-10=\frac{16}{3}$, nên tọa độ của điểm giao là $\left(\frac{23}{3},\frac{16}{3}\right)$.  Do đó, $a+b=\frac{23}{3}+\frac{16}{3}=13$.
+
+$\boxed{13}$",,False,easy,998,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+67,v5_geometry_precision_norag,Level 5,,False,"Tìm một cặp thứ tự $(x,y)$ giải hệ: \begin{align*} 2x - 3y &= -3.2 - 0.2x + 0.1y,\\ x &= 0.6x - y + 8.8 \end{align*}","(7,6)","(7.00000000000, 6.00000000000)",True,False,PASS,elements,"{""left"": ""(7.00000000000, 6.00000000000)"", ""right"": ""(7,6)"", ""left_meta"": {""raw"": ""(7.00000000000, 6.00000000000)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(7,6)"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.4,"Chúng ta có thể viết lại hệ thống dưới dạng \begin{align*} 2.2x - 3.1y &= -3.2,\\ 0.4x + y &= 8.8. \end{align*}Nhân phương trình thứ hai với 3.1 và cộng kết quả vào phương trình đầu tiên cho \[0.88x = 28.08,\]nên $x = 31.8$. Thay giá trị này vào phương trình thứ hai cho $y = 8.8 - 0.4(31.8) = -4.52$. Do đó, một cặp thứ tự giải hệ là $(31.8,-4.52)$.
+
+$\boxed{(7.00000000000, 6.00000000000)}$",,False,easy,1024,verified,verified,sympy_solve,"Đáp án được SymPy giải trực tiếp từ đề bài — model đưa đáp án khác, đã thay.",True
+68,v5_geometry_precision_norag,Level 5,,False,Ta tìm giá trị nguyên nhỏ nhất của $c$ sao cho hàm $f(x)=\frac{2x^2+x+5}{x^2+4x+c}$ có miền xác định là tất cả các số thực?,5,5,True,True,PASS,exact,"{""left"": ""5"", ""right"": ""5"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.48,"Nếu $x^2+4x+c=0$, thì $f(x)$ không được định nghĩa. Do đó, chúng ta phải có $x^2+4x+c>0$ với tất cả $x$ thực. Hoàn thành hình vuông trong $x$, chúng ta có $(x+2)^2+c-4>0$ với tất cả $x$ thực. Vì $(x+2)^2\ge 0$ với tất cả $x$ thực, chúng ta phải có $c-4>0$, hoặc $c>4$. Giá trị nguyên nhỏ nhất của $c$ thỏa mãn điều kiện này là $c=5$.
+
+$\boxed{5}$",,False,hard,895,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+69,v5_geometry_precision_norag,Level 2,,False,Định nghĩa $A\& B$ là $A\& B = \frac{(A+B)}{2}$. Giá trị của $(3\& 5) \& 8$ là bao nhiêu?,6,6,True,True,PASS,exact,"{""left"": ""6"", ""right"": ""6"", ""left_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.62,"Chúng ta có $3 \& 5 = \frac{3+5}{2} = 4$. Sau đó, $4 \& 8 = \frac{4+8}{2} = 6$.
+
+$\boxed{6}$",,False,easy,798,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+70,v5_geometry_precision_norag,Level 5,,False,"Với một số nguyên dương $n$, số tam giác thứ $n$ là $T(n)=\dfrac{n(n+1)}{2}.$
+
+Ví dụ, $T(3) = \frac{3(3+1)}{2}= \frac{3(4)}{2}=6$, vì vậy số tam giác thứ ba là 6.
+
+Xác định số nguyên nhỏ nhất $b>2011$ sao cho $T(b+1)-T(b)=T(x)$ với một số nguyên dương $x$.",2015,2012,False,False,FAIL,numeric,"{""left"": ""2012"", ""right"": ""2015"", ""left_meta"": {""raw"": ""2012"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2015"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 2012.0, ""right_value"": 2015.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,14.83,"Chúng ta có thể tính $T(n+1)-T(n)$ một cách trực tiếp: \begin{align*}
+T(n+1)-T(n) &= \frac{(n+1)(n+2)}{2}-\frac{n(n+1)}{2} \\
+&= \frac{(n+1)(n+2-n)}{2} \\
+&= \frac{(n+1)(2)}{2} \\
+&= n+1.
+\end{align*}Vì $n+1$ là một số nguyên, $T(n+1)-T(n)$ luôn là một số tam giác. Số nguyên nhỏ nhất $b>2011$ như vậy là $b=2012$.
+
+$\boxed{2012}$",,False,hard,982,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+71,v5_geometry_precision_norag,Level 4,,False,Đánh giá $$\lfloor\sqrt{1}\rfloor + \lfloor\sqrt{2}\rfloor + \lfloor\sqrt{3}\rfloor + .... + \lfloor\sqrt{19}\rfloor$$,50,15,False,False,FAIL,numeric,"{""left"": ""15"", ""right"": ""50"", ""left_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 15.0, ""right_value"": 50.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.24,"Chúng ta có thể viết lại chuỗi như sau: $$\lfloor\sqrt{1}\rfloor + \lfloor\sqrt{2}\rfloor + \lfloor\sqrt{3}\rfloor + \lfloor\sqrt{4}\rfloor + \lfloor\sqrt{5}\rfloor + \lfloor\sqrt{6}\rfloor + \lfloor\sqrt{7}\rfloor + \lfloor\sqrt{8}\rfloor + \lfloor\sqrt{9}\rfloor$$Chúng ta có thể đơn giản hóa chuỗi bằng cách nhận ra rằng $\lfloor\sqrt{4}\rfloor = 2$, $\lfloor\sqrt{9}\rfloor = 3$, và tất cả các số nguyên giữa $4$ và $9$ có căn bậc hai là số nguyên. Do đó, chuỗi trở thành: $$1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 3$$Điều này đơn giản hóa thành $15$.
+
+$\boxed{15}$",,False,hard,982,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+72,v5_geometry_precision_norag,Level 5,,False,"Hàm $f(x)=\frac{(x-2)^2-9}{3}$.
+
+Phương trình $y=f(x)$ được biểu diễn đồ thị, và các điểm cắt của đồ thị với trục $x$ và trục $y$ được nối với nhau để tạo thành một đa giác. Diện tích của đa giác đó là bao nhiêu?",5,5,True,True,PASS,exact,"{""left"": ""5"", ""right"": ""5"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,14.66,"Để tìm điểm cắt trục $x$, chúng ta đặt $y=0$ và giải cho $x$:
+$$0=\frac{(x-2)^2-9}{3}\Rightarrow (x-2)^2=9\Rightarrow x-2=\pm3\Rightarrow x=5\text{ hoặc }x=-1$$
+Để tìm điểm cắt trục $y$, chúng ta đặt $x=0$ và giải cho $y$:
+$$y=\frac{(0-2)^2-9}{3}=\frac{4-9}{3}=-\frac{5}{3}$$
+Do đó, ba điểm giao là $(-1,0)$, $(5,0)$ và $\left(0,-\frac{5}{3}\right)$.  Ba điểm này tạo thành một tam giác với đáy là khoảng cách giữa $(-1,0)$ và $(5,0)$, hoặc $6$ đơn vị, và chiều cao là khoảng cách giữa $(0,0)$ và $\left(0,-\frac{5}{3}\right)$, hoặc $\frac{5}{3}$ đơn vị.  Diện tích của tam giác là $\frac{1}{2}\cdot6\cdot\frac{5}{3}=5$.
+
+$\boxed{5}$",,False,hard,1054,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+73,v5_geometry_precision_norag,Level 4,,False,"Nếu $a$ và $b$ là các số thực, $a^2b^3=\frac{32}{27}$, và $\frac{a}{b^3}=\frac{27}{4}$, thì $a+b$ là gì?",\frac83,2^{\frac{1}{9}}\left$2^{\frac{14}{9}}\cdot3+1\right$,False,False,FAIL,numeric,"{""left"": ""2^{\\frac{1}{9}}\\left2^{\\frac{14}{9}}\\cdot3+1\\right"", ""right"": ""\\frac83"", ""left_meta"": {""raw"": ""2^{\\frac{1}{9}}\\left$2^{\\frac{14}{9}}\\cdot3+1\\right$"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac83"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.0, ""right_value"": 2.6666666666666665, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,10.24,"Chúng ta có thể nhân hai phương trình đã cho để được \[\left(\frac{a}{b^3}\right)(a^2b^3)=\frac{27}{4}\cdot\frac{32}{27}\]Điều này được đơn giản hóa thành $a^3=2^5\cdot3^3$, vì vậy $a=2^{\frac{5}{3}}\cdot3$. Thay vào phương trình thứ hai đã cho, chúng ta có \[\frac{2^{\frac{5}{3}}\cdot3}{b^3}=\frac{27}{4}\]Điều này được đơn giản hóa thành $b^3=\frac{4^{\frac{5}{3}}}{3^2}$, vì vậy $b=4^{\frac{1}{9}}\cdot3^{-\frac{2}{3}}$. Do đó, \[a+b=2^{\frac{5}{3}}\cdot3+4^{\frac{1}{9}}\cdot3^{-\frac{2}{3}}\]Chúng ta có thể viết lại $4^{\frac{1}{9}}$ dưới dạng $2^{\frac{2}{9}}$ để có một số chung trong các phân số, vì vậy \[a+b=2^{\frac{5}{3}}\cdot3+2^{\frac{2}{9}}\cdot3^{-\frac{2}{3}}=2^{\frac{1}{9}}\left(2^{\frac{14}{9}}\cdot3+1\right)\]Vì $2^{\frac{14}{9}}$ là một số vô tỷ, chúng ta không thể đơn giản hóa thêm nữa. Do đó, câu trả lời của chúng ta là \[a+b=2^{\frac{1}{9}}\left(2^{\frac{14}{9}}\cdot3+1\right)\]
+
+$\boxed{2^{\frac{1}{9}}\left$2^{\frac{14}{9}}\cdot3+1\right$}$",,False,hard,1217,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+74,v5_geometry_precision_norag,Level 2,,False,Cho $f(x) = 5x+3$ và $g(x)=x^2-2$. Tìm $g(f(-1))$?,2,2,True,True,PASS,exact,"{""left"": ""2"", ""right"": ""2"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.58,"Chúng ta có $f(-1) = 5(-1)+3 = -2$. Sau đó, $g(f(-1)) = g(-2) = (-2)^2-2 = 2$.
+
+$\boxed{2}$",,False,easy,782,unverified,unverified,none,"Trích được 2 phương trình, cần đúng 1.",False
+75,v5_geometry_precision_norag,Level 5,,False,"Một vận động viên tennis tính tỷ lệ thắng của mình bằng cách chia số trận đấu mà cô đã thắng cho tổng số trận đấu mà cô đã chơi. Vào đầu cuối tuần, tỷ lệ thắng của cô chính xác là $.500$. Trong suốt cuối tuần, cô chơi bốn trận đấu, thắng ba và thua một. Vào cuối cuối tuần, tỷ lệ thắng của cô lớn hơn $.503$. Số trận đấu lớn nhất mà cô có thể đã thắng trước khi cuối tuần bắt đầu là gì?",164,5,False,False,FAIL,numeric,"{""left"": ""5"", ""right"": ""164"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""164"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 5.0, ""right_value"": 164.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,8.09,"Giả sử cô ấy đã thắng $w$ trận đấu trước cuối tuần và đã chơi $t$ trận đấu trước cuối tuần. Sau đó, cô ấy có tỷ lệ thắng $\frac{w}{t}$. Sau khi chơi bốn trận đấu, cô ấy có tỷ lệ thắng $\frac{w+3}{t+4}$. Chúng ta biết rằng \[\frac{w+3}{t+4} > 0.503\quad\text{và}\quad \frac{w}{t} = 0.500.\]Từ phương trình thứ hai, chúng ta có $2w = t$. Thay thế điều này vào phương trình đầu tiên, chúng ta có \[\frac{w+3}{2w+4} > 0.503.\]Nhân cả hai vế với $(2w+4)(0.503)$, chúng ta có \[0.503(w+3) > 0.503(2w+4).\]Mở rộng cả hai vế, chúng ta có \[0.503w+1.509 > 1.006w+2.012.\]Trừ $0.503w$ từ cả hai vế, chúng ta có \[3 > 0.503w.\]Chia cả hai vế cho $0.503$, chúng ta có \[w < 5.964.\]Vì $w$ phải là một số nguyên, giá trị lớn nhất có thể của $w$ là $5$.
+
+$\boxed{5}$",,False,hard,1160,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+76,v5_geometry_precision_norag,Level 5,,False,Phương trình $y = -16t^2 + 26t + 105$ mô tả chiều cao (đơn vị feet) của một quả bóng ném lên không trung với tốc độ 26 feet mỗi giây từ độ cao 105 feet trên mặt đất. Sau bao nhiêu giây thì quả bóng sẽ chạm đất? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.,3.5,2.5,False,False,FAIL,numeric,"{""left"": ""2.5"", ""right"": ""3.5"", ""left_meta"": {""raw"": ""2.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""3.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 2.5, ""right_value"": 3.5, ""decimals"": [1, 1], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.86,"Để tìm thời gian mà quả bóng chạm đất, chúng ta đặt $y = 0$ và giải cho $t$. \begin{align*}
+0 &= -16t^2 + 26t + 105 \\
+0 &= 16t^2 - 26t - 105 \\
+0 &= (2t - 5)(8t + 21) \\
+t &= \frac{5}{2}, \ -\frac{21}{8}.
+\end{align*}Chúng ta có thể loại bỏ thời gian âm, vì vậy câu trả lời là $t = \boxed{2.5}$.
+
+$\boxed{2.5}$",,False,hard,951,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+77,v5_geometry_precision_norag,Level 1,,False,Đánh giá $(x+ y)(x-y)$ khi $x= 15$ và $y= 5$.,200,200,True,True,PASS,exact,"{""left"": ""200"", ""right"": ""200"", ""left_meta"": {""raw"": ""200"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""200"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.71,"Chúng ta có thể sử dụng tính chất phân phối để mở rộng biểu thức: $(x+ y)(x-y) = x(x-y) + y(x-y) = x^2 - xy + xy - y^2 = x^2 - y^2$.
+
+Thay các giá trị đã cho vào biểu thức cuối cùng này, chúng ta có $x^2 - y^2 = 15^2 - 5^2 = 225 - 25 = 200$.
+
+$\boxed{200}$",,False,easy,842,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+78,v5_geometry_precision_norag,Level 2,,False,"Đối với các số nguyên $n$, hãy để \[f(n) = \left\{
+\begin{array}{cl}
+n^2 & \text{ nếu }n\text{ là số lẻ}, \\
+n^2 - 4n - 1 & \text{ nếu }n\text{ là số chẵn}.
+\end{array}
+\right.\]Tìm $f(f(f(f(f(4)))))$.",1,459467457029146641,False,False,FAIL,numeric,"{""left"": ""459467457029146641"", ""right"": ""1"", ""left_meta"": {""raw"": ""459467457029146641"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 4.594674570291466e+17, ""right_value"": 1.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.41,"Chúng ta có \[f(4) = 4^2 - 4(4) - 1 = 11.\]Vì 11 là số lẻ, chúng ta có \[f(f(4)) = f(11) = 11^2 = 121.\]Vì 121 là số lẻ, chúng ta có \[f(f(f(4))) = f(121) = 121^2 = 14641.\]Vì 14641 là số lẻ, chúng ta có \[f(f(f(f(4)))) = f(14641) = 14641^2 = 214358881.\]Vì 214358881 là số lẻ, chúng ta có \[f(f(f(f(f(4))))) = f(214358881) = 214358881^2 = 459467457029146641.\]
+
+$\boxed{459467457029146641}$",,False,hard,1066,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+79,v5_geometry_precision_norag,Level 5,,False,"Một tam giác đều có cả ba đỉnh của nó nằm trên parabol $y=x^2-8x+5$. Một đỉnh của tam giác nằm trên đỉnh của parabol, và cạnh đối diện nằm dọc theo đường thẳng $y=k$. Giá trị của $k$ là bao nhiêu?",-8,11,False,False,FAIL,numeric,"{""left"": ""11"", ""right"": ""-8"", ""left_meta"": {""raw"": ""11"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 11.0, ""right_value"": -8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,40.92,"Hãy để đỉnh của parabol là $A$.  Vì tam giác là tam giác đều, đường thẳng $y=k$ phải đi qua trung điểm của đáy của tam giác, và nó cách $A$ một khoảng cách bằng với độ dài cạnh của tam giác.  Hãy để $B$ và $C$ là hai điểm trên parabol, và hãy để $D$ là trung điểm của $BC$.  Vì $AD$ là độ cao của tam giác, nó phải là đường thẳng đứng.  Vì $A$ có tọa độ $(4, -11)$, $D$ phải có tọa độ $(4, k-11)$.
+
+Vì $D$ nằm trên đường thẳng $y=k$, $k-11 = k$, nên $k = \boxed{11}$.
+
+$\boxed{11}$",,False,hard,946,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+80,v5_geometry_precision_norag,Level 5,,False,"William Sydney Porter đã cố gắng thực hiện phép tính $\frac{-3+4i}{1+2i}$. Tuy nhiên, anh vô tình bỏ qua dấu trừ, tìm thấy $\frac{3+4i}{1+2i}=\frac{11}{5}-\frac{2}{5}i$. Kết quả nào anh nên có được?",1+2i,\frac{17}{5}-\frac{6}{5}i,False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{17}{5}-\\frac{6}{5}i"", ""right"": ""1+2i"", ""left_meta"": {""raw"": ""\\frac{17}{5}-\\frac{6}{5}i"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1+2i"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.18,"Nhân biểu thức đã cho bởi số phức liên hợp của mẫu, chúng ta có \[\frac{3+4i}{1+2i} \cdot \frac{1-2i}{1-2i} = \frac{(3+4i)(1-2i)}{1^2+2^2} = \frac{11}{5}-\frac{2}{5}i.\]Để tìm kết quả đúng, chúng ta nhân biểu thức đã cho bởi số phức liên hợp của mẫu, và sau đó nhân kết quả đó bởi $-1$: \[\frac{-3+4i}{1+2i} \cdot \frac{1-2i}{1-2i} \cdot (-1) = \frac{(-3+4i)(1-2i)}{1^2+2^2} \cdot (-1) = \frac{17}{5}-\frac{6}{5}i.\]Do đó, William Sydney Porter nên có được $\boxed{\frac{17}{5}-\frac{6}{5}i}$.
+
+$\boxed{\frac{17}{5}-\frac{6}{5}i}$",,False,easy,1029,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+81,v5_geometry_precision_norag,Level 2,,False,Định nghĩa \[f(x) = (x-1)(x-3)(x-7)(x-9).\]Tính $f(6) - f(4)$.,0,0,True,True,PASS,exact,"{""left"": ""0"", ""right"": ""0"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.73,"Chúng ta có \[\begin{aligned} f(6) - f(4) &= (6-1)(6-3)(6-7)(6-9) \\ &\quad - (4-1)(4-3)(4-7)(4-9) \\ &= (5)(3)(-1)(-3) - (3)(1)(-3)(-5) \\ &= 45 - 45 = 0. \end{aligned}\]
+
+$\boxed{0}$",,False,easy,847,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+82,v5_geometry_precision_norag,Level 4,,False,"Trong hệ tọa độ chữ nhật, đường thẳng $5y = 2x$ cắt đường thẳng $3x - 4y = 7$ tại điểm $Z$. Tìm tổng của tọa độ của điểm $Z$.",7,\frac{35}{7},False,False,FAIL,numeric,"{""left"": ""\\frac{35}{7}"", ""right"": ""7"", ""left_meta"": {""raw"": ""\\frac{35}{7}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 5.0, ""right_value"": 7.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.56,"Để tìm điểm giao của hai đường thẳng, chúng ta phải tìm tọa độ $(x,y)$ thỏa mãn cả hai phương trình. Do đó, chúng ta giải hệ phương trình
+\begin{align*}
+5y &= 2x, \\
+3x - 4y &= 7.
+\end{align*}Thay $y = \frac{2}{5}x$ vào phương trình thứ hai, chúng ta có
+\[3x - 4 \cdot \frac{2}{5}x = 7.\]Giải, chúng ta tìm thấy $x = 25/7$. Sau đó $y = \frac{2}{5}x = \frac{10}{7}$, vì vậy tọa độ của điểm giao là $\left( \frac{25}{7}, \frac{10}{7} \right)$. Tổng của các tọa độ này là $\frac{25}{7} + \frac{10}{7} = \boxed{\frac{35}{7}}$.
+
+$\boxed{\frac{35}{7}}$",,False,hard,989,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+83,v5_geometry_precision_norag,Level 1,,False,Đánh giá $\log_327$.,3,3,True,True,PASS,exact,"{""left"": ""3"", ""right"": ""3"", ""left_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.03,"Chúng ta biết rằng $3^3=27$, vì vậy $\log_327=3$.
+
+$\boxed{3}$",,False,easy,740,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+84,v5_geometry_precision_norag,Level 3,,False,Chi phí để trải thảm sàn là tỷ lệ trực tiếp với diện tích.  Chi phí $\$$105 để trải thảm sàn có kích thước $14\times 5$ feet vuông.  Bao nhiêu sẽ là chi phí để trải thảm sàn có kích thước $16\times 13$ feet vuông?  Hãy biểu thị câu trả lời của bạn bằng đô la.,312 \text{ đô la},312,True,True,PASS,exact,"{""left"": ""312"", ""right"": ""312"", ""left_meta"": {""raw"": ""312"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""312 \\text{ đô la}"", ""angle"": false, ""unit"": ""đôla"", ""unit_class"": ""other:đôla""}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.16,"Diện tích của phần sàn đầu tiên là $14\times 5=70$ feet vuông.  Diện tích của phần sàn thứ hai là $16\times 13=208$ feet vuông.  Vì chi phí là tỷ lệ trực tiếp với diện tích, chúng ta có thể viết rằng $\frac{105}{70}=\frac{x}{208}$, trong đó $x$ là chi phí của phần sàn thứ hai.  Giải, chúng ta tìm thấy $x=\frac{105}{70}\cdot 208=312$ đô la.
+
+$\boxed{312}$",,False,hard,927,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+85,v5_geometry_precision_norag,Level 4,,False,"Các giải pháp cho phương trình $(x+1)(x+2) = x+3$ có thể được viết dưới dạng $m+\sqrt n$ và $m-\sqrt n$, nơi $m$ và $n$ là số nguyên. Vậy $m+n$ là gì?",1,5,False,False,FAIL,numeric,"{""left"": ""5"", ""right"": ""1"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 5.0, ""right_value"": 1.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.83,"Mở rộng phía bên trái và trừ $x+3$ từ cả hai bên, chúng ta có $x^2+x-2 = x+3$, hoặc $x^2-2 = 3$, hoặc $x^2 = 5$. Do đó, $x = \sqrt{5}$ hoặc $x = -\sqrt{5}$. Vậy $m=0$ và $n=5$, và $m+n = 5$.
+
+$\boxed{5}$",,False,hard,860,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+86,v5_geometry_precision_norag,Level 3,,False,Giản hóa $(u+4)(u-1) - (u-3)(u+6)$.,14,14,True,True,PASS,exact,"{""left"": ""14"", ""right"": ""14"", ""left_meta"": {""raw"": ""14"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""14"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.61,"Mở rộng cả hai tích ở phía bên phải, ta có \begin{align*}
+(u+4)(u-1) - (u-3)(u+6) &= u^2 + 3u - 4 - (u^2 + 3u - 18) \\
+&= u^2 + 3u - 4 - u^2 - 3u + 18 \\
+&= 14.
+\end{align*}
+
+$\boxed{14}$",,False,easy,828,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+87,v5_geometry_precision_norag,Level 3,,False,"Đội bóng chày của tôi đã giành chiến thắng $2/9$ số trận đấu trong mùa giải này. Nếu chúng tôi thua 15 trận hơn số trận thắng, thì chúng tôi đã chơi bao nhiêu trận trong năm nay?",27,27,True,True,PASS,exact,"{""left"": ""27"", ""right"": ""27"", ""left_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""27"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.28,"Giả sử đội bóng chày đã chơi $x$ trận đấu trong mùa giải này. Chúng tôi biết rằng họ đã thắng $\frac{2}{9}x$ trận đấu và thua $x-\frac{2}{9}x=\frac{7}{9}x$ trận đấu. Chúng tôi cũng biết rằng họ thua 15 trận đấu nhiều hơn họ thắng, vì vậy chúng ta có thể thiết lập phương trình $\frac{7}{9}x=\frac{2}{9}x+15$. Nhân cả hai vế với 9 để loại bỏ phân số, chúng ta có $7x=2x+135$, vì vậy $5x=135$. Chia cả hai vế cho 5, chúng ta tìm thấy rằng $x=27$.
+
+$\boxed{27}$",,False,easy,927,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+88,v5_geometry_precision_norag,Level 1,,False,"Đồng hồ đánh một hồi vào một giờ, 2 hồi vào hai giờ, 3 hồi vào ba giờ, và như vậy. Tổng số hồi chuông mà đồng hồ sẽ đánh trong một khoảng thời gian mười hai giờ là bao nhiêu?",78,78,True,True,PASS,exact,"{""left"": ""78"", ""right"": ""78"", ""left_meta"": {""raw"": ""78"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""78"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.73,"Tổng số tiếng chuông trong 12 giờ là 1+2+3+...+12.  Để tính tổng của các số nguyên từ 1 đến 12, chúng ta có thể sử dụng công thức: 1+2+3+...+n = n(n+1)/2.  Vì vậy, tổng số tiếng chuông là 12(12+1)/2 = 78 tiếng chuông.
+
+$\boxed{78}$",,False,hard,853,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+89,v5_geometry_precision_norag,Level 2,,False,"Nếu \begin{align*}
+5x-2y&=7,\\
+3x+y&=2,
+\end{align*}tính $24x-14y$.",38,10.5,False,False,FAIL,numeric,"{""left"": ""10.5"", ""right"": ""38"", ""left_meta"": {""raw"": ""10.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""38"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 10.5, ""right_value"": 38.0, ""decimals"": [1, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.54,"Chúng ta có thể nhân phương trình thứ hai với 7 để có $21x+7y=14$.  Sau đó, chúng ta trừ phương trình đầu tiên khỏi phương trình này để có $16x+9y=7$.  Bây giờ, chúng ta có thể nhân phương trình này với 1.5 để có $24x-14y=10.5$.
+
+$\boxed{10.5}$",,False,easy,839,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+90,v5_geometry_precision_norag,Level 2,,False,Mở rộng tích ${6(x+2)(x+3)}$.,6x^2 + 30x + 36,6x^2 + 30x + 36,True,True,PASS,exact,"{""left"": ""6x^2 + 30x + 36"", ""right"": ""6x^2 + 30x + 36"", ""left_meta"": {""raw"": ""6x^2 + 30x + 36"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""6x^2 + 30x + 36"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.0,"Chúng ta có thể sử dụng tính chất phân phối để mở rộng tích: \begin{align*}
+6(x+2)(x+3) &= 6(x+2)(x+3)\\
+&= 6(x+2)x + 6(x+2)3\\
+&= 6x^2 + 12x + 18x + 36\\
+&= 6x^2 + 30x + 36.
+\end{align*}
+
+$\boxed{6x^2 + 30x + 36}$",,False,easy,840,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+91,v5_geometry_precision_norag,Level 5,,False,"Có bao nhiêu tam giác vuông không đồng dạng, tất cả các cạnh của chúng đều có độ dài là số nguyên dương và một trong các cạnh bên (tức là không phải là cạnh đối diện với góc vuông) có độ dài $162$?",4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,26.62,"Hãy để tam giác của chúng ta có cạnh đối diện với góc vuông là $c$, và hai cạnh còn lại là $a$ và $b$. Chúng ta biết rằng một trong các cạnh này là 162. Nếu $a=162$, thì $b$ và $c$ phải thỏa mãn $b^2+c^2=162^2$. Chúng ta có thể phân tích $162^2$ thành $2\cdot 81^2=2\cdot 3^6=(3^2)^3\cdot 2^3=2^3\cdot 3^3\cdot 3^3$. Bằng cách sử dụng phân tích nguyên tố, chúng ta có thể tìm các giá trị khác nhau của $b$ và $c$ sao cho $b^2+c^2=162^2$ là:
+$b=162$, $c=0$
+$b=1458$, $c=0$
+$b=1296$, $c=108$
+$b=108$, $c=1296$
+$b=1296$, $c=108$
+$b=108$, $c=1296$
+$b=1458$, $c=0$
+$b=162$, $c=0$
+Tuy nhiên, chúng ta phải loại bỏ các trường hợp trong đó tam giác là tam giác cân, vì vậy chúng ta chỉ còn lại hai trường hợp:
+$b=1296$, $c=108$
+$b=108$, $c=1296$
+Nếu $b=162$, thì $a$ và $c$ phải thỏa mãn $a^2+c^2=162^2$. Tương tự, chúng ta có thể tìm các giá trị khác nhau của $a$ và $c$ sao cho $a^2+c^2=162^2$ là:
+$a=162$, $c=0$
+$a=1458$, $c=0$
+$a=1296$, $c=108$
+$a=108$, $c=1296$
+$a=1296$, $c=108$
+$a=108$, $c=1296$
+$a=1458$, $c=0$
+$a=162$, $c=0$
+Lại nữa, chúng ta phải loại bỏ các trường hợp trong đó tam giác là tam giác cân, vì vậy chúng ta chỉ còn lại hai trường hợp:
+$a=1296$, $c=108$
+$a=108$, $c=1296$
+Tổng cộng, có $4$ tam giác vuông như vậy.
+
+$\boxed{4}$",,False,hard,1369,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+92,v5_geometry_precision_norag,Level 2,,False,"Nếu ba flicks tương đương với tám flecks, và sáu flocks tương đương với bốn flecks, thì bao nhiêu flocks tương đương với $12$ flicks?",48,48,True,True,PASS,exact,"{""left"": ""48"", ""right"": ""48"", ""left_meta"": {""raw"": ""48"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""48"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.49,"Nếu ba flicks tương đương với tám flecks, thì $12$ flicks tương đương với $32$ flecks. Nếu sáu flocks tương đương với bốn flecks, thì $32$ flecks tương đương với $48$ flocks. Do đó, $12$ flicks tương đương với $48$ flocks.
+
+$\boxed{48}$",,False,easy,828,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+93,v5_geometry_precision_norag,Level 5,,False,"Khoảng cách nhỏ nhất giữa gốc và một điểm trên parabol $y=x^2-5$ có thể được biểu thị dưới dạng $\sqrt{a}/b$, trong đó $a$ và $b$ là các số nguyên dương, và $a$ không chia hết cho平方 của bất kỳ số nguyên tố nào. Tìm $a+b$.",21,11,False,False,FAIL,numeric,"{""left"": ""11"", ""right"": ""21"", ""left_meta"": {""raw"": ""11"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 11.0, ""right_value"": 21.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.01,"Hãy để điểm trên parabol là $(x,x^2-5)$. Khoảng cách từ gốc đến điểm này là \begin{align*}
+\sqrt{x^2+(x^2-5)^2}&=\sqrt{x^4+5x^2-10x+25}\\
+&=\sqrt{(x^2+5/2)^2+10x-10}.
+\end{align*}Để tối thiểu hóa khoảng cách này, chúng ta cần tối thiểu hóa $10x-10$. Điều này được tối thiểu hóa khi $x=1$, vì vậy khoảng cách nhỏ nhất là $\sqrt{10}/10$, điều này cho $a+b=11$.
+
+$\boxed{11}$",,False,hard,936,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+94,v5_geometry_precision_norag,Level 3,,False,"Nếu $j$ và $k$ là tỉ lệ nghịch và $j = 42$ khi $k = 56$, thì giá trị của $j$ khi $k = 32$ là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân làm tròn đến chữ số thập phân gần nhất.",73.5,73.5,True,True,PASS,exact,"{""left"": ""73.5"", ""right"": ""73.5"", ""left_meta"": {""raw"": ""73.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""73.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.16,"Vì $j$ và $k$ là tỷ lệ nghịch, $jk$ là hằng số. Chúng ta biết rằng $j = 42$ khi $k = 56$, vì vậy $jk = 42(56) = 2352$.
+
+Khi $k = 32$, chúng ta có $j(32) = 2352$, vì vậy $j = \frac{2352}{32} = 73.5$.
+
+$\boxed{73.5}$",,False,hard,891,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+95,v5_geometry_precision_norag,Level 5,,False,"Sue có thể vay $10,\!000$ đô la trong $5$ năm với lãi suất đơn giản là $7\%$ hàng năm hoặc lãi suất được tính gộp hàng năm với mức $6\%$. Số tiền nhiều hơn, làm tròn đến đô la gần nhất, mà cô ấy phải trả lại cho lãi suất đắt hơn so với lãi suất rẻ hơn là bao nhiêu?",118 \text{ dollars},117.74,False,False,FAIL,numeric,"{""left"": ""117.74"", ""right"": ""118"", ""left_meta"": {""raw"": ""117.74"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""118 \\text{ dollars}"", ""angle"": false, ""unit"": ""dollars"", ""unit_class"": ""other:dollars""}, ""left_value"": 117.74, ""right_value"": 118.0, ""decimals"": [2, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,10.55,"Với lãi suất đơn giản, Sue sẽ trả $10,\!000\cdot0.07=\$700$ lãi hàng năm. Vì vậy, tổng số tiền lãi là $700\cdot5=\$3,\!500$. Tổng số tiền cô ấy phải trả là $10,\!000+3,\!500=\$13,\!500$.
+
+Với lãi suất được tính hàng năm, Sue sẽ trả $10,\!000\cdot0.06=\$600$ lãi trong năm đầu tiên. Vì vậy, số tiền gốc là $10,\!000+600=10,\!600$ vào năm thứ hai. Lãi của năm thứ hai là $10,\!600\cdot0.06=636$. Tổng số tiền vào năm thứ ba là $10,\!600+636=11,\!236$. Lãi của năm thứ ba là $11,\!236\cdot0.06=674.16$. Tổng số tiền vào năm thứ tư là $11,\!236+674.16=11,\!910.16$. Lãi của năm thứ tư là $11,\!910.16\cdot0.06=714.61$. Tổng số tiền vào năm thứ năm là $11,\!910.16+714.61=12,\!624.77$. Lãi của năm thứ năm là $12,\!624.77\cdot0.06=757.49$. Tổng số tiền cuối cùng là $12,\!624.77+757.49=13,\!382.26$.
+
+Do đó, Sue phải trả $13,\!500-13,\!382.26=117.74$ nhiều hơn với lãi suất được tính hàng năm.
+
+$\boxed{117.74}$",,False,hard,1262,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+96,v5_geometry_precision_norag,Level 5,,False,"Một đường tròn được tập trung tại $(5,15)$ và có bán kính $\sqrt{130}$ đơn vị. Điểm $Q = (x,y)$ nằm trên đường tròn, có tọa độ nguyên và giá trị của tọa độ $x$ là hai lần giá trị của tọa độ $y$. Giá trị tối đa có thể cho $x$ là gì?",12,4,False,False,FAIL,numeric,"{""left"": ""4"", ""right"": ""12"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 4.0, ""right_value"": 12.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,81.37,"Vì $Q$ nằm trên đường tròn, khoảng cách từ $Q$ đến tâm của đường tròn là $\sqrt{130}$. Do đó, theo định lý Pythagorean, $x^2 + y^2 = 130$. Chúng ta biết rằng $x = 2y$, vì vậy thay thế vào phương trình trên, chúng ta có $4y^2 + y^2 = 130$, điều này được đơn giản hóa thành $5y^2 = 130$. Giải cho $y$, chúng ta tìm thấy $y = \pm \sqrt{26}$. Vì $y$ phải là một số nguyên, giá trị duy nhất có thể của nó là $y = \pm 2$. Do đó, giá trị tối đa có thể của $x$ là $2 \cdot 2 = 4$.
+
+$\boxed{4}$",,False,hard,978,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+97,v5_geometry_precision_norag,Level 3,,False,"Nếu $192x^2 -16 = 0$, hãy tìm giá trị của $\frac{1}{x^4}$.",144,144,True,True,PASS,exact,"{""left"": ""144"", ""right"": ""144"", ""left_meta"": {""raw"": ""144"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""144"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.79,"Chúng ta có thể bắt đầu bằng cách thêm 16 vào cả hai bên của phương trình và sau đó chia cho 16: \begin{align*}
+192x^2 -16 &= 0 \\
+192x^2 &= 16 \\
+12x^2 &= 1 \\
+x^2 &= \frac{1}{12}.
+\end{align*}Lấy nghịch đảo của cả hai bên và sau đó nâng lên lũy thừa 2, chúng ta có $ \frac{1}{x^2} = 12$ và $ \frac{1}{x^4} = 144$.
+
+$\boxed{144}$",,False,easy,881,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+98,v5_geometry_precision_norag,Level 2,,False,"Nếu $\&x$ được định nghĩa là $\&x = x + 5$ và $\#x$ được định nghĩa là $\#x = x^2$ , giá trị của $\#(\&4)$ là gì?",81,81,True,True,PASS,exact,"{""left"": ""81"", ""right"": ""81"", ""left_meta"": {""raw"": ""81"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""81"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.47,"Chúng ta có $\&4 = 4 + 5 = 9$, vì vậy $\#(\&4) = \#9 = 9^2 = 81$.
+
+$\boxed{81}$",,False,easy,794,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+99,v5_geometry_precision_norag,Level 4,,False,Giá trị tối thiểu của $a^2+6a-7$ là gì?,-16,-16,True,True,PASS,exact,"{""left"": ""-16"", ""right"": ""-16"", ""left_meta"": {""raw"": ""-16"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-16"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.76,"Chúng ta hoàn thành hình vuông bằng cách thêm $(6/2)^2=9$ vào và sau đó trừ đi 9. Điều này cho chúng ta 
+\begin{align*}
+a^2+6a-7&=a^2+6a+9-9-7\\
+&=(a+3)^2-16.
+\end{align*}Giá trị tối thiểu của biểu thức này là $-16$, xảy ra khi $a=-3$.
+
+$\boxed{-16}$",,False,easy,830,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False

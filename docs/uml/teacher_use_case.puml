@@ -1,0 +1,66 @@
+@startuml
+' ============================================================
+' MathMind-AI — Teacher Use Case Diagram
+' Chỉ vẽ Use Case THỰC TẾ có trong code (backend teacher.py + frontend Teacher*).
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — Teacher" <<System>> {
+  package "Xác thực & Hồ sơ" {
+    usecase "Đăng nhập / Đăng xuất" as UC_AUTH
+    usecase "Quản lý hồ sơ giáo viên" as UC_PROFILE
+  }
+
+  package "Quản lý lớp học" {
+    usecase "Tạo lớp học" as UC_CREATE_CLASS
+    usecase "Chỉnh sửa thông tin lớp học" as UC_EDIT_CLASS
+    usecase "Xóa / lưu trữ lớp học (theo quyền)" as UC_DELETE_CLASS
+    usecase "Quản lý danh sách học sinh" as UC_MANAGE_STUDENTS
+    usecase "Thêm học sinh vào lớp" as UC_ADD_STUDENT
+    usecase "Xóa học sinh khỏi lớp" as UC_REMOVE_STUDENT
+  }
+
+  package "Bài tập" {
+    usecase "Tạo bài tập" as UC_CREATE_ASSIGNMENT
+    usecase "Giao bài tập" as UC_ASSIGN
+    usecase "Quản lý thời hạn bài tập" as UC_DEADLINE
+    usecase "Theo dõi tiến độ hoàn thành" as UC_TRACK_PROGRESS
+    usecase "Xem kết quả học tập" as UC_VIEW_RESULTS
+    usecase "Xem thống kê kết quả lớp học" as UC_CLASS_STATS
+    usecase "Xem lỗi sai thường gặp" as UC_COMMON_ERRORS
+    usecase "Xem lời giải tham khảo" as UC_REFERENCE_SOLUTION
+  }
+
+  package "Hỗ trợ AI (nếu có)" {
+    usecase "Sử dụng AI để tạo câu hỏi và bài tập" as UC_AI_GENERATE
+  }
+}
+
+actor "Teacher" as A_TEACHER
+actor "Admin" as A_ADMIN
+
+A_TEACHER --> UC_AUTH
+A_TEACHER --> UC_PROFILE
+A_TEACHER --> UC_CREATE_CLASS
+A_TEACHER --> UC_EDIT_CLASS
+A_TEACHER --> UC_DELETE_CLASS
+A_TEACHER --> UC_MANAGE_STUDENTS
+A_TEACHER --> UC_ADD_STUDENT
+A_TEACHER --> UC_REMOVE_STUDENT
+A_TEACHER --> UC_CREATE_ASSIGNMENT
+A_TEACHER --> UC_ASSIGN
+A_TEACHER --> UC_DEADLINE
+A_TEACHER --> UC_TRACK_PROGRESS
+A_TEACHER --> UC_VIEW_RESULTS
+A_TEACHER --> UC_CLASS_STATS
+A_TEACHER --> UC_COMMON_ERRORS
+A_TEACHER --> UC_REFERENCE_SOLUTION
+A_TEACHER ..> UC_AI_GENERATE : (dùng API /api/math/solve)
+
+A_ADMIN ..> UC_DELETE_CLASS : (quản trị)
+
+@enduml

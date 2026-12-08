@@ -1,0 +1,305 @@
+{
+  "full_system_test": {
+    "generated_at": "2026-12-03",
+    "environment": {
+      "platform": "win32",
+      "python": "3.10.11",
+      "gpu": "NVIDIA GeForce GTX 1660 Ti",
+      "gpu_memory_mb_total": 6144,
+      "ram_total_mb": 32692.2,
+      "ai_mode": "local_only",
+      "local_backend": "gguf",
+      "local_server_port": 8381,
+      "local_model": "Qwen3-4B-math-v3-merged-Q4_K_M.gguf"
+    },
+    "backend_tests": {
+      "command": "pytest tests/ -q",
+      "total": 380,
+      "passed": 380,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "note": "Toàn bộ backend pytest suite PASS sau khi bổ sung 46 scope-guard tests (39 unit + 7 engine/API/HTTP) và 37 step-builder tests (24 unit + 13 nhóm)."
+    },
+    "frontend_tests": {
+      "vitest": {
+        "files_passed": 8,
+        "tests_passed": 56,
+        "tests_failed": 0,
+        "exit_code": 0,
+        "note": "Cập nhật 2026-12-04: +16 regression tests cho AI Tutor persistence, OCR message và scopeIntent. Cập nhật 2026-12-05: +SolutionHeader/StepList/StepTutor/SolutionGraph, Solver 2-column layout."
+      },
+      "build": "success"
+    },
+    "scope_guard": {
+      "enabled_by_default": true,
+      "benchmark_math_questions": 500,
+      "benchmark_math_passed": 500,
+      "benchmark_math_blocked": 0,
+      "non_math_blocked": 11,
+      "missing_context_clarified": 8,
+      "llm_calls_for_blocked_questions": 0,
+      "backend_tests_added": 46,
+      "note": "Cập nhật 2026-12-05: 500/500 câu toán cho qua (EN va VI), 11/11 outside math blocked, 8/8 missing context clarified; 0 LLM calls for blocked."
+    },
+    "api_inventory": {
+      "routes_total": 104,
+      "routes_app": 99,
+      "routes_docs": 5,
+      "db_tables": 20,
+      "frontend_routes": 30,
+      "frontend_api_paths": 35
+    },
+    "api_actor_tests": {
+      "functional": {
+        "passed": 137,
+        "failed": 0
+      },
+      "auth_matrix": {
+        "passed": 102,
+        "failed": 0,
+        "routes_exercised": 87
+      },
+      "note": "Isolated SQLite test DB; 20 tables created."
+    },
+    "math_tools_eval": {
+      "cases": 36,
+      "passed": 36,
+      "failed": 0,
+      "kind_dispatch_ok": 36,
+      "answer_ok": 36,
+      "safety_blocked": 3,
+      "unsafe_cases": 3,
+      "latency_ms_mean": 27.0,
+      "latency_ms_p95": 106.96,
+      "latency_ms_max": 408.52
+    },
+    "security_checks": {
+      "cases": 18,
+      "passed": 18,
+      "failed": 0,
+      "findings": [],
+      "residual_risks": [
+        "Unauthenticated LLM-cost routes (/api/math/solve, /api/ai/solve, /api/error-detection/check, /api/vision/extract) have no auth or rate limiting.",
+        "Admin can demote their own superuser flag (self-lockout) if the API does not guard the last superuser.",
+        "Teacher send_message does not verify the student belongs to the teacher's class."
+      ]
+    },
+    "rag_eval": {
+      "questions": 100,
+      "top_k": 8,
+      "min_score_gate": 0.45,
+      "recall_at_k": 0.26,
+      "mrr": 0.25,
+      "answer_recall_at_k": 0.26,
+      "answer_mrr": 0.1089,
+      "coverage_at_k": 0.97,
+      "ungated_recall_at_k": 0.26,
+      "ungated_mrr": 0.25,
+      "ungated_answer_recall_at_k": 0.29,
+      "mean_top1_cosine_gate": 0.6892,
+      "by_group_recall": {
+        "algebra": 0.0,
+        "calculus": 0.0,
+        "geometry": 0.85,
+        "number_theory": 0.9,
+        "probability": 0.0,
+        "prealgebra": 0.0,
+        "precalculus_graph": 0.0,
+        "advanced_multistep": 0.0
+      }
+    },
+    "benchmark_500": {
+      "total_questions": 500,
+      "correct": 131,
+      "accuracy": 0.262,
+      "accuracy_percent": 26.2,
+      "difficulty_easy": 0.3626,
+      "medium": 0.3421,
+      "hard": 0.2178,
+      "very_hard": 0.0702,
+      "source_mismatch_method": "exact 111 / sympy 19 / set 1 / empty 5 / mismatch 364",
+      "generated_calculus": {
+        "group": "calculus",
+        "accuracy": 0.5667
+      },
+      "math_test_only": {
+        "group": "MATH",
+        "accuracy": 0.2205
+      },
+      "latency_mean_s": 15.28,
+      "latency_median_s": 13.02,
+      "latency_p95_s": 37.47,
+      "latency_max_s": 67.96,
+      "completion_tokens_mean": 4.21
+    },
+    "pipeline_subset": {
+      "questions": 24,
+      "correct": 5,
+      "accuracy": 0.2083,
+      "accuracy_percent": 20.83,
+      "retrieval_only_failures": 13,
+      "llm_calls": 11,
+      "verification_status_counts": {
+        "verified": 0,
+        "unverified": 11,
+        "missing": 13
+      }
+    },
+    "performance": {
+      "api": {
+        "health": {
+          "requests": 200,
+          "mean_ms": 31.67,
+          "p95_ms": 38.15,
+          "throughput_rps": 248.62,
+          "errors": 0
+        },
+        "math_config": {
+          "requests": 100,
+          "mean_ms": 29.64,
+          "p95_ms": 37.02,
+          "throughput_rps": 261.49,
+          "errors": 0
+        },
+        "math_verify": {
+          "requests": 50,
+          "mean_ms": 46.12,
+          "p95_ms": 56.8,
+          "throughput_rps": 164.49,
+          "errors": 0
+        }
+      },
+      "stability": {
+        "requests": 300,
+        "workers": 8,
+        "statuses_200": 300,
+        "failures": 0,
+        "mean_ms": 30.49,
+        "p95_ms": 37.07,
+        "max_ms": 45.5
+      },
+      "llm_throughput": {
+        "metrics_available": true,
+        "predicted_tokens": 288.0,
+        "predicted_seconds": 17.992,
+        "predicted_tokens_per_s": 16.01,
+        "prompt_tokens_per_s": 25.52,
+        "wall_tokens_per_s": 15.07
+      },
+      "solve_endpoints": {
+        "cases": [
+          {
+            "name": "math_tool_factorial",
+            "status": 200,
+            "provider": "local",
+            "final_answer": "120",
+            "completion_tokens": 37
+          },
+          {
+            "name": "math_tool_gcd",
+            "status": 200,
+            "provider": "local",
+            "final_answer": "6",
+            "completion_tokens": 64
+          },
+          {
+            "name": "math_tool_combination",
+            "status": 200,
+            "provider": "local",
+            "final_answer": "210",
+            "completion_tokens": 64
+          },
+          {
+            "name": "llm_simple",
+            "status": 200,
+            "provider": "local",
+            "final_answer": "56",
+            "completion_tokens": 18
+          }
+        ]
+      },
+      "resources": {
+        "ram_total_mb": 32692.2,
+        "ram_used_mb": 7841.0,
+        "ram_percent": 24.0,
+        "llama_server_rss_mb": 3081.5,
+        "gpu_name": "NVIDIA GeForce GTX 1660 Ti",
+        "gpu_total_mb": 6144,
+        "gpu_used_mb": 2254,
+        "gpu_free_mb": 3713,
+        "gpu_utilization": 1
+      }
+    },
+    "cloud_fallback": {
+      "ai_mode": "local_first",
+      "cloud_fallback_enabled": true,
+      "require_confirmation": true,
+      "on_local_server_error": false,
+      "local_only_blocks_cloud": true,
+      "local_only_generate_denied": true,
+      "real_cloud_call": {
+        "attempted": true,
+        "ok": true,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 4.12,
+        "content": "4"
+      },
+      "configured_providers": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "mistral"
+      ]
+    },
+    "rag_context_fix": {
+      "added": true,
+      "max_rag_context_chars": 3600,
+      "trimming": "drop lowest-ranked whole documents until context fits",
+      "rag_context_smoke": [
+        {
+          "bench_id": "M123",
+          "provider": "local",
+          "evaluation": "PASS",
+          "context_docs_used": 7,
+          "context_docs_retrieved": 8,
+          "context_chars": 3298,
+          "context_trimmed": 1
+        },
+        {
+          "bench_id": "M189",
+          "provider": "local",
+          "evaluation": "PASS",
+          "context_docs_used": 3,
+          "context_docs_retrieved": 15,
+          "context_chars": 3276,
+          "context_trimmed": 12
+        },
+        {
+          "bench_id": "C01",
+          "provider": "local",
+          "evaluation": "PASS",
+          "context_docs_used": 6,
+          "context_docs_retrieved": 16,
+          "context_chars": 3318,
+          "context_trimmed": 10
+        }
+      ]
+    },
+    "step_solver": {
+      "added": "ai_engine/steps (builder all-deterministic) + /api/math/step-tutor + Solver 2-column UI",
+      "unit_tests": {
+        "file": "tests/test_v2_solution_steps.py",
+        "passed": 24,
+        "failed": 0
+      },
+      "group_tests": {
+        "file": "tests/test_v2_solution_steps_groups.py",
+        "passed": 13,
+        "failed": 0
+      },
+      "demo_quadratic": "2x² − 5x + 2 = 0 -> delta=9, roots {1/2; 2}"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "eval_csv": "data\\evaluation\\rag_eval_geometry.csv",
+  "num_questions": 100,
+  "num_evaluated": 100,
+  "num_errors": 0,
+  "use_rag": true,
+  "top_k": 8,
+  "workers": 1,
+  "git_commit": "ed34bac",
+  "prompt_version": "b367df35",
+  "config": {
+    "provider": "local",
+    "fallbacks": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen"
+    ],
+    "models": {
+      "groq": "openai/gpt-oss-120b",
+      "qwen": "qwen-plus",
+      "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ollama": "qwen2.5:7b",
+      "gemini": "gemini-3.6-flash",
+      "mistral": "mistral-small-latest",
+      "cloudflare": "@cf/openai/gpt-oss-120b"
+    },
+    "top_k": 8,
+    "top_k_max": 16,
+    "min_score": 0.25,
+    "max_context_chars": 600,
+    "max_context_chars_hard": 900,
+    "hard_providers": [],
+    "auto_provider_order": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen",
+      "ollama"
+    ],
+    "retrieval_only": "fallback",
+    "reasoning_effort": "auto (không gửi tham số)",
+    "reasoning_effort_hard": "high",
+    "self_consistency": false,
+    "self_consistency_n": 3,
+    "self_consistency_auto_hard": false,
+    "verify_enabled": true,
+    "verify_timeout": 5.0,
+    "provider_timeout": 30.0,
+    "verify_worker": "inline",
+    "solver_first_enabled": true,
+    "rag_gate_cosine": 0.55,
+    "rag_context_show_answers": true,
+    "solve_max_concurrency": 2,
+    "solve_deadline_s": 45.0,
+    "mode_max_tokens": {
+      "learn": 900,
+      "solve": 1800,
+      "hint": 350,
+      "practice": 900,
+      "check": 1000,
+      "challenge": 1200
+    },
+    "local_max_context": 12288,
+    "local_allow_download": false,
+    "local_backend": "gguf",
+    "local_gguf_model": "D:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v3-merged-Q4_K_M.gguf",
+    "local_n_gpu_layers": -1,
+    "local_server_url": "http://127.0.0.1:8381",
+    "local_server_auto_start": true
+  },
+  "accuracy": 0.25,
+  "mean_latency": 45.74,
+  "cache_hit_rate": 0.0,
+  "rag_rate": 0.89,
+  "truncated": 0,
+  "total_tokens": 517207,
+  "verification": {
+    "verified": 1,
+    "failed": 0,
+    "unverified": 87,
+    "verified_rate": 0.01,
+    "failed_rate": 0.0,
+    "unverified_rate": 0.87,
+    "retried": 1,
+    "raw_false_negatives": 0,
+    "raw_false_negative_rate": 0.0,
+    "raw_false_negative_rate_correct": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "by_level": {
+    "Level 1": {
+      "n": 20,
+      "accuracy": 0.35,
+      "mean_latency": 35.35
+    },
+    "Level 2": {
+      "n": 20,
+      "accuracy": 0.35,
+      "mean_latency": 34.27
+    },
+    "Level 3": {
+      "n": 20,
+      "accuracy": 0.3,
+      "mean_latency": 36.71
+    },
+    "Level 4": {
+      "n": 20,
+      "accuracy": 0.25,
+      "mean_latency": 48.49
+    },
+    "Level 5": {
+      "n": 20,
+      "accuracy": 0.0,
+      "mean_latency": 73.88
+    }
+  },
+  "by_provider": {
+    "local": {
+      "n": 100,
+      "accuracy": 0.25
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 21,
+      "accuracy": 0.1429,
+      "mean_latency": 20.44
+    },
+    "hard": {
+      "n": 79,
+      "accuracy": 0.2785,
+      "mean_latency": 52.46
+    }
+  }
+}

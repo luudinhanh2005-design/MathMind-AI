@@ -1,0 +1,41 @@
+﻿id,level,reference,pred_run1,verdict_run1,lat_run1,pred_run2,verdict_run2,lat_run2,pred_run3,verdict_run3,lat_run3,verdict_stable,exact_output_stable,norm_run1,norm_run2,norm_run3,normalized_answer_stable,output_changed_verdict_same,answer_changed_verdict_changed,group
+2996,Level 4,4\sqrt{2},4\sqrt{2},PASS,4.11,4\sqrt{2},PASS,4.26,4\sqrt{2},PASS,4.35,True,True,4\sqrt{2},4\sqrt{2},4\sqrt{2},True,False,False,temp0.2_seed42_solverOFF
+3000,Level 2,-2,-2,PASS,2.26,-2,PASS,2.23,-2,PASS,2.11,True,True,-2,-2,-2,True,False,False,temp0.2_seed42_solverOFF
+3053,Level 2,2\pi,2\pi,PASS,2.96,\pi,FAIL,4.67,\pi,FAIL,4.67,False,False,2\pi,\pi,\pi,False,False,True,temp0.2_seed42_solverOFF
+3060,Level 5,8,27,FAIL,37.54,27,FAIL,35.11,27,FAIL,38.0,True,True,27,27,27,True,False,False,temp0.2_seed42_solverOFF
+3067,Level 2,b=0,0,PASS,4.07,0,PASS,4.42,0,PASS,3.62,True,True,0,0,0,True,False,False,temp0.2_seed42_solverOFF
+3071,Level 1,4,4,PASS,2.84,4,PASS,3.08,4,PASS,3.15,True,True,4,4,4,True,False,False,temp0.2_seed42_solverOFF
+3140,Level 5,"(\tfrac{27}{8}, \tfrac{15}{8})","\left$\frac{7}{2}, \frac{3}{2}\right$",UNPARSEABLE,10.54,"\left$\frac{7}{2}, \frac{3}{2}\right$",UNPARSEABLE,10.14,"\left$\frac{7}{2}, \frac{3}{2}\right$",UNPARSEABLE,11.0,True,True,"\left\frac{7}{2}, \frac{3}{2}\right","\left\frac{7}{2}, \frac{3}{2}\right","\left\frac{7}{2}, \frac{3}{2}\right",True,False,False,temp0.2_seed42_solverOFF
+3148,Level 3,48^\circ,66^\circ,FAIL,14.32,66^\circ,FAIL,12.74,66^\circ,FAIL,11.59,True,True,66,66,66,True,False,False,temp0.2_seed42_solverOFF
+3158,Level 3,300,25,FAIL,14.3,25,FAIL,14.29,25,FAIL,12.33,True,True,25,25,25,True,False,False,temp0.2_seed42_solverOFF
+3175,Level 1,40,60,FAIL,8.18,60,FAIL,7.41,60,FAIL,7.46,True,True,60,60,60,True,False,False,temp0.2_seed42_solverOFF
+3199,Level 4,80,90,FAIL,4.76,90,FAIL,4.91,90,FAIL,4.68,True,True,90,90,90,True,False,False,temp0.2_seed42_solverOFF
+3211,Level 1,25\pi,9\pi,FAIL,4.11,9\pi,FAIL,3.69,9\pi,FAIL,3.65,True,True,9\pi,9\pi,9\pi,True,False,False,temp0.2_seed42_solverOFF
+3241,Level 1,0,0,PASS,1.51,0,PASS,1.53,0,PASS,1.51,True,True,0,0,0,True,False,False,temp0.2_seed42_solverOFF
+3259,Level 4,106^\circ,106^\circ,PASS,5.58,106^\circ,PASS,5.72,106^\circ,PASS,5.52,True,True,106,106,106,True,False,False,temp0.2_seed42_solverOFF
+3264,Level 2,15,15,PASS,19.55,15,PASS,20.02,15,PASS,18.97,True,True,15,15,15,True,False,False,temp0.2_seed42_solverOFF
+3268,Level 3,\dfrac{4}{25},\frac{EF}{EF + FD},UNPARSEABLE,22.85,\frac{EF}{EF + FD},UNPARSEABLE,21.6,\frac{EF}{EF + FD},UNPARSEABLE,20.2,True,True,\frac{EF}{EF + FD},\frac{EF}{EF + FD},\frac{EF}{EF + FD},True,False,False,temp0.2_seed42_solverOFF
+3327,Level 5,22^\circ,22^\circ,PASS,14.76,22^\circ,PASS,15.63,22^\circ,PASS,16.17,True,True,22,22,22,True,False,False,temp0.2_seed42_solverOFF
+3375,Level 5,20+\sqrt{2},18+2\sqrt{2},FAIL,34.4,\frac{27\sqrt{3}}{2},UNPARSEABLE,39.68,18+2\sqrt{2},FAIL,74.65,False,False,18+2\sqrt{2},\frac{27\sqrt{3}}{2},18+2\sqrt{2},False,False,True,temp0.2_seed42_solverOFF
+3387,Level 3,\sqrt{3},\sqrt{3},PASS,3.47,\sqrt{3},PASS,3.29,\sqrt{3},PASS,3.17,True,True,\sqrt{3},\sqrt{3},\sqrt{3},True,False,False,temp0.2_seed42_solverOFF
+3397,Level 4,\sqrt{34},\sqrt{34},PASS,64.92,\sqrt{34},PASS,65.81,\sqrt{34},PASS,60.33,True,True,\sqrt{34},\sqrt{34},\sqrt{34},True,False,False,temp0.2_seed42_solverOFF
+2996,Level 4,4\sqrt{2},6 + 3\sqrt{3},FAIL,10.45,6 + 3\sqrt{3},FAIL,9.5,6 + 3\sqrt{3},FAIL,9.76,True,True,6 + 3\sqrt{3},6 + 3\sqrt{3},6 + 3\sqrt{3},True,False,False,temp0_seed42_solverOFF
+3000,Level 2,-2,-2,PASS,2.38,-2,PASS,2.14,-2,PASS,2.19,True,True,-2,-2,-2,True,False,False,temp0_seed42_solverOFF
+3053,Level 2,2\pi,\pi,FAIL,2.63,\pi,FAIL,2.41,\pi,FAIL,2.42,True,True,\pi,\pi,\pi,True,False,False,temp0_seed42_solverOFF
+3060,Level 5,8,16,FAIL,94.4,16,FAIL,110.65,16,FAIL,111.41,True,True,16,16,16,True,False,False,temp0_seed42_solverOFF
+3067,Level 2,b=0,j,UNPARSEABLE,4.21,j,UNPARSEABLE,3.8,j,UNPARSEABLE,3.93,True,True,j,j,j,True,False,False,temp0_seed42_solverOFF
+3071,Level 1,4,4,PASS,3.51,4,PASS,3.2,4,PASS,3.07,True,True,4,4,4,True,False,False,temp0_seed42_solverOFF
+3140,Level 5,"(\tfrac{27}{8}, \tfrac{15}{8})","\left$\frac{8}{3}, 0 \right$",UNPARSEABLE,20.32,"\left$\frac{8}{3}, 0 \right$",UNPARSEABLE,14.48,"\left$\frac{8}{3}, 0 \right$",UNPARSEABLE,14.52,True,True,"\left\frac{8}{3}, 0 \right","\left\frac{8}{3}, 0 \right","\left\frac{8}{3}, 0 \right",True,False,False,temp0_seed42_solverOFF
+3148,Level 3,48^\circ,132^\circ,FAIL,16.33,132^\circ,FAIL,14.47,132^\circ,FAIL,14.15,True,True,132,132,132,True,False,False,temp0_seed42_solverOFF
+3158,Level 3,300,825,FAIL,62.17,350,FAIL,27.02,825,FAIL,55.29,True,False,825,350,825,False,True,False,temp0_seed42_solverOFF
+3175,Level 1,40,40,PASS,8.69,40,PASS,7.2,40,PASS,7.5,True,True,40,40,40,True,False,False,temp0_seed42_solverOFF
+3199,Level 4,80,90,FAIL,4.56,90,FAIL,4.21,90,FAIL,4.22,True,True,90,90,90,True,False,False,temp0_seed42_solverOFF
+3211,Level 1,25\pi,4\pi,FAIL,3.6,4\pi,FAIL,2.84,4\pi,FAIL,2.96,True,True,4\pi,4\pi,4\pi,True,False,False,temp0_seed42_solverOFF
+3241,Level 1,0,0,PASS,1.92,0,PASS,1.68,0,PASS,1.69,True,True,0,0,0,True,False,False,temp0_seed42_solverOFF
+3259,Level 4,106^\circ,174^\circ,FAIL,4.93,174^\circ,FAIL,4.21,174^\circ,FAIL,4.46,True,True,174,174,174,True,False,False,temp0_seed42_solverOFF
+3264,Level 2,15,15,PASS,24.8,15,PASS,23.39,15,PASS,23.0,True,True,15,15,15,True,False,False,temp0_seed42_solverOFF
+3268,Level 3,\dfrac{4}{25},\left$\frac{CD}{x}\right$^2,UNPARSEABLE,37.46,\left$\frac{CD}{x}\right$^2,UNPARSEABLE,30.47,\left$\frac{CD}{x}\right$^2,UNPARSEABLE,28.26,True,True,\left\frac{CD}{x}\right^2,\left\frac{CD}{x}\right^2,\left\frac{CD}{x}\right^2,True,False,False,temp0_seed42_solverOFF
+3327,Level 5,22^\circ,22^\circ,PASS,17.92,22^\circ,PASS,16.08,22^\circ,PASS,16.62,True,True,22,22,22,True,False,False,temp0_seed42_solverOFF
+3375,Level 5,20+\sqrt{2},17,FAIL,19.74,21,FAIL,148.86,17,FAIL,17.38,True,False,17,21,17,False,True,False,temp0_seed42_solverOFF
+3387,Level 3,\sqrt{3},\sqrt{3},PASS,2.33,\sqrt{3},PASS,2.16,\sqrt{3},PASS,2.17,True,True,\sqrt{3},\sqrt{3},\sqrt{3},True,False,False,temp0_seed42_solverOFF
+3397,Level 4,\sqrt{34},5\sqrt{6},FAIL,42.46,5\sqrt{6},FAIL,20.91,5\sqrt{6},FAIL,20.83,True,True,5\sqrt{6},5\sqrt{6},5\sqrt{6},True,False,False,temp0_seed42_solverOFF

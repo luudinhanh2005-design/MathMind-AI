@@ -1,0 +1,38 @@
+{
+  "requested_total": 500,
+  "actual_total": 500,
+  "by_group": {
+    "algebra": 90,
+    "geometry": 110,
+    "calculus": 60,
+    "probability": 55,
+    "number_theory": 55,
+    "prealgebra": 45,
+    "precalculus_graph": 55,
+    "advanced_multistep": 30
+  },
+  "by_difficulty": {
+    "Easy": 171,
+    "Medium": 114,
+    "Hard": 101,
+    "Very Hard": 114
+  },
+  "by_subject": {
+    "algebra": 120,
+    "geometry": 110,
+    "calculus": 60,
+    "counting_and_probability": 55,
+    "number_theory": 55,
+    "precalculus": 55,
+    "prealgebra": 45
+  },
+  "sources": {
+    "MATH_test": 440,
+    "generated_calculus_sympy_verified": 60
+  },
+  "leakage_control": "exact problem_clean overlap with MATH train removed",
+  "notes": [
+    "MATH has no calculus subject; calculus group is a transparent generated set, every reference computed by SymPy and independently re-checked.",
+    "No question was copied from the training split."
+  ]
+}

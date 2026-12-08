@@ -1,0 +1,47 @@
+{
+  "temp0.2_seed42_solverOFF": {
+    "accs": [
+      0.55,
+      0.5,
+      0.5
+    ],
+    "mean": 0.5166666666666667,
+    "std_sample": 0.028867513459481315,
+    "range": 0.050000000000000044,
+    "verdict_stable": 18,
+    "exact_stable": 18,
+    "norm_stable": 18,
+    "output_changed_verdict_same": 0,
+    "answer_changed_verdict_changed": 2,
+    "unstable_ids": [
+      3053,
+      3375
+    ],
+    "runs": [
+      "task071_repeat01_20261208",
+      "task071_repeat02_20261208",
+      "task071_repeat03_20261208"
+    ]
+  },
+  "temp0_seed42_solverOFF": {
+    "accs": [
+      0.35,
+      0.35,
+      0.35
+    ],
+    "mean": 0.3499999999999999,
+    "std_sample": 6.798699777552591e-17,
+    "range": 0.0,
+    "verdict_stable": 20,
+    "exact_stable": 18,
+    "norm_stable": 18,
+    "output_changed_verdict_same": 2,
+    "answer_changed_verdict_changed": 0,
+    "unstable_ids": [],
+    "runs": [
+      "task072_greedy_repeat01_20261208",
+      "task072_greedy_repeat02_20261208",
+      "task072_greedy_repeat03_20261208"
+    ]
+  }
+}

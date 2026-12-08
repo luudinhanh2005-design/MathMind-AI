@@ -1,0 +1,104 @@
+{
+  "run_id": "task06_solver_off_subset20_20261208",
+  "created_at_epoch": 1796708497.5658867,
+  "dataset": {
+    "path": "reports/geometry_task06/ab_subset_20.csv",
+    "sha256": "9ffb4687ca87367541cb78886aed13bfc585522bf14ade59437a82f8377cf4b5"
+  },
+  "model": {
+    "gguf_model_path": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "model_name": "Qwen3-4B-math-v5-merged-Q4_K_M",
+    "server": {
+      "id": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+      "size": 2491323904,
+      "ftype": "Q4_K - Medium",
+      "path": null,
+      "url": "http://127.0.0.1:8381/v1/models"
+    },
+    "size_bytes": 2497280576,
+    "mtime_epoch": 1796640512.6308835,
+    "sha256": "cbae94b49845e2cb3c38c17862b3626d33812e1a95091816a1bd805ae44ca9f3"
+  },
+  "code": {
+    "git_commit": "unknown",
+    "prompt_version": "c9df9fa1"
+  },
+  "config": {
+    "provider": "local",
+    "fallbacks": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen"
+    ],
+    "models": {
+      "groq": "openai/gpt-oss-120b",
+      "qwen": "qwen-plus",
+      "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ollama": "qwen2.5:7b",
+      "gemini": "gemini-3.6-flash",
+      "mistral": "mistral-small-latest",
+      "cloudflare": "@cf/openai/gpt-oss-120b"
+    },
+    "top_k": 8,
+    "top_k_max": 16,
+    "min_score": 0.45,
+    "max_context_chars": 600,
+    "max_context_chars_hard": 900,
+    "hard_providers": [],
+    "auto_provider_order": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen",
+      "ollama"
+    ],
+    "retrieval_only": "fallback",
+    "reasoning_effort": "auto (không gửi tham số)",
+    "reasoning_effort_hard": "high",
+    "self_consistency": false,
+    "self_consistency_n": 3,
+    "self_consistency_auto_hard": false,
+    "verify_enabled": true,
+    "verify_timeout": 5.0,
+    "provider_timeout": 30.0,
+    "verify_worker": "inline",
+    "solver_first_enabled": true,
+    "rag_gate_cosine": 0.55,
+    "rag_context_show_answers": false,
+    "solve_max_concurrency": 2,
+    "solve_deadline_s": 45.0,
+    "mode_max_tokens": {
+      "learn": 900,
+      "solve": 1800,
+      "hint": 350,
+      "practice": 900,
+      "check": 1000,
+      "challenge": 1200
+    },
+    "local_max_context": 12288,
+    "local_allow_download": false,
+    "local_backend": "gguf",
+    "local_gguf_model": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "local_n_gpu_layers": -1,
+    "local_server_url": "http://127.0.0.1:8381",
+    "local_server_auto_start": true
+  },
+  "args": {
+    "no_rag": true,
+    "no_cache": true,
+    "limit": 20,
+    "top_k": 8,
+    "min_score": null,
+    "provider": "local",
+    "workers": 1
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  }
+}

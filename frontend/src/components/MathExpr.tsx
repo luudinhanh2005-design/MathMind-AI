@@ -16,22 +16,36 @@ interface Props {
 
 /**
  * Render công thức dưới dạng HTML bằng KaTeX (renderToString).
- * Công thức do LLM/người dùng sinh ra có thể sai cú pháp -> lỗi sẽ hiển thị
- * bằng chữ đỏ (throwOnError=false), không bao giờ ném ra React tree.
+ *
+ * Xử lý trường hợp LLM trả về lệnh LaTeX thô (ví dụ \boxed{(1,9)}) mà
+ * không có delimiter $...$ xung quanh: tự bọc vào $...$ để KaTeX render
+ * đúng thay vì in chữ thô lên màn hình.
  */
 export function MathExpr({ expr, displayMode = false, className = "" }: Props) {
   const html = useMemo(() => {
-    try {
-      return katex.renderToString(expr, {
-        throwOnError: false,
-        displayMode,
-        strict: "ignore",
-        trust: false,
-      });
-    } catch (error) {
-      console.warn("KaTeX không render được:", error);
-      return null;
+    const tryRender = (e: string): string | null => {
+      try {
+        return katex.renderToString(e, {
+          throwOnError: false,
+          displayMode,
+          strict: "ignore",
+          trust: false,
+        });
+      } catch {
+        return null;
+      }
+    };
+
+    // Thử render trực tiếp (expr đã có delimiter $...$ hoặc $$...$$)
+    let html = tryRender(expr);
+
+    // Nếu expr là một lệnh LaTeX thô (bắt đầu bằng \) và chưa có delimiter,
+    // tự bọc vào $...$ để KaTeX render đúng công thức toán học.
+    if (!html && expr.trim().startsWith("\\")) {
+      html = tryRender(`$${expr}$`);
     }
+
+    return html;
   }, [expr, displayMode]);
 
   if (html === null) {

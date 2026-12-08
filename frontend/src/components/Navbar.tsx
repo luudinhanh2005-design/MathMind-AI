@@ -10,7 +10,6 @@ export default function Navbar() {
   const links = [
     { path: "/", label: "Trang chủ", requireAuth: false },
     { path: "/solve", label: "Giải toán", requireAuth: false },
-    { path: "/chat", label: "Lịch sử", requireAuth: true },
     { path: "/practice", label: "Luyện tập", requireAuth: true },
     { path: "/studio", label: "Math Studio", requireAuth: false },
     { path: "/vision", label: "Đọc ảnh", requireAuth: false },

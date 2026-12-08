@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState, useEffect } from "react";
-import { Mafs, Coordinates, Plot, Polygon } from "mafs";
+import { Mafs, Coordinates, Plot, Point, Polygon } from "mafs";
 import "mafs/core.css";
 import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import { ViewportReporter } from "../MafsViewport";
@@ -24,6 +24,10 @@ interface Props {
   selectedId: string | null;
   onRangeChange: (range: ViewportRange) => void;
   canvasRef: React.RefObject<HTMLDivElement | null>;
+  /** Điểm cần đánh dấu (nghiệm, đỉnh...) — tuỳ chọn. */
+  points?: { x: number; y: number; label?: string }[];
+  /** Chiều cao canvas (px). */
+  height?: number;
 }
 
 export function GraphCanvas({
@@ -33,6 +37,8 @@ export function GraphCanvas({
   selectedId,
   onRangeChange,
   canvasRef,
+  points = [],
+  height = 520,
 }: Props) {
   const [viewKey, setViewKey] = useState(0);
   const [viewBox, setViewBox] = useState(DEFAULT_VIEWBOX);
@@ -177,7 +183,7 @@ export function GraphCanvas({
       <Mafs
         key={viewKey}
         width="auto"
-        height={520}
+        height={height}
         viewBox={viewBox}
         pan
         zoom={{ min: 0.05, max: 40 }}
@@ -200,6 +206,19 @@ export function GraphCanvas({
         {integralPoints && (
           <Polygon points={integralPoints} color="#4f46e5" weight={0} fillOpacity={0.18} />
         )}
+
+        {points
+          .filter(
+            (point) => Number.isFinite(point.x) && Number.isFinite(point.y)
+          )
+          .map((point, index) => (
+            <Point
+              key={`marked-${point.label || "p"}-${point.x}-${point.y}-${index}`}
+              x={point.x}
+              y={point.y}
+              color="#dc2626"
+            />
+          ))}
 
         {functions.map(({ expr, explicit, paramX, paramY, polar }) => {
           if (!expr.visible) return null;

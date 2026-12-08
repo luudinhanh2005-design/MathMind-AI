@@ -158,67 +158,15 @@ def _strip_condition_tail(text: str) -> str:
 
 
 def answers_equivalent(answer_a: str, answer_b: str) -> bool:
-    """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số."""
-    raw_left = _strip_trailing_units(_strip_condition_tail(answer_a))
-    raw_right = _strip_trailing_units(_strip_condition_tail(answer_b))
-    left = normalize_answer(raw_left)
-    right = normalize_answer(raw_right)
-    if not left or not right:
-        return False
-    if left == right:
-        return True
+    """So sánh đáp án: khớp chuỗi chuẩn hoá hoặc tương đương đại số.
 
-    # So sánh danh sách nghiệm không phân biệt thứ tự: "2,3" == "3,2",
-    # "x=2, x=3" == "{3,2}".
-    def _strip_assignment_list(text: str) -> str:
-        cleaned = []
-        for part in _split_top_level_tokens(str(text)):
-            part = re.sub(
-                r"^\s*\(?[A-Za-z](?:\s*,\s*[A-Za-z])*\)?\s*=\s*", "", part
-            ).strip()
-            if part:
-                cleaned.append(part)
-        return ",".join(cleaned)
+    Chỉ trả ``True`` khi bộ so sánh kết luận chắc chắn ``PASS``. Đáp án
+    ``UNPARSEABLE`` được coi là ``False`` để không thổi phồng accuracy;
+    gọi ``answer_equivalence.compare_answers()`` nếu cần verdict chi tiết.
+    """
+    from answer_equivalence import compare_answers
 
-    left_list = normalize_answer(_strip_assignment_list(left))
-    right_list = normalize_answer(_strip_assignment_list(right))
-    sorted_left = ",".join(sorted(_split_top_level_tokens(left_list)))
-    sorted_right = ",".join(sorted(_split_top_level_tokens(right_list)))
-    if sorted_left and sorted_left == sorted_right:
-        return True
-
-    # "9,11" == "(9,11)" — danh sách có thể có hoặc không có ngoặc đơn.
-    left_pair = re.fullmatch(r"\(([^()]*)\)", left)
-    right_pair = re.fullmatch(r"\(([^()]*)\)", right)
-    left_core = left_pair.group(1).strip() if left_pair else left
-    right_core = right_pair.group(1).strip() if right_pair else right
-    if left_core and left_core == right_core:
-        return True
-
-    left_set = _as_set(raw_left)
-    right_set = _as_set(raw_right)
-    if left_set is not None and right_set is not None:
-        norm_left = sorted(normalize_answer(token) for token in left_set)
-        norm_right = sorted(normalize_answer(token) for token in right_set)
-        if norm_left == norm_right:
-            return True
-
-    # Chấp nhận "x=3", "(a,b)=(2,12)" khi vế còn lại chỉ là giá trị.
-    assignment = re.sub(
-        r"^\(?[a-zA-Z](?:\s*,\s*[a-zA-Z])*\)?\s*=\s*",
-        "",
-        left,
-    )
-    if assignment != left and assignment == right:
-        return True
-
-    try:
-        import sympy
-
-        difference = sympy.simplify(_to_sympy(left) - _to_sympy(right))
-        return bool(difference == 0)
-    except Exception:  # noqa: BLE001 - đáp án chữ/LaTeX lạ: bỏ qua
-        return False
+    return compare_answers(answer_a, answer_b)["verdict"] == "PASS"
 
 
 def normalize_answer(answer: str) -> str:
@@ -321,8 +269,34 @@ def _is_mathy(inner: str) -> bool:
 def _convert_paren_math(text: str) -> str:
     """Chuyển ``( ... )`` / ``[ ... ]`` chứa LaTeX thành $...$ / $$...$$.
 
+    Và bọc ``\\boxed{...}`` trần tả (không có delimiter) vào ``$...$`` để
+    frontend (KaTeX) render đúng công thức toán học.
+
     Ngoặc đơn thuần của văn tiếng Việt ("(3) và (2)") giữ nguyên.
     """
+    # Bước 1: bọc \boxed{...} trần tả vào $...$ (xử lý nested braces).
+    result: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text.startswith("\\boxed{", i):
+            depth = 1
+            j = i + len("\\boxed{")
+            while j < n and depth > 0:
+                if text[j] == "{":
+                    depth += 1
+                elif text[j] == "}":
+                    depth -= 1
+                j += 1
+            if depth == 0:
+                result.append(f"${text[i:j]}$")
+                i = j
+                continue
+        result.append(text[i])
+        i += 1
+    text = "".join(result)
+
+    # Bước 2: xử lý ngoặc đơn/ngoặc vuông chứa LaTeX như cũ.
     i = 0
     n = len(text)
     out: list[str] = []

@@ -1,0 +1,32 @@
+{
+  "pid": 11280,
+  "healthy": true,
+  "waited_s": 4,
+  "returncode": null,
+  "args": [
+    "-m",
+    "D:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v3-merged-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8381",
+    "--alias",
+    "local",
+    "-c",
+    "4096",
+    "--parallel",
+    "1",
+    "-ngl",
+    "24",
+    "-fa",
+    "on",
+    "-t",
+    "10",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "--metrics"
+  ],
+  "model": "D:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v3-merged-Q4_K_M.gguf"
+}

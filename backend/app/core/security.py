@@ -83,7 +83,7 @@ def get_current_user(token: Optional[str] = Depends(oauth2_scheme), db=Depends(g
     except JWTError:
         raise credentials_exception
     user = get_user_by_username(db, username=username)
-    if user is None:
+    if user is None or not user.is_active:
         raise credentials_exception
     return user
 
@@ -101,4 +101,7 @@ def get_current_user_optional(
             return None
     except JWTError:
         return None
-    return get_user_by_username(db, username=username)
+    user = get_user_by_username(db, username=username)
+    if user is None or not user.is_active:
+        return None
+    return user

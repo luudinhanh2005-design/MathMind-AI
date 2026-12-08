@@ -1,0 +1,326 @@
+﻿id,problem_vi,problem_original,solution_vi,reference_answer,labels,level,subject,type,has_diagram,diagram_code
+3071,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,"Hãy để chiều cao của xy lanh thứ hai là $h$ inch.  Thiết lập hai thể tích bằng nhau, chúng ta có $\pi(2^2)(1)=\pi(1^2)(h) \Rightarrow h = \boxed{4}$ inch.",4,,Level 1,geometry,Geometry,False,
+3175,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?","Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?","Độ dài của cạnh thứ ba phải bằng một trong hai cạnh đầu tiên. Để tối đa hóa chu vi, chúng ta đặt cạnh thứ ba bằng 15 cm. Chu vi lúc đó là $15+15+10=\boxed{40}$ centimet.",40,,Level 1,geometry,Geometry,False,
+3241,Tính $\sin 180^\circ$.,Tính $\sin 180^\circ$.,"Xoay điểm $(1,0)$ một góc $180^\circ$ theo chiều kim đồng hồ quanh gốc tọa độ sẽ cho chúng ta điểm $(-1,0)$, vì vậy $\sin 180^\circ = \boxed{0}$.",0,,Level 1,geometry,Geometry,False,
+3211,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,"Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$. [asy]
+size(200); import graph; import markers; defaultpen(linewidth(0.7));
+xaxis(""$x$"",-5,11,Arrows);
+yaxis(""$y$"",-7,7,Arrows);
+draw(Circle((3,1),5));
+dot(Label(""$C(3,1)$"",align=N),(3,1));
+dot(Label(""$(8,1)$"",align=N),(8,1));
+[/asy]","Chúng ta thấy rằng bán kính của đường tròn là $8-3=5$, vì vậy diện tích là $\pi r^2=\boxed{25\pi}$.",25\pi,,Level 1,geometry,Geometry,True,"[asy]
+size(200); import graph; import markers; defaultpen(linewidth(0.7));
+xaxis(""$x$"",-5,11,Arrows);
+yaxis(""$y$"",-7,7,Arrows);
+draw(Circle((3,1),5));
+dot(Label(""$C(3,1)$"",align=N),(3,1));
+dot(Label(""$(8,1)$"",align=N),(8,1));
+[/asy]"
+3053,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,"Chu vi tổng của hình tròn ban đầu là $2\cdot 4 \cdot \pi = 8\pi$.  Đoạn hình tròn quý có chiều dài là $\frac{1}{4}$ của chu vi này, hoặc $\frac{1}{4}\cdot 8\pi = \boxed{2\pi}$ inch.",2\pi,,Level 2,geometry,Geometry,False,
+3264,"Trong tam giác vuông $JKL$ với $\angle JLK = 90^\circ$, chúng ta có $KL = 8$ và $\tan K = \frac{15}{8}$. Tìm $JL$.","Trong tam giác vuông $JKL$ với $\angle JLK = 90^\circ$, chúng ta có $KL = 8$ và $\tan K = \frac{15}{8}$. Tìm $JL$.","Chúng ta biết rằng $\tan K = \frac{JL}{KL} = \frac{JL}{8}$. Sau đó $\frac{JL}{8}=\frac{15}{8}$, vì vậy $JL = \boxed{15}$.",15,,Level 2,geometry,Geometry,False,
+3067,"Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?","Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?","Nếu điểm $(a,b)$ được phản chiếu qua trục $y$, nó sẽ nằm trên điểm $(-a,b)$.  Do đó, $j=-a$ và $k=b$.  Chúng ta đã biết $a+j=0$, và $a+(-a)=0$ vì vậy điều này được thỏa mãn.  Từ $b+k=0$, chúng ta tìm thấy $$b+(b)=0\Rightarrow 2b=0$$ $$\boxed{b=0}$$",b=0,,Level 2,geometry,Geometry,False,
+3000,"Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu?","Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu? [asy]
+draw((-7,0)--(7,0),linewidth(1),Arrows);
+draw((0,-7)--(0,7),linewidth(1),Arrows);
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((i,-.5)--(i,.5),linewidth(1));
+}
+
+for(int i=1; i<6; ++i)
+{
+
+draw((i,-.5)--(i,.5),linewidth(1));
+}
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((-.5,i)--(.5,i),linewidth(1));
+}
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((-.5,-i)--(.5,-i),linewidth(1));
+}
+
+label(""$x$"", (8,0));
+label(""$y$"", (0,8));
+
+[/asy]","Sau khi phản xạ, điểm $A(3,3)$ trở thành $A'(3,-3)$. Sau khi dịch, điểm $A'(3,-3)$ trở thành $A''(1,-3)$. Do đó, $x+y$ bằng $1+(-3)=\boxed{-2}$. Một hình ảnh của các biến đổi được hiển thị dưới đây.
+
+[asy]
+Label f;
+
+f.p=fontsize(6);
+
+xaxis(0,4,Ticks(f, 1.0));
+
+yaxis(-4,4,Ticks(f, 1.0));
+
+dot((3,3));
+dot((3,-3));
+dot((1,-3));
+label(""$A$"", (3,3), W);
+label(""$A'$"", (3,-3), W);
+label(""$A''$"", (1,-3), W);
+[/asy]",-2,,Level 2,geometry,Geometry,True,"[asy]
+draw((-7,0)--(7,0),linewidth(1),Arrows);
+draw((0,-7)--(0,7),linewidth(1),Arrows);
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((i,-.5)--(i,.5),linewidth(1));
+}
+
+for(int i=1; i<6; ++i)
+{
+
+draw((i,-.5)--(i,.5),linewidth(1));
+}
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((-.5,i)--(.5,i),linewidth(1));
+}
+
+for(int i=-5; i<0; ++i)
+{
+
+draw((-.5,-i)--(.5,-i),linewidth(1));
+}
+
+label(""$x$"", (8,0));
+label(""$y$"", (0,8));
+
+[/asy]"
+3387,Tính $\tan 240^\circ$.,Tính $\tan 240^\circ$.,"Hãy để $P$ là điểm trên đường tròn đơn vị cách $(1,0)$ $240^\circ$ theo chiều kim đồng hồ, và hãy để $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây.
+
+[asy]
+pair A,C,P,O,D;
+draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm));
+draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(0.15cm));
+A = (1,0);
+O= (0,0);
+label(""$x$"",(1.2,0),SE);
+label(""$y$"",(0,1.2),NE);
+
+P = rotate(240)*A;
+D = foot(P,A,-A);
+draw(O--P--D);
+draw(rightanglemark(O,D,P,2));
+draw(Circle(O,1));
+label(""$O$"",O,SE);
+label(""$P$"",P,SW);
+//label(""$A$"",A,SE);
+label(""$D$"",D,N);
+[/asy]
+
+Tam giác $POD$ là một tam giác 30-60-90, vì vậy $DO = \frac{1}{2}$ và $DP = \frac{\sqrt{3}}{2}$.  Do đó, tọa độ của $P$ là $\left(-\frac12,-\frac{\sqrt{3}}{2}\right)$, vì vậy $\tan 240^\circ = \frac{\sin240^\circ}{\cos 240^\circ} = \frac{-\sqrt{3}/2}{-1/2} = \boxed{\sqrt{3}}$.",\sqrt{3},,Level 3,geometry,Geometry,False,
+3268,"Trong sơ đồ, hai tam giác được hiển thị có đế song song. Tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.","Trong sơ đồ, hai tam giác được hiển thị có đế song song. Tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường. [asy] path p = (0,0)--dir(-60)--dir(-120)--(0,0);
+draw(p); draw(scale(3)*p);
+label(""4 cm"",dir(-60)--dir(-120),S); label(""10 cm"",3*dir(-60)--3dir(-120),S);
+[/asy]","Do cơ sở song song của chúng ta, chúng ta có thể thấy rằng các góc tương ứng của các tam giác phải đồng nhất. Do đó, bằng cách sử dụng tính tương tự AA, chúng ta thấy rằng hai tam giác này là tương tự.
+
+Nếu hai tam giác tương tự có tỷ lệ cạnh là $r : 1,$ thì tỷ lệ diện tích của chúng phải là $r^2 : 1.$ Trong sơ đồ của chúng ta, chúng ta thấy rằng tỷ lệ của các cạnh của tam giác nhỏ hơn so với các cạnh của tam giác lớn hơn là $\dfrac{4\text{ cm}}{10\text{ cm}} = \dfrac{2}{5}.$ Do đó, tỷ lệ của diện tích là bình phương của tỷ lệ đó, hoặc $\left(\dfrac{2}{5}\right)^2 = \boxed{\dfrac{4}{25}}.$",\dfrac{4}{25},,Level 3,geometry,Geometry,True,"[asy] path p = (0,0)--dir(-60)--dir(-120)--(0,0);
+draw(p); draw(scale(3)*p);
+label(""4 cm"",dir(-60)--dir(-120),S); label(""10 cm"",3*dir(-60)--3dir(-120),S);
+[/asy]"
+3148,"Các độ cao $\overline{AX}$ và $\overline{BY}$ của tam giác nhọn $ABC$ cắt nhau tại $H$. Nếu $\angle AHB = 132^\circ$, thì $\angle ACB$ là gì?","Các độ cao $\overline{AX}$ và $\overline{BY}$ của tam giác nhọn $ABC$ cắt nhau tại $H$.  Nếu $\angle AHB = 132^\circ$, thì $\angle ACB$ là gì?","Trước tiên, chúng ta xây dựng một sơ đồ:
+
+[asy]
+
+size(150); defaultpen(linewidth(0.8));
+
+pair B = (0,0), C = (3,0), A = (1.4,2), P = foot(A,B,C), Q = foot(B,A,C),H = intersectionpoint(B--Q,A--P);
+
+draw(A--B--C--cycle);
+
+draw(A--P^^B--Q);
+
+label(""$A$"",A,N); label(""$B$"",B,W); label(""$C$"",C,E); label(""$X$"",P,S); label(""$Y$"",Q,E); label(""$H$"",H,NW);
+
+draw(rightanglemark(C,P,H,3.5));
+
+draw(rightanglemark(H,Q,C,3.5));
+
+[/asy]
+
+Từ tứ giác $CXHY$, chúng ta có  \begin{align*}
+\angle ACB = \angle XCY &= 360^\circ - \angle HXC - \angle YHX - \angle CYH \\
+&= 360^\circ - 90^\circ - \angle YHX - 90^\circ\\
+&= 180^\circ - \angle YHX.
+\end{align*}Vì $\angle YHX = \angle AHB$, chúng ta có $\angle ACB = 180^\circ - \angle YHX = \boxed{48^\circ}$.",48^\circ,,Level 3,geometry,Geometry,False,
+3158,"Trong đa giác hình mũi tên được hiển thị dưới đây, các góc tại đỉnh $A$, $C$, $D$, $E$ và $F$ là góc vuông, $BC = FG = 5$, $CD = FE = 20$, $DE = 10$ và $AB = AG$. Tìm diện tích của đa giác $ABCDEFG$.","Trong đa giác hình mũi tên được hiển thị dưới đây, các góc tại đỉnh $A$, $C$, $D$, $E$ và $F$ là góc vuông, $BC = FG = 5$, $CD = FE = 20$, $DE = 10$ và $AB = AG$. Tìm diện tích của đa giác $ABCDEFG$.","Tứ giác $CDEF$ là một hình chữ nhật với diện tích $CD \cdot DE = 20 \cdot 10 = 200$.  Tam giác $ABG$ là một tam giác vuông cân với cạnh hypotenuse $BG = 5 + 10 + 5 = 20$.  Do đó, $AB = BG/\sqrt{2} = 20/\sqrt{2} = 10 \sqrt{2}$, vì vậy tam giác $ABG$ có diện tích $AB^2/2 = (10 \sqrt{2})^2/2 = 100$.  Do đó, diện tích của đa giác $ABCDEFG$ là $200 + 100 = \boxed{300}$.",300,,Level 3,geometry,Geometry,False,
+3259,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?","Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$.  Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?","Trước tiên, chúng ta xây dựng một sơ đồ:
+
+[asy]
+
+size(150); defaultpen(linewidth(0.8));
+
+pair B = (0,0), C = (3,0), A = (1.8,2), P = foot(A,B,C), Q = foot(B,A,C),H = intersectionpoint(B--Q,A--P);
+
+draw(A--B--C--cycle);
+
+draw(A--P^^B--Q);
+
+label(""$A$"",A,N); label(""$B$"",B,W); label(""$C$"",C,E); label(""$D$"",P,S); label(""$E$"",Q,E); label(""$H$"",H,NW);
+
+draw(rightanglemark(C,P,H,3.5));
+
+draw(rightanglemark(H,Q,C,3.5));
+
+[/asy]
+
+Chúng ta có $\angle AHB = \angle DHE$, và từ tứ giác $CDHE$, chúng ta có  \begin{align*}
+\angle DHE &= 360^\circ - \angle HEC - \angle ECD - \angle CDH \\
+&= 360^\circ - 90^\circ - \angle ACB - 90^\circ\\
+&= 180^\circ - \angle ACB.
+\end{align*}Từ tam giác $ABC$, chúng ta có $180^\circ - \angle ACB = \angle BAC + \angle ABC = 54^\circ + 52^\circ = \boxed{106^\circ}$.",106^\circ,,Level 4,geometry,Geometry,False,
+3199,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?","Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu? [asy]
+
+size(120); defaultpen(linewidth(0.8));
+picture p; real r = 3^.5/2;
+pair A = expi(-pi/6); draw(p, circle(A, r)); draw(p, (A.x,A.y - r) -- (-A.x,A.y - r));
+add(p); add(rotate(120)*p); add(rotate(240)*p);
+[/asy]","Chúng ta chia chiếc đai thành sáu mảnh, ba nơi chiếc đai không chạm vào vòng tròn và ba nơi nó có.
+
+Trước tiên, hãy xem xét phần của chiếc đai không chạm vào vòng tròn.  Mỗi đoạn có chiều dài bằng hai bán kính, hoặc $20$ cm.  Có ba đoạn như vậy, hoặc $60$ cm tổng cộng.
+
+Bây giờ hãy xem xét phần của chiếc đai chạm vào vòng tròn.  Vì có ba vòng tròn, chiếc đai sẽ chạm vào mỗi vòng tròn trong $\frac{1}{3}$ chu vi của nó.  Vì nó làm điều này ba lần, đây là chiều dài của các đoạn kết hợp, mà là chu vi của một vòng tròn đầy đủ, mà là $20\pi$ cm đối với một vòng tròn có bán kính $10$ cm.
+
+Do đó, chiều dài của chiếc đai là $60 + 20\pi$ cm.  Từ đây chúng ta kết luận rằng $a = 60$ và $b = 20,$ và như vậy $a+b = \boxed{80}.$",80,,Level 4,geometry,Geometry,True,"[asy]
+
+size(120); defaultpen(linewidth(0.8));
+picture p; real r = 3^.5/2;
+pair A = expi(-pi/6); draw(p, circle(A, r)); draw(p, (A.x,A.y - r) -- (-A.x,A.y - r));
+add(p); add(rotate(120)*p); add(rotate(240)*p);
+[/asy]"
+3397,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?","Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$? [asy]
+size(100); defaultpen(linewidth(0.8)); dotfactor=4;
+draw((0,-0.5)--(0,3)--(5,3)--(5,-0.5)--cycle);
+filldraw((0,0)--(-2,-2)--(3,-2)--(5,0)--cycle,white,defaultpen);
+draw((1.5,0)--(3.5,0)--(3.5,2)--(1.5,2)--cycle);
+draw((1.5,0)--(1.6,-0.5)--(3.5,0));
+dot(""$B$"",(1.5,0),SW); dot(""$A$"",(3.5,0),SE); dot(""$C$"",(1.5,2),W); dot(""$D$"",(3.5,2),E); dot(""$P$"",(1.6,-0.5),S);
+[/asy]","Vì đoạn thẳng $AD$ vuông góc với mặt phẳng $PAB$, góc $PAD$ là một góc vuông. Trong tam giác vuông $PAD, PA=3 \mbox{ và }AD=AB=5$. Theo Định lý Pythagorean $PD = \sqrt{3^2+5^2}=\boxed{\sqrt{34}}$. Thực tế là $PB=4$ không cần thiết.",\sqrt{34},,Level 4,geometry,Geometry,True,"[asy]
+size(100); defaultpen(linewidth(0.8)); dotfactor=4;
+draw((0,-0.5)--(0,3)--(5,3)--(5,-0.5)--cycle);
+filldraw((0,0)--(-2,-2)--(3,-2)--(5,0)--cycle,white,defaultpen);
+draw((1.5,0)--(3.5,0)--(3.5,2)--(1.5,2)--cycle);
+draw((1.5,0)--(1.6,-0.5)--(3.5,0));
+dot(""$B$"",(1.5,0),SW); dot(""$A$"",(3.5,0),SE); dot(""$C$"",(1.5,2),W); dot(""$D$"",(3.5,2),E); dot(""$P$"",(1.6,-0.5),S);
+[/asy]"
+2996,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.","Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.","Một tấm giấy hình tròn với bán kính 6 inch có chu vi là $2\pi r = 2 \pi (6) = 12\pi$ inch. Vì tấm giấy này được cắt thành 3 phần bằng nhau, mỗi phần phải có độ dài cung là $1/3$ so với hình tròn ban đầu, vì vậy mỗi phần có độ dài cung là $4\pi$ inch. Vì cách một hình nón được hình thành, bán kính ban đầu của hình tròn nay trở thành độ cao xiên của hình nón và độ dài cung trở thành chu vi của đáy hình nón. Nếu chúng ta đặt bán kính của đáy hình nón là $R$, thì chúng ta biết rằng chu vi $4\pi$ phải bằng $2\pi R$, vì vậy $2 \pi R = 4 \pi$. Chia cả hai bên của phương trình này cho $2\pi$, chúng ta thấy rằng bán kính của đáy hình nón là $2$ inch.
+
+Chúng ta sau đó nhận thấy rằng bán kính của đáy, độ cao của hình nón và độ cao xiên của hình nón tạo thành một tam giác vuông nơi độ cao xiên là cạnh гипотenua. Vì chúng ta biết cả bán kính và độ cao xiên, chúng ta có thể sử dụng Định lý Pythagorean để tìm độ cao $h$ của hình nón. Chúng ta có rằng $2^2 + h^2 = 6^2$, vì vậy $h^2=32$. Lấy căn bậc hai của cả hai bên, chúng ta thấy rằng $h=\sqrt{32}=\boxed{4\sqrt{2}}$ inch.",4\sqrt{2},,Level 4,geometry,Geometry,False,
+3140,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","Trước tiên, chúng tôi tính toán diện tích của $ABCD.$ Một cách nhanh chóng để làm như vậy (ngoài công thức shoelace) là vẽ hình chữ nhật với các đỉnh $A=(0,0),$ $(0,3),$ $(4,3),$ và $(4,0),$ và chia phần của hình chữ nhật ngoài $ABCD$ thành các hình vuông và tam giác thẳng, như được hiển thị: [asy] size(5cm); draw((-1,0)--(5,0),EndArrow); draw((0,-1)--(0,4),EndArrow); label(""$x$"",(5,0),E); label(""$y$"",(0,4),N); for (int i=1; i<=4; ++i) { draw((i,-.15)--(i,.15)); if (i < 4) draw((-.15,i)--(.15,i)); } pair A=(0,0), B=(1,2), C=(3,3), D=(4,0); draw(A--B--C--D--A); draw((0,0)--(0,3)--(4,3)--(4,0)--cycle,dashed); draw((0,2)--(1,2)--(1,3),dashed); dot(""$A$"",A,SW); dot(""$B$"",B,NW); dot(""$C$"",C,N); dot(""$D$"",D,S); [/asy] Sau đó \[[ABCD] = 12 - 2 \cdot 1 - 1 - \tfrac32 = \tfrac{15}2.\] Do đó, hai mảnh của $ABCD$ phải mỗi có diện tích $\tfrac12 \cdot \tfrac{15}2 = \tfrac{15}4.$
+
+Hãy để $E$ là điểm mà đường thẳng qua $A$ giao với $\overline{CD},$ như được hiển thị:
+[asy] size(5cm); draw((-1,0)--(5,0),EndArrow); draw((0,-1)--(0,4),EndArrow); label(""$x$"",(5,0),E); label(""$y$"",(0,4),N); for (int i=1; i<=4; ++i) { draw((i,-.15)--(i,.15)); if (i < 4) draw((-.15,i)--(.15,i)); } pair A=(0,0), B=(1,2), C=(3,3), D=(4,0); draw(A--B--C--D--A); dot(""$A$"",A,SW); dot(""$B$"",B,NW); dot(""$C$"",C,N); dot(""$D$"",D,S); pair E=(27/8,15/8); draw(A--E,dotted); dot(""$E$"",E,NNE); [/asy]
+Tam giác $\triangle AED$ phải có diện tích $\tfrac{15}{4}.$ Chúng tôi có $AD = 4,$ nên đặt $h$ để chỉ độ dài của độ cao từ $E$ đến $\overline{AD},$ chúng tôi phải có \[\tfrac12 \cdot 4 \cdot h = [\triangle AED] = \tfrac{15}{4}.\] Do đó, $h = \tfrac{15}{8}.$ Vì vậy, $E = (t, \tfrac{15}{8})$ cho một số giá trị của $t.$
+
+Vì $C=(3,3)$ và $D=(4,0),$ độ dốc của $\overline{CD}$ là $\tfrac{0-3}{4-3} = -3,$ nên dạng điểm-độ dốc của phương trình đường thẳng $CD$ là $y - 0 = -3(x-4),$ hoặc đơn giản là $y = -3x + 12.$ Khi $y = \tfrac{15}{8},$ chúng tôi nhận được $\tfrac{15}{8} = -3x + 12,$ và vì vậy $x = \tfrac{27}{8}.$ Do đó, $E = \boxed{(\tfrac{27}{8}, \tfrac{15}{8})}.$","(\tfrac{27}{8}, \tfrac{15}{8})",,Level 5,geometry,Geometry,False,
+3327,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.","Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$.  Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$.  Tìm $\angle OBC$ theo độ.","Vì $O$ là tâm của đường tròn đi qua $A$, $B$ và $C$, $\angle BOC = 2 \angle BAC = 2 \cdot 68^\circ = 136^\circ$.
+
+[asy]
+unitsize(1.5 cm);
+
+pair A, B, C, O;
+
+A = (1,2);
+B = (0,0);
+C = (3,0);
+O = circumcenter(A,B,C);
+
+draw(A--B--C--cycle);
+draw(circumcircle(A,B,C));
+draw(B--O--C);
+
+label(""$A$"", A, N);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+dot(""$O$"", O, N);
+[/asy]
+
+Vì $BO = CO$ (cả hai đều bằng bán kính của đường tròn ngoại tiếp tam giác $ABC$), tam giác $BOC$ là tam giác cân. Do đó, $\angle OBC = (180^\circ - \angle BOC)/2 = (180^\circ - 136^\circ)/2 = \boxed{22^\circ}$.",22^\circ,,Level 5,geometry,Geometry,False,
+3060,"Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$. Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng. Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.","Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$.  Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng.  Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.","Vì $E$ là trung điểm của $AC$, diện tích của tam giác $BCE$ là một nửa diện tích của tam giác $ABC$, hoặc $144/2 = 72$.
+
+[asy]
+import geometry;
+
+unitsize(1 cm);
+
+pair A, B, C, D, E, F, G, M, N;
+
+A = (1,3);
+B = (0,0);
+C = (4,0);
+D = (B + C)/2;
+E = (C + A)/2;
+F = (A + B)/2;
+G = (A + B + C)/3;
+M = extension(G, G + B - C, A, B);
+N = extension(G, G + B - C, A, C);
+
+draw(A--B--C--cycle);
+draw(A--D);
+draw(B--E);
+draw(C--F);
+draw(M--N);
+
+label(""$A$"", A, dir(90));
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, S);
+label(""$E$"", E, NE);
+label(""$F$"", F, NW);
+label(""$G$"", G, SSW);
+label(""$M$"", M, NW);
+label(""$N$"", N, NE);
+[/asy]
+
+Vì $GN$ song song với $BC$, các tam giác $ENG$ và $ECB$ là tương tự.  Hơn nữa, $G$ là trọng tâm của tam giác $ABC$, vì vậy tỷ lệ tương tự là $EG/EB = 1/3$.  Do đó, diện tích của tam giác $ENG$ là $72 \cdot (1/3)^2 = \boxed{8}$.",8,,Level 5,geometry,Geometry,False,
+3375,"Bát giác $ABCDEFGH$ là đều góc. Biết rằng $AB=1$, $BC=2$, $CD=3$, $DE=4$, và $EF=FG=2$, tính chu vi của bát giác.","Bát giác $ABCDEFGH$ là đều góc. Biết rằng $AB=1$, $BC=2$, $CD=3$, $DE=4$, và $EF=FG=2$, tính chu vi của bát giác.","Vì độ đo của mỗi góc trong của bát giác là như nhau, mỗi góc đều có độ đo $(8-2)(180^\circ)/8 = 135^\circ$.  Chúng tôi kéo dài các cạnh $\overline{AB}, \overline{CD}, \overline{EF}$, và $\overline{GH}$ để hình thành một hình chữ nhật: hãy để $X$ là giao điểm của các đường $GH$ và $AB$; $Y$ là giao điểm của $AB$ và $CD$; $Z$ là giao điểm của $CD$ và $EF$; và $W$ là giao điểm của $EF$ và $GH$.
+
+[asy]
+pair A,B,C,D,EE,F,G,H,WW,X,Y,Z;
+WW = (0,0);
+G = (0,sqrt(2));
+H = G + (0,2);
+X = H + (0,1+2*sqrt(2));
+A = X + (1+2*sqrt(2),0);
+B = A + (1,0);
+Y = B + (sqrt(2), 0);
+C = Y + (0,-sqrt(2));
+D = C - (0,3);
+Z = D - (0,2*sqrt(2));
+EE = Z - (2*sqrt(2),0);
+F = EE - (2,0);
+draw(F--WW--X--Y--Z--F--G);
+draw(H--A);
+draw(B--C);
+draw(D--EE);
+label(""$W$"",WW,SW);
+label(""$G$"",G,W);
+label(""$H$"",H,W);
+label(""$X$"",X,NW);
+label(""$A$"",A,N);
+label(""$B$"",B,N);
+label(""$Y$"",Y,NE);
+label(""$C$"",C,E);
+label(""$D$"",D,E);
+label(""$Z$"",Z,SE);
+label(""$E$"",EE,S);
+label(""$F$"",F,S);
+[/asy]
+
+Khi $BC=2$, chúng ta có $BY=YC = \sqrt{2}$. Khi $DE=4$, chúng ta có $DZ=ZE = 2\sqrt{2}$. Khi $FG=2$, chúng ta có $FW=WG=\sqrt{2}$.
+
+Chúng ta có thể tính toán các kích thước của hình chữ nhật: $WX = YZ = YC+CD+DZ = 3+3\sqrt{2}$, và $XY = ZW = ZE+EF+FW = 2+3\sqrt{2}$. Do đó, $HX = XA = XY - AB-BY = 1+2\sqrt{2}$, và như vậy $AH = \sqrt{2}HX = 4+\sqrt{2}$, và $GH = WX - WG - HX = 2.$ Chu vi của bát giác có thể được tính toán bằng cách cộng tất cả các cạnh của nó, và kết quả là $\boxed{20+\sqrt{2}}$.",20+\sqrt{2},,Level 5,geometry,Geometry,False,

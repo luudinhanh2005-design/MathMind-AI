@@ -15,7 +15,6 @@ bình thường.
 from __future__ import annotations
 
 import re
-import unicodedata
 
 import sympy
 
@@ -330,95 +329,15 @@ def _solve_inequality(question: str) -> dict | None:
     return _solve_inequalities(_extract_inequalities(question))
 
 
-_GEOMETRY_WORDS = (
-    "dien tich",
-    "chu vi",
-    "hinh hoc",
-    "tam giac",
-    "hinh tron",
-    "hinh cau",
-    "hinh chu nhat",
-    "hinh hop",
-    "hinh chop",
-    "hinh thang",
-    "hinh vuong",
-)
-
-
-def _norm_key(text: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", str(text).lower())
-    cleaned = "".join(ch for ch in decomposed if ch.isascii() and (ch.isalnum() or ch == " "))
-    return " ".join(cleaned.split())
-
-
-def _fmt_number(value) -> str:
-    number = float(value)
-    if number == int(number):
-        return str(int(number))
-    return f"{number:.2f}"
-
-
-def _solve_geometry(question: str) -> dict | None:
-    """Giai bai toan hinh hoc co ban (dien tich / chu vi) bang dinh luat."""
-    text = str(question or "")
-    key = _norm_key(text)
-    if not any(w in key for w in _GEOMETRY_WORDS):
-        return None
-    nums: list = []
-    for match in re.finditer(r"\d+(?:\.\d+)?", text):
-        value = float(match.group())
-        if not nums or abs(nums[-1] - value) > 1e-9:
-            nums.append(value)
-    if not nums:
-        return None
-
-    def _num(idx: int):
-        return sympy.Rational(str(nums[idx])) if idx < len(nums) else None
-
-    wants_perimeter = "chu vi" in key
-    wants_area = "dien tich" in key
-
-    # Hinh tron / hinh cau: C = 2*pi*r, S = pi*r^2
-    if "hinh tron" in key or "hinh cau" in key:
-        radius = _num(0)
-        if radius is None:
-            return None
-        if wants_perimeter:
-            return {"kind": "geometry", "answer": _fmt_number(2 * sympy.pi * radius)}
-        return {"kind": "geometry", "answer": _fmt_number(sympy.pi * radius * radius)}
-
-    # Tam giac: chu vi = tong 3 canh; dien tich = c1 * c2 / 2
-    if "tam giac" in key:
-        if wants_perimeter and len(nums) >= 3:
-            return {"kind": "geometry", "answer": _fmt_number(sum(sympy.Rational(str(n)) for n in nums[:3]))}
-        if len(nums) >= 2:
-            base, height = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1]))
-            return {"kind": "geometry", "answer": _fmt_number(base * height / 2)}
-
-    # Hinh chu nhat / hinh vuong / hinh hop
-    if "hinh chu nhat" in key or "hinh vuong" in key or "hinh hop" in key:
-        if len(nums) < 2:
-            return None
-        a, b = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1]))
-        if wants_area:
-            return {"kind": "geometry", "answer": _fmt_number(a * b)}
-        if wants_perimeter:
-            return {"kind": "geometry", "answer": _fmt_number(2 * (a + b))}
-
-    # Hinh thang: S = (n + c) * cao / 2
-    if wants_area and "hinh thang" in key and len(nums) >= 3:
-        a, b, h = sympy.Rational(str(nums[0])), sympy.Rational(str(nums[1])), sympy.Rational(str(nums[2]))
-        return {"kind": "geometry", "answer": _fmt_number((a + b) * h / 2)}
-
-    return None
+# Ghi chú: solver hình học "đoán theo từ khoá" đã bị loại bỏ (xem lịch sử git).
+# Nó chỉ khớp từ khoá ("tam giác", "hình tròn"...) rồi lấy vài số ĐẦU TIÊN trong
+# đề để áp công thức, nên sai 31/32 câu và còn ghi đè đáp án đúng của model.
+# Bài hình học giờ do LLM giải; xem rag_pipeline._solver_first_reference().
 
 
 def try_solve(question: str) -> dict | None:
     """Giải trực tiếp nếu parser chắc chắn, ngược lại trả ``None``."""
     text = str(question or "")
-    geometry_result = _solve_geometry(text)
-    if geometry_result is not None:
-        return geometry_result
     derivative = _solve_derivative(text)
     if derivative is not None:
         return derivative

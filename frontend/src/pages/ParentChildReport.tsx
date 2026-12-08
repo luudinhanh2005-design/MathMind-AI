@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Send } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
-import { Card, PageHeader, Button, Skeleton, EmptyState } from "../components/ui";
+import { Card, PageHeader, Button, Input, Textarea, Skeleton, EmptyState } from "../components/ui";
+import { toast } from "../components/Toast";
 
 import { useParams } from "react-router-dom";
 
@@ -15,6 +16,10 @@ export default function ParentChildReport() {
   const [stats, setStats] = useState<any>(null);
   const [messages, setMessages] = useState<any[]>([]);
   const [lessonProgress, setLessonProgress] = useState<any[]>([]);
+  const [sentMessages, setSentMessages] = useState<any[]>([]);
+  const [messageSubject, setMessageSubject] = useState("");
+  const [messageContent, setMessageContent] = useState("");
+  const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -60,11 +65,43 @@ export default function ParentChildReport() {
     }
   };
 
+  const loadSentMessages = async () => {
+    try {
+      const res = await api.get(`/api/parent/children/${studentId}/messages/sent`);
+      setSentMessages(res.data || []);
+    } catch {
+      // best-effort
+    }
+  };
+
+  const sendMessage = async () => {
+    if (!messageContent.trim()) {
+      toast("Nhập nội dung tin nhắn", "error");
+      return;
+    }
+    setSending(true);
+    try {
+      await api.post(`/api/parent/children/${studentId}/messages`, {
+        content: messageContent.trim(),
+        subject: messageSubject.trim() || undefined,
+      });
+      toast("Đã gửi tin nhắn tới giáo viên", "success");
+      setMessageContent("");
+      setMessageSubject("");
+      await loadSentMessages();
+    } catch (err: any) {
+      toast(err.response?.data?.detail || "Không gửi được tin nhắn", "error");
+    } finally {
+      setSending(false);
+    }
+  };
+
   useEffect(() => {
     loadChild();
     loadStats();
     loadMessages();
     loadLessonProgress();
+    loadSentMessages();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studentId]);
 
@@ -219,6 +256,40 @@ export default function ParentChildReport() {
           <EmptyState title="Chưa có tin nhắn" description="Giáo viên chưa gửi tin nhắn nào." />
         )}
       </Card>
+      <Card className="p-6 space-y-3">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Gửi tin nhắn tới giáo viên</h2>
+        <Input
+          value={messageSubject}
+          onChange={(e) => setMessageSubject(e.target.value)}
+          placeholder="Tiêu đề (tùy chọn)"
+        />
+        <Textarea
+          value={messageContent}
+          onChange={(e) => setMessageContent(e.target.value)}
+          placeholder="Nội dung trao đổi với giáo viên..."
+          rows={3}
+        />
+        <div className="flex justify-end">
+          <Button onClick={sendMessage} disabled={sending} isLoading={sending}>
+            {!sending && <Send className="w-4 h-4" />} Gửi
+          </Button>
+        </div>
+        {sentMessages.length > 0 && (
+          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Đã gửi</h3>
+            {sentMessages.map((m: any) => (
+              <div key={m.id} className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                {m.subject && <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{m.subject}</div>}
+                <div className="text-sm text-slate-700 dark:text-slate-200">{m.content}</div>
+                <div className="text-xs text-slate-500 mt-1">
+                  {m.created_at ? new Date(m.created_at).toLocaleString("vi-VN") : ""}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
       <Card className="p-6 space-y-3">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">7 ngày gần nhất</h2>
         {stats?.last7?.length ? (

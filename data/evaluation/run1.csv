@@ -1,0 +1,87 @@
+﻿id,level,question,reference,prediction,correct,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+2996,Level 4,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.",4\sqrt{2},4\sqrt{2},True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,31.24,"Khi một hình tròn được cắt thành ba phần bằng nhau, mỗi phần có một góc trung tâm là $120^\circ$.  Khi một trong những phần được cuộn thành một hình nón, độ dài của cạnh của hình nón là $120^\circ$ của chu vi của hình tròn ban đầu, hoặc $\frac{2\pi(6)}{3} = 4\pi$.  Do đó, bán kính của đáy của hình nón là $2$, và chiều cao của hình nón là $\sqrt{6^2 - 2^2} = \sqrt{32} = \boxed{4\sqrt{2}}$.
+
+\boxed{4\sqrt{2}}",,False,hard,5649,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3071,Level 1,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,4,4,True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,22.4,"Thể tích của hình trụ đầu tiên là $\pi(2^2)(1)=4\pi$ inch khối.  Thể tích của hình trụ thứ hai là $\pi(1^2)(h)$ inch khối.  Thiết lập hai thể tích này bằng nhau và giải cho $h$ cho kết quả $h=\boxed{4}$ inch.
+
+\boxed{4}",,False,hard,4914,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3140,Level 5,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","(\tfrac{27}{8}, \tfrac{15}{8})","$3,3 - \frac{\sqrt{10}}{4}$",False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,68.07,"Để tìm tọa độ của điểm mà đường thẳng cắt $\overline{CD}$, chúng ta có thể tìm phương trình của đường thẳng đi qua $A$ và $D$.  Phương trình của đường thẳng này là $y = -\frac{3}{4}x$.  Đường thẳng này cắt $\overline{CD}$ tại điểm $F$ sao cho $CF:FD = 3:1$.
+
+[asy]
+unitsize(0.5 cm);
+
+pair A, B, C, D, F;
+
+A = (0,0);
+B = (1,2);
+C = (3,3);
+D = (4,0);
+F = (3,0);
+
+draw(A--B--C--D--cycle);
+draw(A--F);
+
+label(""$A$"", A, SW);
+label(""$B$"", B, NW);
+label(""$C$"", C, NE);
+label(""$D$"", D, SE);
+label(""$F$"", F, SE);
+[/asy]
+
+Vì $CF:FD = 3:1$, chúng ta có $CF = 3FD$.  Do đó, $CD = CF + FD = 4FD$, và $FD = \frac{1}{4}CD$.  Vì $CD$ có độ dài $\sqrt{(4-3)^2 + (0-3)^2} = \sqrt{10}$, chúng ta có $FD = \frac{\sqrt{10}}{4}$.
+
+Tọa độ của $C$ là $(3,3)$, và tọa độ của $F$ là $(3,3 - \frac{\sqrt{10}}{4})$.
+
+\boxed{$3,3 - \frac{\sqrt{10}}{4}$}",,False,hard,8017,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3145,Level 1,"Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.",16\pi,16\pi,True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,48.47,"Khoảng cách giữa hai điểm là $\sqrt{(10-2)^2 + (5-5)^2} = \sqrt{64} = 8$. Do đó, bán kính của đường tròn là $8/2 = 4$. Diện tích của đường tròn là $\pi \cdot 4^2 = \boxed{16\pi}$.
+
+\boxed{16\pi}",,False,hard,6749,verified,verified,geometry_circle_area,Hình tròn bán kính 4 có diện tích 16*pi.,False
+3175,Level 1,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?",40,40\text{ centimet},True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,29.3,"Chúng ta có thể có một tam giác cân với các cạnh 15, 15 và 10, hoặc một tam giác cân với các cạnh 10, 10 và 15.  Trong trường hợp đầu tiên, chu vi là $15+15+10=40$; trong trường hợp thứ hai, chu vi là $10+10+15=35$.  Do đó, chu vi lớn nhất có thể là $\boxed{40\text{ centimet}}$.
+
+\boxed{40\text{ centimet}}",,False,hard,3536,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3199,Level 4,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?",80,80,True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,False,4.41,"Đường thẳng nằm giữa hai vòng tròn có độ dài $20$ cm, vì vậy hai vòng tròn có thể được xem như hai điểm cách nhau $20$ cm.  Vì vậy, dây đai đi quanh hai vòng tròn có độ dài $2\pi(10) = 20\pi$ cm.  Ngoài ra, dây đai đi quanh một vòng tròn có độ dài $2\pi(10) = 20\pi$ cm.  Do đó, dây đai có độ dài $20\pi + 20\pi + 20 = 40 + 40\pi$ cm.  Vì vậy, $a + b = 40 + 40 = 80$.
+
+\boxed{80}",,False,hard,826,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3211,Level 1,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,25\pi,\pi,False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,False,7.79,"Độ dài của bán kính là $1$, vì vậy diện tích của hình tròn là $\pi(1)^2=\pi$.
+
+\boxed{\pi}",,False,hard,630,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3241,Level 1,Tính $\sin 180^\circ$.,0,-1,False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,16.45,"Hãy để $P$ là điểm trên vòng tròn đơn vị mà là $180^\circ$ ngược chiều kim đồng hồ từ $(1,0)$, và hãy để $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây.
+
+[asy]
+pair A,C,P,O,D;
+draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm));
+draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(0.15cm));
+A = (1,0);
+O= (0,0);
+label(""$x$"",(1.2,0),SE);
+label(""$y$"",(0,1.2),NE);
+P = rotate(180)*A;
+D = foot(P,A,-A);
+draw(O--P--D);
+draw(rightanglemark(O,D,P,2));
+draw(Circle(O,1));
+label(""$O$"",O,SE);
+label(""$P$"",P,SW);
+//label(""$A$"",A,SE);
+label(""$D$"",D,N);
+[/asy]
+
+Tam giác $POD$ là một tam giác cân, vì vậy $\overline{OD} = \overline{PD}$.  Hơn nữa, $P$ nằm trên trục $y$, vì vậy tọa độ $x$ của nó là 0.  Do đó, tọa độ của $P$ là $(0,-1)$, vì vậy $\sin 180^\circ = \boxed{-1}$.
+
+\boxed{-1}",,False,easy,2847,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3259,Level 4,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,16^\circ,False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,48.06,"Vì $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, chúng ta có $\angle ACB = 180^\circ - 54^\circ - 52^\circ = 74^\circ$.  Vì $\overline{AD}$ và $\overline{BE}$ là các độ cao của $\triangle ABC$, chúng ta có $\angle ADB = \angle BEC = 90^\circ$.  Do đó, \[\angle AHB = \angle DHE = 180^\circ - \angle HEC - \angle ECD - \angle CDH = 180^\circ - 90^\circ - 74^\circ - 90^\circ = 16^\circ.\]
+
+\boxed{16^\circ}",,False,hard,7003,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3327,Level 5,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.",22^\circ,34^\circ,False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,64.7,"Vì $O$ là tâm của đường tròn ngoại tiếp của tam giác $ABC$, chúng ta có $\angle OBC = \angle OAC = \angle BAC/2 = 34^\circ$.
+
+\boxed{34^\circ}",,False,hard,7253,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3352,Level 1,"Các biện pháp của các phía của một tam giác là 7, 24 và 25. Diện tích của tam giác là gì?",84,84,True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,36.92,"Điều này là một tam giác vuông, vì $7^2+24^2=25^2$. Diện tích của tam giác là $\frac{7\cdot24}{2}=84$ đơn vị vuông.
+
+\boxed{84}",,False,hard,5682,verified,verified,geometry_triangle_area_heron,"Tam giác có ba cạnh 7, 24, 25 có diện tích 84.",False
+3387,Level 3,Tính $\tan 240^\circ$.,\sqrt{3},\sqrt{3},True,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,14.57,"Chúng ta có thể viết $\tan 240^\circ$ dưới dạng $\tan(180^\circ+60^\circ)$.  Theo công thức cộng góc,
+\[\tan(180^\circ+60^\circ) = \frac{\tan 180^\circ + \tan 60^\circ}{1 - \tan 180^\circ \tan 60^\circ} = \frac{0 + \sqrt{3}}{1 - 0} = \boxed{\sqrt{3}}.\]
+
+\boxed{\sqrt{3}}",,False,easy,2871,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3397,Level 4,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?",\sqrt{34},80^\circ,False,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,True,53.91,"Vì $AB$ là đường kính của đường tròn, $\angle APB$ là một góc nội tiếp, vì vậy $\angle APB = \frac{1}{2} \angle AOB$.  Do đó, $\angle AOB = 2 \angle APB = 2 \cdot 40^\circ = 80^\circ$.
+
+\boxed{80^\circ}",,False,hard,7586,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False

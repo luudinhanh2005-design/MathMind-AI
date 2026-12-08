@@ -1,0 +1,142 @@
+[
+  {
+    "index": 0,
+    "proID": "1",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, triangle RST is congruent to triangle XYZ, TR=x+21, ZX=2*x-14, ∠TRS=4*y-10°, ∠ZXY=3*y+5°. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(RS,ST,TR)', 'Shape(XY,YZ,ZX)'], imgCDL:['Equal(LengthOfLine(TR),x+21)', 'Equal(LengthOfLine(ZX),2*x-14)', 'Equal(MeasureOfAngle(TRS),4*y-10)', 'Equal(MeasureOfAngle(ZXY),3*y+5)'], textCDL:['CongruentBetweenTriangle(RST,XYZ)', 'Equal(LengthOfLine(TR),x+21)', 'Equal(LengthOfLine(ZX),2*x-14)', 'Equal(MeasureOfAngle(TRS),4*y-10)', 'Equal(MeasureOfAngle(ZXY),3*y+5)'].",
+    "has_image": true
+  },
+  {
+    "index": 1,
+    "proID": "2",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, MN=3*x-4, NQ=15, PN=2*y+5, PQ=12, RM=18, RP=20, RQ=3*z-3, ∠MRQ=38°, ∠NQP=83°, ∠QNM=33°, MN and RP are opposite sides of the ▱ MRPN. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(MR,RQ,QM)', 'Shape(QR,RP,PQ)', 'Shape(MQ,QN,NM)', 'Shape(QP,PN,NQ)', 'Collinear(MQP)', 'Collinear(RQN)'], imgCDL:['Equal(LengthOfLine(MN),3*x-4)', 'Equal(LengthOfLine(NQ),15)', 'Equal(LengthOfLine(PN),2*y+5)', 'Equal(LengthOfLine(PQ),12)', 'Equal(LengthOfLine(RM),18)', 'Equal(LengthOfLine(RP),20)', 'Equal(LengthOfLine(RQ),3*z-3)', 'Equal(MeasureOfAngle(MRQ),38)', 'Equal(MeasureOfAngle(NQP),83)', 'Equal(MeasureOfAngle(QNM),33)'], textCDL:['Equal(LengthOfLine(MN),3*x-4)', 'Equal(Le",
+    "has_image": true
+  },
+  {
+    "index": 2,
+    "proID": "3",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, BT=SB, QA=RA, QT=86, RS=54, the midsegment of quadrilateral AQTB is JK. Find JK. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(RA,AB,BS,SR)', 'Shape(AJ,JK,KB,BA)', 'Shape(JQ,QT,TK,KJ)', 'Collinear(RAJQ)', 'Collinear(SBKT)'], imgCDL:['Equal(LengthOfLine(BT),LengthOfLine(SB))', 'Equal(LengthOfLine(QA),LengthOfLine(RA))', 'Equal(LengthOfLine(QT),86)', 'Equal(LengthOfLine(RS),54)'], textCDL:['Equal(LengthOfLine(BT),LengthOfLine(SB))', 'Equal(LengthOfLine(QA),LengthOfLine(RA))', 'Equal(LengthOfLine(QT),86)', 'Equal(LengthOfLine(RS),54)', 'IsMidsegmentOfQuadrilateral(JK,AQTB)'].",
+    "has_image": true
+  },
+  {
+    "index": 3,
+    "proID": "4",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, WZ=23, XY=23, ∠ZWX=112°, XW is parallel to YZ, XYZW is a trapezoid. Find the measure of ∠YZW. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(WX,XY,YZ,ZW)'], imgCDL:['Equal(LengthOfLine(WZ),23)', 'Equal(LengthOfLine(XY),23)', 'Equal(MeasureOfAngle(ZWX),112)', 'ParallelBetweenLine(XW,YZ)'], textCDL:['Equal(LengthOfLine(WZ),23)', 'Equal(LengthOfLine(XY),23)', 'Equal(MeasureOfAngle(ZWX),112)', 'ParallelBetweenLine(XW,YZ)', 'Trapezoid(XYZW)'].",
+    "has_image": true
+  },
+  {
+    "index": 4,
+    "proID": "6",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AC=20, CM=12, MB=30, CM is perpendicular to AM. Find the perimeter of triangle AMB. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AC,CM,MA)', 'Shape(AM,MB,BA)', 'Collinear(CMB)'], imgCDL:['Equal(LengthOfLine(AC),20)', 'Equal(LengthOfLine(CM),12)', 'Equal(LengthOfLine(MB),30)', 'PerpendicularBetweenLine(CM,AM)'], textCDL:['Equal(LengthOfLine(AC),20)', 'Equal(LengthOfLine(CM),12)', 'Equal(LengthOfLine(MB),30)', 'PerpendicularBetweenLine(CM,AM)'].",
+    "has_image": true
+  },
+  {
+    "index": 5,
+    "proID": "8",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=4/7, AC=x, BC=5/7, BA⊥CA. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AC,CB,BA)'], imgCDL:['Equal(LengthOfLine(AB),4/7)', 'Equal(LengthOfLine(AC),x)', 'Equal(LengthOfLine(BC),5/7)', 'PerpendicularBetweenLine(BA,CA)'], textCDL:['Equal(LengthOfLine(AB),4/7)', 'Equal(LengthOfLine(AC),x)', 'Equal(LengthOfLine(BC),5/7)', 'PerpendicularBetweenLine(BA,CA)'].",
+    "has_image": true
+  },
+  {
+    "index": 6,
+    "proID": "9",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, JK=10, MN=16, ∠KMN=98°, K is the center of ⊙K, MP is perpendicular to KP. Find the length of line LN. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(KJM,MK,KJ)', 'Shape(MP,PK,KM)', 'Shape(KML,LP,PM)', 'Shape(PL,LN,NP)', 'Shape(KLN,NL)', 'Shape(PN,KNJ,JK,KP)', 'Collinear(JKPL)', 'Collinear(MPN)', 'Cocircular(K,JMLN)'], imgCDL:['Equal(LengthOfLine(JK),10)', 'Equal(LengthOfLine(MN),16)', 'Equal(MeasureOfArc(KMN),98)', 'PerpendicularBetweenLine(MP,KP)'], textCDL:['Equal(LengthOfLine(JK),10)', 'Equal(LengthOfLine(MN),16)', 'Equal(MeasureOfArc(KMN),98)', 'IsCentreOfCircle(K,K)', 'PerpendicularBetweenLine(MP,KP)'].",
+    "has_image": true
+  },
+  {
+    "index": 7,
+    "proID": "10",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠FCD=x°, arc EDB=10*x°, arc EFD=40°, E is the center of ⊙E, CD is the tangent to circle E. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(EDB,BF,EFD)', 'Shape(CD,EFD,FC)', 'Shape(FB,EBF)', 'Collinear(BFC)', 'Cocircular(E,FDB)'], imgCDL:['Equal(MeasureOfAngle(FCD),x)', 'Equal(MeasureOfArc(EDB),10*x)', 'Equal(MeasureOfArc(EFD),40)'], textCDL:['Equal(MeasureOfAngle(FCD),x)', 'Equal(MeasureOfArc(EDB),10*x)', 'Equal(MeasureOfArc(EFD),40)', 'IsCentreOfCircle(E,E)', 'IsTangentOfCircle(CD,E)'].",
+    "has_image": true
+  },
+  {
+    "index": 8,
+    "proID": "11",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠CFK=28°, ∠GKF=35°, ∠KAC=25°, ∠KHC=51°, EG is perpendicular to FG, HC is perpendicular to KC, KF is perpendicular to EF. Find ∠FEK. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(KA,AH,HK)', 'Shape(KH,HC,CK)', 'Shape(KC,CF,FK)', 'Shape(KF,FG,GK)', 'Shape(GF,FE,EG)', 'Collinear(AHCF)', 'Collinear(EGK)'], imgCDL:['Equal(MeasureOfAngle(CFK),28)', 'Equal(MeasureOfAngle(GKF),35)', 'Equal(MeasureOfAngle(KAC),25)', 'Equal(MeasureOfAngle(KHC),51)', 'PerpendicularBetweenLine(EG,FG)', 'PerpendicularBetweenLine(HC,KC)', 'PerpendicularBetweenLine(KF,EF)'], textCDL:['Equal(MeasureOfAngle(CFK),28)', 'Equal(MeasureOfAngle(GKF),35)', 'Equal(MeasureOfAngle(KAC),25)', 'Equ",
+    "has_image": true
+  },
+  {
+    "index": 9,
+    "proID": "12",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=30, CD=30, ∠XCZ=40°, X is the center of circle X, AM⊥YM, DN is perpendicular to ZN. Find the measure of arc XBA. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(XBY,YM,MB)', 'Shape(XYA,AM,MY)', 'Shape(XM,MA,XAC,CN,NX)', 'Shape(NC,XCZ,ZN)', 'Shape(NZ,XZD,DN)', 'Shape(MX,XN,ND,XDB,BM)', 'Collinear(AMB)', 'Collinear(YMX)', 'Collinear(XNZ)', 'Collinear(CND)', 'Cocircular(X,ACZDBY)'], imgCDL:['Equal(LengthOfLine(AB),30)', 'Equal(LengthOfLine(CD),30)', 'Equal(MeasureOfArc(XCZ),40)', 'PerpendicularBetweenLine(AM,YM)', 'PerpendicularBetweenLine(DN,ZN)'], textCDL:['Equal(LengthOfLine(AB),30)', 'Equal(LengthOfLine(CD),30)', 'Equal(MeasureOfArc(XCZ",
+    "has_image": true
+  },
+  {
+    "index": 10,
+    "proID": "14",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AJ=2*x+3, CJ=8*y-36, JB=5*x, JD=4*y, AD and CB are opposite sides of the parallelogram ACBD. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AC,CJ,JA)', 'Shape(JC,CB,BJ)', 'Shape(AJ,JD,DA)', 'Shape(JB,BD,DJ)', 'Collinear(AJB)', 'Collinear(CJD)'], imgCDL:['Equal(LengthOfLine(AJ),2*x+3)', 'Equal(LengthOfLine(CJ),8*y-36)', 'Equal(LengthOfLine(JB),5*x)', 'Equal(LengthOfLine(JD),4*y)'], textCDL:['Equal(LengthOfLine(AJ),2*x+3)', 'Equal(LengthOfLine(CJ),8*y-36)', 'Equal(LengthOfLine(JB),5*x)', 'Equal(LengthOfLine(JD),4*y)', 'Parallelogram(ACBD)'].",
+    "has_image": true
+  },
+  {
+    "index": 11,
+    "proID": "15",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, IB=1/2*x-7, JI=1/4*x+5, LD=66-2/3*y, NL=1/3*y-6, NL=LD, CJ is perpendicular to NJ, IB⊥DB, JI⊥LI. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(JI,IL,LN,NJ)', 'Shape(IB,BD,DL,LI)', 'Shape(CJ,JN)', 'Collinear(CJIB)', 'Collinear(NLD)'], imgCDL:['Equal(LengthOfLine(IB),1/2*x-7)', 'Equal(LengthOfLine(JI),1/4*x+5)', 'Equal(LengthOfLine(LD),66-2/3*y)', 'Equal(LengthOfLine(NL),1/3*y-6)', 'Equal(LengthOfLine(NL),LengthOfLine(LD))', 'PerpendicularBetweenLine(CJ,NJ)', 'PerpendicularBetweenLine(IB,DB)', 'PerpendicularBetweenLine(JI,LI)'], textCDL:['Equal(LengthOfLine(IB),1/2*x-7)', 'Equal(LengthOfLine(JI),1/4*x+5)', 'Equal(LengthOf",
+    "has_image": true
+  },
+  {
+    "index": 12,
+    "proID": "16",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=10, AC=y, BC=x, ∠ABC=60°, BC is perpendicular to AC. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AB,BC,CA)'], imgCDL:['Equal(LengthOfLine(AB),10)', 'Equal(LengthOfLine(AC),y)', 'Equal(LengthOfLine(BC),x)', 'Equal(MeasureOfAngle(ABC),60)', 'PerpendicularBetweenLine(BC,AC)'], textCDL:['Equal(LengthOfLine(AB),10)', 'Equal(LengthOfLine(AC),y)', 'Equal(LengthOfLine(BC),x)', 'Equal(MeasureOfAngle(ABC),60)', 'PerpendicularBetweenLine(BC,AC)'].",
+    "has_image": true
+  },
+  {
+    "index": 13,
+    "proID": "17",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=8, AD=27, AE=12, CD is parallel to BE. Find BC. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(CB,BE,ED,DC)', 'Shape(BA,AE,EB)', 'Collinear(ABC)', 'Collinear(AED)'], imgCDL:['Equal(LengthOfLine(AB),8)', 'Equal(LengthOfLine(AD),27)', 'Equal(LengthOfLine(AE),12)', 'ParallelBetweenLine(CD,BE)'], textCDL:['Equal(LengthOfLine(AB),8)', 'Equal(LengthOfLine(AD),27)', 'Equal(LengthOfLine(AE),12)', 'ParallelBetweenLine(CD,BE)'].",
+    "has_image": true
+  },
+  {
+    "index": 14,
+    "proID": "19",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=4*x-17, CD=2*x-1, ∠BCD=4*y-19°, ∠CBA=3*y+3°, ACDB is a parallelogram. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AC,CB,BA)', 'Shape(BC,CD,DB)'], imgCDL:['Equal(LengthOfLine(AB),4*x-17)', 'Equal(LengthOfLine(CD),2*x-1)', 'Equal(MeasureOfAngle(BCD),4*y-19)', 'Equal(MeasureOfAngle(CBA),3*y+3)'], textCDL:['Equal(LengthOfLine(AB),4*x-17)', 'Equal(LengthOfLine(CD),2*x-1)', 'Equal(MeasureOfAngle(BCD),4*y-19)', 'Equal(MeasureOfAngle(CBA),3*y+3)', 'Parallelogram(ACDB)'].",
+    "has_image": true
+  },
+  {
+    "index": 15,
+    "proID": "20",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AE=BE, BA=8, BC=8, BE=CE, DA=10, DC=10, ∠ADE=x°, DE is perpendicular to AE. Find sin(x). Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AD,DE,EA)', 'Shape(AE,EB,BA)', 'Shape(ED,DC,CE)', 'Shape(BE,EC,CB)', 'Collinear(DEB)', 'Collinear(AEC)'], imgCDL:['Equal(LengthOfLine(AE),LengthOfLine(BE))', 'Equal(LengthOfLine(BA),8)', 'Equal(LengthOfLine(BC),8)', 'Equal(LengthOfLine(BE),LengthOfLine(CE))', 'Equal(LengthOfLine(DA),10)', 'Equal(LengthOfLine(DC),10)', 'Equal(MeasureOfAngle(ADE),x)', 'PerpendicularBetweenLine(DE,AE)'], textCDL:['Equal(LengthOfLine(AE),LengthOfLine(BE))', 'Equal(LengthOfLine(BA),8)', 'Equal(LengthO",
+    "has_image": true
+  },
+  {
+    "index": 16,
+    "proID": "21",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠ABX=5*y-6°, ∠BXC=2*x+24°, ∠CAB=3*x-17°, ∠XCA=y+58°, quadrilateral ABXC is a ▱. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(AB,BX,XC,CA)'], imgCDL:['Equal(MeasureOfAngle(ABX),5*y-6)', 'Equal(MeasureOfAngle(BXC),2*x+24)', 'Equal(MeasureOfAngle(CAB),3*x-17)', 'Equal(MeasureOfAngle(XCA),y+58)'], textCDL:['Equal(MeasureOfAngle(ABX),5*y-6)', 'Equal(MeasureOfAngle(BXC),2*x+24)', 'Equal(MeasureOfAngle(CAB),3*x-17)', 'Equal(MeasureOfAngle(XCA),y+58)', 'Parallelogram(ABXC)'].",
+    "has_image": true
+  },
+  {
+    "index": 17,
+    "proID": "22",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠NJK=101°, JA∥NF. Find ∠HNJ. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(KJ,JE)', 'Shape(EJ,JA)', 'Shape(AJ,JN)', 'Shape(NJ,JK)', 'Shape(HN,NJ)', 'Shape(JN,NF)', 'Shape(FN,NI)', 'Shape(IN,NH)', 'Collinear(KJA)', 'Collinear(HNF)', 'Collinear(EJNI)'], imgCDL:['Equal(MeasureOfAngle(NJK),101)', 'ParallelBetweenLine(JA,NF)'], textCDL:['Equal(MeasureOfAngle(NJK),101)', 'ParallelBetweenLine(JA,NF)'].",
+    "has_image": true
+  },
+  {
+    "index": 18,
+    "proID": "23",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, SR=3*x-5, TR=2*x+7, TS=22, ∠RST=∠STR. Find RS. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(RS,ST,TR)'], imgCDL:['Equal(LengthOfLine(SR),3*x-5)', 'Equal(LengthOfLine(TR),2*x+7)', 'Equal(LengthOfLine(TS),22)'], textCDL:['Equal(LengthOfLine(SR),3*x-5)', 'Equal(LengthOfLine(TR),2*x+7)', 'Equal(LengthOfLine(TS),22)', 'Equal(MeasureOfAngle(RST),MeasureOfAngle(STR))'].",
+    "has_image": true
+  },
+  {
+    "index": 19,
+    "proID": "24",
+    "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, YX=24, YZ=28, ∠XWZ=105°, WZYX is a parallelogram. Find ∠WZY. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption.",
+    "answer": "consCDL:['Shape(WZ,ZY,YX,XW)'], imgCDL:['Equal(LengthOfLine(YX),24)', 'Equal(LengthOfLine(YZ),28)', 'Equal(MeasureOfAngle(XWZ),105)'], textCDL:['Equal(LengthOfLine(YX),24)', 'Equal(LengthOfLine(YZ),28)', 'Equal(MeasureOfAngle(XWZ),105)', 'Parallelogram(WZYX)'].",
+    "has_image": true
+  }
+]

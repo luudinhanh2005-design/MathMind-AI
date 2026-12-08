@@ -1,0 +1,49 @@
+@startuml
+' ============================================================
+' MathMind-AI — AI Math Solving Use Case Diagram
+' Luồng giải toán V2 qua LangGraph orchestration.
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — AI Math Solving" <<System>> {
+  usecase "Nhập đề toán (đại số, giải tích, xác suất, số học...)" as UC_ASK
+  usecase "Phân tích đề bài (dạng bài, độ khó)" as UC_ANALYZE
+  usecase "Truy xuất kiến thức RAG (FAISS + BM25 + RRF)" as UC_RAG
+  usecase "Thử giải bằng Math Tools (SymPy, tất định)" as UC_MATH_TOOLS
+  usecase "Gọi Local LLM (Qwen3-4B GGUF, 127.0.0.1:8381)" as UC_LOCAL_LLM
+  usecase "Đánh giá câu trả lời (Answer Evaluator)" as UC_EVALUATE
+  usecase "Thử lại giải cục bộ (retry)" as UC_RETRY
+  usecase "Cloud Fallback (có điều kiện)" as UC_CLOUD
+  usecase "Kiểm chứng cuối cùng (SymPy verifier)" as UC_VERIFY
+  usecase "Trả lời + metadata (thiết bị, model, fallback...)" as UC_RESPOND
+  usecase "Xem trạng thái kiểm chứng lời giải" as UC_VIEW_VERIFY
+}
+
+actor "Student" as A_STUDENT
+actor "External LLM API" as A_CLOUD
+
+A_STUDENT --> UC_ASK
+A_STUDENT --> UC_VIEW_VERIFY
+
+' Luồng nội bộ (Actor không gọi trực tiếp các bước này)
+UC_ASK ..> UC_ANALYZE : <<include>>
+UC_ANALYZE ..> UC_RAG : <<include>>
+UC_RAG ..> UC_MATH_TOOLS : <<extend>>
+UC_MATH_TOOLS ..> UC_LOCAL_LLM : <<extend>>
+UC_LOCAL_LLM ..> UC_EVALUATE : <<include>>
+UC_EVALUATE ..> UC_RETRY : <<extend>>  ' chỉ khi chưa đạt
+UC_RETRY ..> UC_EVALUATE : <<include>>
+UC_EVALUATE ..> UC_CLOUD : <<extend>>  ' chỉ khi AI_MODE cho phép và điều kiện đủ
+UC_CLOUD ..> UC_VERIFY : <<include>>
+UC_LOCAL_LLM ..> UC_VERIFY : <<include>>  ' khi không dùng cloud
+UC_MATH_TOOLS ..> UC_VERIFY : <<include>>  ' khi tool tự giải được
+UC_VERIFY ..> UC_RESPOND : <<include>>
+
+' External LLM API chỉ gọi qua Cloud Fallback
+A_CLOUD ..> UC_CLOUD : (trả lời yêu cầu fallback)
+
+@enduml

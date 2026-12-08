@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
 import secrets
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.config import ENVIRONMENT
 from app.core.security import (
     authenticate_user,
     create_access_token,
@@ -16,11 +19,22 @@ from app.core.security import (
     get_user_by_email,
     get_user_by_username,
     get_db,
+    verify_password,
 )
-from app.models.user import User
-from app.schemas.user import Token, UserCreate, UserLogin
+from app.models.user import PasswordResetToken, User
+from app.schemas.user import (
+    ChangePasswordIn,
+    ForgotPasswordIn,
+    ResetPasswordIn,
+    Token,
+    UserCreate,
+    UserLogin,
+)
 
 router = APIRouter()
+
+RESET_TOKEN_TTL_MINUTES = 30
+MIN_PASSWORD_LENGTH = 6
 
 # Tài khoản khách (dùng thử không cần đăng nhập) dùng email giả trong domain này.
 # Không cần thêm cột DB: chỉ cần nhìn đuôi email là biết khách hay user thật.
@@ -50,13 +64,22 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     if get_user_by_username(db, user_in.username):
         raise HTTPException(status_code=400, detail="Tên đăng nhập đã tồn tại")
     # Nguoi dung that dau tien tro thanh admin
+    requested_role = (user_in.role or "student").strip().lower()
+    # Tự đăng ký chỉ được chọn các vai trò tự phục vụ. Vai trò "admin" chỉ có
+    # thể được gán bởi admin hiện có (hoặc user thật đầu tiên qua is_superuser),
+    # nếu không bất kỳ ai cũng có thể tự nâng quyền.
+    if requested_role not in {"student", "teacher", "parent"}:
+        raise HTTPException(
+            status_code=400,
+            detail="Tự đăng ký không được chọn vai trò admin.",
+        )
     user = User(
         email=user_in.email,
         username=user_in.username,
         hashed_password=get_password_hash(user_in.password),
         full_name=user_in.full_name,
         is_superuser=(_count_real_users(db) == 0),
-        role=user_in.role or "student",
+        role=requested_role,
     )
     db.add(user)
     db.commit()
@@ -120,3 +143,92 @@ def login(user_in: UserLogin, db: Session = Depends(get_db)):
             detail="Tên đăng nhập hoặc mật khẩu không đúng",
         )
     return _token_for(user)
+
+
+def _hash_reset_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def _validate_new_password(password: str) -> None:
+    if len(password or "") < MIN_PASSWORD_LENGTH:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Mật khẩu phải có ít nhất {MIN_PASSWORD_LENGTH} ký tự",
+        )
+
+
+@router.post("/forgot-password", tags=["auth"])
+def forgot_password(payload: ForgotPasswordIn, db: Session = Depends(get_db)):
+    """Tạo token đặt lại mật khẩu.
+
+    Chưa cấu hình dịch vụ email nên ở môi trường development token được trả
+    trực tiếp trong response để có thể test. Ở production response luôn giống
+    nhau để tránh dò email tồn tại.
+    """
+    response: dict = {
+        "message": "Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được tạo.",
+    }
+    user = get_user_by_email(db, payload.email)
+    if not user or not user.is_active:
+        return response
+
+    # Vô hiệu hóa token cũ còn hiệu lực.
+    db.query(PasswordResetToken).filter(
+        PasswordResetToken.user_id == user.id,
+        PasswordResetToken.used.is_(False),
+    ).update({PasswordResetToken.used: True})
+
+    token = secrets.token_urlsafe(32)
+    db.add(
+        PasswordResetToken(
+            user_id=user.id,
+            token_hash=_hash_reset_token(token),
+            expires_at=datetime.utcnow() + timedelta(minutes=RESET_TOKEN_TTL_MINUTES),
+        )
+    )
+    db.commit()
+
+    if ENVIRONMENT != "production":
+        response["reset_token"] = token
+        response["expires_in_minutes"] = RESET_TOKEN_TTL_MINUTES
+    return response
+
+
+@router.post("/reset-password", tags=["auth"])
+def reset_password(payload: ResetPasswordIn, db: Session = Depends(get_db)):
+    """Đặt lại mật khẩu bằng token từ /forgot-password (token dùng 1 lần)."""
+    _validate_new_password(payload.new_password)
+    token_hash = _hash_reset_token(payload.token)
+    row = (
+        db.query(PasswordResetToken)
+        .filter(PasswordResetToken.token_hash == token_hash)
+        .first()
+    )
+    if not row or row.used or row.expires_at < datetime.utcnow():
+        raise HTTPException(status_code=400, detail="Token không hợp lệ hoặc đã hết hạn")
+
+    user = db.query(User).filter(User.id == row.user_id).first()
+    if not user or not user.is_active:
+        raise HTTPException(status_code=400, detail="Tài khoản không khả dụng")
+
+    user.hashed_password = get_password_hash(payload.new_password)
+    row.used = True
+    db.commit()
+    return {"message": "Đặt lại mật khẩu thành công. Hãy đăng nhập lại."}
+
+
+@router.post("/change-password", tags=["auth"])
+def change_password(
+    payload: ChangePasswordIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Đổi mật khẩu khi đã đăng nhập (cần mật khẩu hiện tại)."""
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=400, detail="Mật khẩu hiện tại không đúng")
+    _validate_new_password(payload.new_password)
+    if payload.current_password == payload.new_password:
+        raise HTTPException(status_code=400, detail="Mật khẩu mới phải khác mật khẩu cũ")
+    current_user.hashed_password = get_password_hash(payload.new_password)
+    db.commit()
+    return {"message": "Đổi mật khẩu thành công"}

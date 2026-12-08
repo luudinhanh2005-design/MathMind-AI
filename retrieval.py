@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Sequence
 
 import faiss
+import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from config import (
@@ -30,6 +31,13 @@ from config import (
     LEXICAL_BOOST,
     MAX_CONTEXT_CHARS,
     MIN_SCORE,
+    RAG_BACKEND,
+    RAG_BM25_ENABLED,
+    RAG_RERANKER_ALLOW_DOWNLOAD,
+    RAG_RERANKER_ENABLED,
+    RAG_RERANKER_MODEL,
+    RAG_RERANKER_TOP_N,
+    RAG_RRF_K,
     TOP_K,
     VECTOR_CONFIG_PATH,
 )
@@ -133,6 +141,9 @@ class Retriever:
         min_score: float = MIN_SCORE,
         label_boost: float = LABEL_BOOST,
         lexical_boost: float = LEXICAL_BOOST,
+        hybrid: bool | None = None,
+        bm25_enabled: bool | None = None,
+        reranker_enabled: bool | None = None,
     ) -> None:
         self.model_name = model_name
         self.index_path = index_path
@@ -141,11 +152,27 @@ class Retriever:
         self.min_score = min_score
         self.label_boost = label_boost
         self.lexical_boost = lexical_boost
+        self.hybrid = (
+            str(RAG_BACKEND).strip().lower() == "hybrid"
+            if hybrid is None
+            else bool(hybrid)
+        )
+        self.bm25_enabled = (
+            bool(RAG_BM25_ENABLED) if bm25_enabled is None else bool(bm25_enabled)
+        )
+        self.reranker_enabled = (
+            bool(RAG_RERANKER_ENABLED)
+            if reranker_enabled is None
+            else bool(reranker_enabled)
+        )
 
         self._model: SentenceTransformer | None = None
         self._index = None
         self._documents: list[dict] | None = None
         self._doc_token_sets: list[set[str]] | None = None
+        self._bm25 = None
+        self._reranker_note = ""
+        self.last_retrieval: dict = {}
         self._loaded = False
         # Cache kết quả retrieve (query giống hệt nhau) để bỏ qua embedding/FAISS.
         self._query_cache: dict[tuple, list[Document]] = {}
@@ -172,6 +199,18 @@ class Retriever:
         self._doc_token_sets = [
             _content_tokens(str(raw.get("problem", ""))) for raw in documents
         ]
+        if self.hybrid and self.bm25_enabled:
+            try:
+                from ai_engine.rag.bm25 import BM25Index
+
+                corpus = [
+                    f"{raw.get('problem', '')} {str(raw.get('solution', ''))[:1200]}"
+                    for raw in documents
+                ]
+                self._bm25 = BM25Index(corpus)
+            except Exception as error:  # noqa: BLE001 - hybrid lỗi: vẫn dùng FAISS
+                self._bm25 = None
+                self.last_retrieval = {"bm25_error": type(error).__name__}
         self._loaded = True
 
     @property
@@ -271,8 +310,17 @@ class Retriever:
                 )
             )
 
-        if not candidates:
+        if not candidates and not (self.hybrid and self._bm25 is not None):
             return []
+
+        if self.hybrid and self._bm25 is not None:
+            candidates = self._hybrid_candidates(
+                query=query,
+                query_vector=query_vector,
+                query_tokens=query_tokens,
+                dense=candidates,
+                candidate_k=candidate_k,
+            )
 
         candidates = self._filter_metadata(
             candidates,
@@ -299,9 +347,14 @@ class Retriever:
             # Khớp từ khoá toán có trọng số cao hơn cosine một chút, giúp các
             # câu ngắn như "diện tích hình tròn" không bị bài cùng động từ lấn.
             boost += self.lexical_boost * doc.lexical_score
+            # Hybrid RRF đóng góp thêm tín hiệu xếp hạng, không thay cosine.
+            boost += 0.15 * float(getattr(doc, "rrf_score", 0.0) or 0.0)
             doc.score = doc.cosine_score + boost
 
         candidates.sort(key=lambda d: (d.score, d.cosine_score), reverse=True)
+        candidates = self._maybe_rerank(query, candidates)
+        if self.last_retrieval:
+            self.last_retrieval["reranker"] = self._reranker_note or "disabled"
 
         if drop_below_min_score:
             # Giữ tối thiểu top_k nếu tất cả đều dưới ngưỡng? Không: pipeline
@@ -317,6 +370,130 @@ class Retriever:
                 self._query_cache.pop(next(iter(self._query_cache)))
             self._query_cache[cache_key] = deepcopy(result)
         return result
+
+    def _make_document(
+        self,
+        index: int,
+        raw: dict,
+        query: str,
+        cosine: float,
+        query_tokens: set[str] | None = None,
+    ) -> Document:
+        doc_index = int(index)
+        if (
+            self._doc_token_sets is not None
+            and 0 <= doc_index < len(self._doc_token_sets)
+        ):
+            lexical_score = _lexical_from_tokens(
+                query_tokens or _content_tokens(query),
+                self._doc_token_sets[doc_index],
+            )
+        else:
+            lexical_score = lexical_similarity(query, raw.get("problem", ""))
+        return Document(
+            id=doc_index,
+            problem=str(raw.get("problem", "")),
+            solution=str(raw.get("solution", "")),
+            labels=list(raw.get("labels", [])),
+            cosine_score=float(cosine),
+            score=float(cosine),
+            lexical_score=lexical_score,
+            subject=str(raw.get("subject", "") or ""),
+            type=str(raw.get("type", "") or ""),
+            level=str(raw.get("level", "") or ""),
+            has_diagram=bool(raw.get("has_diagram", False)),
+            diagram_code=str(raw.get("diagram_code", "") or ""),
+        )
+
+    def _cosine_for(self, index: int, query_vector) -> float:
+        """Tính cosine cho ứng viên BM25 không nằm trong top FAISS."""
+        if self._index is None:
+            return 0.0
+        try:
+            vector = self._index.reconstruct(int(index))
+            return float(
+                np.dot(
+                    np.asarray(vector, dtype="float32").reshape(-1),
+                    np.asarray(query_vector, dtype="float32").reshape(-1),
+                )
+            )
+        except Exception:  # noqa: BLE001 - index không hỗ trợ reconstruct
+            return 0.0
+
+    def _hybrid_candidates(
+        self,
+        *,
+        query: str,
+        query_vector,
+        query_tokens: set[str],
+        dense: list[Document],
+        candidate_k: int,
+    ) -> list[Document]:
+        """Hợp nhất FAISS + BM25 bằng RRF, giữ cosine để gate/ngưỡng cũ."""
+        if self._bm25 is None or self._documents is None:
+            return dense
+        bm25_hits = self._bm25.search(query, top_k=max(candidate_k, 120))
+        bm25_docs: dict[int, Document] = {}
+        for index, _score in bm25_hits:
+            if index < 0 or index >= len(self._documents):
+                continue
+            raw = self._documents[index]
+            bm25_docs[index] = self._make_document(
+                index,
+                raw,
+                query,
+                self._cosine_for(index, query_vector),
+                query_tokens,
+            )
+        by_id: dict[int, Document] = {doc.id: doc for doc in dense}
+        by_id.update(bm25_docs)  # BM25 version có cosine/reconstruct chính xác
+        if not by_id:
+            return dense
+
+        from ai_engine.rag.fusion import fuse, normalize
+
+        dense_ids = [doc.id for doc in sorted(dense, key=lambda d: d.cosine_score, reverse=True)]
+        bm25_ids = [index for index, _ in bm25_hits]
+        fused = fuse([dense_ids, bm25_ids], k=RAG_RRF_K, weights={0: 1.0, 1: 0.8})
+        fused_scores = normalize(dict(fused))
+        result: list[Document] = []
+        for doc_id, _rrf in fused:
+            doc = by_id.get(doc_id)
+            if doc is None:
+                continue
+            doc.rrf_score = fused_scores.get(doc_id, 0.0)  # type: ignore[attr-defined]
+            doc.score = doc.cosine_score + 0.15 * doc.rrf_score
+            result.append(doc)
+        self.last_retrieval = {
+            "backend": "hybrid",
+            "dense_candidates": len(dense),
+            "bm25_candidates": len(bm25_hits),
+            "fused_candidates": len(result),
+            "rrf_k": RAG_RRF_K,
+        }
+        return result
+
+    def _maybe_rerank(self, query: str, candidates: list[Document]) -> list[Document]:
+        if not self.reranker_enabled or not candidates:
+            return candidates
+        try:
+            from ai_engine.rag import reranker
+
+            top_n = min(len(candidates), max(1, RAG_RERANKER_TOP_N))
+            order, note = reranker.rerank(
+                query,
+                [doc.problem for doc in candidates[:top_n]],
+                model_name=RAG_RERANKER_MODEL,
+                allow_download=RAG_RERANKER_ALLOW_DOWNLOAD,
+                top_n=top_n,
+            )
+            self._reranker_note = note
+            head = candidates[:top_n]
+            tail = candidates[top_n:]
+            return [head[index] for index in order if 0 <= index < len(head)] + tail
+        except Exception as error:  # noqa: BLE001
+            self._reranker_note = f"error: {type(error).__name__}"
+            return candidates
 
     def _consensus_labels(self, candidates: Iterable[Document]) -> list[str]:
         counts: Counter[str] = Counter()

@@ -1,0 +1,6 @@
+﻿question_id,level,raw_answer,expected_answer,unparseable_reason,evidence,proposed_fix
+3104,Level 3,\text{Không thể xác định được tọa độ của điểm } D,2,REFUSAL_OR_INCOMPLETE_RESPONSE,"Model trả lời từ chối/không xác định được tọa độ (text), evaluator trả empty_answer. Final answer không parse được.",Prompt ép trả giá trị cuối; cải thiện reasoning/điều kiện đủ dữ kiện.
+3114,Level 3,\frac{8\sqrt{2}}{3},\frac 43,EVALUATOR_PARSE_FAILURE,Pred 8sqrt(2)/3 và ref 4/3 đều liên quan LaTeX parse; evaluator unparseable. Giá trị thực sai (3.771 vs 1.333) nên không phải false PASS.,Cải thiện LaTeX/sqrt parsing; kết quả đúng sẽ là FAIL.
+3140,Level 5,"(3,0)","(\tfrac{27}{8}, \tfrac{15}{8})",EVALUATOR_PARSE_FAILURE,"Tuple có \tfrac không parse được (unparseable). Đáp án cũng sai ((3,0) vs (27/8,15/8)).",Cải thiện parse tuple/\tfrac; kết quả đúng sẽ là FAIL.
+3268,Level 3,\frac{[ACD]}{[ACB]},\dfrac{4}{25},MODEL_NO_FINAL_ANSWER,"Pred là biểu thức ký hiệu [ACD]/[ACB], không phải giá trị cuối.",Prompt ép giá trị cuối; cải thiện reasoning hình học.
+3337,Level 3,\frac{2}{5},\frac{\sqrt{21}}{5},EVALUATOR_PARSE_FAILURE,Pred 2/5 vs ref sqrt(21)/5; sqrt parse limitation. Đáp án sai (0.4 vs 0.9165).,Cải thiện sqrt parsing; kết quả đúng sẽ là FAIL.

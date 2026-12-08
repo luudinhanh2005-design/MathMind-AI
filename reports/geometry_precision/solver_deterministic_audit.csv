@@ -1,0 +1,101 @@
+id,solved,verified,solver_correct,method,answer,ref,target,hint
+3259,False,False,False,,,106^\circ,[],
+3199,False,False,False,,,80,['length'],
+3071,False,False,False,,,4,['height'],cylinder
+3175,False,False,False,,,40,['perimeter'],triangle
+3140,False,False,False,,,"(\tfrac{27}{8}, \tfrac{15}{8})",['coordinate'],quadrilateral
+3327,False,False,False,,,22^\circ,['angle'],
+3387,False,False,False,,,\sqrt{3},[],
+3241,False,False,False,,,0,[],
+3211,False,False,False,,,25\pi,['area'],circle
+3352,False,False,False,,,84,['area'],triangle
+3397,False,False,False,,,\sqrt{34},['length'],
+3145,False,False,False,,,16\pi,['area'],circle
+2996,False,False,False,,,4\sqrt{2},['height'],cone
+3021,False,False,False,,,\frac{5}{16},[],square
+3243,False,False,False,,,15,[],triangle
+3060,False,False,False,,,8,['area'],triangle
+3053,False,False,False,,,2\pi,['length'],circle
+3268,False,False,False,,,\dfrac{4}{25},['area'],triangle
+3148,False,False,False,,,48^\circ,[],
+3264,False,False,False,,,15,['length'],
+3172,False,False,False,,,55,[],
+3266,False,False,False,,,50,['volume'],
+3067,False,False,False,,,b=0,[],
+3158,False,False,False,,,300,['area'],polygon
+3375,False,False,False,,,20+\sqrt{2},['perimeter'],polygon
+3049,False,False,False,,,18,"['length', 'count']",prism
+3336,False,False,False,,,21,['length'],
+3000,False,False,False,,,-2,[],
+3251,False,False,False,,,198,['area'],
+3104,False,False,False,,,2,['coordinate'],
+3078,False,False,False,,,24,['area'],rectangle
+3185,False,False,False,,,24,['radius'],circle
+3278,False,False,False,,,3,[],
+3202,False,False,False,,,216,['length'],segment
+3218,False,False,False,,,\sqrt{15},['radius'],circle
+3367,False,False,False,,,72,[],
+3323,False,False,False,,,2\pi,['area'],shaded_region
+3276,True,True,True,polygon_interior_angle_sum,720 độ,720,['angle_sum'],polygon
+3058,False,False,False,,,10,['area'],triangle
+3083,False,False,False,,,10\;\text{edges},"['length', 'count']",segment
+3190,False,False,False,,,256 \pi,['area'],cone
+3275,False,False,False,,,\sqrt{5},[],
+3194,False,False,False,,,44,[],
+3074,False,False,False,,,54,['area'],cube
+3313,False,False,False,,,7,[],
+3130,False,False,False,,,592,[],shaded_region
+3307,False,False,False,,,4,['radius'],sphere
+3037,False,False,False,,,180^{\circ},[],
+3114,False,False,False,,,\frac 43,['volume'],pyramid
+3046,False,False,False,,,224,[],
+3013,False,False,False,,,6\pi+2,['area'],
+2960,False,False,False,,,135,['area'],
+3282,False,False,False,,,1,['volume'],sphere
+3407,False,False,False,,,8,['area'],rhombus
+3142,False,False,False,,,4,['area'],cylinder
+3419,False,False,False,,,1250\pi,['area'],circle
+3008,False,False,False,,,-\frac{1}{2},[],
+2965,False,False,False,,,\frac{5}{2},['length'],
+3038,False,False,False,,,100^\circ,[],parallelogram
+3330,False,False,False,,,54^\circ,['angle'],
+3422,False,False,False,,,8,['length'],segment
+3082,False,False,False,,,2000 \sqrt{2} - 2000,['length'],segment
+3372,False,False,False,,,5,[],
+3434,False,False,False,,,50,"['radius', 'length']",circle
+3355,False,False,False,,,21,['length'],segment
+3277,False,False,False,,,30^\circ,[],triangle
+3005,False,False,False,,,75,[],rectangle
+3031,False,False,False,,,\frac{9\pi}{2},['perimeter'],
+3169,False,False,False,,,68,['area'],square
+3035,False,False,False,,,\frac{17}{2},['length'],segment
+3258,False,False,False,,,7,['length'],triangle
+3047,False,False,False,,,"(2,4)",['coordinate'],
+3366,False,False,False,,,45,[],triangle
+3210,False,False,False,,,900\pi,['area'],shaded_region
+3188,False,False,False,,,4,['length'],
+3220,False,False,False,,,2,"['area', 'volume']",cylinder
+3111,False,False,False,,,20,['area'],
+3337,False,False,False,,,\frac{\sqrt{21}}{5},[],
+3153,False,False,False,,,5,[],rectangle
+2998,False,False,False,,,127,[],
+3131,False,False,False,,,162,['area'],
+3248,False,False,False,,,40,['volume'],sphere
+3019,False,False,False,,,"0.25\,\text{ cm}",[],
+3362,False,False,False,,,\frac{108}{25},['area'],triangle
+3081,False,False,False,,,36,"['diameter', 'height']",cylinder
+3059,False,False,False,,,4,['length'],triangle
+3381,False,False,False,,,8-2\pi,['area'],shaded_region
+3242,False,False,False,,,100,['diameter'],inscribed_triangle
+3162,True,True,True,coordinate_shoelace_area,9,9,['area'],quadrilateral
+3233,False,False,False,,,8,['area'],triangle
+3425,False,False,False,,,120^\circ,[],triangle
+3418,False,False,False,,,8,[],
+3234,True,True,True,coordinate_shoelace_area,12,12,['area'],triangle
+3416,False,False,False,,,72,[],
+3254,False,False,False,,,144 \mbox{ m}^3,['volume'],
+3345,False,False,False,,,90,[],
+3072,False,False,False,,,4,['area'],shaded_region
+3171,False,False,False,,,24\sqrt{2},['area'],polygon
+3249,False,False,False,,,34,[],
+3056,False,False,False,,,"(9, 3)",['coordinate'],parallelogram

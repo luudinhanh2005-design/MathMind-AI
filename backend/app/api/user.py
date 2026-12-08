@@ -52,6 +52,48 @@ def get_chat_messages(
     return db.query(ChatMessage).filter(ChatMessage.session_id == session_id).order_by(ChatMessage.created_at).all()
 
 
+@router.delete("/chat/sessions/{session_id}", tags=["user"])
+def delete_chat_session(
+    session_id: int,
+    current_user: User = Depends(get_current_user),
+    db=Depends(get_db),
+):
+    """Xóa một phiên chat và toàn bộ tin nhắn của phiên đó (chỉ chủ sở hữu)."""
+    session = (
+        db.query(ChatSession)
+        .filter(ChatSession.id == session_id, ChatSession.user_id == current_user.id)
+        .first()
+    )
+    if not session:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phiên trò chuyện")
+    db.query(ChatMessage).filter(ChatMessage.session_id == session_id).delete()
+    db.delete(session)
+    db.commit()
+    return {"message": "Đã xóa phiên trò chuyện", "id": session_id}
+
+
+@router.delete("/chat/messages/{message_id}", tags=["user"])
+def delete_chat_message(
+    message_id: int,
+    current_user: User = Depends(get_current_user),
+    db=Depends(get_db),
+):
+    """Xóa một tin nhắn (chỉ khi tin nhắn thuộc phiên của chính user)."""
+    message = db.query(ChatMessage).filter(ChatMessage.id == message_id).first()
+    if not message:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tin nhắn")
+    session = (
+        db.query(ChatSession)
+        .filter(ChatSession.id == message.session_id, ChatSession.user_id == current_user.id)
+        .first()
+    )
+    if not session:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tin nhắn")
+    db.delete(message)
+    db.commit()
+    return {"message": "Đã xóa tin nhắn", "id": message_id}
+
+
 @router.post("/chat/messages", response_model=ChatMessageOut, tags=["user"])
 def create_chat_message(
     message_in: ChatMessageCreate,

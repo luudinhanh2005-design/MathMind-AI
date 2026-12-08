@@ -1,0 +1,22 @@
+row_type,error_group,group_name,label,count,pct_of_errors,level_1,level_2,level_3,level_4,level_5,diagram_yes,verdict_fail,verdict_unparseable,example_ids,ids
+group,A,Question Understanding,(group total),2,3.12,1,0,1,0,0,0,2,0,3111 3416,3111 3416
+group,B,Mathematical Knowledge,(group total),6,9.38,0,1,1,3,1,1,6,0,3046 3083 3148 3188 3190,3046 3083 3148 3188 3190 3218
+group,C,Mathematical Reasoning,(group total),7,10.94,0,0,1,1,5,1,6,1,2996 3153 3248 3258 3268,2996 3153 3248 3258 3268 3372 3418
+group,D,Calculation,(group total),5,7.81,0,1,2,0,2,0,5,0,3019 3081 3082 3249 3275,3019 3081 3082 3249 3275
+group,E,Geometry,(group total),42,65.62,8,7,7,9,11,27,38,4,2960 2965 2998 3013 3021,2960 2965 2998 3013 3021 3035 3037 3053 3058 3060 3072 3078 3104 3114 3130 3140 3158 3169 3171 3172 3194 3199 3210 3211 3243 3251 3259 3278 3313 3323 3330 3337 3345 3362 3366 3367 3375 3381 3397 3407 3419 3422
+group,H,System/Infrastructure,(group total),2,3.12,0,1,0,1,0,0,2,0,3005 3434,3005 3434
+label,D,Calculation,algebraic_manipulation_error,1,1.56,0,0,0,0,1,0,1,0,3082,3082
+label,D,Calculation,arithmetic_error,4,6.25,0,1,2,0,1,0,4,0,3019 3081 3249 3275,3019 3081 3249 3275
+label,E,Geometry,coordinate_geometry_error,2,3.12,0,0,1,0,1,0,0,2,3104 3140,3104 3140
+label,E,Geometry,diagram_perception_error,12,18.75,5,3,2,2,0,12,12,0,3037 3058 3072 3158 3169,3037 3058 3072 3158 3169 3194 3210 3211 3278 3345 3381 3419
+label,H,System/Infrastructure,evaluator_issue,2,3.12,0,1,0,1,0,0,2,0,3005 3434,3005 3434
+label,E,Geometry,incorrect_angle_relation,2,3.12,1,0,0,1,0,1,2,0,3172 3259,3172 3259
+label,A,Question Understanding,incorrect_condition_interpretation,1,1.56,1,0,0,0,0,0,1,0,3111,3111
+label,E,Geometry,incorrect_geometric_relation,24,37.5,2,4,3,5,10,14,22,2,2960 2965 2998 3013 3021,2960 2965 2998 3013 3021 3053 3060 3078 3114 3130 3171 3199 3243 3251 3313 3323 3330 3337 3362 3367 3375 3397 3407 3422
+label,C,Mathematical Reasoning,incorrect_reasoning_chain,1,1.56,0,0,0,0,1,0,1,0,3153,3153
+label,A,Question Understanding,incorrect_target_extraction,1,1.56,0,0,1,0,0,0,1,0,3416,3416
+label,C,Mathematical Reasoning,invalid_inference,3,4.69,0,0,0,0,3,0,3,0,3258 3372 3418,3258 3372 3418
+label,B,Mathematical Knowledge,wrong_formula,4,6.25,0,1,0,2,1,1,4,0,3046 3083 3190 3218,3046 3083 3190 3218
+label,C,Mathematical Reasoning,wrong_strategy,3,4.69,0,0,1,1,1,1,2,1,2996 3248 3268,2996 3248 3268
+label,B,Mathematical Knowledge,wrong_theorem,2,3.12,0,0,1,1,0,0,2,0,3148 3188,3148 3188
+label,E,Geometry,wrong_theorem_application,2,3.12,0,0,1,1,0,0,2,0,3035 3366,3035 3366

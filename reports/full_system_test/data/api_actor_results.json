@@ -1,0 +1,3715 @@
+{
+  "summary": {
+    "generated_at": "2026-12-03T05:11:16",
+    "functional_cases": 137,
+    "functional_pass": 137,
+    "functional_fail": 0,
+    "matrix_routes": 102,
+    "matrix_pass": 102,
+    "matrix_fail": 0,
+    "matrix_covered": 87,
+    "db": {
+      "tables": [
+        "badges",
+        "chapters",
+        "chat_messages",
+        "chat_sessions",
+        "courses",
+        "formulas",
+        "lesson_progress",
+        "lessons",
+        "parent_children",
+        "parent_messages",
+        "password_reset_tokens",
+        "practice_attempts",
+        "teacher_assignments",
+        "teacher_class_members",
+        "teacher_classes",
+        "teacher_messages",
+        "teacher_submissions",
+        "user_badges",
+        "user_stats",
+        "users"
+      ],
+      "table_count": 20,
+      "counts": {
+        "badges": 2,
+        "chapters": 1,
+        "chat_messages": 0,
+        "chat_sessions": 1,
+        "courses": 1,
+        "formulas": 1,
+        "lesson_progress": 1,
+        "lessons": 1,
+        "parent_children": 1,
+        "parent_messages": 1,
+        "password_reset_tokens": 1,
+        "practice_attempts": 2,
+        "teacher_assignments": 1,
+        "teacher_class_members": 1,
+        "teacher_classes": 1,
+        "teacher_messages": 1,
+        "teacher_submissions": 1,
+        "user_badges": 2,
+        "user_stats": 1,
+        "users": 10
+      },
+      "foreign_keys_pragma": 0
+    },
+    "failures": [],
+    "matrix_failures": []
+  },
+  "cases": [
+    {
+      "case_id": "F-AUTH-01a",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "first real user becomes superuser",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbjEiLCJleHAiOjE3OTYyNTEyMzB9._b90DaMGx90ErWxwhn5sk_GVbdMnM-TpOVpcw2Zm0BU\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-01b",
+      "category": "auth",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/me",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "is_superuser",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"email\":\"admin1@example.com\",\"username\":\"admin1\",\"full_name\":\"admin1\",\"is_active\":true,\"is_superuser\":true,\"role\":\"student\"}"
+    },
+    {
+      "case_id": "F-AUTH-02",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "duplicate email rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Email đã được đăng ký\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-teacher1",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=teacher",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZWFjaGVyMSIsImV4cCI6MTc5NjI1MTIzMH0.qBI7cGvnVnFMCf_4r3U0NVJTNoDG3m1iAAVQOMHhc8o\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-teacher2",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=teacher",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZWFjaGVyMiIsImV4cCI6MTc5NjI1MTIzMH0.N51bKJjZ4WJd3ZUhy0kZn1u340pVQALC-wtcppjS25c\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-student1",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=student",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50MSIsImV4cCI6MTc5NjI1MTIzMX0.MrhVGBE856-yrBXRSM8F2aD1qz82_5ISEBHx5PejS9o\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-student2",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=student",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50MiIsImV4cCI6MTc5NjI1MTIzMX0.650quEjpGWsvjUBaJX5tU1y4T_SsmUnsHxwbN_d8j00\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-parent1",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=parent",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwYXJlbnQxIiwiZXhwIjoxNzk2MjUxMjMxfQ.c4K-KU--GGbV3i2FOoHpRjtFSUZnU_TYqHz-UVxfKnM\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-03-parent2",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "register role=parent",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwYXJlbnQyIiwiZXhwIjoxNzk2MjUxMjMyfQ.pyIj6hg89sGmV_phoJkOaExITWA_u4Dm6C60W6UTYZo\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-04a",
+      "category": "auth",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "valid login",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50MSIsImV4cCI6MTc5NjI1MTIzMn0.xhRm6c1_vUbM4-LeS_Hl6y8trcNVsGd307-VGqqWZ8A\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-04b",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "wrong password rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Tên đăng nhập hoặc mật khẩu không đúng\"}"
+    },
+    {
+      "case_id": "F-AUTH-05",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/guest",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "guest account created",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraGFjaF9jMjlkZmU2YSIsImV4cCI6MTc5NjI1MTIzM30.Y8GMfxTcmHWfxAFEMyUO9YZ3Og4coEMadk6-Qq5KmwU\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-05b",
+      "category": "auth",
+      "actor": "guest",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "guest role=student",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":8,\"email\":\"khach_c29dfe6a@guest.local\",\"username\":\"khach_c29dfe6a\",\"full_name\":null,\"is_active\":true,\"is_superuser\":false,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:33.376681\"}"
+    },
+    {
+      "case_id": "F-AUTH-06a",
+      "category": "auth",
+      "actor": "guest",
+      "method": "POST",
+      "path": "/api/auth/upgrade",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "guest upgraded, username changed",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1cGdyYWRlZF91c2VyIiwiZXhwIjoxNzk2MjUxMjMzfQ.TuknAiNSvbaQSCFNq6CeGu0fCNsErVDs1XDRtSk8Zog\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-06b",
+      "category": "auth",
+      "actor": "upgraded",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "new token valid after upgrade",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":8,\"email\":\"upgraded@example.com\",\"username\":\"upgraded_user\",\"full_name\":\"Upgraded\",\"is_active\":true,\"is_superuser\":false,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:33.376681\"}"
+    },
+    {
+      "case_id": "F-AUTH-07a",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "reset token issued",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được tạo.\",\"reset_token\":\"R8vB39FSWPPXhL9AxkjT7K_qwe-aWZO0K3gQ0s4ZopE\",\"expires_in_minutes\":30}"
+    },
+    {
+      "case_id": "F-AUTH-07b",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "password reset with token",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Đặt lại mật khẩu thành công. Hãy đăng nhập lại.\"}"
+    },
+    {
+      "case_id": "F-AUTH-07c",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "reset token is single-use",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Token không hợp lệ hoặc đã hết hạn\"}"
+    },
+    {
+      "case_id": "F-AUTH-07d",
+      "category": "auth",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "login with new password",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50MSIsImV4cCI6MTc5NjI1MTIzNH0.W3QRioPB74hRbNwOxv98t-vsdV6JyHzCp08h93NfKg0\",\"token_type\":\"bearer\"}"
+    },
+    {
+      "case_id": "F-AUTH-08a",
+      "category": "auth",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "wrong current password rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Mật khẩu hiện tại không đúng\"}"
+    },
+    {
+      "case_id": "F-AUTH-08b",
+      "category": "auth",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "change-password requires auth",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "F-COURSE-01",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 courses, seeded found=True",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"slug\":\"toan-12-giai-tich\",\"title\":\"Toán 12 - Giải tích\",\"description\":\"Khóa thử nghiệm\",\"subject\":\"math\",\"level\":\"THPT\",\"grade\":12,\"stage\":\"thpt\",\"order_index\":1,\"chapters_count\":1,\"lessons_count\":1,\"completed_lessons\":0,\"progress_percent\":0.0,\"last_lesson_slug\":\"bai-1-don-dieu\"}]"
+    },
+    {
+      "case_id": "F-COURSE-02",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/{slug}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "course detail ok=True",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"slug\":\"toan-12-giai-tich\",\"title\":\"Toán 12 - Giải tích\",\"description\":\"Khóa thử nghiệm\",\"subject\":\"math\",\"level\":\"THPT\",\"grade\":12,\"stage\":\"thpt\",\"order_index\":1,\"chapters_count\":1,\"lessons_count\":1,\"completed_lessons\":0,\"progress_percent\":0.0,\"last_lesson_slug\":\"bai-1-don-dieu\",\"chapters\":[{\"id\":1,\"slug\":\"chuong-1\",\"title\":\"Chương 1 - Ứng dụng đạo hàm\",\"order_index\":1,\"lessons\":[{\"id\":1,\"slug\":\"bai-1-don-dieu\",\"title\":\"Bài 1 - Tính đơn điệu\",\"order_index\":1,\"estimated_minutes\":30,\"is_completed\":false}]}],\"next_lesson_slug\":\"bai-1-don-dieu\"}"
+    },
+    {
+      "case_id": "F-COURSE-02b",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "lookup by numeric id",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"slug\":\"toan-12-giai-tich\",\"title\":\"Toán 12 - Giải tích\",\"description\":\"Khóa thử nghiệm\",\"subject\":\"math\",\"level\":\"THPT\",\"grade\":12,\"stage\":\"thpt\",\"order_index\":1,\"chapters_count\":1,\"lessons_count\":1,\"completed_lessons\":0,\"progress_percent\":0.0,\"last_lesson_slug\":\"bai-1-don-dieu\",\"chapters\":[{\"id\":1,\"slug\":\"chuong-1\",\"title\":\"Chương 1 - Ứng dụng đạo hàm\",\"order_index\":1,\"lessons\":[{\"id\":1,\"slug\":\"bai-1-don-dieu\",\"title\":\"Bài 1 - Tính đơn điệu\",\"order_index\":1,\"estimated_minutes\":30,\"is_completed\":false}]}],\"next_lesson_slug\":\"bai-1-don-dieu\"}"
+    },
+    {
+      "case_id": "F-COURSE-03a",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/lessons/{slug}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "lesson detail",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"slug\":\"bai-1-don-dieu\",\"title\":\"Bài 1 - Tính đơn điệu\",\"summary\":\"Tóm tắt\",\"content\":\"Nội dung bài học thử nghiệm.\",\"chapter_id\":1,\"chapter_title\":\"Chương 1 - Ứng dụng đạo hàm\",\"course_id\":1,\"course_slug\":\"toan-12-giai-tich\",\"course_title\":\"Toán 12 - Giải tích\",\"grade\":12,\"objectives\":[\"Mục tiêu 1\"],\"formulas\":[],\"examples\":[],\"practice\":{\"mode\":\"bank\",\"topic\":\"Đại số\",\"difficulty\":\"Dễ\",\"grade\":12,\"strand\":null,\"count\":4},\"estimated_minutes\":30,\"is_completed\":false,\"prev_lesson\":null,\"next_lesson\":null}"
+    },
+    {
+      "case_id": "F-COURSE-03b",
+      "category": "courses",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/courses/lessons/{id}/complete",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "xp_awarded=15",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"lesson_id\":1,\"is_completed\":true,\"xp_awarded\":15,\"total_xp\":15,\"level\":1,\"streak_days\":1}"
+    },
+    {
+      "case_id": "F-COURSE-03c",
+      "category": "courses",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/courses/lessons/{id}/complete",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "idempotent xp_awarded=0",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"lesson_id\":1,\"is_completed\":true,\"xp_awarded\":0,\"total_xp\":15,\"level\":1,\"streak_days\":1}"
+    },
+    {
+      "case_id": "F-COURSE-03d",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/courses/lessons/{id}/complete",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "requires login",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Cần đăng nhập để lưu tiến độ\"}"
+    },
+    {
+      "case_id": "F-COURSE-04a",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/formulas/list",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 formulas",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"slug\":\"dao-ham-x-n\",\"name\":\"Đạo hàm của x^n\",\"latex\":\"(x^n)' = n x^{n-1}\",\"category\":\"Đạo hàm\",\"description\":\"Quy tắc lũy thừa\",\"grade\":12,\"stage\":\"thpt\",\"variables\":[{\"symbol\":\"n\",\"meaning\":\"số mũ\"}],\"tags\":[\"đạo hàm\",\"lũy thừa\"],\"lesson\":{\"slug\":\"bai-1-don-dieu\",\"title\":\"Bài 1 - Tính đơn điệu\",\"course_slug\":\"toan-12-giai-tich\"}}]"
+    },
+    {
+      "case_id": "F-COURSE-04b",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/formulas/{slug}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "formula detail",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"slug\":\"dao-ham-x-n\",\"name\":\"Đạo hàm của x^n\",\"latex\":\"(x^n)' = n x^{n-1}\",\"category\":\"Đạo hàm\",\"description\":\"Quy tắc lũy thừa\",\"grade\":12,\"stage\":\"thpt\",\"variables\":[{\"symbol\":\"n\",\"meaning\":\"số mũ\"}],\"tags\":[\"đạo hàm\",\"lũy thừa\"],\"lesson\":{\"slug\":\"bai-1-don-dieu\",\"title\":\"Bài 1 - Tính đơn điệu\",\"course_slug\":\"toan-12-giai-tich\"}}"
+    },
+    {
+      "case_id": "F-COURSE-05",
+      "category": "courses",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/courses/{unknown}",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "unknown course 404",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy khóa học\"}"
+    },
+    {
+      "case_id": "F-PRAC-01",
+      "category": "practice",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/practice/topics",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "topics public",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"topics\":[\"Đại số\",\"Hình học\",\"Số học\",\"Tổ hợp & Xác suất\",\"Lượng giác & Giải tích\"],\"difficulties\":[\"Dễ\",\"Trung bình\",\"Khó\",\"Nâng cao\"],\"types\":[{\"id\":\"tu_luan\",\"label\":\"Tự luận\"},{\"id\":\"trac_nghiem\",\"label\":\"Trắc nghiệm\"},{\"id\":\"dung_sai\",\"label\":\"Đúng/Sai\"}],\"bank_size\":6949}"
+    },
+    {
+      "case_id": "F-PRAC-02",
+      "category": "practice",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/practice/generate",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "source=bank verified=True",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"question_id\":\"eyJxIjoiQ2hvICRwKHgpID0gMnggLSA3JCB2w6AgJHEoeCkgPSAzeCAtIGIkLiBO4bq_dSAkcChxKDQpKSA9IDckLCB0aMOsICRiJCBsw6AgZ8OsPyIsImEiOiI1IiwicyI6IlbDrCAkcSg0KSA9IDNcXGNkb3QgNCAtIGIgPSAxMi1iJCwgY2jDum5nIHRhIGPDsyB0aOG7gyB2aeG6v3QgJHAocSg0KSkgPSA3JCBkxrDhu5tpIGThuqFuZyAkcCgxMi1iKSA9IDckLiAgVsOsICRwKHgpID0gMngtNyQsIGNow7puZyB0YSBjw7MgJHAoMTItYikgPSAyKDEyLWIpIC0gNyA9IDE3IC0gMmIkLiBUaGF5IHRo4bq_IMSRaeG7gXUgbsOgeSB2w6BvICRwKDEyLWIpID0gNyQgY2hvICQxNy0yYiA9NyQsIHThu6sgxJHDsyBjaMO6bmcgdGEgY8OzICRiID0gXFxib3hlZHs1fSQuIiwidCI6IsSQ4bqhaSBz4buRIiwiZCI6IlRydW5nIGLDrG5oIiwieSI6InR1X2x1YW4iLCJvIjpbXSwidiI6"
+    },
+    {
+      "case_id": "F-PRAC-03",
+      "category": "practice",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/practice/grade",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "is_correct=True",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"attempt_id\":1,\"is_correct\":true,\"score\":10.0,\"reason\":\"Chúng ta có $p(q(4)) = p(3(4) - b) = p(12 - b) = 2(12 - b) - 7 = 24 - 2b - 7 = 17 - 2b$.  Thiết lập điều này bằng 7 cho $17 - 2b = 7$, vì vậy $2b = 10$ và $b = 5$.\",\"solution\":\"Vì $q(4) = 3\\\\cdot 4 - b = 12-b$, chúng ta có thể viết $p(q(4)) = 7$ dưới dạng $p(12-b) = 7$.  Vì $p(x) = 2x-7$, chúng ta có $p(12-b) = 2(12-b) - 7 = 17 - 2b$. Thay thế điều này vào $p(12-b) = 7$ cho $17-2b =7$, từ đó chúng ta có $b = \\\\boxed{5}$.\",\"correct_answer\":\"5\",\"source\":\"llm\",\"xp_awarded\":30,\"total_xp\":45,\"level\":1}"
+    },
+    {
+      "case_id": "F-PRAC-04",
+      "category": "practice",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/practice/grade",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "tampered question token rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Mã câu hỏi không hợp lệ\"}"
+    },
+    {
+      "case_id": "F-PRAC-05",
+      "category": "practice",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/practice/history",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 attempts",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"topic\":\"Đại số\",\"difficulty\":\"Trung bình\",\"question\":\"Cho $p(x) = 2x - 7$ và $q(x) = 3x - b$. Nếu $p(q(4)) = 7$, thì $b$ là gì?\",\"user_answer\":\"___wrong___\",\"correct_answer\":\"5\",\"is_correct\":true,\"explanation\":\"Vì $q(4) = 3\\\\cdot 4 - b = 12-b$, chúng ta có thể viết $p(q(4)) = 7$ dưới dạng $p(12-b) = 7$.  Vì $p(x) = 2x-7$, chúng ta có $p(12-b) = 2(12-b) - 7 = 17 - 2b$. Thay thế điều này vào $p(12-b) = 7$ cho $17-2b =7$, từ đó chúng ta có $b = \\\\boxed{5}$.\",\"question_type\":\"tu_luan\",\"options_json\":null,\"score\":10.0,\"time_spent_ms\":null,\"session_id\":null,\"question_hash\":\"61c61a8f1182f5b"
+    },
+    {
+      "case_id": "F-PRAC-06",
+      "category": "practice",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/practice/stats",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "stats",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"total_attempts\":1,\"correct_attempts\":1,\"accuracy_percent\":100.0,\"streak_days\":2,\"by_topic\":[{\"label\":\"Đại số\",\"total\":1,\"correct\":1,\"accuracy\":100.0}],\"by_type\":[{\"label\":\"tu_luan\",\"total\":1,\"correct\":1,\"accuracy\":100.0}],\"last7\":[{\"day\":\"2026-11-27\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-28\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-29\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-30\",\"total\":0,\"correct\":0},{\"day\":\"2026-12-01\",\"total\":0,\"correct\":0},{\"day\":\"2026-12-02\",\"total\":1,\"correct\":1},{\"day\":\"2026-12-03\",\"total\":0,\"correct\":0}]}"
+    },
+    {
+      "case_id": "F-PRAC-07",
+      "category": "practice",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/practice/generate",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "generate requires auth",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "F-PRAC-08",
+      "category": "practice",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/practice/attempts",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "legacy attempt create",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":2,\"topic\":\"Đại số\",\"difficulty\":\"Dễ\",\"question\":\"2+2=?\",\"user_answer\":\"4\",\"correct_answer\":\"4\",\"is_correct\":true,\"explanation\":null,\"question_type\":\"tu_luan\",\"options_json\":null,\"score\":null,\"time_spent_ms\":null,\"session_id\":null,\"question_hash\":null,\"verified\":null,\"source\":\"legacy\",\"created_at\":\"2026-12-02T22:11:01.624723\"}"
+    },
+    {
+      "case_id": "F-GAME-01",
+      "category": "gamification",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/gamification/badges",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "2 badges",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"name\":\"Người mới\",\"description\":\"Bắt đầu\",\"icon\":\"🌱\",\"xp_required\":0},{\"id\":2,\"name\":\"Học sinh giỏi\",\"description\":\"100 XP\",\"icon\":\"⭐\",\"xp_required\":100}]"
+    },
+    {
+      "case_id": "F-GAME-02",
+      "category": "gamification",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/gamification/me",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "xp=45",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"xp\":45,\"level\":1,\"streak_days\":2,\"total_solved\":1,\"total_correct\":1,\"progress_to_next_level\":45,\"badges\":[{\"id\":1,\"name\":\"Người mới\",\"icon\":\"🌱\",\"description\":\"Bắt đầu\",\"earned_at\":\"2026-12-02T22:10:36.076002\"}]}"
+    },
+    {
+      "case_id": "F-GAME-03",
+      "category": "gamification",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/gamification/award-xp",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "xp=145",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"xp\":145,\"level\":2,\"new_badges\":[{\"name\":\"Học sinh giỏi\",\"icon\":\"⭐\"}]}"
+    },
+    {
+      "case_id": "F-GAME-04",
+      "category": "gamification",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/gamification/leaderboard",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "leaderboard",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"user_id\":4,\"xp\":145,\"level\":2,\"streak_days\":2,\"total_solved\":2}]"
+    },
+    {
+      "case_id": "F-ANA-overview",
+      "category": "analytics",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/analytics/overview",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "analytics",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"total_attempts\":2,\"correct_attempts\":2,\"accuracy_percent\":100.0,\"streak_days\":0,\"total_sessions\":0}"
+    },
+    {
+      "case_id": "F-ANA-topics",
+      "category": "analytics",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/analytics/topics",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "analytics",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"topic\":\"Đại số\",\"total\":2,\"correct\":2,\"accuracy\":100.0}]"
+    },
+    {
+      "case_id": "F-ANA-timeline",
+      "category": "analytics",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/analytics/timeline",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "analytics",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"date\":\"2026-12-02\",\"total\":2,\"correct\":2}]"
+    },
+    {
+      "case_id": "F-CHAT-01",
+      "category": "chat",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/chat/sessions",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "session created",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"title\":\"Phiên 1\"}"
+    },
+    {
+      "case_id": "F-CHAT-02",
+      "category": "chat",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/chat/sessions",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 sessions",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"title\":\"Phiên 1\",\"created_at\":\"2026-12-02T22:11:01.883017\",\"updated_at\":\"2026-12-02T22:11:01.883017\"}]"
+    },
+    {
+      "case_id": "F-CHAT-03",
+      "category": "chat",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/user/chat/messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "message created",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"session_id\":1,\"role\":\"user\",\"content\":\"2+2=?\",\"created_at\":\"2026-12-02T22:11:01.956185\"}"
+    },
+    {
+      "case_id": "F-CHAT-04",
+      "category": "chat",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/user/chat/sessions/{id}/messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 messages",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"session_id\":1,\"role\":\"user\",\"content\":\"2+2=?\",\"created_at\":\"2026-12-02T22:11:01.956185\"}]"
+    },
+    {
+      "case_id": "SEC-CHAT-01",
+      "category": "idor",
+      "actor": "student2",
+      "method": "GET",
+      "path": "/api/user/chat/sessions/{id}/messages",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "cross-user chat read blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy phiên trò chuyện\"}"
+    },
+    {
+      "case_id": "SEC-CHAT-02",
+      "category": "idor",
+      "actor": "student2",
+      "method": "POST",
+      "path": "/api/user/chat/messages",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "cross-user chat write blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy phiên trò chuyện\"}"
+    },
+    {
+      "case_id": "SEC-CHAT-03",
+      "category": "idor",
+      "actor": "student2",
+      "method": "DELETE",
+      "path": "/api/user/chat/sessions/{id}",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "cross-user session delete blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy phiên trò chuyện\"}"
+    },
+    {
+      "case_id": "SEC-CHAT-04",
+      "category": "idor",
+      "actor": "student2",
+      "method": "DELETE",
+      "path": "/api/user/chat/messages/{id}",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "cross-user message delete blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy tin nhắn\"}"
+    },
+    {
+      "case_id": "F-CHAT-05",
+      "category": "chat",
+      "actor": "student",
+      "method": "DELETE",
+      "path": "/api/user/chat/messages/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "owner deletes message",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Đã xóa tin nhắn\",\"id\":1}"
+    },
+    {
+      "case_id": "F-CHAT-06",
+      "category": "chat",
+      "actor": "student",
+      "method": "DELETE",
+      "path": "/api/chat/sessions/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "owner deletes session",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Đã xóa phiên trò chuyện\",\"id\":1}"
+    },
+    {
+      "case_id": "F-TEA-01",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/classes",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "class created",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"teacher_id\":2,\"name\":\"Toán 12A\",\"grade\":12,\"description\":\"Lớp thử\",\"created_at\":\"2026-12-02T22:11:02.150267\",\"student_ids\":[]}"
+    },
+    {
+      "case_id": "F-TEA-02",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "get own class",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"teacher_id\":2,\"name\":\"Toán 12A\",\"grade\":12,\"description\":\"Lớp thử\",\"created_at\":\"2026-12-02T22:11:02.150267\",\"student_ids\":[]}"
+    },
+    {
+      "case_id": "F-TEA-03",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "PUT",
+      "path": "/api/teacher/classes/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "update own class",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"teacher_id\":2,\"name\":\"Toán 12A - Nâng cao\",\"grade\":12,\"description\":\"Lớp thử\",\"created_at\":\"2026-12-02T22:11:02.150267\",\"student_ids\":[]}"
+    },
+    {
+      "case_id": "F-TEA-04",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/classes",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 classes",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"teacher_id\":2,\"name\":\"Toán 12A - Nâng cao\",\"grade\":12,\"description\":\"Lớp thử\",\"created_at\":\"2026-12-02T22:11:02.150267\",\"student_ids\":[]}]"
+    },
+    {
+      "case_id": "F-TEA-05",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/classes/{id}/members",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "detail": "add student",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"class_id\":1,\"student_id\":4,\"username\":\"student1\"}"
+    },
+    {
+      "case_id": "F-TEA-06",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/classes/{id}/members",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "unknown student 404",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không tìm thấy học sinh\"}"
+    },
+    {
+      "case_id": "F-TEA-07",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}/members",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "member ids",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[4]"
+    },
+    {
+      "case_id": "F-TEA-08",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}/members/detail",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "member details",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"student_id\":4,\"username\":\"student1\",\"full_name\":\"student1\",\"email\":\"student1@example.com\",\"is_active\":true,\"joined_at\":\"2026-12-02T22:11:02.238356\"}]"
+    },
+    {
+      "case_id": "F-TEA-09",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/classes/{id}/assignments",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "assignment created",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"klass_id\":1,\"teacher_id\":2,\"title\":\"Bài tập 1\",\"content_json\":\"{}\",\"due_at\":\"2026-12-05T22:11:02.291288\",\"created_at\":\"2026-12-02T22:11:02.304303\"}"
+    },
+    {
+      "case_id": "F-TEA-10",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "PUT",
+      "path": "/api/teacher/classes/{id}/assignments/{aid}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "assignment updated",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"klass_id\":1,\"teacher_id\":2,\"title\":\"Bài tập 1 (sửa)\",\"content_json\":\"{}\",\"due_at\":\"2026-12-05T22:11:02.291288\",\"created_at\":\"2026-12-02T22:11:02.304303\"}"
+    },
+    {
+      "case_id": "F-TEA-11",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}/submissions",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "list submissions",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"assignment_id\":1,\"student_id\":4,\"teacher_id\":2,\"answers_json\":\"{\\\"q1\\\":\\\"4\\\"}\",\"status\":\"submitted\",\"score\":null,\"feedback_json\":null,\"submitted_at\":\"2026-12-02T22:11:02.345096\",\"graded_at\":null}]"
+    },
+    {
+      "case_id": "F-TEA-12",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/submissions/{sid}/grade",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "grade submission",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"assignment_id\":1,\"student_id\":4,\"teacher_id\":2,\"answers_json\":\"{\\\"q1\\\":\\\"4\\\"}\",\"status\":\"graded\",\"score\":9.5,\"feedback_json\":\"{\\\"score\\\": 9.5, \\\"feedback\\\": \\\"Tốt\\\", \\\"graded_by\\\": 2, \\\"graded_at\\\": \\\"2026-12-02T22:11:02.396229\\\"}\",\"submitted_at\":\"2026-12-02T22:11:02.345096\",\"graded_at\":\"2026-12-02T22:11:02.396229\"}"
+    },
+    {
+      "case_id": "SEC-TEA-01",
+      "category": "idor",
+      "actor": "teacher2",
+      "method": "POST",
+      "path": "/api/teacher/submissions/{sid}/grade",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "cross-teacher grading blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Bài làm thuộc lớp của giáo viên khác\"}"
+    },
+    {
+      "case_id": "SEC-TEA-02",
+      "category": "idor",
+      "actor": "teacher2",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}/submissions",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "cross-teacher submissions blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Lớp này thuộc giáo viên khác\"}"
+    },
+    {
+      "case_id": "SEC-TEA-03",
+      "category": "idor",
+      "actor": "teacher2",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "cross-teacher class read blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Lớp này thuộc giáo viên khác\"}"
+    },
+    {
+      "case_id": "SEC-TEA-04",
+      "category": "idor",
+      "actor": "teacher2",
+      "method": "PUT",
+      "path": "/api/teacher/classes/{id}",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "cross-teacher class update blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Lớp này thuộc giáo viên khác\"}"
+    },
+    {
+      "case_id": "SEC-TEA-05",
+      "category": "idor",
+      "actor": "teacher2",
+      "method": "DELETE",
+      "path": "/api/teacher/classes/{id}",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "cross-teacher class delete blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Lớp này thuộc giáo viên khác\"}"
+    },
+    {
+      "case_id": "F-TEA-13",
+      "category": "rbac",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/teacher/classes/{id}/members",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "student blocked from teacher API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ giáo viên (hoặc admin) mới thực hiện thao tác này\"}"
+    },
+    {
+      "case_id": "F-TEA-14",
+      "category": "rbac",
+      "actor": "student",
+      "method": "POST",
+      "path": "/api/teacher/classes",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "student cannot create class",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ giáo viên (hoặc admin) mới thực hiện thao tác này\"}"
+    },
+    {
+      "case_id": "F-TEA-15",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "POST",
+      "path": "/api/teacher/messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "teacher message",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"teacher_id\":2,\"student_id\":4,\"assignment_id\":null,\"content\":\"Chào em\",\"created_at\":\"2026-12-02T22:11:02.545940\"}"
+    },
+    {
+      "case_id": "F-TEA-16",
+      "category": "teacher",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "teacher messages list",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"teacher_id\":2,\"student_id\":4,\"assignment_id\":null,\"content\":\"Chào em\",\"created_at\":\"2026-12-02T22:11:02.545940\"}]"
+    },
+    {
+      "case_id": "F-PAR-01",
+      "category": "parent",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/parent-links",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin links parent-student",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"parent_id\":6,\"student_id\":4}"
+    },
+    {
+      "case_id": "F-PAR-02",
+      "category": "parent",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/parent-links",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "duplicate link rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Liên kết này đã tồn tại\"}"
+    },
+    {
+      "case_id": "F-PAR-03",
+      "category": "parent",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/parent-links",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "self link rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể liên kết phụ huynh với chính mình\"}"
+    },
+    {
+      "case_id": "F-PAR-04",
+      "category": "parent",
+      "actor": "parent",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "1 children",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":4,\"username\":\"student1\",\"full_name\":\"student1\",\"email\":\"student1@example.com\",\"is_active\":true}]"
+    },
+    {
+      "case_id": "F-PAR-05-stats",
+      "category": "parent",
+      "actor": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/{id}/stats",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "stats",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"total_attempts\":2,\"correct_attempts\":2,\"accuracy_percent\":100.0,\"streak_days\":2,\"by_topic\":[{\"label\":\"Đại số\",\"total\":2,\"correct\":2,\"accuracy\":100.0}],\"by_type\":[{\"label\":\"tu_luan\",\"total\":2,\"correct\":2,\"accuracy\":100.0}],\"last7\":[{\"day\":\"2026-11-27\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-28\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-29\",\"total\":0,\"correct\":0},{\"day\":\"2026-11-30\",\"total\":0,\"correct\":0},{\"day\":\"2026-12-01\",\"total\":0,\"correct\":0},{\"day\":\"2026-12-02\",\"total\":2,\"correct\":2},{\"day\":\"2026-12-03\",\"total\":0,\"correct\":0}]}"
+    },
+    {
+      "case_id": "F-PAR-05-lesson-progress",
+      "category": "parent",
+      "actor": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/{id}/lesson-progress",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "lesson-progress",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"lesson_id\":1,\"lesson_title\":\"Bài 1 - Tính đơn điệu\",\"chapter_title\":\"Chương 1 - Ứng dụng đạo hàm\",\"course_title\":\"Toán 12 - Giải tích\",\"status\":\"completed\",\"seconds_spent\":0,\"xp_awarded\":15,\"completed_at\":\"2026-12-02T22:10:36.040312\"}]"
+    },
+    {
+      "case_id": "F-PAR-05-messages",
+      "category": "parent",
+      "actor": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/{id}/messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "messages",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"teacher_id\":2,\"student_id\":4,\"assignment_id\":null,\"content\":\"Chào em\",\"created_at\":\"2026-12-02T22:11:02.545940\"}]"
+    },
+    {
+      "case_id": "SEC-PAR-01",
+      "category": "idor",
+      "actor": "parent2",
+      "method": "GET",
+      "path": "/api/parent/children/{id}/stats",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "unlinked parent blocked",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không có quyền xem báo cáo của học sinh này\"}"
+    },
+    {
+      "case_id": "SEC-PAR-02",
+      "category": "idor",
+      "actor": "parent2",
+      "method": "POST",
+      "path": "/api/parent/children/{id}/messages",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "unlinked parent cannot message",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không có quyền với học sinh này\"}"
+    },
+    {
+      "case_id": "F-PAR-06",
+      "category": "parent",
+      "actor": "parent",
+      "method": "POST",
+      "path": "/api/parent/children/{id}/messages",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "detail": "parent sends message",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":1,\"parent_id\":6,\"student_id\":4,\"teacher_id\":2,\"subject\":\"Học tập\",\"content\":\"Cô cho em hỏi bài\",\"created_at\":\"2026-12-02T22:11:02.796218\"}"
+    },
+    {
+      "case_id": "F-PAR-07",
+      "category": "parent",
+      "actor": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/{id}/messages/sent",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "sent messages",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"parent_id\":6,\"student_id\":4,\"teacher_id\":2,\"subject\":\"Học tập\",\"content\":\"Cô cho em hỏi bài\",\"created_at\":\"2026-12-02T22:11:02.796218\"}]"
+    },
+    {
+      "case_id": "F-PAR-08",
+      "category": "rbac",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "teacher blocked from parent API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ phụ huynh (hoặc admin) mới thực hiện thao tác này\"}"
+    },
+    {
+      "case_id": "F-PAR-09",
+      "category": "rbac",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "student blocked from parent API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ phụ huynh (hoặc admin) mới thực hiện thao tác này\"}"
+    },
+    {
+      "case_id": "F-PAR-10",
+      "category": "parent",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/teacher/parent-messages",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "teacher sees parent messages",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"parent_id\":6,\"parent_username\":\"parent1\",\"parent_full_name\":\"parent1\",\"student_id\":4,\"student_username\":\"student1\",\"subject\":\"Học tập\",\"content\":\"Cô cho em hỏi bài\",\"created_at\":\"2026-12-02T22:11:02.796218\"}]"
+    },
+    {
+      "case_id": "F-ADM-stats",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin read",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"total_users\":8,\"total_sessions\":0,\"total_messages\":0,\"total_practice\":2,\"total_xp\":145}"
+    },
+    {
+      "case_id": "F-ADM-users",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin read",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"email\":\"admin1@example.com\",\"username\":\"admin1\",\"full_name\":\"admin1\",\"is_active\":true,\"is_superuser\":true,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:30.039295\"},{\"id\":2,\"email\":\"teacher1@example.com\",\"username\":\"teacher1\",\"full_name\":\"teacher1\",\"is_active\":true,\"is_superuser\":false,\"role\":\"teacher\",\"created_at\":\"2026-12-02T22:10:30.445625\"},{\"id\":3,\"email\":\"teacher2@example.com\",\"username\":\"teacher2\",\"full_name\":\"teacher2\",\"is_active\":true,\"is_superuser\":false,\"role\":\"teacher\",\"created_at\":\"2026-12-02T22:10:30.807031\"},{\"id\":4,\"email\":\"student1@example.com\",\"username\":\"student1\""
+    },
+    {
+      "case_id": "F-ADM-sessions",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/sessions",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin read",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[]"
+    },
+    {
+      "case_id": "F-ADM-classes",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/classes",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin read",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"name\":\"Toán 12A - Nâng cao\",\"grade\":12,\"description\":\"Lớp thử\",\"teacher_id\":2,\"teacher_username\":\"teacher1\",\"teacher_full_name\":\"teacher1\",\"member_count\":1,\"assignment_count\":1,\"created_at\":\"2026-12-02T22:11:02.150267\"}]"
+    },
+    {
+      "case_id": "F-ADM-parent-links",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/parent-links",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin read",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"parent_id\":6,\"parent_username\":\"parent1\",\"parent_email\":\"parent1@example.com\",\"student_id\":4,\"student_username\":\"student1\",\"student_email\":\"student1@example.com\",\"created_at\":\"2026-12-02T22:11:02.601579\"}]"
+    },
+    {
+      "case_id": "F-ADM-FILTER",
+      "category": "admin",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/users?q=&role=",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "2 filtered users",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":4,\"email\":\"student1@example.com\",\"username\":\"student1\",\"full_name\":\"student1\",\"is_active\":true,\"is_superuser\":false,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:31.167148\"},{\"id\":5,\"email\":\"student2@example.com\",\"username\":\"student2\",\"full_name\":\"student2\",\"is_active\":true,\"is_superuser\":false,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:31.529672\"}]"
+    },
+    {
+      "case_id": "F-ADM-ROLE",
+      "category": "admin",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/users/{id}/role",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "set role teacher",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":5,\"role\":\"teacher\"}"
+    },
+    {
+      "case_id": "F-ADM-ROLE-BAD",
+      "category": "admin",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/users/{id}/role",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "invalid role rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Vai trò không hợp lệ\"}"
+    },
+    {
+      "case_id": "F-ADM-TOGGLE",
+      "category": "admin",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/users/{id}/toggle-active",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "toggle active",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":5,\"is_active\":false}"
+    },
+    {
+      "case_id": "F-ADM-TOGGLE-SUPER",
+      "category": "admin",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/api/admin/users/{id}/toggle-superuser",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "is_superuser now=True",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":5,\"is_superuser\":true}"
+    },
+    {
+      "case_id": "F-ADM-DEL-SUPER",
+      "category": "admin",
+      "actor": "admin",
+      "method": "DELETE",
+      "path": "/api/admin/users/{id}",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "cannot delete superuser",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xóa admin\"}"
+    },
+    {
+      "case_id": "F-ADM-RBAC-teacher1",
+      "category": "rbac",
+      "actor": "teacher1",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "teacher1 blocked from admin API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "F-ADM-RBAC-student1",
+      "category": "rbac",
+      "actor": "student1",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "student1 blocked from admin API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "F-ADM-RBAC-parent1",
+      "category": "rbac",
+      "actor": "parent1",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "parent1 blocked from admin API",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "F-ADM-LINK-DEL",
+      "category": "admin",
+      "actor": "admin",
+      "method": "DELETE",
+      "path": "/api/admin/parent-links/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "delete parent link",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Đã xóa liên kết\",\"id\":1}"
+    },
+    {
+      "case_id": "F-ADM-DEL-USER",
+      "category": "admin",
+      "actor": "admin",
+      "method": "DELETE",
+      "path": "/api/admin/users/{id}",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "delete non-admin user",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"message\":\"Đã xóa user 9\"}"
+    },
+    {
+      "case_id": "F-MON-01",
+      "category": "monitoring",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/monitoring/system",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "system metrics",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"uptime_seconds\":35.0,\"python\":\"3.10.11\",\"platform\":\"Windows-10-10.0.19045-SP0\",\"cpu_count\":20,\"cpu_percent\":48.8,\"process_memory_mb\":884.9,\"disk\":{\"total_gb\":500.0,\"free_gb\":412.94,\"used_percent\":17.4},\"db_counts\":{\"users\":8,\"chat_sessions\":0,\"chat_messages\":0,\"practice_attempts\":2,\"teacher_classes\":1,\"teacher_assignments\":1}}"
+    },
+    {
+      "case_id": "F-MON-02",
+      "category": "monitoring",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/monitoring/hardware",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "hardware metrics",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"hardware\":{\"cpu_model\":\"Intel(R) Xeon(R) CPU E5-2670 v2 @ 2.50GHz\",\"cpu_physical_cores\":10,\"cpu_logical_cores\":20,\"ram_total_gb\":31.9,\"ram_available_gb\":17.6,\"gpu_present\":true,\"gpu_name\":\"NVIDIA GeForce GTX 1660 Ti\",\"vram_total_mb\":6144,\"vram_free_mb\":128,\"driver_version\":\"621.01\",\"cuda_backend_available\":true,\"cuda_backend_detail\":\"Tìm thấy backend CUDA trong llama: ggml-cuda.dll, cudart64_13.dll\",\"selected_device\":\"cpu\",\"gpu_layers\":0,\"cpu_threads\":10,\"reason\":\"VRAM trống 128 MB không đủ cho model (cần khoảng 3200 MB)\",\"recommended_context\":6007,\"recommended_batch\":256,\"recommended_ubatch"
+    },
+    {
+      "case_id": "F-MON-03",
+      "category": "rbac",
+      "actor": "teacher",
+      "method": "GET",
+      "path": "/api/monitoring/system",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "teacher blocked from monitoring",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "F-MON-04",
+      "category": "rbac",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/monitoring/system",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "monitoring requires auth",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "F-AI-01",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/settings",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "secret-like keys=['local_max_tokens']",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"ai_mode\":\"local_only\",\"local_only\":true,\"cloud_fallback_enabled\":false,\"cloud_fallback_flag\":true,\"cloud_fallback_require_confirmation\":true,\"cloud_fallback_on_low_confidence\":true,\"cloud_fallback_on_verification_failure\":true,\"cloud_fallback_on_local_server_error\":false,\"rag_backend\":\"hybrid\",\"rag_bm25_enabled\":true,\"rag_reranker_enabled\":false,\"rag_top_k\":8,\"langgraph_enabled\":true,\"orchestrator_enabled\":true,\"local_backend\":\"gguf\",\"local_server_url\":\"http://127.0.0.1:8381\",\"local_context_size\":12288,\"local_max_tokens\":512,\"local_max_concurrency\":1,\"runtime_overrides\":{}}"
+    },
+    {
+      "case_id": "F-AI-02",
+      "category": "rbac",
+      "actor": "teacher",
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "non-admin cannot change AI settings",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin được đổi cấu hình AI.\"}"
+    },
+    {
+      "case_id": "F-AI-03",
+      "category": "ai",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "local_only=True cloud_enabled=False (must be False)",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"ai_mode\":\"local_only\",\"local_only\":true,\"cloud_fallback_enabled\":false,\"cloud_fallback_flag\":false,\"cloud_fallback_require_confirmation\":true,\"cloud_fallback_on_low_confidence\":true,\"cloud_fallback_on_verification_failure\":true,\"cloud_fallback_on_local_server_error\":false,\"rag_backend\":\"hybrid\",\"rag_bm25_enabled\":true,\"rag_reranker_enabled\":false,\"rag_top_k\":8,\"langgraph_enabled\":true,\"orchestrator_enabled\":true,\"local_backend\":\"gguf\",\"local_server_url\":\"http://127.0.0.1:8381\",\"local_context_size\":12288,\"local_max_tokens\":512,\"local_max_concurrency\":1,\"runtime_overrides\":{\"AI_MODE\":\"local_on"
+    },
+    {
+      "case_id": "F-AI-04",
+      "category": "ai",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "expected": [
+        422
+      ],
+      "actual": 422,
+      "status": "PASS",
+      "detail": "out-of-range rag_top_k rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"rag_top_k\"],\"msg\":\"Input should be less than or equal to 50\",\"input\":999,\"ctx\":{\"le\":50}}]}"
+    },
+    {
+      "case_id": "F-AI-05",
+      "category": "ai",
+      "actor": "admin",
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "restore local_first",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"ai_mode\":\"local_first\",\"local_only\":false,\"cloud_fallback_enabled\":false,\"cloud_fallback_flag\":false,\"cloud_fallback_require_confirmation\":true,\"cloud_fallback_on_low_confidence\":true,\"cloud_fallback_on_verification_failure\":true,\"cloud_fallback_on_local_server_error\":false,\"rag_backend\":\"hybrid\",\"rag_bm25_enabled\":true,\"rag_reranker_enabled\":false,\"rag_top_k\":8,\"langgraph_enabled\":true,\"orchestrator_enabled\":true,\"local_backend\":\"gguf\",\"local_server_url\":\"http://127.0.0.1:8381\",\"local_context_size\":12288,\"local_max_tokens\":512,\"local_max_concurrency\":1,\"runtime_overrides\":{\"AI_MODE\":\"local_"
+    },
+    {
+      "case_id": "F-AI-providers",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/providers",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "ai status endpoint",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"cloud\":[{\"provider\":\"groq\",\"configured\":true,\"model\":\"openai/gpt-oss-120b\"},{\"provider\":\"gemini\",\"configured\":true,\"model\":\"gemini-3.6-flash\"},{\"provider\":\"openrouter\",\"configured\":true,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\"},{\"provider\":\"mistral\",\"configured\":true,\"model\":\"mistral-small-latest\"},{\"provider\":\"cloudflare\",\"configured\":false,\"model\":\"\"},{\"provider\":\"qwen\",\"configured\":false,\"model\":\"\"}],\"local\":{\"provider\":\"local\",\"role\":\"primary\"}}"
+    },
+    {
+      "case_id": "F-AI-status",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/rag/status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "ai status endpoint",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"backend\":\"hybrid\",\"bm25_enabled\":true,\"reranker_enabled\":false,\"top_k\":8,\"min_score\":0.45,\"gate_cosine\":0.55,\"index\":{\"model_name\":\"bkai-foundation-models/vietnamese-bi-encoder\",\"num_documents\":7495,\"embedding_dimension\":768,\"subjects\":{\"algebra\":1743,\"intermediate_algebra\":1295,\"prealgebra\":1201,\"geometry\":870,\"number_theory\":869,\"counting_and_probability\":771,\"precalculus\":746},\"levels\":{\"Level 5\":2304,\"Level 4\":1688,\"Level 3\":1591,\"Level 2\":1347,\"Level 1\":563,\"Level ?\":2},\"with_diagram\":530},\"files\":{\"index\":true,\"documents\":true}}"
+    },
+    {
+      "case_id": "F-AI-health",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/health",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "ai status endpoint",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"status\":\"ok\",\"ready\":true,\"mode\":\"local_first\",\"local_only\":false,\"cloud_fallback_enabled\":false,\"elapsed_ms\":1002.0,\"checks\":[{\"name\":\"model_file\",\"ok\":true,\"detail\":\"D:\\\\MathMind-AI\\\\models\\\\qwen3-4b-gguf\\\\Qwen3-4B-math-v3-merged-Q4_K_M.gguf\",\"required\":true},{\"name\":\"gguf_format\",\"ok\":true,\"detail\":\"Magic bytes GGUF hợp lệ\",\"required\":true},{\"name\":\"llama_server_binary\",\"ok\":true,\"detail\":\"D:\\\\MathMind-AI\\\\tools\\\\gguf\\\\bin\\\\llama\\\\llama-server.exe\",\"required\":true},{\"name\":\"local_server\",\"ok\":true,\"detail\":\"http://127.0.0.1:8381 đang phản hồi\",\"required\":true},{\"name\":\"inference_device\",\""
+    },
+    {
+      "case_id": "F-AI-hardware",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/hardware",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "ai status endpoint",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"cpu_model\":\"Intel(R) Xeon(R) CPU E5-2670 v2 @ 2.50GHz\",\"cpu_physical_cores\":10,\"cpu_logical_cores\":20,\"ram_total_gb\":31.9,\"ram_available_gb\":17.6,\"gpu_present\":true,\"gpu_name\":\"NVIDIA GeForce GTX 1660 Ti\",\"vram_total_mb\":6144,\"vram_free_mb\":128,\"driver_version\":\"621.01\",\"cuda_backend_available\":true,\"cuda_backend_detail\":\"Tìm thấy backend CUDA trong llama: ggml-cuda.dll, cudart64_13.dll\",\"selected_device\":\"cpu\",\"gpu_layers\":0,\"cpu_threads\":10,\"reason\":\"VRAM trống 128 MB không đủ cho model (cần khoảng 3200 MB)\",\"recommended_context\":6007,\"recommended_batch\":256,\"recommended_ubatch\":64}"
+    },
+    {
+      "case_id": "F-AI-status",
+      "category": "ai",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/ai/model/status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "ai status endpoint",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"mode\":\"local_first\",\"backend\":\"gguf\",\"model_file\":\"D:\\\\MathMind-AI\\\\models\\\\qwen3-4b-gguf\\\\Qwen3-4B-math-v3-merged-Q4_K_M.gguf\",\"model_exists\":true,\"model_valid_gguf\":true,\"model_size_gb\":2.33,\"model_kind\":\"merged_gguf\",\"server_exe\":\"D:\\\\MathMind-AI\\\\tools\\\\gguf\\\\bin\\\\llama\\\\llama-server.exe\",\"server_url\":\"http://127.0.0.1:8381\",\"server_running\":true,\"server_managed_by_v2\":false,\"server_pid\":null,\"server_uptime_s\":0.0,\"last_error\":\"\",\"loaded_models\":[{\"id\":\"local\",\"aliases\":[\"local\"],\"tags\":[],\"object\":\"model\",\"architecture\":{\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"]},\"created"
+    },
+    {
+      "case_id": "F-MATH-01",
+      "category": "math",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/math/config",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "math config",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"provider\":\"groq\",\"fallbacks\":[\"groq\",\"openrouter\",\"qwen\",\"ollama\"],\"models\":{\"groq\":\"openai/gpt-oss-120b\",\"qwen\":\"qwen-plus\",\"openrouter\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"ollama\":\"qwen2.5:7b\",\"gemini\":\"gemini-3.6-flash\",\"mistral\":\"mistral-small-latest\",\"cloudflare\":\"@cf/openai/gpt-oss-120b\"},\"top_k\":8,\"top_k_max\":16,\"min_score\":0.25,\"max_context_chars\":600,\"max_context_chars_hard\":900,\"hard_providers\":[],\"reasoning_effort\":\"auto\",\"reasoning_effort_hard\":\"high\",\"self_consistency\":false,\"self_consistency_n\":3,\"self_consistency_auto_hard\":false,\"verify_enabled\":true,\"verify_timeout\":5."
+    },
+    {
+      "case_id": "F-MATH-02",
+      "category": "math",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/math/verify",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "verify 2+2=4 -> verified",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"status\":\"verified\",\"method\":\"sympy_expression\",\"detail\":\"Biểu thức 2+2 = 4.\",\"retried\":false}"
+    },
+    {
+      "case_id": "F-MATH-03",
+      "category": "math",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/math/verify",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "verify wrong root -> unverified",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"status\":\"unverified\",\"method\":\"none\",\"detail\":\"Phương trình có nhiều hơn một ẩn/ký hiệu.\",\"retried\":false}"
+    },
+    {
+      "case_id": "F-MATH-04",
+      "category": "math",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/math/solve",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "no_llm solve -> provider=retrieval answer=",
+      "severity": "",
+      "note": "no_llm path should not call the model",
+      "response_excerpt": "{\"question\":\"Tính 2+2\",\"answer\":\"Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.\",\"final_answer\":\"\",\"sources\":[],\"provider\":\"retrieval\",\"model\":\"retrieval-only\",\"cached\":false,\"used_rag\":false,\"truncated\":false,\"verification\":null,\"figure\":null,\"explanation\":\"\",\"difficulty\":\"easy\",\"latency\":0.02,\"top_k\":8,\"reasoning_effort\":\"\",\"usage\":{},\"attempts\":[],\"timings\":{\"queue_ms\":0.0,\"total_ms\":583.1},\"evaluation\":{},\"orchestration\":{},\"model_source\":\"\",\"inference_device\":\"\",\"hardware\":{},\"fallback_used\":false,\"fallback_reason\":\"\",\"cloud_con"
+    },
+    {
+      "case_id": "F-MATH-05",
+      "category": "math",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/math/solve",
+      "expected": [
+        422
+      ],
+      "actual": 422,
+      "status": "PASS",
+      "detail": "empty question rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"question\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"
+    },
+    {
+      "case_id": "SEC-JWT-01",
+      "category": "security",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "expired JWT rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-JWT-02",
+      "category": "security",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "tampered JWT rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-JWT-03",
+      "category": "security",
+      "actor": "anonymous",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "malformed bearer rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-ROLE-01",
+      "category": "security",
+      "actor": "evil_admin",
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "self-registered role=admin must not change AI settings",
+      "severity": "HIGH",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin được đổi cấu hình AI.\"}"
+    },
+    {
+      "case_id": "SEC-ROLE-02",
+      "category": "security",
+      "actor": "evil_admin",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "self-registered role=admin must not access admin API",
+      "severity": "HIGH",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "SEC-ACTIVE-01",
+      "category": "security",
+      "actor": "inactive",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "deactivated account token rejected",
+      "severity": "HIGH",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-SQLI-01",
+      "category": "security",
+      "actor": "anonymous",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "SQLi login rejected",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"detail\":\"Tên đăng nhập hoặc mật khẩu không đúng\"}"
+    },
+    {
+      "case_id": "SEC-SQLI-02",
+      "category": "security",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/users?q=",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "SQLi in admin filter does not error",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[]"
+    },
+    {
+      "case_id": "SEC-HASH-01",
+      "category": "security",
+      "actor": "student",
+      "method": "GET",
+      "path": "/api/user/me",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "no hashed_password in profile",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "{\"id\":4,\"email\":\"student1@example.com\",\"username\":\"student1\",\"full_name\":\"student1\",\"is_active\":true,\"is_superuser\":false,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:31.167148\"}"
+    },
+    {
+      "case_id": "SEC-HASH-02",
+      "category": "security",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "no hashed_password in admin user list",
+      "severity": "",
+      "note": "",
+      "response_excerpt": "[{\"id\":1,\"email\":\"admin1@example.com\",\"username\":\"admin1\",\"full_name\":\"admin1\",\"is_active\":true,\"is_superuser\":true,\"role\":\"student\",\"created_at\":\"2026-12-02T22:10:30.039295\"},{\"id\":2,\"email\":\"teacher1@example.com\",\"username\":\"teacher1\",\"full_name\":\"teacher1\",\"is_active\":true,\"is_superuser\":false,\"role\":\"teacher\",\"created_at\":\"2026-12-02T22:10:30.445625\"},{\"id\":3,\"email\":\"teacher2@example.com\",\"username\":\"teacher2\",\"full_name\":\"teacher2\",\"is_active\":true,\"is_superuser\":false,\"role\":\"teacher\",\"created_at\":\"2026-12-02T22:10:30.807031\"},{\"id\":4,\"email\":\"student1@example.com\",\"username\":\"student1\""
+    },
+    {
+      "case_id": "SEC-HASH-03",
+      "category": "security",
+      "actor": "system",
+      "method": "DB",
+      "path": "users.hashed_password",
+      "expected": [
+        0
+      ],
+      "actual": 0,
+      "status": "PASS",
+      "detail": "0 non-bcrypt hashes of 10",
+      "severity": "",
+      "note": "",
+      "response_excerpt": ""
+    }
+  ],
+  "matrix": [
+    {
+      "method": "GET",
+      "path": "/api/admin/classes",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/classes",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/classes/{klass_id}",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/classes/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/parent-links",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/parent-links",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/parent-links",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/admin/parent-links",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/parent-links/{link_id}",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/parent-links/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sessions",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/sessions",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/stats",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/users",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/{user_id}",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/admin/users/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users/{user_id}/role",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/admin/users/999999/role",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users/{user_id}/toggle-active",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/admin/users/999999/toggle-active",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users/{user_id}/toggle-superuser",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/admin/users/999999/toggle-superuser",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/feedback",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/ai/feedback",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/hardware",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/hardware",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/health",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/health",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/model/start",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/ai/model/start",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/model/status",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/model/status",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/model/stop",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/ai/model/stop",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/providers",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/providers",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/rag/status",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/rag/status",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/settings",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/ai/settings",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/ai/settings",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/ai/settings",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/solve",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/ai/solve",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/overview",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/analytics/overview",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/timeline",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/analytics/timeline",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/topics",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/analytics/topics",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/auth/change-password",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/auth/forgot-password",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/guest",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/auth/guest",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/auth/login",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/auth/register",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/auth/reset-password",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/upgrade",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/auth/upgrade",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chat/messages/{message_id}",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/chat/messages/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 404,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/sessions",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/chat/sessions",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/sessions",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/chat/sessions",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chat/sessions/{session_id}",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/chat/sessions/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 404,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/sessions/{session_id}/solve",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/chat/sessions/999999/solve",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/config",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/config",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses/",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/formulas/list",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses/formulas/list",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/formulas/{slug}",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses/formulas/999999",
+      "anonymous_status": 404,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/lessons/{identifier}",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses/lessons/999999",
+      "anonymous_status": 404,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/courses/lessons/{lesson_id}/complete",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/courses/lessons/999999/complete",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/courses/{identifier}",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/courses/999999",
+      "anonymous_status": 404,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/error-detection/check",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/error-detection/check",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/gamification/award-xp",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/gamification/award-xp",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/gamification/badges",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/gamification/badges",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/gamification/leaderboard",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/gamification/leaderboard",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/gamification/me",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/gamification/me",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/math/config",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/math/config",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/explain",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/math/explain",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/figure",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/math/figure",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/math/solve",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve/stream",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/math/solve/stream",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/verify",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/math/verify",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/me",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/hardware",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/monitoring/hardware",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/system",
+      "min_role": "admin",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/monitoring/system",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "admin1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/parent/children",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": 200,
+      "authorised_actor": "parent1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/{student_id}/lesson-progress",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/parent/children/999999/lesson-progress",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": 404,
+      "authorised_actor": "parent1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/{student_id}/messages",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/parent/children/999999/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": 404,
+      "authorised_actor": "parent1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/parent/children/{student_id}/messages",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/parent/children/999999/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/{student_id}/messages/sent",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/parent/children/999999/messages/sent",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": 404,
+      "authorised_actor": "parent1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/{student_id}/stats",
+      "min_role": "parent",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/parent/children/999999/stats",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "teacher1",
+      "authorised_status": 404,
+      "authorised_actor": "parent1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/practice/attempts",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/practice/attempts",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/attempts",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/practice/attempts",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/generate",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/practice/generate",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/grade",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/practice/grade",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/practice/history",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/practice/history",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/practice/stats",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/practice/stats",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/practice/topics",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/api/practice/topics",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 200,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/teacher/classes",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/teacher/classes/{klass_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes/{klass_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/teacher/classes/{klass_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/teacher/classes/{klass_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes/{klass_id}/assignments",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/assignments",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/teacher/classes/{klass_id}/assignments",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999/assignments",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/teacher/classes/{klass_id}/assignments/{assignment_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/assignments/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/teacher/classes/{klass_id}/assignments/{assignment_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999/assignments/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/teacher/classes/{klass_id}/assignments/{assignment_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999/assignments/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes/{klass_id}/members",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/members",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/teacher/classes/{klass_id}/members",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/classes/999999/members",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes/{klass_id}/members/detail",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/members/detail",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/teacher/classes/{klass_id}/members/{student_id}",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/members/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/classes/{klass_id}/submissions",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/classes/999999/submissions",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 404,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/messages",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 200,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/teacher/messages",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/teacher/parent-messages",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/teacher/parent-messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": 200,
+      "authorised_actor": "teacher1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/teacher/submissions/{submission_id}/grade",
+      "min_role": "teacher",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/teacher/submissions/999999/grade",
+      "anonymous_status": 401,
+      "wrong_role_status": 403,
+      "wrong_role_actor": "parent1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/chat/messages",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": true,
+      "url": "/api/user/chat/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 422,
+      "wrong_role_actor": "student1",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/user/chat/messages/{message_id}",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/chat/messages/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 404,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/chat/sessions",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/chat/sessions",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/user/chat/sessions/{session_id}",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/chat/sessions/999999",
+      "anonymous_status": 401,
+      "wrong_role_status": 404,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/chat/sessions/{session_id}/messages",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/chat/sessions/999999/messages",
+      "anonymous_status": 401,
+      "wrong_role_status": 404,
+      "wrong_role_actor": "student1",
+      "authorised_status": 404,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/me",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/me",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/practice/history",
+      "min_role": "authenticated",
+      "protected": true,
+      "unsafe": false,
+      "url": "/api/user/practice/history",
+      "anonymous_status": 401,
+      "wrong_role_status": 200,
+      "wrong_role_actor": "student1",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/vision/extract",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": true,
+      "url": "/api/vision/extract",
+      "anonymous_status": "SKIP",
+      "wrong_role_status": "SKIP",
+      "authorised_status": "SKIP",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "min_role": "public",
+      "protected": false,
+      "unsafe": false,
+      "url": "/health",
+      "anonymous_status": 200,
+      "wrong_role_status": "SKIP",
+      "authorised_status": 200,
+      "authorised_actor": "student1",
+      "matrix_status": "PASS",
+      "matrix_detail": ""
+    }
+  ]
+}

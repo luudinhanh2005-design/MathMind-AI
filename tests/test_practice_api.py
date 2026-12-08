@@ -231,3 +231,75 @@ def test_legacy_attempt_endpoint_still_accepts_payload():
     )
     assert response.status_code == 200
     assert response.json()["source"] == "legacy"
+
+
+def test_generate_with_prompt_uses_llm_and_passes_request(monkeypatch):
+    from app.api import practice as practice_module
+
+    captured: dict = {}
+
+    def fake_generate(topic, difficulty, qtype, extra_request=None):
+        captured["topic"] = topic
+        captured["request"] = extra_request
+        return {
+            "question": "Giải phương trình $x^2 - 3x + 2 = 0$",
+            "answer": "x = 1; x = 2",
+            "solution": "Phân tích thành nhân tử.",
+            "options": [],
+        }
+
+    monkeypatch.setattr(practice_module, "_generate_with_llm", fake_generate)
+
+    response = client.post(
+        "/api/practice/generate",
+        params={
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "question_type": "tu_luan",
+            "prompt": "có hai nghiệm nguyên",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["source"] == "llm"
+    assert body["verified"] is False
+    assert "x^2 - 3x + 2 = 0" in body["question"]
+    assert captured["request"] == "có hai nghiệm nguyên"
+
+
+def test_generate_rejects_too_long_prompt():
+    response = client.post(
+        "/api/practice/generate",
+        params={
+            "topic": "Đại số",
+            "question_type": "tu_luan",
+            "prompt": "x" * 301,
+        },
+    )
+    assert response.status_code == 400
+
+
+def test_generate_prompt_falls_back_to_bank_when_llm_fails(monkeypatch):
+    from fastapi import HTTPException
+
+    from app.api import practice as practice_module
+
+    def broken_llm(*args, **kwargs):
+        raise HTTPException(status_code=502, detail="LLM không phản hồi")
+
+    monkeypatch.setattr(practice_module, "_generate_with_llm", broken_llm)
+
+    response = client.post(
+        "/api/practice/generate",
+        params={
+            "topic": "Đại số",
+            "difficulty": "Trung bình",
+            "question_type": "tu_luan",
+            "prompt": "có hai nghiệm nguyên",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["source"] == "bank"
+    assert body["verified"] is True
+    assert body["question"]

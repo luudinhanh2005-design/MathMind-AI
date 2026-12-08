@@ -1,0 +1,63 @@
+@startuml
+' ============================================================
+' MathMind-AI — Admin Use Case Diagram
+' Chỉ vẽ Use Case THỰC TẾ có trong code (backend admin.py + frontend AdminDashboard).
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — Admin" <<System>> {
+  package "Xác thực" {
+    usecase "Đăng nhập quản trị" as UC_LOGIN
+    usecase "Quản lý hồ sơ cá nhân" as UC_PROFILE
+    usecase "Đăng xuất" as UC_LOGOUT
+  }
+
+  package "Quản lý người dùng & quyền" {
+    usecase "Quản lý tài khoản" as UC_USERS
+    usecase "Quản lý vai trò và phân quyền" as UC_ROLES
+    usecase "Kích hoạt / khóa tài khoản" as UC_TOGGLE_ACTIVE
+    usecase "Xóa người dùng" as UC_DELETE_USER
+  }
+
+  package "Quản lý hệ thống" {
+    usecase "Quản lý dữ liệu hệ thống" as UC_DATA
+    usecase "Theo dõi lỗi hệ thống" as UC_ERRORS
+    usecase "Theo dõi hiệu năng" as UC_PERFORMANCE
+    usecase "Quản lý phiên làm việc" as UC_SESSIONS
+  }
+
+  package "Quản lý cấu hình AI" {
+    usecase "Quản lý cấu hình AI (AI_MODE, cloud fallback...)" as UC_AI_CFG
+    usecase "Kiểm tra trạng thái Local LLM (llama-server)" as UC_LLM_STATUS
+    usecase "Kiểm tra trạng thái GPU / CPU" as UC_GPU_STATUS
+    usecase "Kiểm tra trạng thái RAG (FAISS/BM25)" as UC_RAG_STATUS
+    usecase "Kiểm tra trạng thái Cloud Provider" as UC_CLOUD_STATUS
+    usecase "Quản lý giới hạn sử dụng / quota" as UC_QUOTA
+  }
+}
+
+actor "Admin" as A_ADMIN
+
+A_ADMIN --> UC_LOGIN
+A_ADMIN --> UC_PROFILE
+A_ADMIN --> UC_LOGOUT
+A_ADMIN --> UC_USERS
+A_ADMIN --> UC_ROLES
+A_ADMIN --> UC_TOGGLE_ACTIVE
+A_ADMIN --> UC_DELETE_USER
+A_ADMIN --> UC_DATA
+A_ADMIN --> UC_ERRORS
+A_ADMIN --> UC_PERFORMANCE
+A_ADMIN --> UC_SESSIONS
+A_ADMIN --> UC_AI_CFG
+A_ADMIN --> UC_LLM_STATUS
+A_ADMIN --> UC_GPU_STATUS
+A_ADMIN --> UC_RAG_STATUS
+A_ADMIN --> UC_CLOUD_STATUS
+A_ADMIN --> UC_QUOTA
+
+@enduml

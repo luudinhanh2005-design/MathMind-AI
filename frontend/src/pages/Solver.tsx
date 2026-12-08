@@ -1,53 +1,39 @@
-﻿import { useState, useRef, useEffect } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { MathText } from "../components/MathExpr";
-import {
-  Send,
-  Sparkles,
-  Copy,
-  Check,
-  Bot,
-  User,
-  Loader2,
-  PenTool,
-  Square,
-  Paperclip,
-  X,
-} from "lucide-react";
+import { Image as ImageIcon, Loader2, Sparkles, Square, X } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { toast } from "../components/Toast";
-import { Badge, Button } from "../components/ui";
+import { Button } from "../components/ui";
 import { ErrorBoundary } from "../components/ErrorBoundary";
+import {
+  loadSolverState,
+  saveSolverState,
+  type SolverMessage,
+} from "../lib/solverSession";
+import { friendlyOcrError } from "../lib/ocrError";
+import { buildSimilarQuadratic } from "../lib/similarProblem";
+import { MathText } from "../components/MathExpr";
+import {
+  SolveBar,
+  SolutionHeader,
+  StepList,
+  StepTutor,
+  ConclusionCard,
+} from "../components/solver";
+import type {
+  SolutionStep,
+  SolverTutorMessage,
+  SolverSolution,
+} from "../types/solution";
+import { PRACTICE_TOPIC_BY_SOLUTION, isValidSolution } from "../types/solution";
 
-const MODES = [
-  { id: "learn", label: "Học", desc: "Giải thích kiến thức" },
-  { id: "solve", label: "Giải", desc: "Giải chi tiết từng bước" },
-  { id: "hint", label: "Gợi ý", desc: "Chỉ gợi ý, không giải" },
-  { id: "practice", label: "Tự giải", desc: "Bạn giải, AI kiểm" },
-  { id: "check", label: "Kiểm tra", desc: "Kiểm tra lời giải của bạn" },
-  { id: "challenge", label: "Thử thách", desc: "Bài nâng cao" },
+const SAMPLE_QUESTIONS = [
+  "2x² − 5x + 2 = 0",
+  "x² − 3x + 2 = 0",
+  "Cho tam giác ABC vuông tại A, AB = 3, AC = 4. Tính BC",
+  "Tính diện tích hình tròn bán kính 3 cm",
 ];
-
-const PROMPT_SUGGESTIONS = [
-  "Giải phương trình bậc hai",
-  "Giải thích định lý Pythagoras",
-  "Tạo bài tập tương tự",
-  "Kiểm tra lời giải của tôi",
-];
-
-interface ChatMessage {
-  id: number;
-  role: "user" | "assistant";
-  content: string;
-  question?: string;
-  streaming?: boolean;
-  verification?: { status?: string | null; detail?: string | null } | null;
-  finalAnswer?: string;
-  figureUrl?: string | null;
-  figureLoading?: boolean;
-  attach?: { preview: string; name: string } | null;
-}
 
 interface AttachState {
   file: File;
@@ -55,18 +41,42 @@ interface AttachState {
   name: string;
 }
 
-function VerificationBadge({ status }: { status?: string | null }) {
-  if (!status) return null;
-  if (status === "verified") return <Badge variant="success">✓ Đã kiểm chứng</Badge>;
-  if (status === "unverified") return <Badge variant="warning">? Chưa kiểm chứng</Badge>;
-  if (status === "failed") return <Badge variant="error">✗ Lỗi kiểm chứng</Badge>;
-  return null;
+interface RestoredTurn {
+  solution: SolverSolution | null;
+  question: string;
+  answer: string;
+}
+
+function stepKey(step: SolutionStep): string {
+  return step.id || String(step.order);
+}
+
+function lastTurn(messages: SolverMessage[]): RestoredTurn {
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const message = messages[index];
+    if (message.role !== "assistant") continue;
+    const solution =
+      message.solution && isValidSolution(message.solution)
+        ? message.solution
+        : null;
+    if (solution) {
+      return { solution, question: message.question || "", answer: "" };
+    }
+    return {
+      solution: null,
+      question: message.question || "",
+      answer: message.content || "",
+    };
+  }
+  return { solution: null, question: "", answer: "" };
 }
 
 function stageLabel(stage?: string) {
   switch (stage) {
     case "classify":
       return "Đang phân tích đề bài...";
+    case "guardrail":
+      return "Đang kiểm tra phạm vi câu hỏi...";
     case "sources":
       return "Đang tìm bài tương tự...";
     case "generate":
@@ -81,132 +91,117 @@ function stageLabel(stage?: string) {
 export default function Solver() {
   const { baseUrl, token } = useAPI();
   const api = getApiClient(baseUrl, token);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState("");
-  const [mode, setMode] = useState("solve");
-  const [loading, setLoading] = useState(false);
-  const [stage, setStage] = useState<string>("");
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
 
-  // Luồng B: đính kèm ảnh đề -> AI đọc (OCR) -> bạn kiểm tra -> bấm giải.
-  const [attach, setAttach] = useState<AttachState | null>(null);
-  const [extractedText, setExtractedText] = useState("");
-  const [extracting, setExtracting] = useState(false);
-  const [extractError, setExtractError] = useState("");
+  // Khôi phục phiên Giải toán đã lưu (kết quả giải không mất khi chuyển trang).
+  const [restored] = useState(() =>
+    typeof localStorage === "undefined"
+      ? null
+      : loadSolverState(localStorage, token)
+  );
+  const [initialTurn] = useState<RestoredTurn>(() =>
+    lastTurn(restored?.messages ?? [])
+  );
+
+  const [messages, setMessages] = useState<SolverMessage[]>(
+    () => restored?.messages ?? []
+  );
+  const [input, setInput] = useState(
+    () => restored?.input || ""
+  );
+  const [solution, setSolution] = useState<SolverSolution | null>(
+    initialTurn.solution
+  );
+  const [question, setQuestion] = useState(initialTurn.question);
+  const [fallbackAnswer, setFallbackAnswer] = useState(initialTurn.answer);
+  const [activeStepId, setActiveStepId] = useState<string | null>(() =>
+    initialTurn.solution?.steps[0]
+      ? stepKey(initialTurn.solution.steps[0])
+      : null
+  );
+  const [understood, setUnderstood] = useState<Set<string>>(new Set());
+  const [tutorMessages, setTutorMessages] = useState<SolverTutorMessage[]>([]);
+  const [tutorLoading, setTutorLoading] = useState(false);
+  const [graphOpen, setGraphOpen] = useState(false);
+  const [similarRequest, setSimilarRequest] = useState(0);
+
+  const [figureUrl, setFigureUrl] = useState<string>("");
+  const [figureLoading, setFigureLoading] = useState(false);
+  const [figureError, setFigureError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [stage, setStage] = useState("");
+  const [mobileTab, setMobileTab] = useState<"solution" | "tutor">("solution");
+
+  const abortRef = useRef<AbortController | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [isMobile, setIsMobile] = useState(
+    typeof window === "undefined" ? true : window.innerWidth < 1024
+  );
+
+  // Token đổi (khách -> đăng nhập) thì nạp lại đúng phiên của tài khoản đó.
+  const sessionTokenRef = useRef(token);
+  useEffect(() => {
+    if (sessionTokenRef.current === token) return;
+    sessionTokenRef.current = token;
+    const saved = loadSolverState(localStorage, token);
+    const turn = lastTurn(saved?.messages ?? []);
+    setMessages(saved?.messages ?? []);
+    setInput(saved?.input || "");
+    setSolution(turn.solution);
+    setQuestion(turn.question);
+    setFallbackAnswer(turn.answer);
+    setActiveStepId(
+      turn.solution?.steps[0] ? stepKey(turn.solution.steps[0]) : null
+    );
+    setTutorMessages([]);
+    setUnderstood(new Set());
+    setGraphOpen(false);
+  }, [token]);
+
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 1024);
+    window.addEventListener("resize", handler);
+    return () => window.removeEventListener("resize", handler);
+  }, []);
+
+  // Lưu phiên bản mới nhất; flush khi unmount để không mất lượt cuối.
+  const latestStateRef = useRef({ messages, input });
+  useEffect(() => {
+    latestStateRef.current = { messages, input };
+  }, [messages, input]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      saveSolverState(localStorage, token, {
+        ...latestStateRef.current,
+        mode: "solve",
+      });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [messages, input, token]);
+  useEffect(() => {
+    return () => {
+      saveSolverState(localStorage, token, {
+        ...latestStateRef.current,
+        mode: "solve",
+      });
+      abortRef.current?.abort();
+    };
+  }, [token]);
 
   // Vision OCR có thể chuyển nội dung đề qua state: prefill ô nhập.
   useEffect(() => {
-    const initial = (location.state as any)?.initialQuestion;
+    const initial = (location.state as { initialQuestion?: unknown } | null)
+      ?.initialQuestion;
     if (typeof initial === "string" && initial.trim()) {
       setInput(initial);
     }
   }, [location.state]);
 
-  useEffect(() => {
-    scrollRef.current?.scrollTo({
-      top: scrollRef.current.scrollHeight,
-      behavior: "smooth",
-    });
-  }, [messages, loading]);
-
-  const updateLastAssistant = (patch: Partial<ChatMessage>) => {
-    setMessages((list) => {
-      const copy = [...list];
-      const last = copy.length - 1;
-      if (last >= 0 && copy[last].role === "assistant") {
-        copy[last] = { ...copy[last], ...patch };
-      }
-      return copy;
-    });
-  };
-
-  const stopGeneration = () => {
-    abortRef.current?.abort();
-    abortRef.current = null;
-    setLoading(false);
-    updateLastAssistant({ streaming: false });
-  };
-
-  // Đọc đề từ ảnh bằng vision OCR (backend /api/vision/extract).
-  const runOcr = async (file: File) => {
-    setExtracting(true);
-    setExtractError("");
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const tokenValue = localStorage.getItem("mathmind_token");
-      const res = await fetch(`${baseUrl}/api/vision/extract`, {
-        method: "POST",
-        headers: tokenValue ? { Authorization: `Bearer ${tokenValue}` } : undefined,
-        body: formData,
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.detail || "OCR thất bại");
-      }
-      const data = await res.json();
-      const text = (data.text || "").trim();
-      if (!text || text === "KHÔNG ĐỌC ĐƯỢC ẢNH") {
-        throw new Error("Không đọc được ảnh — hãy chụp rõ hơn hoặc nhập đề tay.");
-      }
-      setExtractedText(text);
-      toast("Đã đọc đề từ ảnh", "success");
-    } catch (err: any) {
-      setExtractError(err?.message || "Không đọc được ảnh");
-      toast("Không đọc được ảnh", "error");
-    } finally {
-      setExtracting(false);
-    }
-  };
-
-  // Dùng chung cho chọn file và paste Ctrl+V từ clipboard.
-  const selectImageFile = (file: File) => {
-    if (!file.type.startsWith("image/")) {
-      toast("Chỉ hỗ trợ file ảnh", "error");
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      toast("Ảnh quá lớn (tối đa 8MB)", "error");
-      return;
-    }
-    if (attach) URL.revokeObjectURL(attach.preview);
-    const next: AttachState = {
-      file,
-      preview: URL.createObjectURL(file),
-      name: file.name || `paste-${Date.now()}.png`,
-    };
-    setAttach(next);
-    setExtractedText("");
-    setExtractError("");
-    runOcr(file);
-  };
-
-  const pickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) selectImageFile(file);
-    e.target.value = "";
-  };
-
-  // Ctrl+V dán ảnh thẳng từ clipboard (ảnh chụp màn hình, copy từ trình duyệt...).
-  const handlePaste = (e: React.ClipboardEvent) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (const item of Array.from(items)) {
-      if (!item.type.startsWith("image/")) continue;
-      const file = item.getAsFile();
-      if (!file) return;
-      const named = file.name
-        ? file
-        : new File([file], `paste-${Date.now()}.png`, { type: file.type || "image/png" });
-      selectImageFile(named);
-      e.preventDefault();
-      return;
-    }
-  };
+  // ---------- Đính kèm ảnh đề (OCR) ----------
+  const [attach, setAttach] = useState<AttachState | null>(null);
+  const [extractedText, setExtractedText] = useState("");
+  const [extracting, setExtracting] = useState(false);
+  const [extractError, setExtractError] = useState("");
 
   const clearAttach = (revoke = true) => {
     if (attach && revoke) URL.revokeObjectURL(attach.preview);
@@ -217,43 +212,215 @@ export default function Solver() {
     if (fileRef.current) fileRef.current.value = "";
   };
 
-  const solveAttached = () => {
-    const question = extractedText.trim();
-    if (!question) {
-      toast("Chưa có nội dung đề", "error");
+  const runOcr = (file: File) => {
+    setExtracting(true);
+    setExtractError("");
+    const form = new FormData();
+    form.append("file", file);
+    fetch(`${baseUrl}/api/vision/extract`, {
+      method: "POST",
+      ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
+      body: form,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Lỗi server (${res.status})`);
+        return res.json();
+      })
+      .then((data) => {
+        setExtractedText(data?.text || "");
+        setExtracting(false);
+      })
+      .catch((error) => {
+        setExtractError(friendlyOcrError(error));
+        setExtracting(false);
+      });
+  };
+
+  const selectImageFile = (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    setAttach({ file, preview: URL.createObjectURL(file), name: file.name });
+    setExtractedText("");
+    setExtractError("");
+    runOcr(file);
+  };
+
+  const handlePaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
+    const items = Array.from(event.clipboardData.items);
+    for (const item of items) {
+      if (!item.type.startsWith("image/")) continue;
+      const file = item.getAsFile();
+      if (!file) return;
+      const named = file.name
+        ? file
+        : new File([file], `paste-${Date.now()}.png`, {
+            type: file.type || "image/png",
+          });
+      selectImageFile(named);
+      event.preventDefault();
       return;
     }
-    sendQuestion(question, attach);
+  };
+
+  // ---------- Gọi gia sư theo bước ----------
+  const activeStep = solution
+    ? solution.steps.find((step) => stepKey(step) === activeStepId) ??
+      solution.steps[0] ??
+      null
+    : null;
+
+  const selectStep = (stepId: string) => {
+    setActiveStepId(stepId);
+    if (isMobile) setMobileTab("tutor");
+  };
+
+  const toggleUnderstood = (stepId: string) => {
+    setUnderstood((prev) => {
+      const next = new Set(prev);
+      if (next.has(stepId)) next.delete(stepId);
+      else next.add(stepId);
+      return next;
+    });
+  };
+
+  const onTutorAsk = async (text: string) => {
+    if (!activeStep || !solution || tutorLoading) return;
+    const stepId = stepKey(activeStep);
+    setTutorMessages((list) => [
+      ...list,
+      { stepId, role: "user", text },
+    ]);
+    setTutorLoading(true);
+    try {
+      const history = tutorMessages
+        .filter((message) => message.stepId === stepId)
+        .slice(-6)
+        .map((message) => ({ role: message.role, text: message.text }));
+      const res = await fetch(`${baseUrl}/api/math/step-tutor`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          question: question || solution.title,
+          step: activeStep,
+          message: text,
+          history,
+        }),
+      });
+      if (!res.ok) throw new Error("Lỗi gọi gia sư theo bước");
+      const data = await res.json();
+      const answer =
+        typeof data?.answer === "string" && data.answer.trim()
+          ? data.answer
+          : "Gia sư chưa có câu trả lời cho câu hỏi này. Bạn thử hỏi cụ thể hơn nhé.";
+      setTutorMessages((list) => [
+        ...list,
+        { stepId, role: "assistant", text: answer },
+      ]);
+    } catch {
+      setTutorMessages((list) => [
+        ...list,
+        {
+          stepId,
+          role: "assistant",
+          text: "Gia sư hiện không thể trả lời. Bạn hãy thử hỏi cách khác.",
+        },
+      ]);
+    } finally {
+      setTutorLoading(false);
+    }
+  };
+
+  // ---------- Giải đề ----------
+  const commitTurn = (
+    text: string,
+    answer: string,
+    solved: SolverSolution | null,
+    attachName?: string | null
+  ) => {
+    const now = Date.now();
+    setMessages((list) => [
+      ...list.slice(-58),
+      {
+        id: now,
+        role: "user",
+        content: text,
+        attach: attachName ? { preview: "", name: attachName } : null,
+      },
+      {
+        id: now + 1,
+        role: "assistant",
+        content: answer || solved?.conclusion || "",
+        question: text,
+        solution: solved,
+      },
+    ]);
+  };
+
+  const applyResult = (
+    text: string,
+    answerText: string,
+    rawSolution: unknown,
+    attachName?: string | null
+  ) => {
+    const solved =
+      rawSolution && isValidSolution(rawSolution) ? rawSolution : null;
+    if (solved) {
+      setSolution(solved);
+      setActiveStepId(
+        solved.steps[0] ? stepKey(solved.steps[0]) : null
+      );
+      setFigureUrl("");
+      setFigureError("");
+      setFallbackAnswer("");
+      setTutorMessages([]);
+      setUnderstood(new Set());
+      setGraphOpen(false);
+      setFigureUrl("");
+      setFigureError("");
+      setMobileTab("solution");
+    } else {
+      setSolution(null);
+      setActiveStepId(null);
+      setFallbackAnswer(
+        answerText || "Không tạo được lời giải từng bước cho đề này."
+      );
+    }
+    commitTurn(text, answerText, solved, attachName);
+  };
+
+  const resetForNewSolve = (text: string) => {
+    setSolution(null);
+    setFallbackAnswer("");
+    setQuestion(text);
+    setActiveStepId(null);
+    setTutorMessages([]);
+    setUnderstood(new Set());
+    setGraphOpen(false);
+    setFigureUrl("");
+    setFigureError("");
+    setFigureLoading(false);
+    setMobileTab("solution");
+    setLoading(true);
+    setStage("Đang phân tích đề bài...");
   };
 
   const sendQuestion = async (
-    question: string,
+    raw: string,
     attachImage?: AttachState | null
   ) => {
-    if (!question || loading) return;
+    const text = raw.trim();
+    if (!text || loading) return;
 
-    const userMessage: ChatMessage = {
-      id: Date.now(),
-      role: "user",
-      content: question,
-      attach: attachImage ? { preview: attachImage.preview, name: attachImage.name } : null,
-    };
-    const assistantMessage: ChatMessage = {
-      id: Date.now() + 1,
-      role: "assistant",
-      content: "",
-      question,
-      streaming: true,
-    };
-    setMessages((list) => [...list, userMessage, assistantMessage]);
-    setInput("");
-    // Giữ nguyên objectURL vì thumbnail vẫn hiển thị trong tin nhắn vừa gửi.
+    abortRef.current?.abort();
+    resetForNewSolve(text);
+    const attachName = attachImage?.name ?? null;
     if (attachImage) clearAttach(false);
-    setLoading(true);
-    setStage("Đang phân tích đề bài...");
 
     const controller = new AbortController();
     abortRef.current = controller;
+    let handled = false;
 
     try {
       const tokenValue = localStorage.getItem("mathmind_token");
@@ -262,11 +429,13 @@ export default function Solver() {
         signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
-          ...(tokenValue ? { Authorization: `Bearer ${tokenValue}` } : {}),
+          ...(tokenValue
+            ? { Authorization: `Bearer ${tokenValue}` }
+            : {}),
         },
         body: JSON.stringify({
-          question,
-          mode,
+          question: text,
+          mode: "solve",
           use_rag: true,
           use_cache: true,
           draw: false,
@@ -287,8 +456,6 @@ export default function Solver() {
       const decoder = new TextDecoder();
       let buffer = "";
       let answer = "";
-      let verification: ChatMessage["verification"] = null;
-      let finalAnswer = "";
 
       while (true) {
         const { done, value } = await reader.read();
@@ -299,7 +466,14 @@ export default function Solver() {
         for (const part of parts) {
           const line = part.trim();
           if (!line.startsWith("data:")) continue;
-          let data: any;
+          let data: {
+            type?: string;
+            stage?: string;
+            text?: string;
+            answer?: string;
+            error?: string;
+            solution?: unknown;
+          };
           try {
             data = JSON.parse(line.slice(5).trim());
           } catch {
@@ -309,53 +483,47 @@ export default function Solver() {
             setStage(stageLabel(data.stage));
           } else if (data.type === "delta") {
             answer += data.text || "";
-            updateLastAssistant({ content: answer });
-          } else if (data.type === "verification") {
-            verification = data.verification;
-            updateLastAssistant({ verification });
           } else if (data.type === "done") {
             answer = data.answer || answer;
-            finalAnswer = data.final_answer || "";
-            verification = data.verification || verification;
-            setStage("");
-            updateLastAssistant({
-              content: answer,
-              finalAnswer,
-              verification,
-              streaming: false,
-            });
+            applyResult(text, answer, data.solution, attachName);
+            handled = true;
           } else if (data.type === "error") {
             throw new Error(data.error || "Lỗi streaming");
           }
         }
       }
-      updateLastAssistant({ streaming: false });
-    } catch (error: any) {
-      if (error?.name === "AbortError") return;
+      if (!handled) {
+        applyResult(text, answer, null, attachName);
+      }
+    } catch (error) {
+      const err = error as { name?: string; message?: string };
+      if (err?.name === "AbortError") return;
+      if (handled) return;
       // Fallback: gọi endpoint blocking nếu stream không khả dụng.
       try {
         const res = await api.post("/api/math/solve", {
-          question,
-          mode,
+          question: text,
+          mode: "solve",
           use_rag: true,
           use_cache: true,
           draw: false,
           explain: false,
         });
-        updateLastAssistant({
-          content: res.data.answer || "Lỗi không xác định",
-          finalAnswer: res.data.final_answer || "",
-          verification: res.data.verification || null,
-          streaming: false,
-        });
+        applyResult(
+          text,
+          res.data?.answer || "",
+          res.data?.solution ?? null,
+          attachName
+        );
       } catch {
-        updateLastAssistant({
-          content:
-            (error?.message?.includes("429") || error?.message?.includes("quá nhiều"))
-              ? error.message
-              : "Có lỗi xảy ra khi gọi API. Hãy kiểm tra backend.",
-          streaming: false,
-        });
+        const message =
+          err?.message?.includes("429") ||
+          err?.message?.includes("quá nhiều")
+            ? err.message
+            : err?.message
+              ? err.message
+              : "Có lỗi xảy ra khi gọi API. Hãy kiểm tra backend.";
+        applyResult(text, message, null, attachName);
       }
     } finally {
       setLoading(false);
@@ -364,233 +532,133 @@ export default function Solver() {
     }
   };
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    void sendQuestion(input.trim(), null);
+  const stopGeneration = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
+    setStage("");
   };
 
-  const drawFigure = async (messageId: number) => {
-    setMessages((list) =>
-      list.map((m) =>
-        m.id === messageId ? { ...m, figureLoading: true } : m
-      )
-    );
+  const solveAttached = () => {
+    const text = extractedText.trim();
+    if (!text) {
+      toast("Chưa có nội dung đề", "error");
+      return;
+    }
+    void sendQuestion(text, attach);
+  };
+
+  const requestFigure = async () => {
+    const q = question.trim() || input.trim();
+    if (!q) {
+      toast("Chưa có đề bài để vẽ hình.", "error");
+      return;
+    }
+    setFigureLoading(true);
+    setFigureError("");
     try {
-      const target = messages.find((m) => m.id === messageId);
-      const question = target?.question || "";
-      const res = await api.post("/api/math/figure", { question });
-      const url: string | null = res.data?.image_url || null;
-      const absolute = url ? `${baseUrl}${url}` : null;
-      setMessages((list) =>
-        list.map((m) =>
-          m.id === messageId
-            ? { ...m, figureUrl: absolute, figureLoading: false }
-            : m
-        )
-      );
-    } catch {
-      setMessages((list) =>
-        list.map((m) =>
-          m.id === messageId ? { ...m, figureLoading: false } : m
-        )
-      );
-      toast("Không tạo được hình vẽ cho đề này", "error");
+      const res = await api.post("/api/math/figure", { question: q });
+      const url = String(res.data?.image_url || "");
+      if (!url) throw new Error("empty-figure");
+      setFigureUrl(url.startsWith("http") ? url : `${baseUrl}${url}`);
+    } catch (err) {
+      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      const msg = detail || (err instanceof Error ? err.message : "");
+      setFigureError(msg || "Không tạo được hình minh họa cho đề này.");
+      toast(msg || "Không tạo được hình minh họa cho đề này.", "error");
+    } finally {
+      setFigureLoading(false);
     }
   };
 
-  const copy = (text: string, i: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(i);
-    toast("Đã copy lời giải", "success");
-    setTimeout(() => setCopiedIndex(null), 1500);
+  const generateSimilar = async (prompt: string) => {
+    if (!solution) {
+      toast("Hãy giải một bài trước đã.", "info");
+      return;
+    }
+    // Phương trình bậc hai: sinh đề tất định, tức thì, đúng mô tả.
+    if (/bậc hai/i.test(solution.title)) {
+      const local = buildSimilarQuadratic(prompt, question);
+      if (local) {
+        setInput(local);
+        await sendQuestion(local, null);
+        return;
+      }
+    }
+    const topic = PRACTICE_TOPIC_BY_SOLUTION[solution.topic] || "Đại số";
+    try {
+      const res = await api.post("/api/practice/generate", null, {
+        params: {
+          topic,
+          difficulty: "Trung bình",
+          question_type: "tu_luan",
+          prompt,
+        },
+      });
+      const next = String(res.data?.question || "").trim();
+      if (!next) throw new Error("empty-question");
+      setInput(next);
+      await sendQuestion(next, null);
+    } catch {
+      toast("Không tạo được ví dụ tương tự. Bạn thử mô tả khác nhé.", "error");
+      throw new Error("similar-failed");
+    }
+  };
+
+  const openSimilar = () => {
+    if (!solution) return;
+    if (isMobile) setMobileTab("tutor");
+    setSimilarRequest((value) => value + 1);
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] -m-4 md:-m-6 bg-slate-50 dark:bg-slate-900">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white">
-            <Bot className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="font-bold text-slate-900 dark:text-white leading-tight">AI Tutor</h1>
-            <p className="text-xs text-success-text flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" /> Online • Groq/Llama
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              onClick={() => setMode(m.id)}
-              title={m.desc}
-              className={`hidden sm:inline-flex px-3 py-1.5 text-xs font-medium rounded-full border transition ${
-                mode === m.id
-                  ? "bg-primary-600 text-white border-primary-600"
-                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-300"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div
+      className="flex h-[calc(100vh-4rem)] flex-col -m-4 bg-slate-50 md:-m-6 dark:bg-slate-900"
+      onPaste={handlePaste}
+    >
+      <div className="border-b border-slate-200 bg-white pb-3 dark:border-slate-800 dark:bg-slate-900">
+        <SolveBar
+          value={input}
+          onChange={setInput}
+          onSubmit={() => void sendQuestion(input, null)}
+          onPickImage={() => fileRef.current?.click()}
+          onFileChange={selectImageFile}
+          fileInputRef={fileRef}
+          loading={loading}
+          stage={stage}
+        />
 
-      {/* Chat area */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 md:px-6 lg:px-24 py-6 space-y-6">
-        {messages.length === 0 && !loading && (
-          <div className="text-center max-w-2xl mx-auto mt-10">
-            <div className="w-20 h-20 mx-auto mb-6 bg-primary-100 dark:bg-primary-900/40 rounded-2xl flex items-center justify-center">
-              <Sparkles className="w-10 h-10 text-primary-600 dark:text-primary-400" />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
-              Xin chào! Tôi là gia sư toán AI của bạn.
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-8">
-              Hỏi một câu toán bất kỳ, hoặc chọn gợi ý bên dưới.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {PROMPT_SUGGESTIONS.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setInput(s)}
-                  className="text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary-400 hover:shadow-sm transition text-sm text-slate-700 dark:text-slate-200"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {messages.map((msg, i) => (
-          <div
-            key={msg.id}
-            className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-          >
-            {msg.role === "assistant" && (
-              <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center shrink-0">
-                <Bot className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-              </div>
-            )}
-            <div
-              className={`max-w-[85%] md:max-w-[75%] ${
-                msg.role === "user"
-                  ? "bg-primary-600 text-white rounded-2xl rounded-tr-md"
-                  : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tl-md"
-              } p-4`}
-            >
-              {msg.role === "user" && msg.attach && (
-                <img
-                  src={msg.attach.preview}
-                  alt={msg.attach.name}
-                  className="mb-2 max-h-48 rounded-lg border border-white/30 object-contain"
-                />
-              )}
-              {msg.role === "assistant" && msg.verification && (
-                <div className="mb-2">
-                  <VerificationBadge status={msg.verification.status} />
-                </div>
-              )}
-              <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
-                {msg.role === "assistant" && msg.streaming && !msg.content
-                  ? <span className="text-slate-400">{stage || "Đang suy nghĩ..."}</span>
-                  : <ErrorBoundary fallbackTitle="Không hiển thị được lời giải">
-                      {msg.content ? <MathText text={msg.content} streaming={msg.streaming} /> : null}
-                    </ErrorBoundary>}
-              </div>
-              {msg.role === "assistant" && !msg.streaming && (
-                <div className="mt-3 flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-700">
-                  <button
-                    onClick={() => copy(msg.content, i)}
-                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1"
-                  >
-                    {copiedIndex === i ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} Copy
-                  </button>
-                  {msg.finalAnswer && (
-                    <span className="text-xs text-primary-600 dark:text-primary-400 font-mono">
-                      {msg.finalAnswer}
-                    </span>
-                  )}
-                  <button
-                    onClick={() => drawFigure(msg.id)}
-                    disabled={msg.figureLoading}
-                    className="text-xs text-slate-500 hover:text-primary-600 flex items-center gap-1 disabled:opacity-50"
-                    title="Vẽ hình minh hoạ 2D cho đề bài này"
-                  >
-                    {msg.figureLoading ? (
-                      <Loader2 className="w-3 h-3 animate-spin" />
-                    ) : (
-                      <PenTool className="w-3 h-3" />
-                    )}{" "}
-                    Vẽ hình
-                  </button>
-                </div>
-              )}
-              {msg.figureUrl && (
-                <div className="mt-3">
-                  <img
-                    src={msg.figureUrl}
-                    alt="Hình vẽ 2D"
-                    className="max-w-full rounded-lg border border-slate-200 dark:border-slate-700"
-                  />
-                </div>
-              )}
-            </div>
-            {msg.role === "user" && (
-              <div className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0">
-                <User className="w-5 h-5 text-slate-600 dark:text-slate-300" />
-              </div>
-            )}
-          </div>
-        ))}
-
-        {loading && (
-          <div className="flex justify-center">
-            <button
-              onClick={stopGeneration}
-              className="text-xs text-slate-500 hover:text-red-600 flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full"
-            >
-              <Square className="w-3 h-3 fill-current" /> Dừng tạo
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Input */}
-      <div className="px-4 md:px-6 lg:px-24 pb-4 pt-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800" onPaste={handlePaste}>
-        {/* Đính kèm ảnh đề (luồng B) */}
-        {attach && (
-          <div className="max-w-4xl mx-auto mb-3 rounded-2xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 p-3">
+        {attach ? (
+          <div className="mx-auto mt-3 max-w-4xl rounded-xl border border-primary-200 bg-primary-50 p-3 dark:border-primary-800 dark:bg-primary-900/20">
             <div className="flex items-start gap-3">
               <img
                 src={attach.preview}
                 alt={attach.name}
-                className="w-16 h-24 object-cover rounded-lg border border-primary-200 dark:border-primary-800 shrink-0"
+                className="h-24 w-16 shrink-0 rounded-lg border border-primary-200 object-cover dark:border-primary-800"
               />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <p className="text-xs font-semibold text-primary-700 dark:text-primary-300 truncate">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <p className="truncate text-xs font-semibold text-primary-700 dark:text-primary-300">
                     {attach.name}
                   </p>
                   <button
+                    type="button"
                     onClick={() => clearAttach(true)}
-                    className="p-1 text-slate-400 hover:text-red-500 transition"
+                    className="p-1 text-slate-400 transition hover:text-red-500"
                     aria-label="Bỏ ảnh"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="h-4 w-4" />
                   </button>
                 </div>
                 {extracting ? (
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-4">
-                    <Loader2 className="w-4 h-4 animate-spin" /> Đang đọc ảnh...
+                  <div className="flex items-center gap-2 py-4 text-xs text-slate-500 dark:text-slate-400">
+                    <Loader2 className="h-4 w-4 animate-spin" /> Đang đọc ảnh...
                   </div>
                 ) : extractError ? (
-                  <div className="text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-900/30 rounded-lg p-2">
+                  <div className="rounded-lg bg-red-50 p-2 text-xs text-red-600 dark:bg-red-900/30 dark:text-red-300">
                     <p>{extractError}</p>
                     <button
+                      type="button"
                       onClick={() => runOcr(attach.file)}
                       className="mt-1.5 underline hover:text-red-800 dark:hover:text-red-200"
                     >
@@ -599,21 +667,32 @@ export default function Solver() {
                   </div>
                 ) : (
                   <>
-                    <label htmlFor="ocr-text" className="text-[10px] uppercase tracking-wide text-slate-400">
-                      AI đọc được — kiểm tra & sửa:
+                    <label
+                      htmlFor="ocr-text"
+                      className="text-[10px] uppercase tracking-wide text-slate-400"
+                    >
+                      AI đọc được — kiểm tra &amp; sửa:
                     </label>
                     <textarea
                       id="ocr-text"
                       value={extractedText}
-                      onChange={(e) => setExtractedText(e.target.value)}
-                      className="input-base font-mono text-xs mt-1 h-24"
+                      onChange={(event) => setExtractedText(event.target.value)}
+                      className="input-base mt-1 h-20 font-mono text-xs"
                       placeholder="Nội dung đề..."
                     />
                     <div className="mt-2 flex items-center gap-2">
-                      <Button size="sm" onClick={solveAttached} className="flex-1">
-                        <Sparkles className="w-4 h-4" /> Giải ngay
+                      <Button
+                        size="sm"
+                        onClick={solveAttached}
+                        className="flex-1"
+                      >
+                        <Sparkles className="h-4 w-4" /> Giải ngay
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => clearAttach(true)}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => clearAttach(true)}
+                      >
                         Huỷ
                       </Button>
                     </div>
@@ -622,51 +701,173 @@ export default function Solver() {
               </div>
             </div>
           </div>
-        )}
+        ) : null}
 
-        <form onSubmit={handleSubmit} className="relative max-w-4xl mx-auto">
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            className="hidden"
-            onChange={pickImage}
-            aria-label="Chọn ảnh đề toán"
-          />
-          <div className="relative flex items-center">
+        {isMobile && solution ? (
+          <div className="mx-auto mt-3 flex max-w-4xl rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition"
-              aria-label="Tải ảnh đề bài lên"
-              title="Tải ảnh đề bài lên"
+              onClick={() => setMobileTab("solution")}
+              aria-pressed={mobileTab === "solution"}
+              className={`flex-1 rounded-lg py-1.5 text-xs font-medium transition ${
+                mobileTab === "solution"
+                  ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+                  : "text-slate-500 dark:text-slate-400"
+              }`}
             >
-              <Paperclip className="w-5 h-5" />
+              Lời giải
             </button>
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Hỏi một câu toán, hoặc tải ảnh đề lên..."
-              disabled={loading}
-              className="w-full h-14 pl-12 pr-14 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-slate-100 placeholder-slate-400 disabled:opacity-60"
-            />
             <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              className="absolute right-2 top-2 h-10 w-10 rounded-xl bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700 disabled:opacity-50 transition"
-              aria-label="Gửi"
+              type="button"
+              onClick={() => setMobileTab("tutor")}
+              aria-pressed={mobileTab === "tutor"}
+              className={`flex-1 rounded-lg py-1.5 text-xs font-medium transition ${
+                mobileTab === "tutor"
+                  ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+                  : "text-slate-500 dark:text-slate-400"
+              }`}
             >
-              {loading ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
-              ) : (
-                <Send className="w-5 h-5" />
-              )}
+              Gia sư
             </button>
           </div>
-        </form>
-        <p className="text-center text-[10px] text-slate-400 mt-2">
-          AI có thể mắc lỗi. Hãy kiểm tra kết quả. Ctrl+V để dán ảnh chụp đề.
-        </p>
+        ) : null}
+      </div>
+
+      <div className="flex min-h-0 flex-1">
+        {(!solution || !isMobile || mobileTab === "solution") && (
+          <section className="min-w-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+            <div className="mx-auto max-w-3xl space-y-4">
+              {loading && !solution ? (
+                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-800">
+                  <Loader2 className="mx-auto h-7 w-7 animate-spin text-primary-600" />
+                  <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    Đang giải từng bước…
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    {stage || "Đang phân tích đề bài..."}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={stopGeneration}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-500 hover:text-red-600 dark:border-slate-600 dark:text-slate-400"
+                  >
+                    <Square className="h-3 w-3 fill-current" /> Dừng
+                  </button>
+                </div>
+              ) : solution ? (
+                <>
+                  <SolutionHeader
+                    solution={solution}
+                    question={question}
+                    onSimilar={openSimilar}
+                  />
+                  <StepList
+                    steps={solution.steps}
+                    activeStepId={
+                      activeStepId ??
+                      (solution.steps[0] ? stepKey(solution.steps[0]) : "")
+                    }
+                    understood={understood}
+                    busyStepId={tutorLoading ? activeStepId : null}
+                    onSelect={selectStep}
+                    onToggleUnderstood={toggleUnderstood}
+                  />
+                  <ConclusionCard
+                    conclusion={solution.conclusion}
+                    graph={solution.graph}
+                    graphOpen={graphOpen}
+                    onToggleGraph={() => setGraphOpen((value) => !value)}
+                  />
+                  <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Hình minh họa</p>
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Tạo hình từ đề bài (hình học phẳng).</p>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => void requestFigure()}
+                        disabled={figureLoading}
+                      >
+                        {figureLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4" />}
+                        {figureLoading ? "Đang vẽ..." : (figureUrl ? "Vẽ lại" : "Vẽ hình")}
+                      </Button>
+                    </div>
+                    {figureError ? (
+                      <p className="mt-3 text-xs text-red-600 dark:text-red-300">{figureError}</p>
+                    ) : null}
+                    {figureUrl ? (
+                      <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
+                        <img src={figureUrl} alt="Hình minh họa" className="mx-auto max-h-[420px] w-auto max-w-full object-contain" />
+                      </div>
+                    ) : null}
+                  </div>
+                </>
+              ) : fallbackAnswer ? (
+                <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <Sparkles className="h-4 w-4 text-primary-600" />
+                    Trả lời
+                  </div>
+                  <div className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                    <ErrorBoundary fallbackTitle="Không hiển thị được câu trả lời">
+                      <MathText text={fallbackAnswer} />
+                    </ErrorBoundary>
+                  </div>
+                </div>
+              ) : (
+                <div className="pt-6 text-center">
+                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-100 dark:bg-primary-900/40">
+                    <Sparkles className="h-8 w-8 text-primary-600 dark:text-primary-400" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                    Nhập đề, xem lời giải từng bước
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
+                    Mỗi bước đều có thể bấm để hỏi gia sư AI. Gõ đề vào ô phía
+                    trên hoặc chọn một ví dụ:
+                  </p>
+                  <div className="mx-auto mt-6 grid max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
+                    {SAMPLE_QUESTIONS.map((sample) => (
+                      <button
+                        key={sample}
+                        type="button"
+                        onClick={() => {
+                          setInput(sample);
+                          void sendQuestion(sample, null);
+                        }}
+                        className="rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-700 transition hover:border-primary-400 hover:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      >
+                        {sample}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {solution && (!isMobile || mobileTab === "tutor") && (
+          <aside
+            className={`min-h-0 p-3 md:p-4 ${
+              isMobile
+                ? "w-full"
+                : "w-[380px] shrink-0 border-l border-slate-200 dark:border-slate-700"
+            }`}
+          >
+            <StepTutor
+              step={activeStep}
+              messages={tutorMessages}
+              loading={tutorLoading}
+              shortcuts={solution.shortcuts ?? []}
+              onAsk={onTutorAsk}
+              onSimilar={generateSimilar}
+              similarRequest={similarRequest}
+            />
+          </aside>
+        )}
       </div>
     </div>
   );

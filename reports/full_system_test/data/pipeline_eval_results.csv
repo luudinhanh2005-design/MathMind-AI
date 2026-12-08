@@ -1,0 +1,182 @@
+﻿bench_id,group,difficulty,level,has_diagram,source,question,reference_answer,predicted_answer,correct,match_method,provider,model,used_rag,sources_count,source_ids,verification_status,verification_method,verification_detail,evaluation_status,evaluation_score,tool_verified,needs_cloud,needs_retry,answer_chars,answer_lines,reasoning_has_steps,truncated,latency_s,prompt_tokens,completion_tokens,attempts,local_attempts,retry_count,nodes_executed,timings,error,answer_preview
+M068,algebra,Medium,Level 3,True,"MATH test split (held-out), problem_vi translation","Đại diện $ABCD$ (một tứ giác với hai cặp cạnh kề bằng nhau) có tọa độ $A\ (0,7),\ B\ (1,0),\ C\ (12,-2),$ và $D\ (7,8).$ Tìm diện tích của $ABCD$, với điều kiện diện tích của một đại diện là bằng một nửa tích của các đường chéo của nó?
+
+[asy]
+string sp(pair P, string P2){return ""$"" + P2 + ""\,("" + string(P.x) + "","" + string(P.y) + "")$"";}
+size(150); defaultpen(fontsize(10)); draw((-5,0)--(15,0),Arrows(4)); draw((0,-5)--(0,10),Arrows(4)); pair A=(0,7),B=(1,0),C=(12,-2),D=(7,8); draw(A--B--C--D--cycle, linewidth(0.7)); draw(A--C, dashed); draw(B--D, dashed); label(sp(A,""A""),A,W); label(sp(B,""B""),B,S); label(sp(C,""C""),C,E); label(sp(D,""D""),D,N);
+[/asy]",75,\frac{169}{2},False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,0,[],unverified,none,Không tìm thấy biểu thức để kiểm chứng.,PASS,0.65,False,False,False,405,2,True,False,24.81,837,155,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.2, 'linter_ms': 3.5, 'verify_ms': 28.8, 'geometry_ms': 0.0, 'total_ms': 16306.6, 'llm_ms': 16280.0, 'local_ms': 16863.5, 'queue_ms': 0.0}",,"Vì diện tích của một hình thoi là nửa tích của các đường chéo, diện tích của $ABCD$ là nửa tích của độ dài của $\overline{AC}$ và $\overline{BD}$.  Tọa độ của $A$ và $C$ cho chúng ta biết rằng độ dài của $\overline{AC}$ là $13$, và tọa độ của $B$ và $D$ cho chúng ta biết rằng độ dài của $\overline{BD}$ là $13$, vì vậy diện tích của $ABCD$ là $\frac{1}{2}(13)(13)=\frac{169}{2}$.
+
+$\boxed{\frac{169}{2}}$"
+M031,algebra,Easy,Level 1,False,"MATH test split (held-out), problem_vi translation",Kỳ差 dương giữa $120\%$ của 30 và $130\%$ của 20 là gì?,10,1,False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,0,[],unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.75,False,False,False,123,2,True,False,29.89,594,78,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.4, 'linter_ms': 0.0, 'verify_ms': 0.1, 'geometry_ms': 0.0, 'total_ms': 17810.7, 'llm_ms': 17810.0, 'local_ms': 17811.9, 'queue_ms': 0.0}",,"$120\%$ của 30 là $0.12\cdot30=3.6$ và $130\%$ của 20 là $0.13\cdot20=2.6$.  Kỳ của hai số này là $3.6-2.6=1$.
+
+$\boxed{1}$"
+M087,algebra,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Ông Madoff đầu tư 1000 đô la vào một quỹ có lãi kép hàng năm với một lãi suất cố định.  Sau ba năm, khoản đầu tư của ông đã tăng lên 1225 đô la.  Lãi suất hàng năm là bao nhiêu, tính bằng tỷ lệ phần trăm?  (Làm tròn câu trả lời của bạn đến số nguyên gần nhất.)",7,7\%,False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,0,[],unverified,none,Không tìm thấy biểu thức để kiểm chứng.,PASS,0.65,False,False,False,388,2,True,False,18.08,650,160,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.2, 'linter_ms': 0.9, 'verify_ms': 2.4, 'geometry_ms': 0.0, 'total_ms': 17685.7, 'llm_ms': 17680.0, 'local_ms': 17687.0, 'queue_ms': 0.0}",,"Giả sử lãi suất hàng năm là $x$.  Sau một năm, ông Madoff sẽ có $1000(1+x)$.  Sau hai năm, ông Madoff sẽ có $1000(1+x)^2$.  Sau ba năm, ông Madoff sẽ có $1000(1+x)^3$.  Vì chúng ta biết rằng ông Madoff có $1225$ đô la sau ba năm, chúng ta có thể thiết lập phương trình $1000(1+x)^3=1225$.  Giải cho $x$, chúng ta tìm thấy $x\approx 0.07$, vì vậy lãi suất hàng năm là $7\%$.
+
+$\boxed{7\%}$"
+M123,geometry,Easy,Level 1,False,"MATH test split (held-out), problem_vi translation",Tính $\cos 60^\circ$.,\frac{1}{2},,False,empty,retrieval,retrieval-only,True,8,"['4341', '6976', '5069', '4549', '4923', '4490', '4435', '4585']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,2685,27,True,False,13.15,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 12719.8, 'retry_ms': 152.1, 'queue_ms': 0.0, 'total_ms': 13146.1}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] geometry/Geometry/Level 2
+Đề: Tính $\sin 60^\circ$.
+Lời giải mẫu: Hãy để $P$ là điểm trên vòng tròn đơn vị mà là $60^\circ$ ngược chiều kim đồng hồ từ $(1,0)$, và hãy để $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây. [asy] pair A,C,P,O,D; draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm)); draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(
+
+[2] precalculus/Precalculus/Level 1
+Đề: Tính $\tan 60^\circ$.
+Lời giải mẫu: Hãy để $P$ là điểm trên đường"
+M167,geometry,Medium,Level 3,False,"MATH test split (held-out), problem_vi translation","Các điểm $P$ và $R$ nằm tại (1, 3) và (7, 15) tương ứng. Điểm $M$ là trung điểm của đoạn $PR$. Đoạn $PR$ được phản chiếu qua trục $x$. Tìm tổng của tọa độ của ảnh của điểm $M$ (trung điểm của đoạn bị phản chiếu)?",-5,,False,empty,retrieval,retrieval-only,True,16,"['4542', '564', '4583', '117', '988', '7090', '440', '1498']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,7211,51,True,False,0.57,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 82.9, 'retry_ms': 81.9, 'queue_ms': 0.0, 'total_ms': 572.3}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] geometry/Geometry/Level 4
+Đề: Các điểm $P$ và $R$ được đặt tại (2, 1) và (12, 15) tương ứng. Điểm $M$ là trung điểm của đoạn $\overline{PR}$. Đoạn $\overline{PR}$ được phản chiếu qua trục $x$. Tìm tổng của tọa độ của ảnh của điểm $M$ (trung điểm của đoạn bị phản chiếu)?
+Lời giải mẫu: Điểm $M$ có tọa độ $(7,8)$. Do đó, ảnh của nó có tọa độ $(7,-8)$. Như vậy tổng là $7-8 = \boxed{-1}$. Ngoài ra, ảnh của điểm $M$ là trung điểm của ảnh các điểm $P$ và $R$ và do đó là t"
+M189,geometry,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Góc $A$ của một tờ giấy hình chữ nhật có chiều rộng 8 inch được gấp lại sao cho nó trùng với điểm $C$ ở phía đối diện. Nếu $BC = 5$ inch, tìm độ dài inch của nếp gấp $l$.",5\sqrt{5},,False,empty,retrieval,retrieval-only,True,15,"['4728', '7194', '4596', '5085', '4670', '4775', '4568', '4757']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,9426,48,True,False,0.57,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 72.5, 'retry_ms': 145.7, 'queue_ms': 0.0, 'total_ms': 566.9}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] geometry/Geometry/Level 5
+Đề: $ABCD$ là một tấm giấy hình chữ nhật đã được gấp lại sao cho góc $B$ trùng với điểm $B'$ trên cạnh $AD.$ Nếp gấp là $EF,$ trong đó $E$ nằm trên $AB$ và $F$ nằm trên $CD.$ Các kích thước $AE=8, BE=17,$ và $CF=3$ đã được cho. Chu vi của hình chữ nhật $ABCD$ là $m/n,$ trong đó $m$ và $n$ là các số nguyên dương tương đối nguyên. Tìm $m+n.$
+Lời giải mẫu: [asy] pointpen = black; pathpen = black +linewidth(0.7); pair A=(0,0),B=(0,25),C=(70/3,"
+C01,calculus,Easy,Level 1,False,generated + SymPy-verified,Tính đạo hàm của hàm số $f(x)=3 x^{2} - 5 x + 2$.,6*x - 5,,False,empty,retrieval,retrieval-only,True,16,"['3760', '893', '3301', '130', '4141', '3191', '3126', '851']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,6829,51,True,False,0.53,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 56.9, 'retry_ms': 29.1, 'queue_ms': 0.0, 'total_ms': 526.2}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] intermediate_algebra/Intermediate Algebra/Level 4
+Đề: Hàm $f(x) = \frac{x + 6}{x}.$ Dãy $(f_n)$ các hàm được định nghĩa bởi $f_1 = f$ và \[f_n = f \circ f_{n - 1}\]với tất cả $n \ge 2.$ Ví dụ, \[f_2(x) = f(f(x)) = \frac{\frac{x + 6}{x} + 6}{\frac{x + 6}{x}} = \frac{7x + 6}{x + 6}\]và \[f_3(x) = f(f_2(x)) = \frac{\frac{7x + 6}{x + 6} + 6}{\frac{7x + 6}{x + 6}} = \frac{13x + 42}{7x + 6}.\]Để $S$ là tập hợp tất cả các số thực $x$ sao cho \[f_n(x) = x\]với một số nguyê"
+C04,calculus,Medium,Level 3,False,generated + SymPy-verified,Tính đạo hàm của hàm số $f(x)=5 x^{3} + 2 x^{2} - 4 x + 1$.,15*x^2 + 4*x - 4,,False,empty,retrieval,retrieval-only,True,16,"['3301', '130', '3760', '3191', '3010', '893', '3126', '3860']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,7243,51,True,False,0.52,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 32.2, 'retry_ms': 137.9, 'queue_ms': 0.0, 'total_ms': 524.6}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] intermediate_algebra/Intermediate Algebra/Level 5
+Đề: Hàm số $f(x) = x^4 + ax^3 + bx^2 + cx + d$ là một đa thức mà tất cả các根 đều là số nguyên âm. Nếu $a + b + c + d = 2009,$ hãy tìm $d.$
+Lời giải mẫu: Giả sử các nghiệm là $-r_1,$ $-r_2,$ $-r_3,$ $-r_4,$ vì vậy tất cả $r_i$ đều là số nguyên dương. Sau đó \[f(x) = (x + r_1)(x + r_2)(x + r_3)(x + r_4),\]và $f(1) = (1 + r_1)(1 + r_2)(1 + r_3)(1 + r_4).$ Ngoài ra, $f(1) = 1 + a + b + c + d = 2010.$ Phân tích nguyên tố"
+M231,probability,Easy,Level 1,False,"MATH test split (held-out), problem_vi translation",Xác suất mưa vào ngày mai là $\frac{1}{11}$.  Xác suất nào cho việc nó sẽ không mưa vào ngày mai?  Biểu thị câu trả lời của bạn dưới dạng phân số thông thường.,\frac{10}{11},\frac{10}{11},True,exact,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,7,"['5762', '5850', '5149', '5687', '5660', '5303', '5347']",unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.65,False,False,False,112,2,True,False,13.11,1952,49,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.4, 'linter_ms': 0.0, 'verify_ms': 0.1, 'geometry_ms': 0.0, 'total_ms': 12565.7, 'llm_ms': 12560.0, 'local_ms': 12566.7, 'queue_ms': 0.0}",,"Xác suất mà nó sẽ không mưa vào ngày mai là $1 - \frac{1}{11} = \boxed{\frac{10}{11}}$.
+
+$\boxed{\frac{10}{11}}$"
+C12,calculus,Hard,Level 4,False,generated + SymPy-verified,Tính đạo hàm của hàm số $f(x)=\frac{2 x^{5}}{5} - \frac{5 x^{2}}{2} + 3$.,x*(2*x^3 - 5),,False,empty,retrieval,retrieval-only,True,16,"['3760', '893', '3126', '3301', '3860', '851', '7014', '4141']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,7279,51,True,False,13.25,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 12720.2, 'retry_ms': 18.7, 'queue_ms': 0.0, 'total_ms': 13247.4}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] intermediate_algebra/Intermediate Algebra/Level 4
+Đề: Hàm $f(x) = \frac{x + 6}{x}.$ Dãy $(f_n)$ các hàm được định nghĩa bởi $f_1 = f$ và \[f_n = f \circ f_{n - 1}\]với tất cả $n \ge 2.$ Ví dụ, \[f_2(x) = f(f(x)) = \frac{\frac{x + 6}{x} + 6}{\frac{x + 6}{x}} = \frac{7x + 6}{x + 6}\]và \[f_3(x) = f(f_2(x)) = \frac{\frac{7x + 6}{x + 6} + 6}{\frac{7x + 6}{x + 6}} = \frac{13x + 42}{7x + 6}.\]Để $S$ là tập hợp tất cả các số thực $x$ sao cho \[f_n(x) = x\]với một số nguyê"
+M254,probability,Medium,Level 3,False,"MATH test split (held-out), problem_vi translation","Giả sử tôi có một lượng cung cấp không giới hạn các cuốn sách toán, sách lịch sử và sách vật lý giống hệt nhau. Tất cả đều có cùng kích thước và tôi có chỗ trên kệ cho 8 cuốn sách. Tôi có thể sắp xếp tám cuốn sách trên kệ theo bao nhiêu cách nếu không có hai cuốn sách cùng loại nào được đặt cạnh nhau?",384,1296,False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,4,"['5295', '5563', '5361', '5195']",unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.75,False,False,False,817,2,True,False,25.42,1330,258,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.6, 'linter_ms': 0.1, 'verify_ms': 0.2, 'geometry_ms': 0.0, 'total_ms': 25015.8, 'llm_ms': 25010.0, 'local_ms': 25017.2, 'queue_ms': 0.0}",,"Có 8 vị trí để đặt sách. Chúng ta có thể đặt một cuốn sách toán ở vị trí đầu tiên, sau đó một cuốn sách lịch sử ở vị trí thứ hai, sau đó một cuốn sách toán ở vị trí thứ ba, và như vậy. Tuy nhiên, chúng ta có thể bắt đầu bằng một cuốn sách lịch sử, sau đó một cuốn sách toán, sau đó một cuốn sách lịch sử, và như vậy. Vì vậy, chúng ta có thể bắt đầu bằng một cuốn sách toán hoặc một cuốn sách lịch sử. Sau đó, chúng ta có thể đặt một cuốn sách khác ở vị trí tiếp theo, sau đó một cuốn sách toán, sau đó một cuốn sách khác, và như vậy. Vì vậy, có hai cách để đặt sách ở vị trí đầu tiên, sau đó ba cách "
+M266,probability,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Giả sử tôi có $6$ cuốn sách khác nhau, trong đó $2$ cuốn là sách toán. Có bao nhiều cách để tôi xếp $6$ cuốn sách của mình trên một kệ sách nếu tôi không muốn các cuốn sách toán nằm cạnh nhau?",480,,False,empty,retrieval,retrieval-only,True,16,"['5563', '5295', '5361', '1880', '2938', '5522', '5256', '6682']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,8147,51,True,False,25.54,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 41.5, 'retry_ms': 25176.2, 'queue_ms': 0.0, 'total_ms': 25541.8}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] counting_and_probability/Counting & Probability/Level 3
+Đề: Tôi có thể sắp xếp 3 cuốn sách toán khác nhau và 5 cuốn sách lịch sử khác nhau trên kệ sách của mình như thế nào, nếu tôi yêu cầu phải có một cuốn sách toán ở cả hai đầu?
+Lời giải mẫu: Hãy giải quyết hạn chế trước. Hạn chế là chúng ta phải đặt một cuốn sách toán trên cả hai đầu. Chúng ta có 3 lựa chọn để đặt cuốn sách toán ở đầu bên trái, và sau đó 2 lựa chọn để đặt cuốn sách toán ở đầu bên phải. Sau đó, c"
+M286,number_theory,Easy,Level 1,False,"MATH test split (held-out), problem_vi translation",Tìm phần dư modulo 4 của $17 \cdot 18$.,2,2,True,exact,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,8,"['5921', '5995', '6557', '6681', '159', '5956', '2830', '5972']",unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.65,False,False,False,209,2,True,False,25.72,1666,80,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.2, 'linter_ms': 0.0, 'verify_ms': 0.0, 'repair_ms': 15135.4, 'geometry_ms': 0.0, 'total_ms': 25113.5, 'llm_ms': 15140.0, 'local_ms': 25115.3, 'queue_ms': 0.0}",,"Chúng ta có thể tìm phần dư của $17\cdot 18$ bằng cách tìm phần dư của mỗi số và sau đó nhân chúng lại. Phần dư của $17$ là $1$ và phần dư của $18$ là $2$, vì vậy phần dư của tích là $1\cdot 2 = 2$.
+
+\boxed{2}"
+M309,number_theory,Medium,Level 3,False,"MATH test split (held-out), problem_vi translation",Tìm tích (ở cơ số 10) của chữ số đầu tiên và chữ số cuối cùng của biểu diễn cơ số 6 của $682_{10}$?,12,,False,empty,retrieval,retrieval-only,True,8,"['6371', '5922', '6704', '6071', '6234', '6388', '5946', '6401']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,3760,27,True,False,25.59,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 10036.0, 'retry_ms': 15204.7, 'queue_ms': 0.0, 'total_ms': 25594.4}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] number_theory/Number Theory/Level 4
+Đề: Tìm tích của các chữ số trong biểu diễn cơ số 8 của $6543_{10}$?
+Lời giải mẫu: Để chuyển sang cơ số 8, chúng ta nhận ra $8^{5}>6543_{10}>8^{4}$. Vì vậy, chúng ta có thể nói rằng $6543_{10}$ trong cơ số tám sẽ có năm chữ số. $8^{4}=4096$, mà chỉ có thể đi vào 6543 một lần nhiều nhất, để lại $6543-1\cdot4096 = 2447$ cho bốn chữ số tiếp theo. $8^{3}=512$ đi vào 2447 bốn lần nhiều
+
+[2] number_theory/Number Theory/Level 4
+Đề: Với "
+M321,number_theory,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Số lớn nhất có hai chữ số nào đó chia hết cho cả hai chữ số của nó, và các chữ số là khác nhau?",48,,False,empty,retrieval,retrieval-only,True,16,"['6195', '6358', '2347', '1739', '6206', '6043', '6328', '2650']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,6940,51,True,False,8.26,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 388.3, 'retry_ms': 7406.8, 'queue_ms': 0.0, 'total_ms': 8258.3}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] number_theory/Number Theory/Level 5
+Đề: Tìm số nguyên lớn nhất có ba chữ số mà chia hết cho mỗi chữ số khác nhau, khác không của nó.
+Lời giải mẫu: Trước tiên, chúng tôi thử một chữ số hàng trăm là $9$. Vì số đó lúc này chia hết cho $9$, tổng các chữ số phải chia hết cho $9$, và do đó tổng của hai chữ số còn lại phải chia hết cho $9$. Nếu chữ số hàng chục là số chẵn (và khác không), thì chữ số cuối cùng phải là hiệu số từ $9$ của chữ số hàng ch
+
+[2] number_theory/Nu"
+M341,prealgebra,Easy,Level 1,True,"MATH test split (held-out), problem_vi translation","Nếu $PQ$ là một đường thẳng, giá trị của $x$ là bao nhiêu? [asy]
+
+size(150);
+
+draw((-1,0)--(1,0));
+
+draw((-0.809,.588)--(0,0)--(0.809,.588));
+
+draw((-.309,.951)--(0,0)--(.309,.951));
+
+label(""$P$"",(-1,0),W);
+
+label(""$Q$"",(1,0),E);
+
+label(""$x^\circ$"",(0.5,0),NW);
+
+label(""$x^\circ$"",(0.5,0),NE);
+
+label(""$x^\circ$"",(0,0.4));
+
+label(""$x^\circ$"",(0.27,0.2),N);
+
+label(""$x^\circ$"",(-0.27,0.2),N);
+
+[/asy]",36,36^\circ,False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,0,[],unverified,none,Không tìm thấy biểu thức để kiểm chứng.,PASS,0.75,False,False,False,231,2,True,False,8.27,762,80,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.3, 'linter_ms': 0.1, 'verify_ms': 2.0, 'geometry_ms': 0.0, 'total_ms': 7407.5, 'llm_ms': 7400.0, 'local_ms': 7423.8, 'queue_ms': 0.0}",,"Từ các tam giác được hiển thị, chúng ta có thể thấy rằng tổng của các góc trong mỗi tam giác là $180^\circ$. Do đó, chúng ta có thể thấy rằng $x+x+x+x+x=180^\circ$. Giải cho $x$, chúng ta thấy rằng $x=36^\circ$.
+
+$\boxed{36^\circ}$"
+M360,prealgebra,Medium,Level 3,False,"MATH test split (held-out), problem_vi translation",Javier đang đi xe đạp với tốc độ 15 dặm mỗi giờ. Có 5280 feet trong một dặm. Anh ta đi được bao nhiêu feet trong một phút?,1320,1320,True,exact,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,1,['1069'],unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.75,False,False,False,181,2,True,False,7.82,810,82,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.3, 'linter_ms': 0.1, 'verify_ms': 0.1, 'geometry_ms': 0.0, 'total_ms': 7463.3, 'llm_ms': 7460.0, 'local_ms': 7464.9, 'queue_ms': 0.0}",,"Javier đi được 15 dặm mỗi giờ, vì vậy anh ta đi được $15 \times \g<2>$ = 79200 feet mỗi giờ. Vì một giờ có 60 phút, nên Javier đi được 79200/60 = 1320 feet mỗi phút.
+
+$\boxed{1320}$"
+M370,prealgebra,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Có $4$ hộp lớn riêng biệt, và trong mỗi hộp lớn có $3$ hộp nhỏ riêng biệt, và trong mỗi hộp nhỏ này có $2$ hộp nhỏ hơn riêng biệt. Tổng cộng có bao nhiêu hộp, kể tất cả các kích cỡ, tất cả các hộp có?",40,31,False,mismatch,local,Qwen3-4B-math-v3-merged-Q4_K_M,False,0,[],unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.75,False,False,False,175,2,True,False,12.98,625,77,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.1, 'linter_ms': 0.0, 'verify_ms': 0.1, 'geometry_ms': 0.0, 'total_ms': 12653.7, 'llm_ms': 12650.0, 'local_ms': 12654.8, 'queue_ms': 0.0}",,"Có $4$ hộp lớn, mỗi hộp chứa $3$ hộp nhỏ, mỗi hộp nhỏ chứa $2$ hộp nhỏ hơn, vì vậy có $4 \cdot 3 \cdot 2 = 24$ hộp nhỏ hơn. Tổng số hộp là $4 + 3 + 24 = 31$ hộp.
+
+$\boxed{31}$"
+M386,precalculus_graph,Easy,Level 1,True,"MATH test split (held-out), problem_vi translation","Giả sử $\cos V = \frac{2}{3}$ trong sơ đồ dưới đây.  Điều gì là $TV$?
+
+
+
+[asy]
+pair T,U,V;
+V = (0,0);
+T = (0,16);
+U = (17.89,16);
+draw(V--T--U--V);
+draw(rightanglemark(V,T,U,23));
+label(""$V$"",V,SW);
+label(""$U$"",U,NE);
+label(""$T$"",T,NW);
+label(""$24$"",(U-V)/2,SE);
+[/asy]",16,,False,empty,retrieval,retrieval-only,True,8,"['7341', '64', '356', '3246', '6920', '4405', '4042', '2944']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,4430,27,True,False,5.79,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 5084.5, 'retry_ms': 156.7, 'queue_ms': 0.0, 'total_ms': 5792.2}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] precalculus/Precalculus/Level 2
+Đề: Giả sử $\mathbf{u}$ và $\mathbf{v}$ là vecto đơn vị, và giả sử $\mathbf{w}$ là một vecto sao cho $\mathbf{u} \times \mathbf{v} + \mathbf{u} = \mathbf{w}$ và $\mathbf{w} \times \mathbf{u} = \mathbf{v}.$ Tính $\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}).$
+Lời giải mẫu: Từ $\mathbf{u} \times \mathbf{v} + \mathbf{u} = \mathbf{w}$ và $\mathbf{w} \times \mathbf{u} = \mathbf{v},$ \[(\mathbf{u} \times \mathbf{v} + \mathbf{u}) \times "
+M421,precalculus_graph,Hard,Level 4,False,"MATH test split (held-out), problem_vi translation","Trong tam giác $ABC,$ $\angle A = 90^\circ,$ $AC = 1,$ và $AB = 5.$  Điểm $D$ nằm trên tia $\overrightarrow{AC}$ sao cho $\angle DBC = 2 \angle CBA.$  Tính $AD.$",\frac{37}{11},,False,empty,retrieval,retrieval-only,True,16,"['4985', '7425', '4581', '7247', '6907', '6909', '5043', '7256']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,7698,51,True,False,0.6,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 147.6, 'retry_ms': 84.2, 'queue_ms': 0.0, 'total_ms': 597.1}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] geometry/Geometry/Level 3
+Đề: Trong tam giác $ABC$, $\angle C=90^\circ$, $AC=6$ và $BC=8$. Các điểm $D$ và $E$ nằm trên $\overline{AB}$ và $\overline{BC}$, tương ứng, và $\angle BED=90^\circ$. Nếu $DE=4$, thì độ dài của $BD$ là bao nhiêu?
+Lời giải mẫu: Áp dụng Định lý Pythagorean cho tam giác $ABC$ cho $BA=10$. Vì $\triangle DBE\sim\triangle ABC$, $$\frac{BD}{BA}=\frac{DE}{AC}.\qquad{\rm Vậy}\qquad BD=\frac{DE}{AC}(BA)=\frac 46(10)=\boxed{\frac{20}{3}}.$$
+
+[2] prec"
+M409,precalculus_graph,Medium,Level 3,False,"MATH test split (held-out), problem_vi translation","Hãy để $S$ là tập hợp tất cả các điểm $(x,y)$ trong mặt phẳng tọa độ sao cho $0\leq x\leq \frac{\pi}{2}$ và $0\leq y\leq \frac{\pi}{2}$. Diện tích của tập con của $S$ mà \[
+\sin^2 x -\sin x \sin y +\sin^2 y \leq\frac{3}{4}\,?
+\]",\frac{\pi^2}{6},,False,empty,retrieval,retrieval-only,True,16,"['6877', '7049', '5530', '6850', '5474', '7317', '7039', '3769']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,10320,51,True,False,0.88,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 156.6, 'retry_ms': 148.8, 'queue_ms': 0.0, 'total_ms': 882.6}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] precalculus/Precalculus/Level 3
+Đề: Hãy để $S$ là một vùng trong mặt phẳng với diện tích 4. Khi chúng ta áp dụng ma trận \[\begin{pmatrix} 2 & -1 \\ 7 & 2 \end{pmatrix}\]cho $S,$ chúng ta thu được vùng $S'.$ Tìm diện tích của $S'.$
+Lời giải mẫu: Lưu ý rằng \[\begin{vmatrix} 2 & -1 \\ 7 & 2 \end{vmatrix} = (2)(2) - (-1)(7) = 11,\]do đó ma trận sẽ thay đổi diện tích của bất kỳ vùng nào theo một hệ số của 11. Cụ thể, diện tích của $S'$ là $11 \cdot 4 = \boxed{44}.$
+
+["
+M001,advanced_multistep,Very Hard,Level 5,False,"MATH test split (held-out), problem_vi translation",Đánh giá $i^5+i^{-25}+i^{45}$,i,i,True,exact,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,8,"['570', '714', '3382', '1714', '1508', '2958', '1182', '569']",unverified,none,Không có phương trình/biểu thức để kiểm chứng.,PASS,0.75,False,False,False,273,2,True,False,19.74,1692,142,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.2, 'linter_ms': 0.0, 'verify_ms': 0.1, 'geometry_ms': 0.0, 'total_ms': 19241.3, 'llm_ms': 19240.0, 'local_ms': 19242.8, 'queue_ms': 0.0}",,"Chúng ta có $i^5 = i^4 \cdot i = 1 \cdot i = i$.  Chúng ta cũng có $i^{-25} = 1/i^{25} = 1/(i^{24} \cdot i^1) = 1/(1 \cdot i) = -i$.  Cuối cùng, chúng ta có $i^{45} = i^{44} \cdot i = 1 \cdot i = i$.  Do đó, $i^5 + i^{-25} + i^{45} = i + (-i) + i = \boxed{i}$.
+
+$\boxed{i}$"
+M002,advanced_multistep,Very Hard,Level 5,False,"MATH test split (held-out), problem_vi translation",Trị số nhỏ nhất của $x$ sao cho $|5x - 1| = |3x + 2|$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.,-\frac{1}{8},-\frac{1}{8},True,exact,local,Qwen3-4B-math-v3-merged-Q4_K_M,True,8,"['315', '1252', '485', '1128', '1194', '1086', '1950', '333']",unverified,none,Không tìm thấy biểu thức để kiểm chứng.,PASS,0.75,False,False,False,391,2,True,False,51.09,1839,152,1,1,0,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,verify","{'classify_ms': 0.0, 'retrieve_ms': 0.0, 'solver_first_ms': 0.1, 'linter_ms': 0.1, 'verify_ms': 1.3, 'geometry_ms': 0.0, 'total_ms': 49938.8, 'llm_ms': 49940.0, 'local_ms': 49940.7, 'queue_ms': 0.0}",,"Chúng ta có thể giải quyết vấn đề này bằng cách mở rộng cả hai bên của phương trình. Chúng ta có $|5x-1| = |3x+2| \Rightarrow 5x-1 = 3x+2$ hoặc $5x-1 = -(3x+2)$. Giải phương trình đầu tiên cho chúng ta $x = \frac{3}{2}$, và giải phương trình thứ hai cho chúng ta $x = -\frac{1}{8}$. Vì $-\frac{1}{8}$ nhỏ hơn $\frac{3}{2}$, câu trả lời của chúng ta là $-\frac{1}{8}$.
+
+$\boxed{-\frac{1}{8}}$"
+M003,advanced_multistep,Very Hard,Level 5,False,"MATH test split (held-out), problem_vi translation","Tìm tổng tất cả các số nguyên thỏa mãn các điều kiện sau: \[
+|x|+1>7\text{ và }|x+1|\le7.
+\]",-15,,False,empty,retrieval,retrieval-only,True,8,"['4122', '4121', '4220', '3778', '3974', '3713', '3496', '3468']",,,,NEED_CLOUD_FALLBACK,0.5,False,True,False,4086,27,True,False,31.49,0,0,0,2,1,"prepare,rag_retrieval,math_tools,local_solve,evaluate_local,retry_local,evaluate_retry,cloud_fallback,verify","{'local_ms': 30880.4, 'retry_ms': 85.9, 'queue_ms': 0.0, 'total_ms': 31490.9}",,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới. Dưới đây là các bài tương tự để tham khảo:
+
+[1] intermediate_algebra/Intermediate Algebra/Level 4
+Đề: Tìm tất cả các giá trị thực của $x$ thỏa mãn $\frac{1}{x+1} + \frac{3}{x+7} \ge \frac23.$ (Viết đáp án dưới dạng khoảng.)
+Lời giải mẫu: Di chuyển tất cả các thuật ngữ sang bên trái, chúng ta có \[\frac{1}{x+1} + \frac{3}{x+7} -\frac23 \ge 0.\]Để giải bất đẳng thức này, chúng ta tìm một tử số chung: \[\frac{3(x+7) + 3 \cdot 3(x+1) - 2(x+1)(x+7)}{3(x+1)(x+7)} \ge 0,\]điều này được đơn giản hóa thành \[-\frac{2(x+4"

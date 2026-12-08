@@ -1,0 +1,21 @@
+{
+  "total_samples": 6995,
+  "valid_samples": 6995,
+  "invalid_samples": 0,
+  "out_of_scope_samples": 0,
+  "category_distribution": {
+    "geometry_calculation": 2003,
+    "geometry_angle": 5105,
+    "geometry_relation": 2789,
+    "geometry_reasoning": 3942,
+    "geometry_perimeter": 333,
+    "geometry_length": 935,
+    "geometry_area": 426,
+    "geometry_proof": 44,
+    "geometry_advanced": 44
+  },
+  "splits": {
+    "validation": 1400,
+    "train": 5595
+  }
+}

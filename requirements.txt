@@ -9,4 +9,9 @@ sentence-transformers>=3.0,<4.0
 torch>=2.2,<3.0
 openai>=1.40,<3.0
 sympy>=1.12,<2.0
+matplotlib>=3.8,<3.10
 tqdm>=4.66,<5.0
+
+# V2 orchestration + hardware detection
+langgraph>=1.0,<2.0
+psutil>=5.9,<8.0

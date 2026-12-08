@@ -1,0 +1,35 @@
+﻿{
+  "requested_total": 500,
+  "actual_total": 442,
+  "by_group": {
+    "geometry": 110,
+    "algebra": 90,
+    "precalculus_graph": 55,
+    "probability": 55,
+    "number_theory": 55,
+    "prealgebra": 45,
+    "advanced_multistep": 30,
+    "calculus": 2
+  },
+  "by_subject": {
+    "algebra": 120,
+    "geometry": 110,
+    "precalculus": 57,
+    "counting_and_probability": 55,
+    "number_theory": 55,
+    "prealgebra": 45
+  },
+  "by_level": {
+    "Level 5": 112,
+    "Level 4": 83,
+    "Level 2": 83,
+    "Level 1": 82,
+    "Level 3": 82
+  },
+  "source": "data/processed/math_all_test.csv (test split); train overlap removed",
+  "dedup": "problem_clean unique; exact train overlap removed",
+  "notes": [
+    "MATH test split has no dedicated calculus subject; 'calculus' group is precalculus questions containing derivative/integral/limit/asymptote keywords.",
+    "Vietnamese text comes from the dataset's problem_vi translation field."
+  ]
+}

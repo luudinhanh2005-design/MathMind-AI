@@ -1,0 +1,48 @@
+@startuml
+' ============================================================
+' MathMind-AI — Cloud Fallback Integration Use Case Diagram
+' Chỉ vẽ khi Cloud Fallback được bật và điều kiện thỏa mãn.
+' local_only: KHÔNG bao giờ gọi cloud.
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — Cloud Fallback" <<System>> {
+  usecase "Local Qwen3-4B giải đầu tiên" as UC_LOCAL
+  usecase "Answer Evaluator chöd langs án chưa đạt" as UC_EVAL
+  usecase "Kiểm tra AI_MODE (local_first / local_only / cloud_fallback_disabled)" as UC_MODE
+  usecase "Kiểm tra xác nhận người dùng (user_confirmed_cloud)" as UC_CONFIRM
+  usecase "Gửi yêu cầu lên External LLM API" as UC_CALL_CLOUD
+  usecase "Xử lý timeout / quota / rate limit / lỗi kết nối" as UC_ERROR_HANDLE
+  usecase "Retry với giới hạn hợp lý" as UC_RETRY
+  usecase "Trả lời kết quả cloud (nếu thành công)" as UC_CLOUD_RESP
+  usecase "Báo lỗi local (không fallback khi local_only)" as UC_LOCAL_ERROR
+}
+
+actor "Student" as A_STUDENT
+actor "External LLM API" as A_CLOUD
+
+A_STUDENT ..> UC_LOCAL : (luôn gọi local trước)
+
+UC_LOCAL ..> UC_EVAL : <<include>>
+UC_EVAL ..> UC_MODE : <<include>>
+UC_MODE ..> UC_CONFIRM : <<extend>>  ' chỉ khi require_confirmation
+UC_CONFIRM ..> UC_CALL_CLOUD : <<include>>
+UC_CALL_CLOUD ..> UC_ERROR_HANDLE : <<include>>
+UC_ERROR_HANDLE ..> UC_RETRY : <<extend>>
+UC_RETRY ..> UC_CALL_CLOUD : <<include>>
+UC_CALL_CLOUD ..> UC_CLOUD_RESP : <<include>>
+UC_MODE ..> UC_LOCAL_ERROR : <<extend>>  ' khi local_only hoặc fallback bị chặn
+
+A_CLOUD ..> UC_CALL_CLOUD : (trả lời yêu cầu)
+
+note right of UC_MODE
+  local_first: cloud chỉ khi evaluator chưa đạt + policy cho phép
+  local_only: KHÔNG gọi cloud, kể cả khi local lỗi
+  cloud_fallback_disabled: không dùng cloud fallback
+end note
+
+@enduml

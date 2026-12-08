@@ -14,6 +14,14 @@ class TeacherClassCreate(BaseModel):
     description: Optional[str] = None
 
 
+class TeacherClassUpdate(BaseModel):
+    """Cập nhật lớp: chỉ field được gửi lên mới thay đổi."""
+
+    name: Optional[str] = None
+    grade: Optional[int] = None
+    description: Optional[str] = None
+
+
 class TeacherClassOut(BaseModel):
     id: int
     teacher_id: int
@@ -27,6 +35,17 @@ class TeacherClassOut(BaseModel):
         from_attributes = True
 
 
+class TeacherClassMemberOut(BaseModel):
+    """Thông tin học sinh trong lớp (để frontend hiển thị tên thay vì chỉ id)."""
+
+    student_id: int
+    username: str
+    full_name: Optional[str] = None
+    email: Optional[str] = None
+    is_active: bool = True
+    joined_at: Optional[datetime] = None
+
+
 class TeacherClassMemberAdd(BaseModel):
     username: str
 
@@ -34,6 +53,14 @@ class TeacherClassMemberAdd(BaseModel):
 class TeacherAssignmentCreate(BaseModel):
     title: str
     content_json: str = "{}"
+    due_at: Optional[datetime] = None
+
+
+class TeacherAssignmentUpdate(BaseModel):
+    """Cập nhật bài tập (đổi hạn nộp, tiêu đề, nội dung)."""
+
+    title: Optional[str] = None
+    content_json: Optional[str] = None
     due_at: Optional[datetime] = None
 
 

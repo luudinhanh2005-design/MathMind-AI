@@ -1,0 +1,161 @@
+﻿bench_id,group,difficulty,num_docs,coverage,label_hit,label_rr,answer_hit,answer_rr,top1_cosine,top1_labels,question
+M031,algebra,Easy,8,True,False,0.0,False,0.0,0.5338,"['equation', 'expression']",Kỳ差 dương giữa $120\%$ của 30 và $130\%$ của 20 là gì?
+M032,algebra,Easy,8,True,False,0.0,True,1.0,0.842,['other'],"Nếu $2^8=4^x$, giá trị của $x$ là bao nhiêu?"
+M033,algebra,Easy,8,True,False,0.0,True,0.3333333333333333,0.8489,['geometry'],"Hai điểm cuối của một đoạn thẳng nằm tại $(1,4)$ và $(1,10)$. Tìm tổng của tọa độ của điểm trung điểm của đoạn thẳng."
+M034,algebra,Easy,0,False,False,0.0,False,0.0,0.0,[],"Trong một chai nước Vitamin 8 ounce lỏng, có 125 calo. Có bao nhiêu calo sẽ được chứa trong một chai 12 ounce lỏng? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân."
+M035,algebra,Easy,8,True,False,0.0,False,0.0,0.9601,['expression'],Đánh giá biểu thức $a^3\cdot a^2$ nếu $a= 5$.
+M036,algebra,Easy,8,True,False,0.0,True,0.5,0.7799,"['function', 'expression']","Nếu $a = 8$, giá trị của $\left(16\sqrt[3]{a^2}\right)^{\frac 13}$ là gì?"
+M037,algebra,Easy,8,True,False,0.0,True,0.125,0.9142,['equation'],Hãy cho $m$ và $n$ thỏa mãn $mn=7$ và $m+n=8$. Tìm giá trị của $|m-n|$?
+M038,algebra,Easy,8,True,False,0.0,True,0.3333333333333333,0.6986,['expression'],"Nếu $(x,y) = (3,9)$, thì $y^2 - 3xy + 8$ là gì?"
+M039,algebra,Easy,1,True,False,0.0,False,0.0,0.4666,['word_problem'],Một công thức yêu cầu $\frac14$ thìa cà phê muối cho mỗi quart nước. Vậy sẽ sử dụng bao nhiêu quart nước cho hai thìa cà phê muối?
+M040,algebra,Easy,8,True,False,0.0,False,0.0,0.7628,['expression'],"Nếu $a\ast b = 2a+5b-ab$, giá trị của $3\ast10$ là gì?"
+M041,algebra,Easy,8,True,False,0.0,True,0.2,0.7718,['equation'],"Tìm $k$, nếu ${(3^k)}^6=3^6$."
+M042,algebra,Easy,8,True,False,0.0,True,1.0,0.7122,['other'],Tìm 50$\%$ của $\frac{1}{3}$ của 36?
+M043,algebra,Easy,4,True,False,0.0,False,0.0,0.4906,['word_problem'],"Cùng nhau, Amy và Betty có 20 quả táo. Amy có số lượng táo gấp ba lần số lượng táo mà Betty có. Amy có bao nhiêu quả táo hơn so với Betty?"
+M044,algebra,Easy,8,True,False,0.0,False,0.0,0.7233,['expression'],"Nếu $a = 2$, $b = 3$ và $c = 4$, giá trị số của biểu thức $(b-c)^2 + a(b+c)$ là gì?"
+M045,algebra,Easy,8,True,False,0.0,False,0.0,0.7032,['equation'],"Nếu $x + y = 7$ và $x - y = 9$, hãy tìm tích của $x$ và $y$."
+M046,algebra,Easy,8,True,False,0.0,False,0.0,0.716,['expression'],Đánh giá $24-(2x-y)$ nếu $x=4$ và $y=3$.
+M047,algebra,Easy,8,True,False,0.0,False,0.0,0.8132,['expression'],"Nếu $x+y=12$ và $x-y=8$, giá trị của $2x-xy$ là bao nhiêu?"
+M048,algebra,Easy,1,True,False,0.0,True,1.0,0.4755,"['quadratic', 'exponent_radical', 'equation', 'expression']",Sự khác biệt giữa căn bậc hai dương của 64 và căn bậc ba của 64 là gì?
+M049,algebra,Easy,8,True,False,0.0,False,0.0,0.6269,['sequence'],"Term thứ 100 của dãy số cấp số cộng 6, 10, 14, 18, ... là gì?"
+M050,algebra,Easy,8,True,False,0.0,True,0.3333333333333333,0.8705,['geometry'],"Số đơn vị trong khoảng cách từ gốc đến điểm $(-8,6)$ trong hệ tọa độ là gì?"
+M121,geometry,Easy,8,True,True,1.0,False,0.0,0.5304,"['quadratic', 'geometry', 'word_problem', 'equation']","Góc quay tính bằng độ xung quanh điểm $C$ mà ánh xạ hình tối sang hình ảnh sáng hơn là gì? [asy]
+import olympiad; defaultpen(linewidth(0.7));
+draw((4,-1)--(4,1)--(-4,1)--(-4,3)--(-"
+M122,geometry,Easy,8,True,True,1.0,False,0.0,0.5672,['geometry'],"Trong sơ đồ, diện tích của $\triangle ABC$ là bao nhiêu? [asy]
+size(5cm);
+real xmax = 15; real ymax = 13; real xmin = -3; real ymin = -3;
+pair a = (4, 9); pair b = (0, 0); pair c ="
+M123,geometry,Easy,8,True,False,0.0,True,0.3333333333333333,0.9652,['expression'],Tính $\cos 60^\circ$.
+M124,geometry,Easy,8,True,True,1.0,False,0.0,0.5538,['geometry'],Một hình lăng trụ lục giác có bao nhiêu cạnh?
+M125,geometry,Easy,8,True,True,0.5,False,0.0,0.5644,['other'],"Nếu diện tích của tam giác được hiển thị là 40, thì $r$ là gì? [asy]
+import graph; size(200); defaultpen(linewidth(0.8));
+
+real xmin=0;
+real xmax=12;
+real ymin=0;
+real ymax=10;
+
+xl"
+M126,geometry,Easy,8,True,True,1.0,True,0.25,0.833,"['geometry', 'word_problem']",Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều c
+M127,geometry,Easy,8,True,True,1.0,True,0.14285714285714285,0.7145,"['geometry', 'word_problem', 'expression']",Mỗi cạnh của một khối lập phương có chiều dài 3 inch. Số inch vuông trong diện tích bề mặt tổng thể của khối lập phương là bao nhiêu?
+M128,geometry,Easy,8,True,True,1.0,False,0.0,0.486,['geometry'],"Trong vòng tròn $J$, $HO$ và $HN$ là tiếp tuyến với vòng tròn tại $O$ và $N$. Tìm số độ trong tổng của $m\angle J$ và $m\angle H$. [asy]
+size(150);
+import graph;
+pair J = (0,0), H "
+M129,geometry,Easy,8,True,True,0.5,False,0.0,0.6813,['word_problem'],"Một hộp lập phương đặc biệt có chiều dài cạnh là hai inch. Nếu hộp không có nắp, diện tích bề mặt ngoài của hộp là bao nhiêu?"
+M130,geometry,Easy,8,True,True,1.0,False,0.0,0.6405,['geometry'],"Hình chữ nhật $WXYZ$ được vẽ trên $\triangle ABC$, sao cho điểm $W$ nằm trên đoạn $AB$, điểm $X$ nằm trên đoạn $AC$, và điểm $Y$ và $Z$ nằm trên đoạn $BC$, như hình dưới. Nếu $m\an"
+M131,geometry,Easy,8,True,True,1.0,False,0.0,0.7277,"['geometry', 'word_problem']","Chu vi của $\triangle ABC$ là $32.$ Nếu $\angle ABC=\angle ACB$ và $BC=12,$ thì độ dài của $AB$ là bao nhiêu?"
+M132,geometry,Easy,8,True,False,0.0,False,0.0,0.8036,['expression'],Tính $\sin 30^\circ$.
+M133,geometry,Easy,8,True,True,1.0,False,0.0,0.5714,['geometry'],"Trong sơ đồ, $\triangle PQR$ là tam giác cân.  Giá trị của $x$ là bao nhiêu? [asy]
+draw((0,0)--(3,6)--(6,0)--cycle);
+draw((7,-2)--(6,0)--(8,0));
+label(""$Q$"",(0,0),W);
+label(""$R$"",("
+M134,geometry,Easy,8,True,True,1.0,False,0.0,0.8034,"['geometry', 'expression']","Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu"
+M135,geometry,Easy,8,True,True,1.0,False,0.0,0.8002,['geometry'],"Trong tam giác $ABC$, điểm $D$ nằm trên đoạn $BC$, đo của góc $BAC$ là 40 độ, và tam giác $ABD$ là phản xạ của tam giác $ACD$ qua đoạn $AD$. Tìm đo của góc $B$?"
+M136,geometry,Easy,8,True,True,1.0,False,0.0,0.6221,['geometry'],"Trong sơ đồ, $PRT$ và $QRS$ là các đường thẳng. Giá trị của $x$ là bao nhiêu? [asy]
+import olympiad;
+import math;
+
+size(6cm); // ĐIỀU CHỈNH
+
+pair r = (0, 0);
+pair t = dir(-55);
+pai"
+M137,geometry,Easy,8,True,True,1.0,False,0.0,0.8539,"['geometry', 'word_problem']","Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?"
+M138,geometry,Easy,8,True,True,1.0,False,0.0,0.5867,['geometry'],"$\overline{BC}$ song song với đoạn thẳng qua $A$, và $AB = BC$. Số độ được biểu diễn bởi $x$ là bao nhiêu?
+
+[asy]
+draw((0,0)--(10,0));
+draw((0,3)--(10,3));
+draw((2,3)--(8,0));
+draw"
+M139,geometry,Easy,8,True,True,1.0,False,0.0,0.5306,"['exponent_radical', 'geometry', 'expression']","Trong đường tròn có tâm $O$ và đường kính $AC$ và $BD$, góc $AOD$ đo được $54$ độ. Độ đo, tính bằng độ, của góc $AOB$ là bao nhiêu? [asy]
+draw(circle((0,0),1));
+label(""O"",(0,0),SE)"
+M140,geometry,Easy,8,True,False,0.0,True,0.5,0.9422,['expression'],Tính $\tan 45^\circ$.
+C01,calculus,Easy,8,True,False,0.0,False,0.0,0.6765,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=3 x^{2} - 5 x + 2$.
+C02,calculus,Easy,8,True,False,0.0,False,0.0,0.6871,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=x^{3} - 3 x^{2} + 2 x$.
+C03,calculus,Medium,8,True,False,0.0,False,0.0,0.667,"['function', 'equation', 'expression']",Tính đạo hàm của hàm số $f(x)=2 x^{4} - x^{2} + 7$.
+C04,calculus,Medium,8,True,False,0.0,False,0.0,0.6805,"['quadratic', 'function', 'polynomial', 'equation']",Tính đạo hàm của hàm số $f(x)=5 x^{3} + 2 x^{2} - 4 x + 1$.
+C05,calculus,Medium,8,True,False,0.0,False,0.0,0.7226,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=\frac{x^{3}}{3} - \frac{x^{2}}{2} + x - 5$.
+C06,calculus,Medium,8,True,False,0.0,False,0.0,0.6708,"['function', 'equation', 'expression']",Tính đạo hàm của hàm số $f(x)=x^{5} - 4 x^{3} + 2 x$.
+C07,calculus,Easy,8,True,False,0.0,False,0.0,0.7189,"['function', 'expression']",Tính đạo hàm của hàm số $f(x)=7 x^{2} + 3 x - 9$.
+C08,calculus,Medium,8,True,False,0.0,False,0.0,0.6792,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=- 2 x^{3} + 6 x^{2} - 3 x + 8$.
+C09,calculus,Hard,8,True,False,0.0,False,0.0,0.7264,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=\frac{3 x^{4}}{4} - \frac{2 x^{3}}{3} + \frac{x^{2}}{2}$.
+C10,calculus,Hard,8,True,False,0.0,False,0.0,0.6955,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=x^{6} - 2 x^{3} + x$.
+C11,calculus,Easy,8,True,False,0.0,False,0.0,0.6687,"['function', 'equation', 'expression']",Tính đạo hàm của hàm số $f(x)=4 x^{3} - 9 x + 1$.
+C12,calculus,Hard,8,True,False,0.0,False,0.0,0.7171,"['inequality', 'function', 'sequence', 'integer_problem', 'equation']",Tính đạo hàm của hàm số $f(x)=\frac{2 x^{5}}{5} - \frac{5 x^{2}}{2} + 3$.
+M231,probability,Easy,7,True,False,0.0,False,0.0,0.9817,['probability'],Xác suất mưa vào ngày mai là $\frac{1}{11}$.  Xác suất nào cho việc nó sẽ không mưa vào ngày mai?  Biểu thị câu trả lời của bạn dưới dạng phân số thông thường.
+M232,probability,Easy,2,True,False,0.0,False,0.0,0.4506,['word_problem'],"Ba phần tư số học sinh trong lớp của ông Shearer có tóc nâu và sáu phần bảy số học sinh của ông là thuận tay phải. Nếu lớp của ông Shearer có 28 học sinh, số học sinh nhỏ nhất có t"
+M233,probability,Easy,8,True,False,0.0,False,0.0,0.7601,['expression'],Biểu thị $\frac{6!+4!}{5!}$ dưới dạng phân số hỗn hợp.
+M234,probability,Easy,8,True,False,0.0,False,0.0,0.7661,['number_theory'],Có bao nhiêu số chính phương có giá trị nằm giữa 10 và 1000?
+M235,probability,Easy,1,True,False,0.0,False,0.0,0.4576,['probability'],"Hai ứng cử viên, Dan và Donald, chạy đua cho chức chủ tịch lớp. Hai ứng cử viên khác, Freddie và Bernie, chạy đua cho chức phó chủ tịch. Mỗi ứng cử viên có 50$\%$ cơ hội chiến thắn"
+M236,probability,Easy,1,True,False,0.0,False,0.0,0.7969,['probability'],"Một chu kỳ hoàn chỉnh của đèn giao thông mất 60 giây. Trong mỗi chu kỳ, đèn sẽ sáng màu xanh trong 25 giây, màu vàng trong 5 giây và màu đỏ trong 30 giây. Tại một thời điểm được ch"
+M237,probability,Easy,8,True,False,0.0,False,0.0,0.9443,['expression'],Tính $\dbinom{1001}{2}$.
+M238,probability,Easy,8,True,False,0.0,False,0.0,0.7608,['expression'],Giá trị của $\displaystyle{{(3!)!\over3!}}$ là gì?
+M239,probability,Easy,8,True,False,0.0,False,0.0,0.594,['expression'],Tôi có thể tính giá trị của $(8-4)!\div(8-3)!$ không? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.
+M240,probability,Easy,8,True,False,0.0,True,0.2,0.6909,"['exponent_radical', 'expression']",Giá trị của $(x + 1 - x)! \div (x-x + 1)!$ dưới dạng đơn giản nhất là gì?
+M241,probability,Easy,8,True,False,0.0,False,0.0,0.9835,['expression'],Tính $\dbinom{15}{2}$.
+M242,probability,Easy,8,True,False,0.0,False,0.0,0.9416,['word_problem'],"Câu lạc bộ của chúng tôi có 20 thành viên, 10 nam và 10 nữ.  Chúng tôi có thể chọn một chủ tịch và một phó chủ tịch bằng bao nhiêu cách nếu chúng tôi không có hạn chế nào khác ngoà"
+M286,number_theory,Easy,8,True,True,1.0,True,0.2,0.6905,"['number_theory', 'expression']",Tìm phần dư modulo 4 của $17 \cdot 18$.
+M287,number_theory,Easy,8,True,True,1.0,True,0.25,0.7136,['number_theory'],Tìm phần dư của $2^8$ khi nó được chia cho 5.
+M288,number_theory,Easy,8,True,True,1.0,True,0.25,0.7752,"['integer_problem', 'number_theory']",Số bốn chữ số $\underline{374n}$ chia hết cho 18. Tìm chữ số đơn vị $n$.
+M289,number_theory,Easy,8,True,True,1.0,True,0.5,0.6356,"['integer_problem', 'number_theory']",Có bao nhiêu số nguyên giữa 15 và 85 chia hết cho 20?
+M290,number_theory,Easy,8,True,True,1.0,True,0.25,0.5114,"['integer_problem', 'number_theory']",Hãy để $M$ và $N$ biểu thị bội số lớn nhất và nhỏ nhất của 13 là số hai chữ số. Giá trị của $M + N$ là bao nhiêu?
+M291,number_theory,Easy,8,True,True,1.0,True,0.2,0.5939,"['number_theory', 'expression']",Tìm phần dư của 2004 chia cho 12?
+M292,number_theory,Easy,8,True,True,1.0,False,0.0,0.6106,"['number_theory', 'expression']","Khi 39,500 được chia cho một số nguyên $n$,商 là 123 và số dư là 17. Tìm $n$."
+M293,number_theory,Easy,8,True,True,1.0,True,1.0,0.6569,"['integer_problem', 'number_theory']","Khi một số được chia cho 5, số dư là 3. Số dư là gì khi gấp đôi số đó được chia cho 5?"
+M294,number_theory,Easy,8,True,True,1.0,True,0.125,0.6528,['number_theory'],Xác định phần dư modulo 4 của tổng sau: $$ 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12. $$
+M295,number_theory,Easy,0,False,False,0.0,False,0.0,0.0,[],"Sally, Wei-Hwa và Zoe đang chơi một trò chơi bi liên quan đến việc sắp xếp càng nhiều nhóm 10 bi càng tốt. Sally đã mang 239 bi, Wei-Hwa đã mang 174 bi và Zoe đã mang 83 bi. Nếu tấ"
+M341,prealgebra,Easy,8,True,False,0.0,False,0.0,0.5211,['geometry'],"Nếu $PQ$ là một đường thẳng, giá trị của $x$ là bao nhiêu? [asy]
+
+size(150);
+
+draw((-1,0)--(1,0));
+
+draw((-0.809,.588)--(0,0)--(0.809,.588));
+
+draw((-.309,.951)--(0,0)--(.309,.951)"
+M342,prealgebra,Easy,4,True,False,0.0,False,0.0,0.6752,['other'],Thứ tự thực hiện phép tính là gì $8-4 \div 2-1$?
+M343,prealgebra,Easy,8,True,False,0.0,False,0.0,0.6017,"['exponent_radical', 'geometry']","Nếu $\angle ABC$ là một góc thẳng, hãy cho số độ trong độ đo của $\angle ABD$. [asy] pair A,B,C,D; A = dir(180); D = dir(60); C = dir(0);
+draw(B--1.2*A,EndArrow); draw(B--1.2*D,End"
+M344,prealgebra,Easy,8,True,False,0.0,False,0.0,0.6838,['expression'],Làm đơn giản phân số $\frac{16}{20}$.
+M345,prealgebra,Easy,0,False,False,0.0,False,0.0,0.0,[],"Một vận động viên trượt patin đang đối mặt với hướng bắc khi cô bắt đầu quay sang phải. Cô quay 2250 độ. Hướng nào (bắc, nam, đông hay tây) mà cô đang đối mặt khi kết thúc cú quay "
+M346,prealgebra,Easy,8,True,False,0.0,False,0.0,0.5761,['equation'],Tính: $3^4-5\cdot8$.
+M347,prealgebra,Easy,3,True,False,0.0,False,0.0,0.5473,['other'],"Điểm số đạt được trên các bài kiểm tra có trọng số bằng nhau là 70, 80, 90, 75, 80 và 85. Trung bình của sáu điểm số kiểm tra này là gì?"
+M348,prealgebra,Easy,8,True,False,0.0,False,0.0,0.6082,['expression'],Tính $(-144)\div 9$.
+M349,prealgebra,Easy,8,True,False,0.0,True,1.0,0.7128,['expression'],Tìm $8 \div 2 \div 2 + 6.$
+M350,prealgebra,Easy,8,True,False,0.0,False,0.0,0.6497,['other'],Ta tìm số nhỏ nhất là bội của $5$ mà lớn hơn $-32$?
+M386,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.5986,['expression'],"Giả sử $\cos V = \frac{2}{3}$ trong sơ đồ dưới đây.  Điều gì là $TV$?
+
+
+
+[asy]
+pair T,U,V;
+V = (0,0);
+T = (0,16);
+U = (17.89,16);
+draw(V--T--U--V);
+draw(rightanglemark(V,T,U,23));
+"
+M387,precalculus_graph,Easy,8,True,False,0.0,True,0.3333333333333333,0.9135,['expression'],"Giản hóa 
+\[\frac{1}{1 - \tan^2 x} + \frac{1}{1 - \cot^2 x}.\]"
+M388,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.8557,['other'],"Nếu $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = -8,$ thì tìm
+\[\begin{vmatrix} b & a \\ d & c \end{vmatrix}.\]"
+M389,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.782,"['linear_system', 'equation']",Cho $a = 5 - 8i$ và $b = 30 + 48i$. Tìm $|ab|$.
+M390,precalculus_graph,Easy,8,True,False,0.0,True,0.3333333333333333,0.9755,['expression'],Tính $\sin 90^\circ$.
+M391,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.8583,['other'],Tìm $\cos \frac{\pi}{3}.$
+M392,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.6968,"['exponent_radical', 'expression']",Đánh giá $|(4+2i)|\cdot|(6-3i)|$.
+M393,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.8028,['other'],Tìm $\csc (-120^\circ).$
+M394,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.9214,['expression'],Tính $\tan 210^\circ$.
+M395,precalculus_graph,Easy,8,True,False,0.0,False,0.0,0.789,"['quadratic', 'equation']","Cho $u,$ $v,$ $w$ là các nghiệm của $z^3 = 1.$  Tìm $uv + uw + vw.$"
+M001,advanced_multistep,Very Hard,8,True,False,0.0,True,0.2,0.7779,['expression'],Đánh giá $i^5+i^{-25}+i^{45}$
+M002,advanced_multistep,Very Hard,8,True,False,0.0,False,0.0,0.783,['other'],Trị số nhỏ nhất của $x$ sao cho $|5x - 1| = |3x + 2|$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường.
+M003,advanced_multistep,Very Hard,8,True,False,0.0,False,0.0,0.7018,['inequality'],"Tìm tổng tất cả các số nguyên thỏa mãn các điều kiện sau: \[
+|x|+1>7\text{ và }|x+1|\le7.
+\]"
+M004,advanced_multistep,Very Hard,8,True,False,0.0,False,0.0,0.7148,"['function', 'exponent_radical']",Number thực nhỏ nhất $x$ trong miền xác định của hàm $$g(x) = \sqrt{(x-3)^2-(x-8)^2}~?$$
+M005,advanced_multistep,Very Hard,8,True,False,0.0,False,0.0,0.5849,"['quadratic', 'number_theory', 'probability', 'equation', 'expression']","Giả sử các根 của đa thức $x^2 - mx + n$ là số nguyên tố dương (không nhất thiết phải khác nhau). Cho rằng $m < 20,$ có bao nhiêu giá trị có thể của $n$?"
+M006,advanced_multistep,Very Hard,8,True,False,0.0,False,0.0,0.8218,['function'],Tính phạm vi của hàm $f(x) = \sqrt{x^2}$.

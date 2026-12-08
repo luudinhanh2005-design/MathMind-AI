@@ -1,5 +1,6 @@
 ﻿import { useState, useEffect } from "react";
-import { User, Award, Target, Flame } from "lucide-react";
+import { Link } from "react-router-dom";
+import { User, Award, Target, Flame, KeyRound } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { Card, PageHeader, Badge, LoadingCard } from "../components/ui";
@@ -47,8 +48,19 @@ export default function Profile() {
           </div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">{me?.username}</h3>
           <p className="text-sm text-slate-500">{me?.email}</p>
-          <div className="mt-3">
-            {me?.is_superuser ? <Badge variant="info">Admin</Badge> : <Badge variant="default">Học sinh</Badge>}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {me?.is_superuser ? (
+              <Badge variant="info">Admin</Badge>
+            ) : (
+              <Badge variant="default">
+                {{ student: "Học sinh", teacher: "Giáo viên", parent: "Phụ huynh", admin: "Quản trị" }[me?.role as string] || "Học sinh"}
+              </Badge>
+            )}
+            <Link to="/change-password">
+              <Badge variant="warning" className="cursor-pointer">
+                <KeyRound className="w-3 h-3 mr-1" /> Đổi mật khẩu
+              </Badge>
+            </Link>
           </div>
         </Card>
 

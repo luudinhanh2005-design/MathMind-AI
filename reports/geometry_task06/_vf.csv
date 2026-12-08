@@ -1,0 +1,2 @@
+﻿question_id,level,solver_method,solver_status,solver_answer,verifier_status_trace,verifier_reason,benchmark_status,expected_answer,model_final_answer
+3336,Level 1,,contradictory,,FAILED,"Ba cạnh 6, 18, 63 vi phạm bất đẳng thức tam giác.",PASS,21,21

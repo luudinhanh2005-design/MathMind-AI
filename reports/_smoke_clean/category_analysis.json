@@ -1,0 +1,37 @@
+{
+  "by_category": {
+    "circle": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "triangle": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "by_level": {
+    "Level 4": {
+      "n": 2,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "by_has_diagram": {
+    "no_diagram": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "has_diagram": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "causes": {
+    "input_representation_candidate": 1,
+    "model_error": 1
+  }
+}

@@ -1,0 +1,19 @@
+﻿D:\MathMind-AI\.venv\Scripts\python.exe : D:\MathMind-AI\scripts\full_system_test\benchmark_answer.py:174: 
+FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future 
+version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set 
+`pd.set_option('future.no_silent_downcasting', True)`
+At line:1 char:205
++ ... NG='utf-8'; D:\MathMind-AI\.venv\Scripts\python.exe scripts\full_syst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\MathMind-AI\...asting', True)`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  df["has_diagram"] = df["has_diagram"].fillna(False).astype(bool)
+1/8 M032 OK exact
+2/8 M033 NO mismatch
+3/8 M031 NO mismatch
+4/8 M034 NO mismatch
+5/8 M037 OK exact
+6/8 M036 NO mismatch
+7/8 M035 NO mismatch
+8/8 M038 NO mismatch

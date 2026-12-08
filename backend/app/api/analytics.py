@@ -8,6 +8,7 @@ from typing import List
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+from sqlalchemy import case
 
 from app.core.security import get_current_user, get_db
 from app.models.user import User
@@ -74,7 +75,7 @@ def analytics_by_topic(
         db.query(
             PracticeAttempt.topic,
             func.count(PracticeAttempt.id).label("total"),
-            func.sum(PracticeAttempt.is_correct.cast(int)).label("correct"),
+            func.sum(case((PracticeAttempt.is_correct.is_(True), 1), else_=0)).label("correct"),
         )
         .filter(PracticeAttempt.user_id == current_user.id)
         .group_by(PracticeAttempt.topic)
@@ -102,7 +103,7 @@ def analytics_timeline(
         db.query(
             func.date(PracticeAttempt.created_at).label("day"),
             func.count(PracticeAttempt.id).label("total"),
-            func.sum(PracticeAttempt.is_correct.cast(int)).label("correct"),
+            func.sum(case((PracticeAttempt.is_correct.is_(True), 1), else_=0)).label("correct"),
         )
         .filter(
             PracticeAttempt.user_id == current_user.id,

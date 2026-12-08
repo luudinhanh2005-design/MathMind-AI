@@ -1,0 +1,3900 @@
+{
+  "route_count": 104,
+  "routes": [
+    {
+      "path": "/api/admin/classes",
+      "methods": [
+        "GET"
+      ],
+      "name": "admin_list_classes",
+      "module": "app.api.admin",
+      "endpoint": "admin_list_classes",
+      "dependencies": [
+        "admin_list_classes",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/classes/{klass_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "admin_delete_class",
+      "module": "app.api.admin",
+      "endpoint": "admin_delete_class",
+      "dependencies": [
+        "admin_delete_class",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/parent-links",
+      "methods": [
+        "GET"
+      ],
+      "name": "admin_list_parent_links",
+      "module": "app.api.admin",
+      "endpoint": "admin_list_parent_links",
+      "dependencies": [
+        "admin_list_parent_links",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/parent-links",
+      "methods": [
+        "POST"
+      ],
+      "name": "admin_create_parent_link",
+      "module": "app.api.admin",
+      "endpoint": "admin_create_parent_link",
+      "dependencies": [
+        "admin_create_parent_link",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/parent-links/{link_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "admin_delete_parent_link",
+      "module": "app.api.admin",
+      "endpoint": "admin_delete_parent_link",
+      "dependencies": [
+        "admin_delete_parent_link",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/sessions",
+      "methods": [
+        "GET"
+      ],
+      "name": "admin_list_sessions",
+      "module": "app.api.admin",
+      "endpoint": "admin_list_sessions",
+      "dependencies": [
+        "admin_list_sessions",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/stats",
+      "methods": [
+        "GET"
+      ],
+      "name": "admin_stats",
+      "module": "app.api.admin",
+      "endpoint": "admin_stats",
+      "dependencies": [
+        "admin_stats",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/users",
+      "methods": [
+        "GET"
+      ],
+      "name": "admin_list_users",
+      "module": "app.api.admin",
+      "endpoint": "admin_list_users",
+      "dependencies": [
+        "admin_list_users",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/users/{user_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "admin_delete_user",
+      "module": "app.api.admin",
+      "endpoint": "admin_delete_user",
+      "dependencies": [
+        "admin_delete_user",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/users/{user_id}/role",
+      "methods": [
+        "POST"
+      ],
+      "name": "admin_set_role",
+      "module": "app.api.admin",
+      "endpoint": "admin_set_role",
+      "dependencies": [
+        "admin_set_role",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/users/{user_id}/toggle-active",
+      "methods": [
+        "POST"
+      ],
+      "name": "admin_toggle_active",
+      "module": "app.api.admin",
+      "endpoint": "admin_toggle_active",
+      "dependencies": [
+        "admin_toggle_active",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/admin/users/{user_id}/toggle-superuser",
+      "methods": [
+        "POST"
+      ],
+      "name": "admin_toggle_superuser",
+      "module": "app.api.admin",
+      "endpoint": "admin_toggle_superuser",
+      "dependencies": [
+        "admin_toggle_superuser",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/ai/feedback",
+      "methods": [
+        "POST"
+      ],
+      "name": "feedback",
+      "module": "app.api.ai",
+      "endpoint": "feedback",
+      "dependencies": [
+        "feedback"
+      ]
+    },
+    {
+      "path": "/api/ai/hardware",
+      "methods": [
+        "GET"
+      ],
+      "name": "hardware",
+      "module": "app.api.ai",
+      "endpoint": "hardware",
+      "dependencies": [
+        "hardware"
+      ]
+    },
+    {
+      "path": "/api/ai/health",
+      "methods": [
+        "GET"
+      ],
+      "name": "ai_health",
+      "module": "app.api.ai",
+      "endpoint": "ai_health",
+      "dependencies": [
+        "ai_health"
+      ]
+    },
+    {
+      "path": "/api/ai/model/start",
+      "methods": [
+        "POST"
+      ],
+      "name": "model_start",
+      "module": "app.api.ai",
+      "endpoint": "model_start",
+      "dependencies": [
+        "model_start",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/ai/model/status",
+      "methods": [
+        "GET"
+      ],
+      "name": "model_status",
+      "module": "app.api.ai",
+      "endpoint": "model_status",
+      "dependencies": [
+        "model_status"
+      ]
+    },
+    {
+      "path": "/api/ai/model/stop",
+      "methods": [
+        "POST"
+      ],
+      "name": "model_stop",
+      "module": "app.api.ai",
+      "endpoint": "model_stop",
+      "dependencies": [
+        "model_stop",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/ai/providers",
+      "methods": [
+        "GET"
+      ],
+      "name": "providers",
+      "module": "app.api.ai",
+      "endpoint": "providers",
+      "dependencies": [
+        "providers"
+      ]
+    },
+    {
+      "path": "/api/ai/rag/status",
+      "methods": [
+        "GET"
+      ],
+      "name": "rag_status",
+      "module": "app.api.ai",
+      "endpoint": "rag_status",
+      "dependencies": [
+        "rag_status"
+      ]
+    },
+    {
+      "path": "/api/ai/settings",
+      "methods": [
+        "GET"
+      ],
+      "name": "ai_settings",
+      "module": "app.api.ai",
+      "endpoint": "ai_settings",
+      "dependencies": [
+        "ai_settings"
+      ]
+    },
+    {
+      "path": "/api/ai/settings",
+      "methods": [
+        "PUT"
+      ],
+      "name": "update_ai_settings",
+      "module": "app.api.ai",
+      "endpoint": "update_ai_settings",
+      "dependencies": [
+        "update_ai_settings",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/ai/solve",
+      "methods": [
+        "POST"
+      ],
+      "name": "ai_solve",
+      "module": "app.api.ai",
+      "endpoint": "ai_solve",
+      "dependencies": [
+        "ai_solve"
+      ]
+    },
+    {
+      "path": "/api/analytics/overview",
+      "methods": [
+        "GET"
+      ],
+      "name": "analytics_overview",
+      "module": "app.api.analytics",
+      "endpoint": "analytics_overview",
+      "dependencies": [
+        "analytics_overview",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/analytics/timeline",
+      "methods": [
+        "GET"
+      ],
+      "name": "analytics_timeline",
+      "module": "app.api.analytics",
+      "endpoint": "analytics_timeline",
+      "dependencies": [
+        "analytics_timeline",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/analytics/topics",
+      "methods": [
+        "GET"
+      ],
+      "name": "analytics_by_topic",
+      "module": "app.api.analytics",
+      "endpoint": "analytics_by_topic",
+      "dependencies": [
+        "analytics_by_topic",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/change-password",
+      "methods": [
+        "POST"
+      ],
+      "name": "change_password",
+      "module": "app.api.auth",
+      "endpoint": "change_password",
+      "dependencies": [
+        "change_password",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/forgot-password",
+      "methods": [
+        "POST"
+      ],
+      "name": "forgot_password",
+      "module": "app.api.auth",
+      "endpoint": "forgot_password",
+      "dependencies": [
+        "forgot_password",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/guest",
+      "methods": [
+        "POST"
+      ],
+      "name": "guest_login",
+      "module": "app.api.auth",
+      "endpoint": "guest_login",
+      "dependencies": [
+        "guest_login",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "name": "login",
+      "module": "app.api.auth",
+      "endpoint": "login",
+      "dependencies": [
+        "login",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/register",
+      "methods": [
+        "POST"
+      ],
+      "name": "register",
+      "module": "app.api.auth",
+      "endpoint": "register",
+      "dependencies": [
+        "register",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/reset-password",
+      "methods": [
+        "POST"
+      ],
+      "name": "reset_password",
+      "module": "app.api.auth",
+      "endpoint": "reset_password",
+      "dependencies": [
+        "reset_password",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/auth/upgrade",
+      "methods": [
+        "POST"
+      ],
+      "name": "upgrade_guest",
+      "module": "app.api.auth",
+      "endpoint": "upgrade_guest",
+      "dependencies": [
+        "upgrade_guest",
+        "get_db",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>"
+      ]
+    },
+    {
+      "path": "/api/chat/messages/{message_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_message",
+      "module": "app.api.chat",
+      "endpoint": "delete_message",
+      "dependencies": [
+        "delete_message",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/chat/sessions",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_sessions",
+      "module": "app.api.chat",
+      "endpoint": "list_sessions",
+      "dependencies": [
+        "list_sessions",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/chat/sessions",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_session",
+      "module": "app.api.chat",
+      "endpoint": "create_session",
+      "dependencies": [
+        "create_session",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/chat/sessions/{session_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_session",
+      "module": "app.api.chat",
+      "endpoint": "delete_session",
+      "dependencies": [
+        "delete_session",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/chat/sessions/{session_id}/solve",
+      "methods": [
+        "POST"
+      ],
+      "name": "solve_in_session",
+      "module": "app.api.chat",
+      "endpoint": "solve_in_session",
+      "dependencies": [
+        "solve_in_session",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/config",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_config",
+      "module": "app.main",
+      "endpoint": "get_config",
+      "dependencies": [
+        "get_config"
+      ]
+    },
+    {
+      "path": "/api/courses",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_courses",
+      "module": "app.api.courses",
+      "endpoint": "list_courses",
+      "dependencies": [
+        "list_courses",
+        "get_db",
+        "get_current_user_optional",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>"
+      ]
+    },
+    {
+      "path": "/api/courses/",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_courses",
+      "module": "app.api.courses",
+      "endpoint": "list_courses",
+      "dependencies": [
+        "list_courses",
+        "get_db",
+        "get_current_user_optional",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>"
+      ]
+    },
+    {
+      "path": "/api/courses/formulas/list",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_formulas",
+      "module": "app.api.courses",
+      "endpoint": "list_formulas",
+      "dependencies": [
+        "list_formulas",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/courses/formulas/{slug}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_formula",
+      "module": "app.api.courses",
+      "endpoint": "get_formula",
+      "dependencies": [
+        "get_formula",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/courses/lessons/{identifier}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_lesson",
+      "module": "app.api.courses",
+      "endpoint": "get_lesson",
+      "dependencies": [
+        "get_lesson",
+        "get_db",
+        "get_current_user_optional",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>"
+      ]
+    },
+    {
+      "path": "/api/courses/lessons/{lesson_id}/complete",
+      "methods": [
+        "POST"
+      ],
+      "name": "complete_lesson",
+      "module": "app.api.courses",
+      "endpoint": "complete_lesson",
+      "dependencies": [
+        "complete_lesson",
+        "get_current_user_optional",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/courses/{identifier}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_course",
+      "module": "app.api.courses",
+      "endpoint": "get_course",
+      "dependencies": [
+        "get_course",
+        "get_db",
+        "get_current_user_optional",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>"
+      ]
+    },
+    {
+      "path": "/api/error-detection/check",
+      "methods": [
+        "POST"
+      ],
+      "name": "check_student_work",
+      "module": "app.api.error_detection",
+      "endpoint": "check_student_work",
+      "dependencies": [
+        "check_student_work"
+      ]
+    },
+    {
+      "path": "/api/gamification/award-xp",
+      "methods": [
+        "POST"
+      ],
+      "name": "award_xp",
+      "module": "app.api.gamification",
+      "endpoint": "award_xp",
+      "dependencies": [
+        "award_xp",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/gamification/badges",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_badges",
+      "module": "app.api.gamification",
+      "endpoint": "list_badges",
+      "dependencies": [
+        "list_badges",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/gamification/leaderboard",
+      "methods": [
+        "GET"
+      ],
+      "name": "leaderboard",
+      "module": "app.api.gamification",
+      "endpoint": "leaderboard",
+      "dependencies": [
+        "leaderboard",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/gamification/me",
+      "methods": [
+        "GET"
+      ],
+      "name": "my_gamification",
+      "module": "app.api.gamification",
+      "endpoint": "my_gamification",
+      "dependencies": [
+        "my_gamification",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/math/config",
+      "methods": [
+        "GET"
+      ],
+      "name": "math_config",
+      "module": "app.api.math",
+      "endpoint": "math_config",
+      "dependencies": [
+        "math_config"
+      ]
+    },
+    {
+      "path": "/api/math/explain",
+      "methods": [
+        "POST"
+      ],
+      "name": "explain_endpoint",
+      "module": "app.api.math",
+      "endpoint": "explain_endpoint",
+      "dependencies": [
+        "explain_endpoint"
+      ]
+    },
+    {
+      "path": "/api/math/figure",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_figure",
+      "module": "app.api.math",
+      "endpoint": "create_figure",
+      "dependencies": [
+        "create_figure"
+      ]
+    },
+    {
+      "path": "/api/math/solve",
+      "methods": [
+        "POST"
+      ],
+      "name": "solve_endpoint",
+      "module": "app.api.math",
+      "endpoint": "solve_endpoint",
+      "dependencies": [
+        "solve_endpoint",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/math/solve/stream",
+      "methods": [
+        "POST"
+      ],
+      "name": "solve_stream_endpoint",
+      "module": "app.api.math",
+      "endpoint": "solve_stream_endpoint",
+      "dependencies": [
+        "solve_stream_endpoint"
+      ]
+    },
+    {
+      "path": "/api/math/verify",
+      "methods": [
+        "POST"
+      ],
+      "name": "verify_endpoint",
+      "module": "app.api.math",
+      "endpoint": "verify_endpoint",
+      "dependencies": [
+        "verify_endpoint"
+      ]
+    },
+    {
+      "path": "/api/me",
+      "methods": [
+        "GET"
+      ],
+      "name": "read_me",
+      "module": "app.main",
+      "endpoint": "read_me",
+      "dependencies": [
+        "read_me",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/monitoring/hardware",
+      "methods": [
+        "GET"
+      ],
+      "name": "monitoring_hardware",
+      "module": "app.api.monitoring",
+      "endpoint": "monitoring_hardware",
+      "dependencies": [
+        "monitoring_hardware",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/monitoring/system",
+      "methods": [
+        "GET"
+      ],
+      "name": "monitoring_system",
+      "module": "app.api.monitoring",
+      "endpoint": "monitoring_system",
+      "dependencies": [
+        "monitoring_system",
+        "_require_admin",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_children",
+      "module": "app.api.parent",
+      "endpoint": "list_children",
+      "dependencies": [
+        "list_children",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children/{student_id}/lesson-progress",
+      "methods": [
+        "GET"
+      ],
+      "name": "child_lesson_progress",
+      "module": "app.api.parent",
+      "endpoint": "child_lesson_progress",
+      "dependencies": [
+        "child_lesson_progress",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children/{student_id}/messages",
+      "methods": [
+        "GET"
+      ],
+      "name": "child_messages",
+      "module": "app.api.parent",
+      "endpoint": "child_messages",
+      "dependencies": [
+        "child_messages",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children/{student_id}/messages",
+      "methods": [
+        "POST"
+      ],
+      "name": "send_message_to_teacher",
+      "module": "app.api.parent",
+      "endpoint": "send_message_to_teacher",
+      "dependencies": [
+        "send_message_to_teacher",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children/{student_id}/messages/sent",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_sent_messages",
+      "module": "app.api.parent",
+      "endpoint": "list_sent_messages",
+      "dependencies": [
+        "list_sent_messages",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/parent/children/{student_id}/stats",
+      "methods": [
+        "GET"
+      ],
+      "name": "child_stats",
+      "module": "app.api.parent",
+      "endpoint": "child_stats",
+      "dependencies": [
+        "child_stats",
+        "require_parent",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/attempts",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_attempts",
+      "module": "app.api.practice",
+      "endpoint": "list_attempts",
+      "dependencies": [
+        "list_attempts",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/attempts",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_attempt",
+      "module": "app.api.practice",
+      "endpoint": "create_attempt",
+      "dependencies": [
+        "create_attempt",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/generate",
+      "methods": [
+        "POST"
+      ],
+      "name": "generate_practice",
+      "module": "app.api.practice",
+      "endpoint": "generate_practice",
+      "dependencies": [
+        "generate_practice",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/grade",
+      "methods": [
+        "POST"
+      ],
+      "name": "grade_practice",
+      "module": "app.api.practice",
+      "endpoint": "grade_practice",
+      "dependencies": [
+        "grade_practice",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/history",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_attempts",
+      "module": "app.api.practice",
+      "endpoint": "list_attempts",
+      "dependencies": [
+        "list_attempts",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/stats",
+      "methods": [
+        "GET"
+      ],
+      "name": "practice_stats",
+      "module": "app.api.practice",
+      "endpoint": "practice_stats",
+      "dependencies": [
+        "practice_stats",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/practice/topics",
+      "methods": [
+        "GET"
+      ],
+      "name": "practice_topics",
+      "module": "app.api.practice",
+      "endpoint": "practice_topics",
+      "dependencies": [
+        "practice_topics"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_classes",
+      "module": "app.api.teacher",
+      "endpoint": "list_classes",
+      "dependencies": [
+        "list_classes",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_class",
+      "module": "app.api.teacher",
+      "endpoint": "create_class",
+      "dependencies": [
+        "create_class",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_class",
+      "module": "app.api.teacher",
+      "endpoint": "delete_class",
+      "dependencies": [
+        "delete_class",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_class",
+      "module": "app.api.teacher",
+      "endpoint": "get_class",
+      "dependencies": [
+        "get_class",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}",
+      "methods": [
+        "PATCH",
+        "PUT"
+      ],
+      "name": "update_class",
+      "module": "app.api.teacher",
+      "endpoint": "update_class",
+      "dependencies": [
+        "update_class",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/assignments",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_assignments",
+      "module": "app.api.teacher",
+      "endpoint": "list_assignments",
+      "dependencies": [
+        "list_assignments",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/assignments",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_assignment",
+      "module": "app.api.teacher",
+      "endpoint": "create_assignment",
+      "dependencies": [
+        "create_assignment",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/assignments/{assignment_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_assignment",
+      "module": "app.api.teacher",
+      "endpoint": "delete_assignment",
+      "dependencies": [
+        "delete_assignment",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/assignments/{assignment_id}",
+      "methods": [
+        "PATCH",
+        "PUT"
+      ],
+      "name": "update_assignment",
+      "module": "app.api.teacher",
+      "endpoint": "update_assignment",
+      "dependencies": [
+        "update_assignment",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/members",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_members",
+      "module": "app.api.teacher",
+      "endpoint": "list_members",
+      "dependencies": [
+        "list_members",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/members",
+      "methods": [
+        "POST"
+      ],
+      "name": "add_member",
+      "module": "app.api.teacher",
+      "endpoint": "add_member",
+      "dependencies": [
+        "add_member",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/members/detail",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_members_detail",
+      "module": "app.api.teacher",
+      "endpoint": "list_members_detail",
+      "dependencies": [
+        "list_members_detail",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/members/{student_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "remove_member",
+      "module": "app.api.teacher",
+      "endpoint": "remove_member",
+      "dependencies": [
+        "remove_member",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/classes/{klass_id}/submissions",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_submissions",
+      "module": "app.api.teacher",
+      "endpoint": "list_submissions",
+      "dependencies": [
+        "list_submissions",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/messages",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_messages",
+      "module": "app.api.teacher",
+      "endpoint": "list_messages",
+      "dependencies": [
+        "list_messages",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/messages",
+      "methods": [
+        "POST"
+      ],
+      "name": "send_message",
+      "module": "app.api.teacher",
+      "endpoint": "send_message",
+      "dependencies": [
+        "send_message",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/parent-messages",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_parent_messages",
+      "module": "app.api.teacher",
+      "endpoint": "list_parent_messages",
+      "dependencies": [
+        "list_parent_messages",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/teacher/submissions/{submission_id}/grade",
+      "methods": [
+        "POST"
+      ],
+      "name": "grade_submission",
+      "module": "app.api.teacher",
+      "endpoint": "grade_submission",
+      "dependencies": [
+        "grade_submission",
+        "require_teacher",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/chat/messages",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_chat_message",
+      "module": "app.api.user",
+      "endpoint": "create_chat_message",
+      "dependencies": [
+        "create_chat_message",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/chat/messages/{message_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_chat_message",
+      "module": "app.api.user",
+      "endpoint": "delete_chat_message",
+      "dependencies": [
+        "delete_chat_message",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/chat/sessions",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_chat_sessions",
+      "module": "app.api.user",
+      "endpoint": "list_chat_sessions",
+      "dependencies": [
+        "list_chat_sessions",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/chat/sessions/{session_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_chat_session",
+      "module": "app.api.user",
+      "endpoint": "delete_chat_session",
+      "dependencies": [
+        "delete_chat_session",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/chat/sessions/{session_id}/messages",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_chat_messages",
+      "module": "app.api.user",
+      "endpoint": "get_chat_messages",
+      "dependencies": [
+        "get_chat_messages",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/me",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_me",
+      "module": "app.api.user",
+      "endpoint": "get_me",
+      "dependencies": [
+        "get_me",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/user/practice/history",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_practice_history",
+      "module": "app.api.user",
+      "endpoint": "list_practice_history",
+      "dependencies": [
+        "list_practice_history",
+        "get_current_user",
+        "<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x000001D506F23BE0>",
+        "get_db"
+      ]
+    },
+    {
+      "path": "/api/vision/extract",
+      "methods": [
+        "POST"
+      ],
+      "name": "extract_vision",
+      "module": "app.api.vision",
+      "endpoint": "extract_vision",
+      "dependencies": [
+        "extract_vision"
+      ]
+    },
+    {
+      "path": "/docs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "name": "swagger_ui_html",
+      "module": "fastapi.applications",
+      "endpoint": "swagger_ui_html",
+      "dependencies": []
+    },
+    {
+      "path": "/docs/oauth2-redirect",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "name": "swagger_ui_redirect",
+      "module": "fastapi.applications",
+      "endpoint": "swagger_ui_redirect",
+      "dependencies": []
+    },
+    {
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "name": "health",
+      "module": "app.main",
+      "endpoint": "health",
+      "dependencies": [
+        "health"
+      ]
+    },
+    {
+      "path": "/openapi.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "name": "openapi",
+      "module": "fastapi.applications",
+      "endpoint": "openapi",
+      "dependencies": []
+    },
+    {
+      "path": "/redoc",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "name": "redoc_html",
+      "module": "fastapi.applications",
+      "endpoint": "redoc_html",
+      "dependencies": []
+    }
+  ],
+  "table_count": 20,
+  "tables": {
+    "badges": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "foreign_keys": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "icon",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "xp_required",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_badges_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "chapters": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "course_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "courses.id"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(140)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "order_index",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_chapters_course_id",
+          "columns": [
+            "course_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_chapters_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "course_id"
+          ],
+          "target": "courses.id"
+        }
+      ]
+    },
+    "chat_messages": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "session_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "chat_sessions.id"
+          ]
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(50)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "metadata_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_chat_messages_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_chat_messages_session_id",
+          "columns": [
+            "session_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "session_id"
+          ],
+          "target": "chat_sessions.id"
+        }
+      ]
+    },
+    "chat_sessions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_chat_sessions_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_chat_sessions_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "courses": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "subject",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(120)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "grade",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "stage",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "order_index",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "is_published",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_courses_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_courses_slug",
+          "columns": [
+            "slug"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "formulas": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "latex",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(160)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "grade",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "stage",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "variables_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "tags_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "lesson_slug",
+          "type": "VARCHAR(160)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "order_index",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "is_published",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_formulas_slug",
+          "columns": [
+            "slug"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_formulas_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "lesson_progress": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "lesson_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "lessons.id"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "seconds_spent",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "xp_awarded",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "completed_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_lesson_progress_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_lesson_progress_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_lesson_progress_lesson_id",
+          "columns": [
+            "lesson_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lesson_id"
+          ],
+          "target": "lessons.id"
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "lessons": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "chapter_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "chapters.id"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(160)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "objectives_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "formulas_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "examples_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "practice_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "estimated_minutes",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "order_index",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_lessons_chapter_id",
+          "columns": [
+            "chapter_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_lessons_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "chapter_id"
+          ],
+          "target": "chapters.id"
+        }
+      ]
+    },
+    "parent_children": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "parent_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "student_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_parent_children_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_parent_children_parent_id",
+          "columns": [
+            "parent_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_parent_children_student_id",
+          "columns": [
+            "student_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "parent_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "parent_messages": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "parent_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "student_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "teacher_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "subject",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_parent_messages_parent_id",
+          "columns": [
+            "parent_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_parent_messages_teacher_id",
+          "columns": [
+            "teacher_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_parent_messages_student_id",
+          "columns": [
+            "student_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_parent_messages_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "parent_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "teacher_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "student_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "password_reset_tokens": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "token_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "foreign_keys": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "used",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_password_reset_tokens_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_password_reset_tokens_token_hash",
+          "columns": [
+            "token_hash"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_password_reset_tokens_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "practice_attempts": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "topic",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "difficulty",
+          "type": "VARCHAR(50)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "question",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_answer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "correct_answer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "is_correct",
+          "type": "BOOLEAN",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "question_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "options_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "score",
+          "type": "FLOAT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "time_spent_ms",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "session_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "question_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "verified",
+          "type": "BOOLEAN",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_practice_attempts_question_hash",
+          "columns": [
+            "question_hash"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_practice_attempts_session_id",
+          "columns": [
+            "session_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_practice_attempts_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_practice_attempts_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "teacher_assignments": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "klass_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "teacher_classes.id"
+          ]
+        },
+        {
+          "name": "teacher_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "content_json",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "due_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_teacher_assignments_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_assignments_klass_id",
+          "columns": [
+            "klass_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_assignments_teacher_id",
+          "columns": [
+            "teacher_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "klass_id"
+          ],
+          "target": "teacher_classes.id"
+        },
+        {
+          "columns": [
+            "teacher_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "teacher_class_members": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "klass_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "teacher_classes.id"
+          ]
+        },
+        {
+          "name": "student_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "joined_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_teacher_class_members_student_id",
+          "columns": [
+            "student_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_class_members_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_class_members_klass_id",
+          "columns": [
+            "klass_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "klass_id"
+          ],
+          "target": "teacher_classes.id"
+        }
+      ]
+    },
+    "teacher_classes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "teacher_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "grade",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_teacher_classes_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_classes_teacher_id",
+          "columns": [
+            "teacher_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "teacher_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "teacher_messages": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "teacher_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "student_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "assignment_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "teacher_assignments.id"
+          ]
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_teacher_messages_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_messages_student_id",
+          "columns": [
+            "student_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_messages_teacher_id",
+          "columns": [
+            "teacher_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "teacher_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "assignment_id"
+          ],
+          "target": "teacher_assignments.id"
+        },
+        {
+          "columns": [
+            "student_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "teacher_submissions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "assignment_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "teacher_assignments.id"
+          ]
+        },
+        {
+          "name": "student_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "teacher_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "answers_json",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "score",
+          "type": "FLOAT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "feedback_json",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "submitted_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "graded_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_teacher_submissions_assignment_id",
+          "columns": [
+            "assignment_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_submissions_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_submissions_teacher_id",
+          "columns": [
+            "teacher_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_teacher_submissions_student_id",
+          "columns": [
+            "student_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "teacher_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "student_id"
+          ],
+          "target": "users.id"
+        },
+        {
+          "columns": [
+            "assignment_id"
+          ],
+          "target": "teacher_assignments.id"
+        }
+      ]
+    },
+    "user_badges": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "badge_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": [
+            "badges.id"
+          ]
+        },
+        {
+          "name": "earned_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_user_badges_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_user_badges_badge_id",
+          "columns": [
+            "badge_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_user_badges_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "badge_id"
+          ],
+          "target": "badges.id"
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "user_stats": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "foreign_keys": [
+            "users.id"
+          ]
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "level",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "streak_days",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "total_solved",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "total_correct",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "last_activity_date",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_user_stats_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_user_stats_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "target": "users.id"
+        }
+      ]
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "foreign_keys": []
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "foreign_keys": []
+        },
+        {
+          "name": "hashed_password",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "full_name",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "is_active",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "is_superuser",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "foreign_keys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_users_email",
+          "columns": [
+            "email"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_users_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_users_username",
+          "columns": [
+            "username"
+          ],
+          "unique": true
+        }
+      ],
+      "foreign_keys": []
+    }
+  },
+  "frontend_routes": [
+    "*",
+    "/",
+    "/admin",
+    "/admin/ai",
+    "/admin/classes",
+    "/admin/monitoring",
+    "/admin/users",
+    "/analytics",
+    "/change-password",
+    "/chat",
+    "/courses",
+    "/courses/:courseSlug",
+    "/courses/:courseSlug/lessons/:lessonSlug",
+    "/error-check",
+    "/forgot-password",
+    "/formulas",
+    "/geometry",
+    "/graphing",
+    "/login",
+    "/parent",
+    "/parent/children/:studentId",
+    "/practice",
+    "/profile",
+    "/register",
+    "/reset-password",
+    "/solve",
+    "/studio",
+    "/teacher",
+    "/teacher/classes/:klassId",
+    "/vision"
+  ],
+  "frontend_api_calls": {
+    "/api/admin/classes": [
+      "frontend\\src\\pages\\AdminClassManagement.tsx"
+    ],
+    "/api/admin/sessions": [
+      "frontend\\src\\pages\\AdminDashboard.tsx"
+    ],
+    "/api/admin/stats": [
+      "frontend\\src\\pages\\AdminDashboard.tsx"
+    ],
+    "/api/admin/users": [
+      "frontend\\src\\pages\\AdminDashboard.tsx",
+      "frontend\\src\\pages\\AdminUserManagement.tsx"
+    ],
+    "/api/ai/model/status": [
+      "frontend\\src\\pages\\AdminAIConfig.tsx",
+      "frontend\\src\\pages\\Solver.tsx"
+    ],
+    "/api/ai/settings": [
+      "frontend\\src\\pages\\AdminAIConfig.tsx"
+    ],
+    "/api/analytics/overview": [
+      "frontend\\src\\pages\\LearningAnalytics.tsx"
+    ],
+    "/api/analytics/timeline": [
+      "frontend\\src\\pages\\LearningAnalytics.tsx"
+    ],
+    "/api/analytics/topics": [
+      "frontend\\src\\pages\\LearningAnalytics.tsx"
+    ],
+    "/api/auth/change-password": [
+      "frontend\\src\\pages\\ChangePassword.tsx"
+    ],
+    "/api/auth/forgot-password": [
+      "frontend\\src\\pages\\ForgotPassword.tsx"
+    ],
+    "/api/auth/login": [
+      "frontend\\src\\pages\\Login.tsx"
+    ],
+    "/api/auth/register": [
+      "frontend\\src\\pages\\Register.tsx"
+    ],
+    "/api/auth/reset-password": [
+      "frontend\\src\\pages\\ResetPassword.tsx"
+    ],
+    "/api/auth/upgrade": [
+      "frontend\\src\\pages\\Register.tsx"
+    ],
+    "/api/chat/sessions": [
+      "frontend\\src\\pages\\Chat.tsx"
+    ],
+    "/api/courses": [
+      "frontend\\src\\pages\\Courses.tsx"
+    ],
+    "/api/courses/formulas/list": [
+      "frontend\\src\\pages\\FormulaLibrary.tsx"
+    ],
+    "/api/error-detection/check": [
+      "frontend\\src\\pages\\ErrorDetection.tsx"
+    ],
+    "/api/gamification/me": [
+      "frontend\\src\\pages\\Practice.tsx",
+      "frontend\\src\\pages\\Profile.tsx"
+    ],
+    "/api/math/figure": [
+      "frontend\\src\\pages\\Solver.tsx"
+    ],
+    "/api/math/solve": [
+      "frontend\\src\\pages\\Solver.tsx"
+    ],
+    "/api/monitoring/hardware": [
+      "frontend\\src\\pages\\AdminMonitoring.tsx"
+    ],
+    "/api/monitoring/system": [
+      "frontend\\src\\pages\\AdminMonitoring.tsx"
+    ],
+    "/api/parent/children": [
+      "frontend\\src\\pages\\ParentChildReport.tsx",
+      "frontend\\src\\pages\\ParentDashboard.tsx"
+    ],
+    "/api/practice/generate": [
+      "frontend\\src\\components\\courses\\LessonPractice.tsx",
+      "frontend\\src\\hooks\\usePracticeSession.ts"
+    ],
+    "/api/practice/grade": [
+      "frontend\\src\\components\\courses\\LessonPractice.tsx",
+      "frontend\\src\\hooks\\usePracticeSession.ts"
+    ],
+    "/api/practice/history": [
+      "frontend\\src\\pages\\Practice.tsx"
+    ],
+    "/api/practice/stats": [
+      "frontend\\src\\pages\\Practice.tsx"
+    ],
+    "/api/practice/topics": [
+      "frontend\\src\\hooks\\usePracticeSession.ts"
+    ],
+    "/api/teacher/classes": [
+      "frontend\\src\\pages\\TeacherDashboard.tsx"
+    ],
+    "/api/teacher/messages": [
+      "frontend\\src\\pages\\TeacherClassDetail.tsx"
+    ],
+    "/api/teacher/parent-messages": [
+      "frontend\\src\\pages\\TeacherClassDetail.tsx"
+    ],
+    "/api/user/chat/sessions": [
+      "frontend\\src\\pages\\Chat.tsx"
+    ],
+    "/api/user/me": [
+      "frontend\\src\\components\\RequireAdmin.tsx",
+      "frontend\\src\\components\\RequireParent.tsx",
+      "frontend\\src\\components\\RequireTeacher.tsx",
+      "frontend\\src\\pages\\Profile.tsx"
+    ]
+  },
+  "test_api_refs": {
+    "/api/admin/classes": [
+      "test_completion_api.py"
+    ],
+    "/api/admin/classes/{klass_id}": [
+      "test_completion_api.py"
+    ],
+    "/api/admin/parent-links": [
+      "test_completion_api.py",
+      "test_parent_api.py"
+    ],
+    "/api/ai/feedback": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/hardware": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/health": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/model/start": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/model/status": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/model/stop": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/providers": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/rag/status": [
+      "test_v2_api.py"
+    ],
+    "/api/ai/settings": [
+      "test_completion_api.py",
+      "test_v2_api.py"
+    ],
+    "/api/ai/solve": [
+      "test_v2_api.py"
+    ],
+    "/api/ask": [
+      "test_web_api.py"
+    ],
+    "/api/ask/stream": [
+      "test_web_api.py"
+    ],
+    "/api/auth/change-password": [
+      "test_completion_api.py"
+    ],
+    "/api/auth/forgot-password": [
+      "test_completion_api.py"
+    ],
+    "/api/auth/guest": [
+      "test_auth_guest.py"
+    ],
+    "/api/auth/login": [
+      "test_auth_guest.py",
+      "test_completion_api.py"
+    ],
+    "/api/auth/register": [
+      "test_auth_guest.py",
+      "test_completion_api.py",
+      "test_parent_api.py",
+      "test_teacher_api.py"
+    ],
+    "/api/auth/reset-password": [
+      "test_completion_api.py"
+    ],
+    "/api/auth/upgrade": [
+      "test_auth_guest.py"
+    ],
+    "/api/chat/sessions": [
+      "test_completion_api.py"
+    ],
+    "/api/config": [
+      "test_web_api.py"
+    ],
+    "/api/courses": [
+      "test_courses.py"
+    ],
+    "/api/courses/formulas/khong-ton-tai": [
+      "test_formulas.py"
+    ],
+    "/api/courses/formulas/list": [
+      "test_courses.py",
+      "test_formulas.py"
+    ],
+    "/api/courses/formulas/to-hop": [
+      "test_formulas.py"
+    ],
+    "/api/courses/khong-ton-tai": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/999999/complete": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/khong-ton-tai": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/toan-1-cong-tru-20": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/toan-1-do-do-dai": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/toan-1-doc-viet-so": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/toan-6-so-nguyen": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/{lesson": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/{lesson.id}/complete": [
+      "test_courses.py"
+    ],
+    "/api/courses/lessons/{lesson[": [
+      "test_courses.py"
+    ],
+    "/api/courses/toan-1": [
+      "test_courses.py"
+    ],
+    "/api/courses/{detail": [
+      "test_courses.py"
+    ],
+    "/api/courses/{detail[": [
+      "test_courses.py"
+    ],
+    "/api/health": [
+      "test_web_api.py"
+    ],
+    "/api/history": [
+      "test_web_api.py"
+    ],
+    "/api/history/{history_id}": [
+      "test_web_api.py"
+    ],
+    "/api/monitoring/system": [
+      "test_completion_api.py"
+    ],
+    "/api/parent/children": [
+      "test_parent_api.py"
+    ],
+    "/api/parent/children/{student2_id}/stats": [
+      "test_parent_api.py"
+    ],
+    "/api/parent/children/{student_id}/lesson-progress": [
+      "test_parent_api.py"
+    ],
+    "/api/parent/children/{student_id}/messages": [
+      "test_completion_api.py",
+      "test_parent_api.py"
+    ],
+    "/api/parent/children/{student_id}/messages/sent": [
+      "test_completion_api.py"
+    ],
+    "/api/parent/children/{student_id}/stats": [
+      "test_parent_api.py"
+    ],
+    "/api/practice/attempts": [
+      "test_practice_api.py"
+    ],
+    "/api/practice/generate": [
+      "test_courses.py",
+      "test_practice_api.py"
+    ],
+    "/api/practice/grade": [
+      "test_courses.py",
+      "test_practice_api.py"
+    ],
+    "/api/practice/history": [
+      "test_practice_api.py"
+    ],
+    "/api/practice/stats": [
+      "test_auth_guest.py",
+      "test_practice_api.py"
+    ],
+    "/api/practice/topics": [
+      "test_practice_api.py"
+    ],
+    "/api/providers": [
+      "test_web_api.py"
+    ],
+    "/api/settings": [
+      "test_web_api.py"
+    ],
+    "/api/teacher/classes": [
+      "test_completion_api.py",
+      "test_teacher_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}": [
+      "test_completion_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}/assignments": [
+      "test_completion_api.py",
+      "test_teacher_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}/assignments/{assignment_id}": [
+      "test_completion_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}/members": [
+      "test_completion_api.py",
+      "test_teacher_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}/members/detail": [
+      "test_completion_api.py"
+    ],
+    "/api/teacher/classes/{klass_id}/members/{student_id}": [
+      "test_completion_api.py"
+    ],
+    "/api/teacher/messages": [
+      "test_teacher_api.py"
+    ],
+    "/api/teacher/parent-messages": [
+      "test_completion_api.py"
+    ],
+    "/api/teacher/submissions/{submission_id}/grade": [
+      "test_teacher_api.py"
+    ],
+    "/api/user/chat/messages/{msg": [
+      "test_completion_api.py"
+    ],
+    "/api/user/chat/messages/{msg.id}": [
+      "test_completion_api.py"
+    ],
+    "/api/user/chat/sessions/{session_id}": [
+      "test_completion_api.py"
+    ],
+    "/api/user/me": [
+      "test_auth_guest.py",
+      "test_completion_api.py",
+      "test_parent_api.py",
+      "test_teacher_api.py"
+    ],
+    "/api/user/practice/history": [
+      "test_auth_guest.py"
+    ]
+  }
+}

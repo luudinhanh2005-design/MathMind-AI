@@ -1,0 +1,28 @@
+﻿question_id,level,benchmark_status,model_final_answer,expected_answer,question_text
+2996,Level 4,FAIL,4 \sqrt{3},4\sqrt{2},"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch."
+3000,Level 2,PASS,-2,-2,"Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu?"
+3008,Level 2,PASS,-\frac{1}{2},-\frac{1}{2},Tính $\cos 120^\circ$.
+3037,Level 1,FAIL,90^\circ,180^{\circ},Góc quay tính bằng độ xung quanh điểm $C$ mà ánh xạ hình tối sang hình ảnh sáng hơn là gì?
+3038,Level 2,PASS,100^\circ,100^\circ,Tỷ lệ của hai góc trong của một hình bình hành là $4:5$. Độ đo độ của một trong hai góc tù của hình bình hành là bao nhiêu?
+3047,Level 2,PASS,"(2,4)","(2,4)","Điểm $(0,0)$ được phản chiếu qua đường thẳng đứng $x = 1$. Hình ảnh của nó sau đó được phản chiếu qua đường thẳng $y=2$. Tọa độ của điểm kết quả là gì?"
+3049,Level 1,PASS,18,18,Một hình lăng trụ lục giác có bao nhiêu cạnh?
+3053,Level 2,FAIL,2\pi-8,2\pi,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.
+3056,Level 2,PASS,"(9,3)","(9, 3)","Các điểm $A(2,5), B(6,5), C(5,2)$ và $D(1,2)$ là các đỉnh của một hình bình hành. Nếu hình bình hành được dịch xuống 2 đơn vị và sang phải ba đơn vị, tọa độ của hình ảnh cuối cùng của điểm $B$ sẽ là gì?"
+3067,Level 2,PASS,0,b=0,"Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?"
+3081,Level 2,FAIL,144,36,Bao nhiêu ống hình trụ đồng dạng cao 4 foot với đường kính trong là 2 inch cần thiết để chứa cùng một lượng nước như một ống có cùng chiều cao với đường kính trong là 12 inch?
+3083,Level 2,FAIL,9,10\;\text{edges},Một kim tự tháp có 6 đỉnh và 6 mặt. Nó có bao nhiêu cạnh?
+3104,Level 3,UNPARSEABLE,\text{Không thể xác định được tọa độ của điểm } D,2,"Đa giác bình hành $ABCD$ có $A(0, 1)$, $B(2, 1)$ và $C(4, 0)$ là ba đỉnh của nó. Tìm tổng của tọa độ điểm $D$."
+3172,Level 1,FAIL,36,55,"Trong sơ đồ, $PRT$ và $QRS$ là các đường thẳng. Giá trị của $x$ là bao nhiêu?"
+3185,Level 3,PASS,24,24,"Với một vòng tròn nhất định, một góc trung tâm $75^{\circ}$ sẽ cắt một cung có chiều dài $10\pi$ feet. Bán kính của vòng tròn này là gì?"
+3194,Level 3,FAIL,23,44,Các cạnh kề nhau của thập giác thể hiện dưới đây gặp nhau tại các góc vuông. Perimeter của nó là gì?
+3199,Level 4,FAIL,120,80,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?"
+3241,Level 1,PASS,0,0,Tính $\sin 180^\circ$.
+3249,Level 3,FAIL,\$22,34,"Một công ty sản xuất một thùng chứa nhôm rỗng hình lập phương chữ nhật với kích thước $10^{''}$ by $10^{''}$ by $12^{''}$. Nhôm có giá $\$0.05$ cho mỗi inch vuông. Hãy tính toán chi phí, bằng đô la, của nhôm được sử dụng để sản xuất một thùng chứa."
+3259,Level 4,FAIL,74^\circ,106^\circ,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?"
+3276,Level 1,PASS,720,720,"Tổng của các biện độ, tính bằng độ, của các góc trong hình lục giác lồi được cho là bao nhiêu?"
+3307,Level 2,PASS,4,4,Một chiếc bình hình trụ cao 8 cm và có bán kính 3 cm. Cần bao nhiêu chiếc bình như vậy chứa nước để lấp đầy một bồn chứa hình cầu có bán kính 6 cm?
+3337,Level 3,UNPARSEABLE,\frac{2}{5},\frac{\sqrt{21}}{5},"Trong $\triangle{RST}$, như hình, $\sin{R}=\frac{2}{5}$. Vậy $\sin{T}$ là gì?"
+3345,Level 1,FAIL,10,90,"Trong $\triangle ABC$, giá trị của $x + y$ là bao nhiêu?"
+3372,Level 5,FAIL,6,5,Có bao nhiêu giá trị của $x$ với $0^\circ \le x < 990^\circ$ thỏa mãn $\sin x = -0.31$?
+3387,Level 3,PASS,\sqrt{3},\sqrt{3},Tính $\tan 240^\circ$.
+3416,Level 3,FAIL,360^\circ,72,Một ngũ giác đều được quay ngược chiều kim đồng hồ quanh tâm của nó. Số độ tối thiểu nó phải được quay cho đến khi nó trùng với vị trí ban đầu của nó là bao nhiêu?

@@ -1,0 +1,13 @@
+﻿D:\MathMind-AI\.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:1
++ D:\MathMind-AI\.venv\Scripts\python.exe scripts\full_system_test\pick ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\MathMind-AI\scripts\full_system_test\pick_llama_config.py", line 93, in <module>
+    print(entry.get("variant"), "started=", up, "probe=", entry.get("probe", entry.get("probe_error", "")), flush=True)
+  File "C:\Users\MINK\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec3' in position 115: character maps to <undefined>
+['-ngl', '99', '-fa', 'on'] started= True probe= 

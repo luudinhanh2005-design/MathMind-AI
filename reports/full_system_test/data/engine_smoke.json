@@ -1,0 +1,150 @@
+{
+  "question": "Tính đạo hàm của hàm số f(x)=x^3-3x^2+2x.",
+  "elapsed_s": 158.18,
+  "error": "",
+  "result": {
+    "question": "Tính đạo hàm của hàm số f(x)=x^3-3x^2+2x.",
+    "answer": "Chúng ta có thể sử dụng quy tắc quyền lực để tìm đạo hàm của mỗi thuật ngữ riêng lẻ. Đối với thuật ngữ đầu tiên, chúng ta có $d/dx(x^3)=3x^2$. Đối với thuật ngữ thứ hai, chúng ta có $d/dx(-3x^2)=-6x$. Đối với thuật ngữ thứ ba, chúng ta có $d/dx(2x)=2$. Kết hợp các đạo hàm này lại với nhau, chúng ta có đạo hàm của hàm số là $3x^2-6x+2$.\n\n$\\boxed{3*x**2 - 6*x + 2}$",
+    "final_answer": "3*x**2 - 6*x + 2",
+    "sources": [],
+    "provider": "local",
+    "model": "Qwen3-4B-math-v3-merged-Q4_K_M",
+    "cached": false,
+    "used_rag": false,
+    "truncated": false,
+    "verification": {
+      "status": "verified",
+      "method": "sympy_solve",
+      "detail": "Đáp án được SymPy giải trực tiếp từ đề bài — model đưa đáp án khác, đã thay.",
+      "retried": true
+    },
+    "figure": null,
+    "explanation": "",
+    "difficulty": "hard",
+    "latency": 153.614,
+    "top_k": 0,
+    "reasoning_effort": "high",
+    "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 140,
+      "total_tokens": 797
+    },
+    "attempts": [
+      {
+        "provider": "local",
+        "model": "Qwen3-4B-math-v3-merged-Q4_K_M",
+        "status": "ok",
+        "latency_ms": 153551.9,
+        "max_tokens": 256
+      }
+    ],
+    "timings": {
+      "classify_ms": 0.0,
+      "retrieve_ms": 0.0,
+      "solver_first_ms": 45.5,
+      "linter_ms": 4.2,
+      "verify_ms": 14.6,
+      "geometry_ms": 0.0,
+      "total_ms": 153613.8,
+      "llm_ms": 153550.0,
+      "local_ms": 153706.9,
+      "queue_ms": 0.0
+    },
+    "evaluation": {
+      "status": "PASS",
+      "score": 1.0,
+      "reasons": [],
+      "checks": [
+        {
+          "name": "has_answer",
+          "ok": true,
+          "weight": 0.2,
+          "detail": "Có nội dung lời giải"
+        },
+        {
+          "name": "has_final_answer",
+          "ok": true,
+          "weight": 0.25,
+          "detail": "Có đáp án cuối"
+        },
+        {
+          "name": "not_truncated",
+          "ok": true,
+          "weight": 0.1,
+          "detail": "Không bị cắt"
+        },
+        {
+          "name": "step_completeness",
+          "ok": true,
+          "weight": 0.1,
+          "detail": "2 bước/tín hiệu biến đổi (yêu cầu 2)"
+        },
+        {
+          "name": "math_tool_consistency",
+          "ok": true,
+          "weight": 0.2,
+          "detail": "Đáp án khớp math tool tất định"
+        },
+        {
+          "name": "sympy_verification",
+          "ok": true,
+          "weight": 0.35,
+          "detail": "SymPy xác nhận đáp án"
+        },
+        {
+          "name": "answer_linter",
+          "ok": true,
+          "weight": 0.1,
+          "detail": "Không có lỗi chắc chắn"
+        }
+      ],
+      "needs_cloud": false,
+      "needs_retry": false,
+      "mode": "solve",
+      "tool_verified": true
+    },
+    "orchestration": {
+      "framework": "langgraph",
+      "ai_mode": "local_only",
+      "nodes_executed": [
+        "prepare",
+        "rag_retrieval",
+        "math_tools",
+        "local_solve",
+        "evaluate_local",
+        "verify"
+      ],
+      "local_attempts": 1,
+      "retry_count": 0,
+      "retrieval": {
+        "used": false
+      },
+      "tool": {
+        "kind": "derivative",
+        "answer": "3*x**2 - 6*x + 2",
+        "method": "sympy_solver_first",
+        "steps": [],
+        "expression": "",
+        "certain": true,
+        "data": {}
+      },
+      "fallback": null
+    },
+    "model_source": "Qwen3-4B Local + Math Tools",
+    "inference_device": "gpu",
+    "hardware": {
+      "device": "gpu",
+      "gpu_name": "NVIDIA GeForce GTX 1660 Ti",
+      "gpu_layers": 36,
+      "vram_free_mb": 394,
+      "source": "process",
+      "cpu_threads": 10
+    },
+    "fallback_used": false,
+    "fallback_reason": "",
+    "cloud_confirmation_required": false,
+    "execution_status": "ok",
+    "error": "",
+    "question_type": "graph"
+  }
+}

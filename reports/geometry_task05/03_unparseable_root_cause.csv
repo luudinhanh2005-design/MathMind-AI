@@ -1,0 +1,14 @@
+﻿question_id,level,raw_answer,expected_answer,unparseable_reason,evidence,proposed_fix
+3140,Level 5,"\left$\frac{3}{2}, 2 \right$","(\tfrac{27}{8}, \tfrac{15}{8})",MODEL_INVALID_FORMAT,Pred có delimiter LaTeX hỏng `\left$...\right$`; evaluator không parse (rescored UNPARSEABLE).,Hậu xử lý/normalize LaTeX delimiter; prompt ép format chuẩn.
+3211,Level 1,\pi r^2,25\pi,MODEL_NO_FINAL_ANSWER,"Pred là công thức chứa biến r, không phải giá trị cuối; evaluator UNPARSEABLE.",Prompt ép thay số và trả giá trị cuối.
+3268,Level 3,1 - \frac{$$\triangle AFD$$}{$$\triangle ABC$$},\dfrac{4}{25},MODEL_NO_FINAL_ANSWER,"Pred là biểu thức hình học ký hiệu, chưa ra số cụ thể.",Prompt/solver cho bài tỉ số diện tích; yêu cầu final numeric.
+3218,Level 4,\frac{6 \sqrt{105}}{7},\sqrt{15},EVALUATOR_PARSE_FAILURE,Cả pred và ref fail parse LaTeX (\frac/\sqrt) trong evaluator; nhưng giá trị khác nhau (8.783 vs 3.873) nên không phải false PASS.,Cải thiện LaTeX->sympy parsing; thêm test; kết quả đúng sẽ là FAIL.
+3058,Level 1,\frac{10}{\sqrt{26}},10,EVALUATOR_PARSE_FAILURE,Pred fail parse LaTeX; giá trị thực 1.961 != 10 (sai).,Cải thiện parsing; kết quả đúng sẽ là FAIL.
+3190,Level 5,\pi L(r_1 + r_2) + \pi r_1^2 + \pi r_2^2,256 \pi,MODEL_NO_FINAL_ANSWER,"Pred là công thức tổng quát có biến L,r1,r2; không có giá trị số.",Prompt ép thay số; cần reasoning đủ dữ kiện.
+3037,Level 1,Không thể xác định chính xác góc quay,180^{\circ},REFUSAL_OR_INCOMPLETE_RESPONSE,Model từ chối trả lời; không có đáp án parseable.,Prompt yêu cầu chọn đáp án tốt nhất/có căn cứ; cải thiện reasoning.
+3114,Level 3,\frac{2\sqrt{2}}{3},\frac 43,EVALUATOR_PARSE_FAILURE,Cả hai fail parse LaTeX; giá trị 0.943 != 1.333 (sai).,Cải thiện parsing; kết quả đúng sẽ là FAIL.
+3142,Level 4,\frac{4\sqrt{7/11}}{1},4,EVALUATOR_PARSE_FAILURE,Pred fail parse; giá trị 3.191 != 4 (sai).,Cải thiện parsing; kết quả đúng sẽ là FAIL.
+3330,Level 5,\text{Không đủ thông tin để xác định góc } \angle FDE.,54^\circ,REFUSAL_OR_INCOMPLETE_RESPONSE,Model từ chối/khẳng định thiếu thông tin; không có đáp án.,Prompt + reasoning; kiểm tra lại đề/diagram context.
+3082,Level 5,\sqrt{s^2-x^2},2000 \sqrt{2} - 2000,MODEL_NO_FINAL_ANSWER,"Pred là biểu thức biến s,x; không có giá trị cụ thể.",Prompt ép giá trị cuối; cải thiện multi-step reasoning.
+3188,Level 4,\frac{3\sqrt{7}}{2},4,EVALUATOR_PARSE_FAILURE,Pred fail parse; giá trị 3.969 != 4 (sai).,Cải thiện parsing; kết quả đúng sẽ là FAIL.
+3254,Level 1,144\text{ m}^3,144 \mbox{ m}^3,EVALUATOR_PARSE_FAILURE,Ref chứa `\mbox{ m}^3` không được _split_unit nhận diện (chỉ nhận text/textrm/mathrm/operatorname). Pred parse đúng 144 m3. Hai giá trị tương đương.,Đã fix bằng thêm `mbox` vào _LATEX_UNIT_RE + test. Offline rescoring xác nhận UNPARSEABLE->PASS.

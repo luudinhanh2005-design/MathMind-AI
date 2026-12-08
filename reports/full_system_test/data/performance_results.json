@@ -1,0 +1,172 @@
+{
+  "environment": {
+    "platform": "win32",
+    "python": "3.10.11"
+  },
+  "resources_before": {
+    "processes": [
+      {
+        "pid": 11280,
+        "rss_mb": 3029.6
+      }
+    ],
+    "system": {
+      "ram_total_mb": 32692.2,
+      "ram_used_mb": 7749.7,
+      "ram_percent": 23.7
+    },
+    "gpu": "NVIDIA GeForce GTX 1660 Ti, 6144, 2254, 3713, 5"
+  },
+  "api": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "requests": 200,
+      "workers": 8,
+      "n": 200,
+      "mean_ms": 31.67,
+      "median_ms": 30.26,
+      "p95_ms": 38.15,
+      "max_ms": 71.94,
+      "throughput_rps": 248.62,
+      "statuses": {
+        "200": 200
+      },
+      "errors": 0
+    },
+    {
+      "name": "math_config",
+      "method": "GET",
+      "path": "/api/math/config",
+      "requests": 100,
+      "workers": 8,
+      "n": 100,
+      "mean_ms": 29.64,
+      "median_ms": 29.77,
+      "p95_ms": 37.02,
+      "max_ms": 40.59,
+      "throughput_rps": 261.49,
+      "statuses": {
+        "200": 100
+      },
+      "errors": 0
+    },
+    {
+      "name": "math_verify",
+      "method": "POST",
+      "path": "/api/math/verify",
+      "requests": 50,
+      "workers": 8,
+      "n": 50,
+      "mean_ms": 46.12,
+      "median_ms": 46.35,
+      "p95_ms": 56.8,
+      "max_ms": 60.71,
+      "throughput_rps": 164.49,
+      "statuses": {
+        "200": 50
+      },
+      "errors": 0
+    }
+  ],
+  "llm_throughput": {
+    "runs": [
+      {
+        "elapsed_s": 6.29,
+        "completion_tokens": 96,
+        "prompt_tokens": 26,
+        "content": "Định lý Pythagoras là một trong những định lý cơ bản nhất trong hình học Euclid, phát biểu rằng trong một tam giác vuông, bình phương của độ dài cạnh đối diện (cạnh hypotenuse) bằng tổng bình phương của hai cạnh kề. Định lý này có thể được biểu diễn bằng công thức $a^2 + b^2 = c^2$, trong đó $a$ và $b$ là độ dài của hai cạnh k"
+      },
+      {
+        "elapsed_s": 6.31,
+        "completion_tokens": 96,
+        "prompt_tokens": 26,
+        "content": "Định lý Pythagoras là một trong những định lý cơ bản nhất trong hình học Euclid, phát biểu rằng trong một tam giác vuông, bình phương của độ dài cạnh đối diện (cạnh hypotenuse) bằng tổng bình phương của hai cạnh kề. Định lý này có thể được biểu diễn bằng công thức $a^2 + b^2 = c^2$, trong đó $a$ và $b$ là độ dài của hai cạnh k"
+      },
+      {
+        "elapsed_s": 6.51,
+        "completion_tokens": 96,
+        "prompt_tokens": 26,
+        "content": "Định lý Pythagoras là một trong những định lý cơ bản nhất trong hình học Euclid, phát biểu rằng trong một tam giác vuông, bình phương của độ dài cạnh đối diện (cạnh hypotenuse) bằng tổng bình phương của hai cạnh kề. Định lý này có thể được biểu diễn bằng công thức $a^2 + b^2 = c^2$, trong đó $a$ và $b$ là độ dài của hai cạnh k"
+      }
+    ],
+    "metrics_available": true,
+    "predicted_tokens": 288.0,
+    "predicted_seconds": 17.992,
+    "predicted_tokens_per_s": 16.01,
+    "prompt_tokens": 28.0,
+    "prompt_seconds": 1.097,
+    "prompt_tokens_per_s": 25.52,
+    "wall_s": 19.11,
+    "wall_tokens_per_s": 15.07
+  },
+  "stability": {
+    "requests": 300,
+    "workers": 8,
+    "duration_s": 1.16,
+    "statuses": {
+      "200": 300
+    },
+    "failures": 0,
+    "n": 300,
+    "mean_ms": 30.49,
+    "median_ms": 30.33,
+    "p95_ms": 37.07,
+    "max_ms": 45.5
+  },
+  "resources_after": {
+    "processes": [
+      {
+        "pid": 11280,
+        "rss_mb": 3081.5
+      }
+    ],
+    "system": {
+      "ram_total_mb": 32692.2,
+      "ram_used_mb": 7841.0,
+      "ram_percent": 24.0
+    },
+    "gpu": "NVIDIA GeForce GTX 1660 Ti, 6144, 2254, 3713, 1"
+  },
+  "solve_endpoints": {
+    "cases": [
+      {
+        "name": "math_tool_factorial",
+        "question": "Tính 5!",
+        "status": 200,
+        "latency_s": 8.59,
+        "provider": "local",
+        "final_answer": "120",
+        "completion_tokens": 37
+      },
+      {
+        "name": "math_tool_gcd",
+        "question": "Tính UCLN(48, 18).",
+        "status": 200,
+        "latency_s": 13.14,
+        "provider": "local",
+        "final_answer": "6",
+        "completion_tokens": 64
+      },
+      {
+        "name": "math_tool_combination",
+        "question": "Tính C(10, 4).",
+        "status": 200,
+        "latency_s": 9.53,
+        "provider": "local",
+        "final_answer": "210",
+        "completion_tokens": 64
+      },
+      {
+        "name": "llm_simple",
+        "question": "Tính 7*8.",
+        "status": 200,
+        "latency_s": 6.59,
+        "provider": "local",
+        "final_answer": "56",
+        "completion_tokens": 18
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+@startuml
+' ============================================================
+' MathMind-AI — AI Tutor & Learning Use Case Diagram
+' Chỉ vẽ Use Case THỰC TẾ có trong code (prompts modes, Practice API, etc.)
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — AI Tutor" <<System>> {
+  package "Chế độ tương tác" {
+    usecase "Xem lời giải đầy đủ (solve)" as UC_FULL
+    usecase "Chế độ Gợi ý từng bước (không giải ngay)" as UC_HINT
+    usecase "Chế độ Tự luyện (bạn giải, AI kiểm)" as UC_PRACTICE
+    usecase "Chế độ Kiểm tra bài làm" as UC_CHECK
+    usecase "Chế độ Học kiến thức nền" as UC_LEARN
+    usecase "Chế độ Thử thách nâng cao" as UC_CHALLENGE
+  }
+
+  package "Hỗ trợ học tập" {
+    usecase "Giải thích công thức / kiến thức nền" as UC_EXPLAIN
+    usecase "Hỏi tiếp về một bước bất kỳ" as UC_FOLLOWUP
+    usecase "Yêu cầu giải thích dễ hiểu hơn" as UC_SIMPLIFY
+    usecase "Tạo bài tập tương tự" as UC_SIMILAR
+    usecase "Tạo bài tập theo độ khó" as UC_DIFFICULTY
+    usecase "Chấm bài / phát hiện lỗi sai" as UC_GRADE
+    usecase "Giải thích tại sao sai" as UC_ERROR_EXPLAIN
+    usecase "Đánh giá lời giải" as UC_RATE
+  }
+
+  package "Tiến độ (nếu có dữ liệu)" {
+    usecase "Xem kết quả và tiến độ học tập" as UC_PROGRESS
+  }
+}
+
+actor "Student" as A_STUDENT
+actor "Teacher" as A_TEACHER
+
+A_STUDENT --> UC_FULL
+A_STUDENT --> UC_HINT
+A_STUDENT --> UC_PRACTICE
+A_STUDENT --> UC_CHECK
+A_STUDENT --> UC_LEARN
+A_STUDENT --> UC_CHALLENGE
+A_STUDENT --> UC_EXPLAIN
+A_STUDENT --> UC_FOLLOWUP
+A_STUDENT --> UC_SIMPLIFY
+A_STUDENT --> UC_SIMILAR
+A_STUDENT --> UC_DIFFICULTY
+A_STUDENT --> UC_GRADE
+A_STUDENT --> UC_ERROR_EXPLAIN
+A_STUDENT --> UC_RATE
+A_STUDENT ..> UC_PROGRESS : (nếu có dữ liệu hỗ trợ)
+
+A_TEACHER --> UC_GRADE
+A_TEACHER --> UC_ERROR_EXPLAIN
+
+' Quan hệ
+UC_FULL ..> UC_HINT : <<extend>>
+UC_FULL ..> UC_RATE : <<extend>>
+UC_PRACTICE ..> UC_GRADE : <<include>>
+UC_CHECK ..> UC_ERROR_EXPLAIN : <<extend>>
+
+@enduml

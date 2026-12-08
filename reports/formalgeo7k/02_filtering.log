@@ -1,0 +1,6 @@
+2026-11-29 06:11:07,098 [INFO] === Bắt đầu phân loại và lọc FormalGeo7K ===
+2026-11-29 06:11:09,510 [INFO] PyTorch version 2.14.1+cu126 available.
+2026-11-29 06:11:19,622 [INFO] Total rows: 6995
+2026-11-29 06:11:20,064 [INFO] Saved classified: D:\MathMind-AI\data\intermediate\formalgeo7k\classified.jsonl (6995 rows)
+2026-11-29 06:11:20,066 [INFO] Saved rejected: D:\MathMind-AI\data\intermediate\formalgeo7k\rejected.jsonl (0 rows)
+2026-11-29 06:11:20,070 [INFO] Saved report: D:\MathMind-AI\reports\formalgeo7k\02_filtering_report.json

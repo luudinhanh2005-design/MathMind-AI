@@ -421,3 +421,36 @@ def test_retrieval_only_off_re_raises(monkeypatch):
     pipeline = RAGPipeline(retriever=FakeRetriever([]), generator=fake_generator)
     with pytest.raises(router.AllProvidersFailed):
         pipeline.answer("Câu hỏi mới")
+
+
+def test_solver_first_rejects_untrusted_kind(monkeypatch):
+    """Solver chỉ được ghi đè với dạng tất định đáng tin (phương trình, hệ...)."""
+    import solver_first
+
+    monkeypatch.setattr(
+        solver_first,
+        "try_solve",
+        lambda question: {"kind": "geometry", "answer": "75"},
+    )
+    assert rag_pipeline._solver_first_reference("Tam giác có cạnh 15 và 10") is None
+
+    monkeypatch.setattr(
+        solver_first,
+        "try_solve",
+        lambda question: {"kind": "equation", "answer": "3"},
+    )
+    assert rag_pipeline._solver_first_reference("Giải phương trình 3x = 9") == {
+        "kind": "equation",
+        "answer": "3",
+    }
+
+
+def test_apply_solver_first_keeps_model_answer_for_untrusted_kind():
+    text = r"Lời giải... đáp án là \boxed{40}"
+    new_text, answer, corrected = rag_pipeline._apply_solver_first(
+        text, {"kind": "geometry", "answer": "75"}
+    )
+    assert new_text == text
+    assert answer == "40"
+    assert corrected is False
+

@@ -1,0 +1,92 @@
+﻿id,level,question,reference,prediction,correct,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+2996,Level 4,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.",4\sqrt{2},4 \sqrt{2},True,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,9.36,"Chu vi của toàn bộ hình tròn là $2 \pi \cdot 6 = 12 \pi$, vì vậy chu vi của đáy của hình nón là $12 \pi/3 = 4 \pi$.  Do đó, bán kính của đáy của hình nón là $4 \pi/(2 \pi) = 2$.
+
+Độ cao nghiêng của hình nón là 6 (bán kính của hình tròn ban đầu), vì vậy theo định lý Pythagoras, chiều cao của hình nón là $\sqrt{6^2 - 2^2} = \sqrt{32} = \boxed{4 \sqrt{2}}$.
+
+$\boxed{4 \sqrt{2}}$",,False,hard,1884,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3021,Level 4,"Hình vuông $ABCD$ và $EFGH$ có diện tích bằng nhau. Các đỉnh $B$, $E$, $C$, và $H$ nằm trên cùng một đường thẳng. Đường chéo $AC$ được kéo dài đến $J$, trung điểm của $GH$. Tỷ lệ phần trăm của hai hình vuông được tô bóng là bao nhiêu?",\frac{5}{16},25\%,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,27.94,"Hãy để $s$ là độ dài cạnh của hình vuông $EFGH$.  Vì $EFGH$ là một hình vuông, $GH = s$, và vì $J$ là trung điểm của $GH$, $GJ = s/2$.  Vì $ABCD$ là một hình vuông, $AC = s\sqrt{2}$, và vì $J$ nằm trên $AC$, $AJ = s\sqrt{2} - s/2$.  Vì $AE = AG$, $AE = s$.  Do đó, hình vuông được tô bóng có diện tích $s^2/2$.
+
+Hình vuông $ABCD$ có diện tích $s^2$, và hình vuông $EFGH$ cũng có diện tích $s^2$, vì vậy hình vuông được tô bóng có diện tích bằng một nửa diện tích của một hình vuông.  Do đó, tỷ lệ phần trăm của hình vuông được tô bóng so với diện tích của cả hai hình vuông là $\frac{s^2/2}{s^2 + s^2} = \frac{1/2}{2} = \frac{1}{4} = 25\%$.
+
+$\boxed{25\%}$",,False,hard,2171,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3071,Level 1,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,4,2\sqrt{21},False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,47.27,"Hãy để tâm của nửa hình cầu là $O$, và hãy để $A$ là một điểm trên chu vi của hình tròn trên cùng của hình trụ.  Vì hình trụ được nội tiếp trong nửa hình cầu, $A$ cũng nằm trên nửa hình cầu, do đó $OA=5$.  Chúng ta hạ một đường vuông góc từ $A$ đến đáy của nửa hình cầu và để nó cắt đáy của nửa hình cầu tại $B$.  Vì hình trụ là thẳng đứng và $AB$ là một chiều cao của hình trụ, $\angle OBA$ là một góc vuông, và $B$ nằm trên hình trụ.  Vì $A$ nằm trên hình trụ, $AB=2$.  Theo định lý Pythagoras, $OB=\sqrt{OA^2-AB^2}=\sqrt{5^2-2^2}=\sqrt{21}$.  Vì $B$ nằm trên hình trụ, chiều cao của nó là $2\sqrt{21}$ inch.
+
+$\boxed{2\sqrt{21}}$",,False,hard,2219,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3140,Level 5,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","(\tfrac{27}{8}, \tfrac{15}{8})","(4,4)",False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,25.23,"Hãy để điểm mà đường thẳng cắt $\overline{CD}$ là điểm $E = (e_x,e_y)$. Vì diện tích của $ABCD$ là $8$, diện tích của $ABE$ là $4$. Diện tích của $ABE$ là nửa tích của độ dài của $\overline{AB}$ và độ cao, vì vậy độ cao là $4/1 = 4$. Do đó, điểm $E$ phải có tọa độ $e_y = 4$.
+
+Hãy để đường thẳng đi qua $A$ và $E$ có phương trình $y = mx$. Vì $E$ nằm trên đường thẳng này, $e_y = me_x$, nên $e_x = e_y/m = 4/m$.
+
+Bây giờ, chúng ta biết rằng $E$ nằm trên $\overline{CD}$, vì vậy nó phải thỏa mãn phương trình của $\overline{CD}$. Phương trình của $\overline{CD}$ là $y - 3 = \frac{3-0}{4-3}(x - 3)$, hoặc $y = x + 0$. Do đó, $e_x = e_y = 4$. Vì vậy, tọa độ của điểm $E$ là $(4,4)$.
+
+$\boxed{(4,4)}$",,False,hard,2013,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3145,Level 1,"Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.",16\pi,16\pi,True,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,19.19,"Khoảng cách giữa $A$ và $B$ là $10-2=8$. Vì $A$ và $B$ là các điểm cuối của đường kính, khoảng cách này là đường kính của đường tròn. Do đó, bán kính của đường tròn là $4$. Diện tích của đường tròn là $\pi r^2 = \pi(4^2)=\boxed{16\pi}$.
+
+$\boxed{16\pi}$",,False,hard,2202,verified,verified,geometry_circle_area,Hình tròn bán kính 4 có diện tích 16*pi.,False
+3175,Level 1,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?",40,55\text{ cm},False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,9.05,"Nếu hai cạnh của tam giác cân có độ dài 10 cm, thì cạnh thứ ba có thể có độ dài tối đa là 25 cm.  Tuy nhiên, nếu cạnh thứ ba có độ dài 15 cm, thì hai cạnh có độ dài 10 cm sẽ không tạo thành một tam giác.  Do đó, cạnh thứ ba phải có độ dài tối thiểu là 15 cm.  Vì vậy, chu vi lớn nhất có thể của tam giác là $15+15+25 = \boxed{55\text{ cm}}$.
+
+$\boxed{55\text{ cm}}$",,False,hard,1972,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3199,Level 4,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?",80,80,True,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,False,3.45,"Đường đi của dây chuyền bao gồm ba đoạn thẳng, mỗi đoạn thẳng có độ dài $20$ cm (bằng hai lần bán kính của một vòng tròn), và ba phần của chu vi của các vòng tròn.  Do đó, độ dài của dây chuyền là $20\pi + 60 = 60 + 20\pi$, và câu trả lời của chúng ta là $60 + 20 = 80$.
+
+$\boxed{80}$",,False,hard,894,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3211,Level 1,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,25\pi,9\pi,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,False,4.91,"Diện tích của một hình tròn được cho bởi công thức $A=\pi r^2$, trong đó $r$ là bán kính của hình tròn.  Trong trường hợp này, chúng ta thấy rằng bán kính của hình tròn là 3, vì vậy diện tích của nó là $\pi(3)^2=9\pi$.
+
+$\boxed{9\pi}$",,False,hard,812,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3241,Level 1,Tính $\sin 180^\circ$.,0,0,True,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,1.73,"Xoay điểm $(1,0)$ một góc $180^\circ$ theo chiều kim đồng hồ hoặc ngược chiều kim đồng hồ sẽ cho chúng ta điểm $(-1,0)$, vì vậy $\sin 180^\circ = \boxed{0}$.
+
+$\boxed{0}$",,False,easy,2108,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3243,Level 1,"Trong tam giác đều $ABC$, nếu $BC$ được kéo dài đến một điểm $X$ sao cho $AC = CX$, thì số độ trong đo của góc $AXC$ là bao nhiêu?",15,60^\circ,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,20.28,"Vì $ABC$ là tam giác đều, chúng ta biết rằng $\angle ABC = 60^\circ$.  Vì $AC=CX$, chúng ta biết rằng $\triangle ACX$ là tam giác cân.  Do đó, $\angle CAX = \angle ACX$.  Vì ba góc trong một tam giác cộng lại bằng $180^\circ$, chúng ta biết rằng $\angle CAX + \angle ACX + \angle ABC = 180^\circ$.  Vì $\angle ABC = 60^\circ$, chúng ta có $\angle CAX + \angle ACX = 120^\circ$.  Vì $\angle CAX = \angle ACX$, chúng ta có $\angle CAX = \angle ACX = 60^\circ$.  Do đó, $\angle AX C = \boxed{60^\circ}$.
+
+$\boxed{60^\circ}$",,False,hard,2292,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3259,Level 4,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,16^\circ,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,13.24,"Trước tiên, chúng ta tìm $\angle ACB$ bằng cách sử dụng các kiến thức về tổng số đo các góc trong một tam giác: \begin{align*}
+\angle ACB &= 180^\circ - \angle BAC - \angle ABC \\
+&= 180^\circ - 54^\circ - 52^\circ \\
+&= 74^\circ.
+\end{align*} Sau đó, chúng ta sử dụng các kiến thức về các góc nội tiếp và góc ngoài của một tam giác để tìm $\angle AHB$: \begin{align*}
+\angle AHB &= \angle DHE \\
+&= 180^\circ - \angle HEC - \angle ECD \\
+&= 180^\circ - \angle ACB - 90^\circ \\
+&= 90^\circ - \angle ACB \\
+&= 90^\circ - 74^\circ \\
+&= $\boxed{16^\circ}$.
+\end{align*}
+
+$\boxed{16^\circ}$",,False,hard,2240,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3327,Level 5,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.",22^\circ,78^\circ,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,27.91,"Vì $\angle A = 68^\circ$, chúng ta có $\angle ABC + \angle ACB = 112^\circ$. Ngoài ra, $\angle OBC = \angle ABC - \angle ABO$. Vì $\triangle ABO$ là tam giác cân, chúng ta có $\angle ABO = \frac{1}{2} \cdot \angle A = 34^\circ$. Cuối cùng, $\angle OBC = 112^\circ - 34^\circ = 78^\circ$.
+
+$\boxed{78^\circ}$",,False,hard,2341,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3352,Level 1,"Các biện pháp của các phía của một tam giác là 7, 24 và 25. Diện tích của tam giác là gì?",84,84,True,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,8.38,"Vì $7^2+24^2=25^2$, tam giác là một tam giác vuông. Diện tích của một tam giác vuông là $\frac{1}{2}(\text{cạnh ngắn})^2+(\text{cạnh dài})^2$ và diện tích của tam giác là $\frac{1}{2}(7)(24)=\boxed{84}$.
+
+$\boxed{84}$",,False,hard,1843,verified,verified,geometry_triangle_area_heron,"Tam giác có ba cạnh 7, 24, 25 có diện tích 84.",False
+3387,Level 3,Tính $\tan 240^\circ$.,\sqrt{3},-\sqrt{3},False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,9.53,"Hãy để $P$ là điểm trên vòng tròn đơn vị mà là $240^\circ$ theo chiều kim đồng hồ từ $(1,0)$, và hãy để $D$ là chân của độ cao từ $P$ đến trục $x$, như được hiển thị dưới đây.
+
+[asy]
+pair A,C,P,O,D;
+draw((0,-1.2)--(0,1.2),p=black+1.2bp,Arrows(0.15cm));
+draw((-1.2,0)--(1.2,0),p=black+1.2bp,Arrows(0.15cm));
+A = (1,0);
+O= (0,0);
+label(""$x$"",(1.2,0),SE);
+label(""$y$"",(0,1.2),NE);
+P = rotate(240)*A;
+D = foot(P,A,-A);
+draw(O--P--D);
+draw(rightanglemark(O,D,P,2));
+draw(Circle(O,1));
+label(""$O$"",O,SE);
+label(""$P$"",P,SW);
+//label(""$A$"",A,SE);
+label(""$D$"",D,N);
+[/asy]
+
+Tam giác $POD$ là một tam giác 30-60-90, vì vậy $DO = \frac{1}{2}$ và $DP = \frac{\sqrt{3}}{2}$.  Do đó, tọa độ của $P$ là $\left(\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$, vì vậy $\tan 240^\circ = \frac{\sin 240^\circ}{\cos 240^\circ} = \frac{-\frac{\sqrt{3}}{2}}{\frac{1}{2}} = \boxed{-\sqrt{3}}$.
+
+$\boxed{-\sqrt{3}}$",,False,easy,2709,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3397,Level 4,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?",\sqrt{34},3,False,local,Qwen3-4B-math-v4-merged-Q4_K_M,False,True,23.82,"Hãy để $E$ là chân của đường vuông góc từ $P$ đến $\overline{AB}$.  Sau đó $PE = PA \sin \angle PAB = 3 \sin \angle PAB$ và $AE = PA \cos \angle PAB = 3 \cos \angle PAB$.
+
+Hãy để $F$ là chân của đường vuông góc từ $P$ đến $\overline{AD}$.  Sau đó $PF = PE = 3 \sin \angle PAB$ và $AF = AE = 3 \cos \angle PAB$.
+
+Do đó, $PD = PF + FD = 3 \sin \angle PAB + 3 \cos \angle PAB = 3(\sin \angle PAB + \cos \angle PAB)$.
+
+Hãy để $\theta = \angle PAB$.  Sau đó $\sin \angle PAB = \frac{3}{\sqrt{3^2 + 4^2}} = \frac{3}{5}$ và $\cos \angle PAB = \frac{4}{\sqrt{3^2 + 4^2}} = \frac{4}{5}$, vì vậy $PD = 3 \left( \frac{3}{5} + \frac{4}{5} \right) = 3$.
+
+$\boxed{3}$",,False,hard,2262,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False

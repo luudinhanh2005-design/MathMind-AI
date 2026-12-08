@@ -69,3 +69,17 @@ trainmodelmath.log
 tools/dataset-metadata.json
 tools/.kaggleignore
 
+# Local env dump / temporary
+_env_dump.txt
+
+# Kaggle artifacts (large, not needed to run app)
+kaggle_out/
+kaggle_out_*/
+kaggle_live/
+kaggle_upload/
+
+# Large local datasets (download separately)
+datasets/
+
+# Local logs/reports temp artifacts
+logs/

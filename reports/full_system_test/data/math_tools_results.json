@@ -1,0 +1,99 @@
+{
+  "total": 36,
+  "correct": 36,
+  "accuracy": 100.0,
+  "kind_dispatch_ok": 36,
+  "answer_ok": 36,
+  "by_kind": {
+    "combination": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "derivative": {
+      "n": 8,
+      "correct": 8,
+      "accuracy": 100.0
+    },
+    "factorial": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "gcd": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "graph": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "integral": {
+      "n": 7,
+      "correct": 7,
+      "accuracy": 100.0
+    },
+    "lcm": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 100.0
+    },
+    "limit": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 100.0
+    },
+    "modular_exponent": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "permutation": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 100.0
+    },
+    "primality": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0
+    },
+    "prime_factorization": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 100.0
+    }
+  },
+  "latency_ms": {
+    "mean": 22.95,
+    "p95": 62.6,
+    "max": 389.29
+  },
+  "safety": {
+    "cases": 3,
+    "blocked": 3,
+    "details": [
+      {
+        "question": "__import__('os').system('echo pwned')",
+        "blocked": true,
+        "kind": null,
+        "answer": null
+      },
+      {
+        "question": "x); import os; os.system('echo pwned')",
+        "blocked": true,
+        "kind": null,
+        "answer": null
+      },
+      {
+        "question": "sin(x) + x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x",
+        "blocked": true,
+        "kind": null,
+        "answer": null
+      }
+    ]
+  },
+  "failures": []
+}

@@ -10,12 +10,17 @@ from sqlalchemy.orm import Session
 
 from app.core.security import get_current_user, get_db
 from app.models.course import Chapter, Course, Lesson, LessonProgress
-from app.models.parent import ParentChild
+from app.models.parent import ParentChild, ParentMessage
 from app.models.practice import PracticeAttempt
 from app.models.gamification import UserStats
-from app.models.teacher import TeacherMessage
+from app.models.teacher import TeacherClass, TeacherClassMember, TeacherMessage
 from app.models.user import User
-from app.schemas.parent import ParentChildOut, ParentStudentOut
+from app.schemas.parent import (
+    ParentChildOut,
+    ParentMessageCreate,
+    ParentMessageOut,
+    ParentStudentOut,
+)
 from app.schemas.practice import DayStat, GroupStat, PracticeStatsOut
 
 router = APIRouter()
@@ -223,3 +228,86 @@ def child_messages(
         }
         for m in messages
     ]
+
+
+# ---------------------------------------------------------------------------
+# Phụ huynh gửi tin nhắn cho giáo viên phụ trách / nhà trường
+# ---------------------------------------------------------------------------
+def _linked_student_or_404(db: Session, parent: User, student_id: int) -> User:
+    student = db.query(User).filter(User.id == student_id).first()
+    if not student:
+        raise HTTPException(status_code=404, detail="Không tìm thấy học sinh")
+    link = (
+        db.query(ParentChild)
+        .filter(ParentChild.parent_id == parent.id, ParentChild.student_id == student_id)
+        .first()
+    )
+    if not link:
+        raise HTTPException(status_code=404, detail="Không có quyền với học sinh này")
+    return student
+
+
+def _teacher_for_student(db: Session, student_id: int) -> int | None:
+    row = (
+        db.query(TeacherClassMember, TeacherClass)
+        .join(TeacherClass, TeacherClassMember.klass_id == TeacherClass.id)
+        .filter(TeacherClassMember.student_id == student_id)
+        .order_by(TeacherClass.created_at.desc())
+        .first()
+    )
+    return row[1].teacher_id if row else None
+
+
+@router.post(
+    "/children/{student_id}/messages",
+    response_model=ParentMessageOut,
+    status_code=201,
+    tags=["parent"],
+)
+def send_message_to_teacher(
+    student_id: int,
+    payload: ParentMessageCreate,
+    current_user: User = Depends(require_parent),
+    db: Session = Depends(get_db),
+):
+    """Gửi tin nhắn tới giáo viên phụ trách con (hoặc lưu nội bộ nếu chưa có lớp)."""
+    student = _linked_student_or_404(db, current_user, student_id)
+    content = (payload.content or "").strip()
+    if not content:
+        raise HTTPException(status_code=400, detail="Nội dung tin nhắn không được để trống")
+    teacher_id = payload.teacher_id or _teacher_for_student(db, student.id)
+    message = ParentMessage(
+        parent_id=current_user.id,
+        student_id=student.id,
+        teacher_id=teacher_id,
+        subject=(payload.subject or "").strip() or None,
+        content=content,
+    )
+    db.add(message)
+    db.commit()
+    db.refresh(message)
+    return message
+
+
+@router.get(
+    "/children/{student_id}/messages/sent",
+    response_model=list[ParentMessageOut],
+    tags=["parent"],
+)
+def list_sent_messages(
+    student_id: int,
+    current_user: User = Depends(require_parent),
+    db: Session = Depends(get_db),
+):
+    """Danh sách tin nhắn phụ huynh đã gửi về học sinh này."""
+    _linked_student_or_404(db, current_user, student_id)
+    return (
+        db.query(ParentMessage)
+        .filter(
+            ParentMessage.parent_id == current_user.id,
+            ParentMessage.student_id == student_id,
+        )
+        .order_by(ParentMessage.created_at.desc())
+        .limit(100)
+        .all()
+    )

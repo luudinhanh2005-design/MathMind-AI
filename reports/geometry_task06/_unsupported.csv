@@ -1,0 +1,70 @@
+﻿question_id,level,target_relation,solver_eligible,eligibility_reason,benchmark_status
+2960,Level 4,area,True,,FAIL
+2965,Level 5,length,True,,FAIL
+2998,Level 5,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3005,Level 2,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3019,Level 3,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3021,Level 4,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3031,Level 4,perimeter,True,,PASS
+3035,Level 3,length,True,,FAIL
+3046,Level 4,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3058,Level 1,area,True,,FAIL
+3059,Level 3,length,True,,PASS
+3060,Level 5,area,True,,FAIL
+3071,Level 1,height,True,,PASS
+3072,Level 2,area,True,Mục tiêu diện tích thuộc vùng/hình ghép phức tạp; cần kiểm tra điều kiện solver.,FAIL
+3074,Level 1,area,True,,PASS
+3078,Level 2,area,True,,FAIL
+3082,Level 5,length,True,,FAIL
+3111,Level 1,area,True,,FAIL
+3114,Level 3,volume,True,,UNPARSEABLE
+3130,Level 5,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3131,Level 4,area,True,,PASS
+3140,Level 5,coordinate,True,,UNPARSEABLE
+3142,Level 4,area,True,,PASS
+3145,Level 1,area,True,,PASS
+3148,Level 3,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3153,Level 5,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3158,Level 3,area,True,,FAIL
+3169,Level 2,area,True,,FAIL
+3171,Level 5,area,True,,FAIL
+3175,Level 1,perimeter,True,,PASS
+3188,Level 4,length,True,,FAIL
+3190,Level 5,area,True,,FAIL
+3202,Level 4,length,True,,PASS
+3210,Level 4,area,True,Mục tiêu diện tích thuộc vùng/hình ghép phức tạp; cần kiểm tra điều kiện solver.,FAIL
+3211,Level 1,area,True,,FAIL
+3218,Level 4,radius,True,,FAIL
+3220,Level 3,area,True,Câu hỏi có nhiều mục tiêu; solver chỉ nên chạy khi hỗ trợ đầy đủ.,PASS
+3233,Level 3,area,True,,PASS
+3242,Level 3,diameter,True,,PASS
+3243,Level 1,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3248,Level 5,volume,True,,FAIL
+3251,Level 5,area,True,,FAIL
+3254,Level 1,volume,True,,PASS
+3258,Level 5,length,True,,FAIL
+3264,Level 2,length,True,,PASS
+3266,Level 4,volume,True,,PASS
+3268,Level 3,area,True,,UNPARSEABLE
+3275,Level 5,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3277,Level 3,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,PASS
+3278,Level 1,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3282,Level 3,volume,True,,PASS
+3313,Level 3,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3323,Level 2,area,True,Mục tiêu diện tích thuộc vùng/hình ghép phức tạp; cần kiểm tra điều kiện solver.,FAIL
+3327,Level 5,angle,True,,PASS
+3330,Level 5,angle,True,,FAIL
+3352,Level 1,area,True,,PASS
+3355,Level 1,length,True,,PASS
+3362,Level 5,area,True,,FAIL
+3366,Level 4,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3367,Level 1,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3375,Level 5,perimeter,True,,FAIL
+3381,Level 2,area,True,Mục tiêu diện tích thuộc vùng/hình ghép phức tạp; cần kiểm tra điều kiện solver.,FAIL
+3397,Level 4,length,True,,FAIL
+3407,Level 4,area,True,,FAIL
+3418,Level 5,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,FAIL
+3419,Level 4,area,True,,FAIL
+3422,Level 2,length,True,,FAIL
+3425,Level 2,,False,Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học.,PASS
+3434,Level 4,radius,True,Câu hỏi có nhiều mục tiêu; solver chỉ nên chạy khi hỗ trợ đầy đủ.,FAIL

@@ -564,8 +564,8 @@ def render_geometry(
 
     # Đường thẳng kéo dài.
     for line in spec.get("lines", []):
-        names = line["points"]
-        if len(names) < 2:
+        names = line.get("points", [])
+        if len(names) < 2 or names[0] not in points or names[1] not in points:
             continue
         (x1, y1), (x2, y2) = points[names[0]], points[names[1]]
         dx, dy = x2 - x1, y2 - y1
@@ -586,11 +586,17 @@ def render_geometry(
 
     # Đường tròn.
     for circle in spec.get("circles", []):
-        center = points[circle["center"]]
+        cname = circle.get("center")
+        if cname not in points:
+            continue
+        radius = circle.get("radius")
+        if not isinstance(radius, (int, float)) or radius <= 0:
+            continue
+        center = points[cname]
         ax.add_patch(
             Circle(
                 center,
-                circle["radius"],
+                radius,
                 fill=False,
                 edgecolor="#1f2937",
                 lw=1.7,
@@ -599,7 +605,7 @@ def render_geometry(
         )
         ax.plot(*center, "o", color="#1f2937", ms=3.5, zorder=4)
         ax.annotate(
-            circle["center"],
+            cname,
             center,
             textcoords="offset points",
             xytext=(5, 5),
@@ -609,13 +615,19 @@ def render_geometry(
 
     # Cung tròn.
     for arc in spec.get("arcs", []):
+        cname = arc.get("center")
+        if cname not in points:
+            continue
+        radius = arc.get("radius")
+        if not isinstance(radius, (int, float)) or radius <= 0:
+            continue
         ax.add_patch(
             Arc(
-                points[arc["center"]],
-                2 * arc["radius"],
-                2 * arc["radius"],
-                theta1=arc["start_angle"],
-                theta2=arc["end_angle"],
+                points[cname],
+                2 * radius,
+                2 * radius,
+                theta1=arc.get("start_angle", 0),
+                theta2=arc.get("end_angle", 180),
                 color="#1f2937",
                 lw=1.5,
             )
@@ -654,7 +666,10 @@ def render_geometry(
     xs = [point[0] for point in points.values()]
     ys = [point[1] for point in points.values()]
     for circle in spec.get("circles", []):
-        center = points[circle["center"]]
+        cname=circle.get('center')
+        if cname not in points:
+            continue
+        center = points[cname]
         radius = circle["radius"]
         xs.extend([center[0] - radius, center[0] + radius])
         ys.extend([center[1] - radius, center[1] + radius])

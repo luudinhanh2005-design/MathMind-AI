@@ -1,0 +1,139 @@
+{
+  "total_formalgeo_problems": 6995,
+  "exact_duplicate": {
+    "total": 6995,
+    "unique": 6945,
+    "duplicate_groups": 46,
+    "duplicate_count": 50
+  },
+  "near_duplicate": {
+    "total_pairs_checked": 569,
+    "near_duplicate_pairs": 113,
+    "threshold": 0.85,
+    "sample_pairs": [
+      [
+        1229,
+        1793,
+        0.857
+      ],
+      [
+        34,
+        1172,
+        0.867
+      ],
+      [
+        71,
+        600,
+        0.882
+      ],
+      [
+        85,
+        877,
+        1.0
+      ],
+      [
+        86,
+        418,
+        0.87
+      ],
+      [
+        86,
+        938,
+        0.913
+      ],
+      [
+        418,
+        938,
+        0.87
+      ],
+      [
+        92,
+        103,
+        0.857
+      ],
+      [
+        92,
+        1441,
+        0.857
+      ],
+      [
+        103,
+        1441,
+        0.857
+      ],
+      [
+        107,
+        5905,
+        0.867
+      ],
+      [
+        201,
+        924,
+        0.947
+      ],
+      [
+        484,
+        1789,
+        0.889
+      ],
+      [
+        253,
+        5620,
+        1.0
+      ],
+      [
+        276,
+        708,
+        0.857
+      ],
+      [
+        374,
+        420,
+        0.864
+      ],
+      [
+        379,
+        5183,
+        0.882
+      ],
+      [
+        382,
+        1425,
+        0.857
+      ],
+      [
+        403,
+        730,
+        0.882
+      ],
+      [
+        1516,
+        1679,
+        0.857
+      ]
+    ]
+  },
+  "external_checks": {
+    "train_set_v1": {
+      "source": "train_set_v1",
+      "external_count": 13136,
+      "formalgeo_count": 6995,
+      "matches": 0,
+      "match_details": []
+    },
+    "eval_geometry": {
+      "source": "eval_geometry",
+      "external_count": 100,
+      "formalgeo_count": 6995,
+      "matches": 0,
+      "match_details": []
+    },
+    "viet_geometry_vqa": {
+      "source": "viet_geometry_vqa",
+      "external_count": 4072,
+      "formalgeo_count": 6995,
+      "matches": 0,
+      "match_details": []
+    }
+  }
+}

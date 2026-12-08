@@ -1,0 +1,118 @@
+{
+  "questions": 24,
+  "per_group": 3,
+  "max_tokens": 320,
+  "correct": 5,
+  "accuracy": 20.83,
+  "errors": 0,
+  "by_group": {
+    "advanced_multistep": {
+      "total": 3,
+      "correct": 2,
+      "accuracy": 66.67
+    },
+    "algebra": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "calculus": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "geometry": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "number_theory": {
+      "total": 3,
+      "correct": 1,
+      "accuracy": 33.33
+    },
+    "prealgebra": {
+      "total": 3,
+      "correct": 1,
+      "accuracy": 33.33
+    },
+    "precalculus_graph": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "probability": {
+      "total": 3,
+      "correct": 1,
+      "accuracy": 33.33
+    }
+  },
+  "by_difficulty": {
+    "Easy": {
+      "total": 7,
+      "correct": 2,
+      "accuracy": 28.57
+    },
+    "Hard": {
+      "total": 7,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "Medium": {
+      "total": 7,
+      "correct": 1,
+      "accuracy": 14.29
+    },
+    "Very Hard": {
+      "total": 3,
+      "correct": 2,
+      "accuracy": 66.67
+    }
+  },
+  "rag": {
+    "used": 19,
+    "with_sources": 19,
+    "source_hits": 211
+  },
+  "verification": {
+    "verified": 0,
+    "status_counts": {
+      "": 13,
+      "unverified": 11
+    },
+    "tool_verified": 0,
+    "false_positive_candidates": 0,
+    "false_positive_ids": []
+  },
+  "evaluation": {
+    "status_counts": {
+      "NEED_CLOUD_FALLBACK": 13,
+      "PASS": 11
+    },
+    "needs_retry": 0,
+    "needs_cloud": 13
+  },
+  "steps": {
+    "with_steps": 24,
+    "truncated": 0,
+    "mean_answer_chars": 3723.3,
+    "mean_answer_lines": 24.4
+  },
+  "latency_s": {
+    "mean": 15.15,
+    "median": 13.13,
+    "p95": 31.25,
+    "max": 51.09
+  },
+  "tokens": {
+    "prompt_total": 12757,
+    "completion_total": 1313,
+    "completion_mean": 54.71,
+    "tokens_per_s": 3.61
+  },
+  "wall_s": 232.4,
+  "caveats": [
+    "Step/reasoning correctness is scored with deterministic signals (final-answer equivalence, SymPy verification status, step count, truncation, linter/evaluation status); no human or LLM judge graded individual reasoning lines.",
+    "Verifier false positives are counted as verified-but-not-equivalent answers; some may be reference-format mismatches."
+  ]
+}

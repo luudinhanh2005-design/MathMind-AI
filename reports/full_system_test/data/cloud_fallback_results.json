@@ -1,0 +1,148 @@
+{
+  "ai_mode": "local_first",
+  "cloud_fallback_enabled": true,
+  "require_confirmation": true,
+  "on_local_server_error": false,
+  "configured_providers": [
+    "groq",
+    "gemini",
+    "openrouter",
+    "mistral"
+  ],
+  "provider_status": [
+    {
+      "provider": "groq",
+      "configured": true,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "provider": "gemini",
+      "configured": true,
+      "model": "gemini-3.6-flash"
+    },
+    {
+      "provider": "openrouter",
+      "configured": true,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "provider": "mistral",
+      "configured": true,
+      "model": "mistral-small-latest"
+    },
+    {
+      "provider": "cloudflare",
+      "configured": false,
+      "model": ""
+    },
+    {
+      "provider": "qwen",
+      "configured": false,
+      "model": ""
+    }
+  ],
+  "decision_matrix": [
+    {
+      "case": "local_only_blocks_cloud",
+      "allowed": false,
+      "reason": "local_only",
+      "detail": "AI_MODE=local_only: không gửi cloud.",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "mode_cloud_fallback_disabled",
+      "allowed": false,
+      "reason": "disabled",
+      "detail": "Cloud fallback đang tắt trong cấu hình.",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "fallback_disabled_flag",
+      "allowed": false,
+      "reason": "disabled",
+      "detail": "Cloud fallback đang tắt trong cấu hình.",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "local_server_error_blocked_by_policy",
+      "allowed": false,
+      "reason": "local_server_error",
+      "detail": "Local server lỗi; không tự động gửi câu hỏi lên cloud (CLOUD_FALLBACK_ON_LOCAL_SERVER_ERROR=false).",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "no_local_attempt",
+      "allowed": false,
+      "reason": "local_not_tried",
+      "detail": "Chưa thử local model nên chưa được phép fallback.",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "local_not_tried",
+      "allowed": false,
+      "reason": "local_not_tried",
+      "detail": "Chưa thử local model nên chưa được phép fallback.",
+      "requires_confirmation": false,
+      "providers": [],
+      "model": ""
+    },
+    {
+      "case": "confirmation_required",
+      "allowed": false,
+      "reason": "confirmation_required",
+      "detail": "Cần người dùng xác nhận trước khi gửi câu hỏi lên cloud.",
+      "requires_confirmation": true,
+      "providers": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "mistral"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "case": "allowed_when_confirmed",
+      "allowed": true,
+      "reason": "low_confidence",
+      "detail": "Local không đạt tiêu chí; dùng cloud fallback theo cấu hình.",
+      "requires_confirmation": false,
+      "providers": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "mistral"
+      ],
+      "model": "openai/gpt-oss-120b"
+    }
+  ],
+  "local_only_invariant": {
+    "changed_keys": [
+      "AI_MODE",
+      "CLOUD_FALLBACK_ENABLED"
+    ],
+    "cloud_fallback_enabled_env": "0",
+    "ai_mode_env": "local_only",
+    "forced_off": true,
+    "local_only_settings": true
+  },
+  "local_only_generate_denied": true,
+  "real_cloud_call": {
+    "attempted": true,
+    "ok": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 4.12,
+    "content": "4"
+  },
+  "secrets_exposed": false
+}

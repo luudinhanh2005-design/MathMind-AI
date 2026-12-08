@@ -1,0 +1,18 @@
+{
+  "id": "mink26/mathmind-train-viet-geometry-vqa",
+  "title": "MathMind train Viet Geometry VQA",
+  "code_file": "kaggle_train_viet_geometry_vqa.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "mink26/mathmind-viet-geometry-vqa",
+    "mink26/mathmind-qwen3-4b-adapter-v1",
+    "mink26/mathmind-sft-v1-train",
+    "mink26/mathmind-checkpoint-3100"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

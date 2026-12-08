@@ -1,0 +1,57 @@
+@startuml
+' ============================================================
+' MathMind-AI — Geometry & Graph Use Case Diagram
+' Chỉ vẽ Use Case THỰC TẾ có trong code (geometry.py, geometry_pipeline.py,
+' GraphTool, MathStudio, /api/math/figure).
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — Geometry & Graph" <<System>> {
+  package "Hình học" {
+    usecase "Nhập bài toán hình học" as UC_GEO_ASK
+    usecase "Phân tích giả thiết và kết luận" as UC_GEO_ANALYZE
+    usecase "Nhận diện đối tượng hình học (điểm, đoạn, góc, tam giác, đường tròn...)" as UC_GEO_DETECT
+    usecase "Lập luận chứng minh theo từng bước" as UC_GEO_PROVE
+    usecase "Yêu cầu vẽ hình minh họa (SVG)" as UC_GEO_DRAW
+    usecase "Kiểm tra quan hệ hình học (song song, vuông góc, bằng nhau...)" as UC_GEO_CHECK
+    usecase "Trình bày lời giải hình học" as UC_GEO_RESPOND
+  }
+
+  package "Đồ thị" {
+    usecase "Nhập biểu thức hàm số" as UC_GRAPH_ASK
+    usecase "Vẽ đồ thị hàm số (đa thức, phân thức, lượng giác, mũ, logarit)" as UC_GRAPH_DRAW
+    usecase "Tìm giao điểm" as UC_GRAPH_INTERSECT
+    usecase "Tìm cực trị" as UC_GRAPH_EXTREMA
+    usecase "Xác định khoảng đồng biến / nghịch biến" as UC_GRAPH_MONOTONIC
+    usecase "Xác định tiệm cận" as UC_GRAPH_ASYMPTOTE
+    usecase "Biểu diễn miền nghiệm bất phương trình" as UC_GRAPH_INEQUALITY
+    usecase "Hiển thị nhiều hàm trên cùng hệ tọa độ" as UC_GRAPH_MULTI
+  }
+}
+
+actor "Student" as A_STUDENT
+
+A_STUDENT --> UC_GEO_ASK
+A_STUDENT --> UC_GEO_DRAW
+A_STUDENT --> UC_GRAPH_ASK
+
+UC_GEO_ASK ..> UC_GEO_ANALYZE : <<include>>
+UC_GEO_ANALYZE ..> UC_GEO_DETECT : <<include>>
+UC_GEO_DETECT ..> UC_GEO_PROVE : <<include>>
+UC_GEO_PROVE ..> UC_GEO_CHECK : <<include>>
+UC_GEO_CHECK ..> UC_GEO_RESPOND : <<include>>
+UC_GEO_RESPOND ..> UC_GEO_DRAW : <<extend>>  ' vẽ hình là tuỳ chọn minh họa
+
+UC_GRAPH_ASK ..> UC_GRAPH_DRAW : <<include>>
+UC_GRAPH_DRAW ..> UC_GRAPH_INTERSECT : <<extend>>
+UC_GRAPH_DRAW ..> UC_GRAPH_EXTREMA : <<extend>>
+UC_GRAPH_DRAW ..> UC_GRAPH_MONOTONIC : <<extend>>
+UC_GRAPH_DRAW ..> UC_GRAPH_ASYMPTOTE : <<extend>>
+UC_GRAPH_DRAW ..> UC_GRAPH_INEQUALITY : <<extend>>
+UC_GRAPH_DRAW ..> UC_GRAPH_MULTI : <<extend>>
+
+@enduml

@@ -1,0 +1,18 @@
+{
+  "count": 60,
+  "by_difficulty": {
+    "Easy": 7,
+    "Medium": 32,
+    "Hard": 19,
+    "Very Hard": 2
+  },
+  "by_kind": {
+    "critical_points": 2,
+    "definite_integral": 8,
+    "derivative": 38,
+    "limit": 8,
+    "optimization": 1,
+    "tangent_slope": 3
+  },
+  "all_sympy_verified": true
+}

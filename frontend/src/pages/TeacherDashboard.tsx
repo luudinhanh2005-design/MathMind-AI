@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { GraduationCap, Plus } from "lucide-react";
+import { GraduationCap, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { Card, PageHeader, Button, Input, Badge, EmptyState, Skeleton } from "../components/ui";
@@ -16,6 +16,12 @@ export default function TeacherDashboard() {
   const [name, setName] = useState("");
   const [grade, setGrade] = useState(6);
   const [description, setDescription] = useState("");
+
+  const [editing, setEditing] = useState<any>(null);
+  const [editName, setEditName] = useState("");
+  const [editGrade, setEditGrade] = useState(6);
+  const [editDescription, setEditDescription] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const loadClasses = async () => {
     try {
@@ -39,7 +45,11 @@ export default function TeacherDashboard() {
       return;
     }
     try {
-      const res = await api.post("/api/teacher/classes", { name: name.trim(), grade, description: description.trim() || undefined });
+      const res = await api.post("/api/teacher/classes", {
+        name: name.trim(),
+        grade,
+        description: description.trim() || undefined,
+      });
       toast("Đã tạo lớp thành công", "success");
       setName("");
       setDescription("");
@@ -48,6 +58,47 @@ export default function TeacherDashboard() {
       navigate(`/teacher/classes/${res.data.id}`);
     } catch (err: any) {
       toast(err.response?.data?.detail || "Không tạo được lớp", "error");
+    }
+  };
+
+  const openEdit = (klass: any) => {
+    setEditing(klass);
+    setEditName(klass.name || "");
+    setEditGrade(klass.grade || 6);
+    setEditDescription(klass.description || "");
+  };
+
+  const saveEdit = async () => {
+    if (!editing) return;
+    if (!editName.trim()) {
+      toast("Tên lớp không được để trống", "error");
+      return;
+    }
+    setSaving(true);
+    try {
+      await api.put(`/api/teacher/classes/${editing.id}`, {
+        name: editName.trim(),
+        grade: editGrade,
+        description: editDescription.trim(),
+      });
+      toast("Đã cập nhật lớp", "success");
+      setEditing(null);
+      await loadClasses();
+    } catch (err: any) {
+      toast(err.response?.data?.detail || "Không cập nhật được lớp", "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const deleteClass = async (klass: any) => {
+    if (!confirm(`Xóa lớp "${klass.name}"? Thành viên và bài tập cũng bị xóa.`)) return;
+    try {
+      await api.delete(`/api/teacher/classes/${klass.id}`);
+      setClasses((prev) => prev.filter((k) => k.id !== klass.id));
+      toast("Đã xóa lớp", "success");
+    } catch (err: any) {
+      toast(err.response?.data?.detail || "Không xóa được lớp", "error");
     }
   };
 
@@ -113,12 +164,51 @@ export default function TeacherDashboard() {
                 <div className="text-xs text-slate-500 dark:text-slate-400">
                   Học sinh: {klass.student_ids?.length ?? 0}
                 </div>
-                <Button onClick={() => navigate(`/teacher/classes/${klass.id}`)}>Quản lý lớp</Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={() => navigate(`/teacher/classes/${klass.id}`)} size="sm">
+                    Quản lý lớp
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => openEdit(klass)}>
+                    <Pencil className="w-4 h-4" /> Sửa
+                  </Button>
+                  <Button variant="danger" size="sm" onClick={() => deleteClass(klass)}>
+                    <Trash2 className="w-4 h-4" /> Xóa
+                  </Button>
+                </div>
               </Card>
             ))}
           </div>
         )}
       </div>
+
+      {editing && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <Card className="w-full max-w-md p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Sửa lớp</h3>
+              <button onClick={() => setEditing(null)} className="p-1 text-slate-400 hover:text-slate-600" aria-label="Đóng">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tên lớp</label>
+              <Input value={editName} onChange={(e) => setEditName(e.target.value)} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Khối</label>
+              <Input type="number" min={1} max={12} value={editGrade} onChange={(e) => setEditGrade(Number(e.target.value) || 6)} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mô tả</label>
+              <Input value={editDescription} onChange={(e) => setEditDescription(e.target.value)} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setEditing(null)}>Hủy</Button>
+              <Button onClick={saveEdit} disabled={saving} isLoading={saving}>Lưu</Button>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

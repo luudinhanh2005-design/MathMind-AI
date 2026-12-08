@@ -1,0 +1,18 @@
+2026-11-29 06:17:37,907 [INFO] === Bắt đầu kiểm tra trùng lặp FormalGeo7K ===
+2026-11-29 06:17:38,028 [INFO] Loaded 6995 classified problems
+2026-11-29 06:17:38,029 [INFO] Running exact duplicate check...
+2026-11-29 06:17:38,078 [INFO] Exact duplicates: 46 groups, 50 duplicates
+2026-11-29 06:17:38,078 [INFO] Running near duplicate check (threshold=0.85)...
+2026-11-29 06:17:38,128 [INFO] Near duplicate pairs: 113
+2026-11-29 06:17:38,128 [INFO] Checking against existing train set...
+2026-11-29 06:17:38,922 [INFO] Loaded 13136 existing train problems
+2026-11-29 06:17:39,100 [INFO] Train set matches: 0
+2026-11-29 06:17:39,100 [INFO] Checking against eval set...
+2026-11-29 06:17:40,545 [INFO] Loaded 100 eval problems
+2026-11-29 06:17:40,576 [INFO] Eval set matches: 0
+2026-11-29 06:17:40,576 [INFO] Checking against Viet-Geometry-VQA...
+2026-11-29 06:17:41,621 [INFO] PyTorch version 2.14.1+cu126 available.
+2026-11-29 06:18:02,707 [INFO] Loaded 4072 Viet-Geometry-VQA descriptions
+2026-11-29 06:18:02,920 [INFO] Viet-Geometry-VQA matches: 0
+2026-11-29 06:18:02,922 [INFO] Saved report: D:\MathMind-AI\reports\formalgeo7k\03_duplicate_report.json
+2026-11-29 06:18:03,125 [INFO] Saved deduplicated: D:\MathMind-AI\data\intermediate\formalgeo7k\deduplicated.jsonl (6945 rows, removed 50)

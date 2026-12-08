@@ -1,0 +1,160 @@
+﻿D:\MathMind-AI\.venv\Scripts\python.exe : W1203 05:10:24.639000 1052 
+.venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton 
+kernels
+At line:1 char:32
++ ... NG='utf-8'; D:\MathMind-AI\.venv\Scripts\python.exe scripts\full_syst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (W1203 05:10:24.... triton kernels:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+F-AUTH-01a PASS POST /api/auth/register -> 200
+F-AUTH-01b PASS GET /api/me -> 200
+F-AUTH-02 PASS POST /api/auth/register -> 400
+F-AUTH-03-teacher1 PASS POST /api/auth/register -> 200
+F-AUTH-03-teacher2 PASS POST /api/auth/register -> 200
+F-AUTH-03-student1 PASS POST /api/auth/register -> 200
+F-AUTH-03-student2 PASS POST /api/auth/register -> 200
+F-AUTH-03-parent1 PASS POST /api/auth/register -> 200
+F-AUTH-03-parent2 PASS POST /api/auth/register -> 200
+F-AUTH-04a PASS POST /api/auth/login -> 200
+F-AUTH-04b PASS POST /api/auth/login -> 401
+F-AUTH-05 PASS POST /api/auth/guest -> 200
+F-AUTH-05b PASS GET /api/user/me -> 200
+F-AUTH-06a PASS POST /api/auth/upgrade -> 200
+F-AUTH-06b PASS GET /api/user/me -> 200
+F-AUTH-07a PASS POST /api/auth/forgot-password -> 200
+F-AUTH-07b PASS POST /api/auth/reset-password -> 200
+F-AUTH-07c PASS POST /api/auth/reset-password -> 400
+F-AUTH-07d PASS POST /api/auth/login -> 200
+F-AUTH-08a PASS POST /api/auth/change-password -> 400
+F-AUTH-08b PASS POST /api/auth/change-password -> 401
+F-COURSE-01 PASS GET /api/courses -> 200
+F-COURSE-02 PASS GET /api/courses/{slug} -> 200
+F-COURSE-02b PASS GET /api/courses/{id} -> 200
+F-COURSE-03a PASS GET /api/courses/lessons/{slug} -> 200
+F-COURSE-03b PASS POST /api/courses/lessons/{id}/complete -> 200
+F-COURSE-03c PASS POST /api/courses/lessons/{id}/complete -> 200
+F-COURSE-03d PASS POST /api/courses/lessons/{id}/complete -> 401
+F-COURSE-04a PASS GET /api/courses/formulas/list -> 200
+F-COURSE-04b PASS GET /api/courses/formulas/{slug} -> 200
+F-COURSE-05 PASS GET /api/courses/{unknown} -> 404
+F-PRAC-01 PASS GET /api/practice/topics -> 200
+F-PRAC-02 PASS POST /api/practice/generate -> 200
+F-PRAC-03 PASS POST /api/practice/grade -> 200
+F-PRAC-04 PASS POST /api/practice/grade -> 400
+F-PRAC-05 PASS GET /api/practice/history -> 200
+F-PRAC-06 PASS GET /api/practice/stats -> 200
+F-PRAC-07 PASS POST /api/practice/generate -> 401
+F-PRAC-08 PASS POST /api/practice/attempts -> 200
+F-GAME-01 PASS GET /api/gamification/badges -> 200
+F-GAME-02 PASS GET /api/gamification/me -> 200
+F-GAME-03 PASS POST /api/gamification/award-xp -> 200
+F-GAME-04 PASS GET /api/gamification/leaderboard -> 200
+F-ANA-overview PASS GET /api/analytics/overview -> 200
+F-ANA-topics PASS GET /api/analytics/topics -> 200
+F-ANA-timeline PASS GET /api/analytics/timeline -> 200
+F-CHAT-01 PASS POST /api/chat/sessions -> 200
+F-CHAT-02 PASS GET /api/chat/sessions -> 200
+F-CHAT-03 PASS POST /api/user/chat/messages -> 200
+F-CHAT-04 PASS GET /api/user/chat/sessions/{id}/messages -> 200
+SEC-CHAT-01 PASS GET /api/user/chat/sessions/{id}/messages -> 404
+SEC-CHAT-02 PASS POST /api/user/chat/messages -> 404
+SEC-CHAT-03 PASS DELETE /api/user/chat/sessions/{id} -> 404
+SEC-CHAT-04 PASS DELETE /api/user/chat/messages/{id} -> 404
+F-CHAT-05 PASS DELETE /api/user/chat/messages/{id} -> 200
+F-CHAT-06 PASS DELETE /api/chat/sessions/{id} -> 200
+F-TEA-01 PASS POST /api/teacher/classes -> 200
+F-TEA-02 PASS GET /api/teacher/classes/{id} -> 200
+F-TEA-03 PASS PUT /api/teacher/classes/{id} -> 200
+F-TEA-04 PASS GET /api/teacher/classes -> 200
+F-TEA-05 PASS POST /api/teacher/classes/{id}/members -> 201
+F-TEA-06 PASS POST /api/teacher/classes/{id}/members -> 404
+F-TEA-07 PASS GET /api/teacher/classes/{id}/members -> 200
+F-TEA-08 PASS GET /api/teacher/classes/{id}/members/detail -> 200
+F-TEA-09 PASS POST /api/teacher/classes/{id}/assignments -> 200
+F-TEA-10 PASS PUT /api/teacher/classes/{id}/assignments/{aid} -> 200
+F-TEA-11 PASS GET /api/teacher/classes/{id}/submissions -> 200
+F-TEA-12 PASS POST /api/teacher/submissions/{sid}/grade -> 200
+SEC-TEA-01 PASS POST /api/teacher/submissions/{sid}/grade -> 403
+SEC-TEA-02 PASS GET /api/teacher/classes/{id}/submissions -> 403
+SEC-TEA-03 PASS GET /api/teacher/classes/{id} -> 403
+SEC-TEA-04 PASS PUT /api/teacher/classes/{id} -> 403
+SEC-TEA-05 PASS DELETE /api/teacher/classes/{id} -> 403
+F-TEA-13 PASS GET /api/teacher/classes/{id}/members -> 403
+F-TEA-14 PASS POST /api/teacher/classes -> 403
+F-TEA-15 PASS POST /api/teacher/messages -> 200
+F-TEA-16 PASS GET /api/teacher/messages -> 200
+F-PAR-01 PASS POST /api/admin/parent-links -> 200
+F-PAR-02 PASS POST /api/admin/parent-links -> 400
+F-PAR-03 PASS POST /api/admin/parent-links -> 400
+F-PAR-04 PASS GET /api/parent/children -> 200
+F-PAR-05-stats PASS GET /api/parent/children/{id}/stats -> 200
+F-PAR-05-lesson-progress PASS GET /api/parent/children/{id}/lesson-progress -> 200
+F-PAR-05-messages PASS GET /api/parent/children/{id}/messages -> 200
+SEC-PAR-01 PASS GET /api/parent/children/{id}/stats -> 404
+SEC-PAR-02 PASS POST /api/parent/children/{id}/messages -> 404
+F-PAR-06 PASS POST /api/parent/children/{id}/messages -> 201
+F-PAR-07 PASS GET /api/parent/children/{id}/messages/sent -> 200
+F-PAR-08 PASS GET /api/parent/children -> 403
+F-PAR-09 PASS GET /api/parent/children -> 403
+F-PAR-10 PASS GET /api/teacher/parent-messages -> 200
+F-ADM-stats PASS GET /api/admin/stats -> 200
+F-ADM-users PASS GET /api/admin/users -> 200
+F-ADM-sessions PASS GET /api/admin/sessions -> 200
+F-ADM-classes PASS GET /api/admin/classes -> 200
+F-ADM-parent-links PASS GET /api/admin/parent-links -> 200
+F-ADM-FILTER PASS GET /api/admin/users?q=&role= -> 200
+F-ADM-ROLE PASS POST /api/admin/users/{id}/role -> 200
+F-ADM-ROLE-BAD PASS POST /api/admin/users/{id}/role -> 400
+F-ADM-TOGGLE PASS POST /api/admin/users/{id}/toggle-active -> 200
+F-ADM-TOGGLE-SUPER PASS POST /api/admin/users/{id}/toggle-superuser -> 200
+F-ADM-DEL-SUPER PASS DELETE /api/admin/users/{id} -> 400
+F-ADM-RBAC-teacher1 PASS GET /api/admin/stats -> 403
+F-ADM-RBAC-student1 PASS GET /api/admin/stats -> 403
+F-ADM-RBAC-parent1 PASS GET /api/admin/stats -> 403
+F-ADM-LINK-DEL PASS DELETE /api/admin/parent-links/{id} -> 200
+F-ADM-DEL-USER PASS DELETE /api/admin/users/{id} -> 200
+F-MON-01 PASS GET /api/monitoring/system -> 200
+F-MON-02 PASS GET /api/monitoring/hardware -> 200
+F-MON-03 PASS GET /api/monitoring/system -> 403
+F-MON-04 PASS GET /api/monitoring/system -> 401
+F-AI-01 PASS GET /api/ai/settings -> 200
+F-AI-02 PASS PUT /api/ai/settings -> 403
+F-AI-03 PASS PUT /api/ai/settings -> 200
+F-AI-04 PASS PUT /api/ai/settings -> 422
+F-AI-05 PASS PUT /api/ai/settings -> 200
+F-AI-providers PASS GET /api/ai/providers -> 200
+F-AI-status PASS GET /api/ai/rag/status -> 200
+F-AI-health PASS GET /api/ai/health -> 200
+F-AI-hardware PASS GET /api/ai/hardware -> 200
+F-AI-status PASS GET /api/ai/model/status -> 200
+F-MATH-01 PASS GET /api/math/config -> 200
+F-MATH-02 PASS POST /api/math/verify -> 200
+F-MATH-03 PASS POST /api/math/verify -> 200
+F-MATH-04 PASS POST /api/math/solve -> 200
+F-MATH-05 PASS POST /api/math/solve -> 422
+SEC-JWT-01 PASS GET /api/user/me -> 401
+SEC-JWT-02 PASS GET /api/user/me -> 401
+SEC-JWT-03 PASS GET /api/user/me -> 401
+SEC-ROLE-01 PASS PUT /api/ai/settings -> 403
+SEC-ROLE-02 PASS GET /api/admin/stats -> 403
+SEC-ACTIVE-01 PASS GET /api/user/me -> 401
+SEC-SQLI-01 PASS POST /api/auth/login -> 401
+SEC-SQLI-02 PASS GET /api/admin/users?q= -> 200
+SEC-HASH-01 PASS GET /api/user/me -> 200
+SEC-HASH-02 PASS GET /api/admin/users -> 200
+SEC-HASH-03 FAIL DB users.hashed_password -> None
+
+=== SUMMARY ===
+{
+  "generated_at": "2026-12-03T05:11:16",
+  "functional_cases": 137,
+  "functional_pass": 137,
+  "functional_fail": 0,
+  "matrix_routes": 102,
+  "matrix_pass": 102,
+  "matrix_fail": 0,
+  "matrix_covered": 87
+}
+DB: {"table_count": 20, "foreign_keys_pragma": 0}
+FAILURES: 0 MATRIX_FAILURES: 0

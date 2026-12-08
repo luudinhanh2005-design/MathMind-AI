@@ -1,0 +1,23 @@
+=== data/processed/sft/bench.jsonl n=1498
+  source: {'math': 1498}
+  subject: {'algebra': 985, 'prealgebra': 513}
+  type: {'Algebra': 985, 'Prealgebra': 513}
+  level: {'Level 3': 368, 'Level 5': 351, 'Level 4': 337, 'Level 2': 276, 'Level 1': 166}
+  unique_user_prompts=1498
+  sample_user_prompt='Số lượng đường tiệm cận đứng của đồ thị $y=\\frac{2}{x^2+x-6}$ là bao nhiêu?'
+
+=== data/processed/sft/val.jsonl n=500
+  source: {'math': 500}
+  subject: {'algebra': 500}
+  type: {'Algebra': 500}
+  level: {'Level 5': 122, 'Level 4': 115, 'Level 3': 112, 'Level 2': 100, 'Level 1': 51}
+  unique_user_prompts=500
+  sample_user_prompt='Hàm \\[f(x) = \\left\\{\n\\begin{array}{cl} ax+3, &\\text{ if }x>2, \\\\\nx-5 &\\text{ if } -2 \\le x \\le 2, \\\\\n2x-b &\\text{ if } x <-2.\n\\end{array}\n\\right.\\]Tìm $a+b$ nếu hàm phân đoạn là liên tục (nghĩa là đồ thị của nó có thể được vẽ mà không cần nhấc bút khỏi giấy).'
+
+=== data/processed/sft/bench_gsm.jsonl n=300
+  source: {'gsm8k': 300}
+  subject: {'gsm8k': 300}
+  type: {'word_problem': 300}
+  level: {'': 300}
+  unique_user_prompts=300
+  sample_user_prompt='Vịt của Janet đẻ được 16 quả trứng mỗi ngày. Cô ấy ăn 3 quả vào bữa sáng và nướng bánh muffin cho bạn bè mỗi ngày với 4 quả. Cô ấy bán số trứng còn lại tại chợ nông sản hàng ngày với giá $2 mỗi quả trứng vịt tươi. Cô ấy kiếm được bao nhiêu đô la mỗi ngày tại chợ nông sản?'

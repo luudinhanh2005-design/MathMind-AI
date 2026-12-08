@@ -1,0 +1,192 @@
+{
+  "run_id": "task03_v5_norag_nocache_20261208",
+  "run_dir": "E:\\MathMind-AI\\data\\evaluation\\runs\\task03_v5_norag_nocache_20261208",
+  "eval_csv": "data/evaluation/rag_eval_geometry.csv",
+  "eval_csv_sha256": "37f24dc5a7bf278b125152a3734e412868913fe04066fb2b227bd803f11b5c1f",
+  "server": {
+    "id": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "size": 2491323904,
+    "ftype": "Q4_K - Medium",
+    "path": null,
+    "url": "http://127.0.0.1:8381/v1/models"
+  },
+  "gguf_model_path": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+  "model_name": "Qwen3-4B-math-v5-merged-Q4_K_M",
+  "providers_arg": [
+    "local"
+  ],
+  "answer_equivalence": {
+    "max_decimals": 8,
+    "rtol": 1e-09,
+    "allow_unitless": true,
+    "allow_degrees": true
+  },
+  "evaluator": {
+    "pass": 36,
+    "fail": 51,
+    "unparseable": 13,
+    "methods": {
+      "numeric": 51,
+      "exact": 33,
+      "unparseable": 13,
+      "symbolic": 2,
+      "list": 1
+    }
+  },
+  "legacy_accuracy": 0.34,
+  "evaluator_corrections": 2,
+  "evaluator_regressions": 0,
+  "latency_p50": 13.16,
+  "latency_p95": 56.43,
+  "num_questions": 100,
+  "num_evaluated": 100,
+  "num_errors": 0,
+  "use_rag": false,
+  "top_k": 8,
+  "workers": 1,
+  "git_commit": "unknown",
+  "prompt_version": "c9df9fa1",
+  "config": {
+    "provider": "local",
+    "fallbacks": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen"
+    ],
+    "models": {
+      "groq": "openai/gpt-oss-120b",
+      "qwen": "qwen-plus",
+      "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ollama": "qwen2.5:7b",
+      "gemini": "gemini-3.6-flash",
+      "mistral": "mistral-small-latest",
+      "cloudflare": "@cf/openai/gpt-oss-120b"
+    },
+    "top_k": 8,
+    "top_k_max": 16,
+    "min_score": 0.45,
+    "max_context_chars": 600,
+    "max_context_chars_hard": 900,
+    "hard_providers": [],
+    "auto_provider_order": [
+      "groq",
+      "gemini",
+      "openrouter",
+      "mistral",
+      "cloudflare",
+      "qwen",
+      "ollama"
+    ],
+    "retrieval_only": "fallback",
+    "reasoning_effort": "auto (không gửi tham số)",
+    "reasoning_effort_hard": "high",
+    "self_consistency": false,
+    "self_consistency_n": 3,
+    "self_consistency_auto_hard": false,
+    "verify_enabled": true,
+    "verify_timeout": 5.0,
+    "provider_timeout": 30.0,
+    "verify_worker": "inline",
+    "solver_first_enabled": true,
+    "rag_gate_cosine": 0.55,
+    "rag_context_show_answers": false,
+    "solve_max_concurrency": 2,
+    "solve_deadline_s": 45.0,
+    "mode_max_tokens": {
+      "learn": 900,
+      "solve": 1800,
+      "hint": 350,
+      "practice": 900,
+      "check": 1000,
+      "challenge": 1200
+    },
+    "local_max_context": 12288,
+    "local_allow_download": false,
+    "local_backend": "gguf",
+    "local_gguf_model": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "local_n_gpu_layers": -1,
+    "local_server_url": "http://127.0.0.1:8381",
+    "local_server_auto_start": true
+  },
+  "accuracy": 0.36,
+  "mean_latency": 20.25,
+  "cache_hit_rate": 0.0,
+  "rag_rate": 0.0,
+  "truncated": 0,
+  "total_tokens": 97409,
+  "verification": {
+    "verified": 5,
+    "failed": 0,
+    "unverified": 95,
+    "verified_rate": 0.05,
+    "failed_rate": 0.0,
+    "unverified_rate": 0.95,
+    "retried": 3,
+    "raw_false_negatives": 0,
+    "raw_false_negative_rate": 0.0,
+    "raw_false_negative_rate_correct": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "by_level": {
+    "Level 1": {
+      "n": 20,
+      "accuracy": 0.5,
+      "mean_latency": 9.15
+    },
+    "Level 2": {
+      "n": 20,
+      "accuracy": 0.55,
+      "mean_latency": 18.43
+    },
+    "Level 3": {
+      "n": 20,
+      "accuracy": 0.45,
+      "mean_latency": 16.42
+    },
+    "Level 4": {
+      "n": 20,
+      "accuracy": 0.25,
+      "mean_latency": 21.28
+    },
+    "Level 5": {
+      "n": 20,
+      "accuracy": 0.05,
+      "mean_latency": 35.96
+    }
+  },
+  "by_provider": {
+    "local": {
+      "n": 100,
+      "accuracy": 0.36
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 21,
+      "accuracy": 0.381,
+      "mean_latency": 11.46
+    },
+    "hard": {
+      "n": 79,
+      "accuracy": 0.3544,
+      "mean_latency": 22.58
+    }
+  },
+  "by_has_diagram": {
+    "no_diagram": {
+      "n": 71,
+      "accuracy": 0.4366,
+      "unparseable": 8,
+      "mean_latency": 18.56
+    },
+    "has_diagram": {
+      "n": 29,
+      "accuracy": 0.1724,
+      "unparseable": 5,
+      "mean_latency": 24.37
+    }
+  }
+}

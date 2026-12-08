@@ -15,6 +15,7 @@ from app.core.engine import (
     release_solve_slot,
     solve_math,
     solve_math_stream,
+    step_tutor,
     verify_math_answer,
 )
 from app.db.database import get_db
@@ -27,6 +28,8 @@ from app.schemas.math import (
     ExplainRequest,
     ExplainResponse,
     FigureRequest,
+    StepTutorRequest,
+    StepTutorResponse,
 )
 
 router = APIRouter()
@@ -53,6 +56,7 @@ def solve_endpoint(
             draw=request.draw,
             explain=request.explain,
             mode=request.mode,
+            user_confirmed_cloud=request.user_confirmed_cloud,
         )
     except SolverOverloadedError as exc:
         raise HTTPException(status_code=429, detail=str(exc))
@@ -92,6 +96,7 @@ def solve_stream_endpoint(request: SolveRequest):
                 max_tokens=request.max_tokens,
                 reasoning_effort=request.reasoning_effort,
                 mode=request.mode,
+                user_confirmed_cloud=request.user_confirmed_cloud,
             ):
                 yield send(event)
         except Exception as exc:  # noqa: BLE001 - báo lỗi có cấu trúc cho client
@@ -108,6 +113,28 @@ def solve_stream_endpoint(request: SolveRequest):
             "Connection": "keep-alive",
         },
     )
+
+
+@router.post("/step-tutor", response_model=StepTutorResponse, tags=["math"])
+def step_tutor_endpoint(request: StepTutorRequest):
+    """Gia sư trả lời câu hỏi về một bước cụ thể (local-only, không RAG)."""
+    ok, _queue_ms = acquire_solve_slot()
+    if not ok:
+        raise HTTPException(
+            status_code=429,
+            detail="Hệ thống đang xử lý quá nhiều yêu cầu. Vui lòng thử lại sau.",
+        )
+    try:
+        return step_tutor(
+            question=request.question,
+            step=request.step.model_dump(),
+            message=request.message,
+            history=request.history,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail=f"Lỗi gia sư theo bước: {exc}")
+    finally:
+        release_solve_slot()
 
 
 @router.post("/verify", response_model=VerifyResponse, tags=["math"])
@@ -140,12 +167,14 @@ def math_config():
 
 @router.post("/figure", tags=["math"])
 def create_figure(request: FigureRequest):
-    """Tạo hình vẽ 2D từ đề bài (on-demand, không chặn câu trả lời)."""
+    """Tao hinh ve 2D tu de bai (on-demand, khong chan cau tra loi)."""
     try:
         from geometry_pipeline import create_figure  # noqa: E402
         result = create_figure(request.question, "", output_path=None)
-        path = result.get("path") or ""
+        path = result.get("image_path") or result.get("path") or ""
         filename = path.rsplit("/", 1)[-1].rsplit("\\", 1)[-1] if path else ""
+        if not filename:
+            raise HTTPException(status_code=422, detail="Không tạo được hình minh họa cho đề bài này.")
         return {
             "figure_path": path,
             "image_url": f"/figures/{filename}" if filename else None,
@@ -153,5 +182,11 @@ def create_figure(request: FigureRequest):
             "spec": result.get("spec"),
             "assessment": result.get("assessment"),
         }
+    except ModuleNotFoundError as exc:
+        missing = getattr(exc, "name", "") or str(exc)
+        raise HTTPException(status_code=500, detail=f"Thiếu thư viện để vẽ hình: {missing}")
+    except HTTPException:
+        raise
     except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Lỗi tạo hình vẽ: {exc}")
+        detail = str(exc).strip() or exc.__class__.__name__
+        raise HTTPException(status_code=422, detail=f"Chưa vẽ được hình cho đề này ({detail}).")

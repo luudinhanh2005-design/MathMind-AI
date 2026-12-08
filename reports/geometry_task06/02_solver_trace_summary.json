@@ -1,0 +1,107 @@
+{
+  "total": 100,
+  "geometry_detected": 73,
+  "solver_invoked": 73,
+  "solver_eligible_true": 56,
+  "solver_solved": 2,
+  "solver_not_solved": 71,
+  "verifier_verified": 2,
+  "verifier_failed": 1,
+  "verifier_unverified": 0,
+  "promoted": 2,
+  "not_promoted": 98,
+  "pass": 36,
+  "fail": 59,
+  "unparseable": 5,
+  "by_level": {
+    "Level 1": {
+      "n": 20,
+      "pass": 11,
+      "solver_invoked": 14,
+      "solved": 0,
+      "verified": 0,
+      "promoted": 0
+    },
+    "Level 2": {
+      "n": 20,
+      "pass": 10,
+      "solver_invoked": 10,
+      "solved": 1,
+      "verified": 1,
+      "promoted": 1
+    },
+    "Level 3": {
+      "n": 20,
+      "pass": 8,
+      "solver_invoked": 13,
+      "solved": 0,
+      "verified": 0,
+      "promoted": 0
+    },
+    "Level 4": {
+      "n": 20,
+      "pass": 6,
+      "solver_invoked": 17,
+      "solved": 1,
+      "verified": 1,
+      "promoted": 1
+    },
+    "Level 5": {
+      "n": 20,
+      "pass": 1,
+      "solver_invoked": 19,
+      "solved": 0,
+      "verified": 0,
+      "promoted": 0
+    }
+  },
+  "special_cases": {
+    "solved_but_benchmark_fail": [],
+    "verified_but_benchmark_fail": [],
+    "verified_but_not_promoted": [],
+    "promoted_but_benchmark_fail": [],
+    "abstained_but_model_correct": [
+      3031,
+      3059,
+      3071,
+      3074,
+      3131,
+      3142,
+      3145,
+      3175,
+      3202,
+      3220,
+      3233,
+      3242,
+      3254,
+      3264,
+      3266,
+      3277,
+      3282,
+      3327,
+      3336,
+      3352,
+      3355,
+      3425
+    ],
+    "not_invoked_but_model_correct": [
+      3000,
+      3008,
+      3038,
+      3047,
+      3049,
+      3056,
+      3067,
+      3185,
+      3241,
+      3276,
+      3307,
+      3387
+    ],
+    "promoted_and_pass": [
+      3162,
+      3234
+    ],
+    "promoted_and_fail": []
+  }
+}

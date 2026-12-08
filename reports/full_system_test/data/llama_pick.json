@@ -1,0 +1,18 @@
+[
+  {
+    "variant": [
+      "-ngl",
+      "99",
+      "-fa",
+      "on"
+    ],
+    "started": true,
+    "probe": {
+      "latency_s": 150.69,
+      "prompt_tokens": 1165,
+      "completion_tokens": 64,
+      "tok_per_s": 0.42,
+      "content": "Chúng ta có thể sử dụng quy tắc quyền lực để tìm đạo hàm của từng thuật ngữ riêng lẻ.  Đối với thuật ngữ đầu tiên, chúng"
+    }
+  }
+]

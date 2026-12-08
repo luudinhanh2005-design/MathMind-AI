@@ -1,0 +1,27 @@
+﻿{
+  "elapsed_s": 20.57,
+  "results": [
+    {
+      "latency_s": 13.19,
+      "completion_tokens": 14,
+      "prompt_tokens": 30
+    },
+    {
+      "latency_s": 20.56,
+      "completion_tokens": 32,
+      "prompt_tokens": 41
+    },
+    {
+      "latency_s": 20.56,
+      "completion_tokens": 32,
+      "prompt_tokens": 44
+    },
+    {
+      "latency_s": 20.56,
+      "completion_tokens": 32,
+      "prompt_tokens": 43
+    }
+  ],
+  "total_completion_tokens": 110,
+  "aggregate_tok_per_s": 5.35
+}

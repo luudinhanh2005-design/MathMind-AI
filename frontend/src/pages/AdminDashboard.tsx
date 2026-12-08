@@ -1,7 +1,9 @@
 import { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 import {
   Users, MessageSquare, Dumbbell, Sparkles, Shield, Search,
   ChevronLeft, ChevronRight, Trash2, UserCheck, UserX, ShieldCheck, ShieldOff,
+  UserCog, Cpu, Activity, GraduationCap,
 } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
@@ -117,12 +119,35 @@ export default function AdminDashboard() {
     { label: "Tổng XP", value: stats?.total_xp ?? 0, icon: Shield, color: "text-purple-600 dark:text-purple-400" },
   ];
 
+  const adminLinks = [
+    { to: "/admin/users", label: "Người dùng & vai trò", description: "Gán role, khóa, cấp admin, xóa", icon: UserCog },
+    { to: "/admin/classes", label: "Lớp học", description: "Toàn bộ lớp và số liệu", icon: GraduationCap },
+    { to: "/admin/ai", label: "Cấu hình AI", description: "Model, cloud, RAG, LangGraph", icon: Cpu },
+    { to: "/admin/monitoring", label: "Giám sát", description: "Hardware, DB, uptime", icon: Activity },
+  ];
+
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       <PageHeader
         title="Quản trị hệ thống"
-        subtitle="Quản lý người dùng, phiên chat và thống kê sử dụng"
+        subtitle="Quản lý người dùng, lớp học, cấu hình AI và giám sát vận hành"
       />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {adminLinks.map((item) => (
+          <Link key={item.to} to={item.to}>
+            <Card hover className="p-4 h-full flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
+                <item.icon className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm">{item.label}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.description}</p>
+              </div>
+            </Card>
+          </Link>
+        ))}
+      </div>
 
       {error && (
         <div className="p-4 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">

@@ -24,6 +24,7 @@ Thiết kế:
 from __future__ import annotations
 
 import importlib.util
+import os
 import json
 import logging
 import subprocess
@@ -59,6 +60,58 @@ from config import (
 
 logger = logging.getLogger(__name__)
 
+# TASK 07.2: sampling parameters tường minh qua env LOCAL_* (backward-compatible).
+# Chỉ biến nào được set khác rỗng mới được gửi trong request payload.
+_SAMPLING_ENV_SPEC = (
+    ("LOCAL_TEMPERATURE", "temperature", float),
+    ("LOCAL_TOP_P", "top_p", float),
+    ("LOCAL_TOP_K", "top_k", int),
+    ("LOCAL_MIN_P", "min_p", float),
+    ("LOCAL_REPEAT_PENALTY", "repeat_penalty", float),
+    ("LOCAL_REPEAT_LAST_N", "repeat_last_n", int),
+    ("LOCAL_PRESENCE_PENALTY", "presence_penalty", float),
+    ("LOCAL_FREQUENCY_PENALTY", "frequency_penalty", float),
+    ("LOCAL_SEED", "seed", int),
+)
+
+_LAST_REQUEST_SAMPLING: dict[str, Any] = {}
+
+
+def local_sampling_overrides() -> dict[str, Any]:
+    """Đọc sampling params từ env ``LOCAL_*``.
+
+    Trả về chỉ các biến được set hợp lệ. Không đặt giá trị mặc định để giữ
+    nguyên hành vi cũ khi env không được cấu hình.
+    """
+    overrides: dict[str, Any] = {}
+    for env_name, key, cast in _SAMPLING_ENV_SPEC:
+        raw = str(os.getenv(env_name, "")).strip()
+        if raw == "":
+            continue
+        try:
+            overrides[key] = cast(raw)
+        except (TypeError, ValueError):
+            logger.warning("Bỏ qua %s=%r (không hợp lệ)", env_name, raw)
+    return overrides
+
+
+def effective_sampling() -> dict[str, Any]:
+    """Giá trị client effective: default của generate() + env override."""
+    data: dict[str, Any] = {
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "max_tokens": LOCAL_MAX_NEW_TOKENS,
+        "enable_thinking": bool(LOCAL_ENABLE_THINKING),
+    }
+    data.update(local_sampling_overrides())
+    return data
+
+
+def last_request_sampling() -> dict[str, Any]:
+    """Snapshot sampling params của request gần nhất gửi tới llama-server."""
+    return dict(_LAST_REQUEST_SAMPLING)
+
+
 REQUIRED_MODULES = ("torch", "transformers", "peft")
 
 
@@ -87,6 +140,11 @@ class LocalResult:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     finish_reason: str = "stop"
+
+    @property
+    def truncated(self) -> bool:
+        """True khi llama-server dừng vì hết ``max_tokens``."""
+        return self.finish_reason == "length"
 
     @property
     def usage(self) -> dict[str, int]:
@@ -779,11 +837,33 @@ def _gguf_payload(
         payload.update(temperature=float(temperature), top_p=float(top_p))
     else:
         payload["temperature"] = 0.0
+    # TASK 07.2: explicit sampling overrides (LOCAL_*). Only sent when set.
+    overrides = local_sampling_overrides()
+    if overrides:
+        payload.update(overrides)
     if not LOCAL_ENABLE_THINKING:
         # Qwen3 mặc định bật "thinking"; tắt để trả lời ngay.
         payload["chat_template_kwargs"] = {"enable_thinking": False}
     if stream:
         payload["stream"] = True
+
+    _LAST_REQUEST_SAMPLING.clear()
+    _LAST_REQUEST_SAMPLING.update(
+        {
+            "max_tokens": int(max_new_tokens),
+            "temperature": payload.get("temperature"),
+            "top_p": payload.get("top_p"),
+            "top_k": payload.get("top_k"),
+            "min_p": payload.get("min_p"),
+            "repeat_penalty": payload.get("repeat_penalty"),
+            "repeat_last_n": payload.get("repeat_last_n"),
+            "presence_penalty": payload.get("presence_penalty"),
+            "frequency_penalty": payload.get("frequency_penalty"),
+            "seed": payload.get("seed"),
+            "enable_thinking": bool(LOCAL_ENABLE_THINKING),
+            "payload_keys": sorted(str(key) for key in payload.keys()),
+        }
+    )
     return payload
 
 
@@ -813,20 +893,22 @@ def _generate_gguf(
         elapsed = time.perf_counter() - started
 
     try:
-        text = str(body["choices"][0]["message"]["content"]).strip()
+        choice = body["choices"][0]
+        text = str(choice["message"]["content"]).strip()
     except (KeyError, IndexError, TypeError) as error:
         raise LocalModelError(f"Phản hồi từ llama-server không hợp lệ: {error}") from error
     if not text:
         raise LocalModelError("Model GGUF trả về nội dung rỗng.")
 
     usage = body.get("usage") or {}
+    finish_reason = str(choice.get("finish_reason") or "stop")
     return LocalResult(
         text=text,
         model=gguf_label(),
         latency=elapsed,
         prompt_tokens=int(usage.get("prompt_tokens", 0) or 0),
         completion_tokens=int(usage.get("completion_tokens", 0) or 0),
-        finish_reason="stop",
+        finish_reason=finish_reason,
     )
 
 

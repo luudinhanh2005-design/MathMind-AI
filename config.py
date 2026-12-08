@@ -61,9 +61,22 @@ MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "600"))
 MAX_CONTEXT_CHARS_HARD = int(
     os.getenv("MAX_CONTEXT_CHARS_HARD", str(MAX_CONTEXT_CHARS * 3 // 2))
 )
+MAX_RAG_CONTEXT_CHARS = int(os.getenv("MAX_RAG_CONTEXT_CHARS", "3600"))
 LABEL_BOOST = float(os.getenv("LABEL_BOOST", "0.03"))
 LEXICAL_BOOST = float(os.getenv("LEXICAL_BOOST", "0.15"))
 DEDUPE = os.getenv("DEDUPE", "1") not in {"0", "false", "False"}
+# V2 hybrid retrieval: FAISS (dense) + BM25 (sparse) + RRF, reranker tùy chọn.
+RAG_BACKEND = os.getenv("RAG_BACKEND", "hybrid").strip().lower()
+if RAG_BACKEND not in {"faiss", "hybrid"}:
+    RAG_BACKEND = "hybrid"
+RAG_BM25_ENABLED = os.getenv("RAG_BM25_ENABLED", "1") not in {"0", "false", "False"}
+RAG_RERANKER_ENABLED = os.getenv("RAG_RERANKER_ENABLED", "0") not in {"0", "false", "False"}
+RAG_RRF_K = int(os.getenv("RAG_RRF_K", "60"))
+RAG_RERANKER_MODEL = os.getenv("RAG_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+RAG_RERANKER_ALLOW_DOWNLOAD = os.getenv(
+    "RAG_RERANKER_ALLOW_DOWNLOAD", "0"
+) not in {"0", "false", "False"}
+RAG_RERANKER_TOP_N = int(os.getenv("RAG_RERANKER_TOP_N", "20"))
 
 # ---------------------------------------------------------------------------
 # LLM (điền trong .env; mặc định Groq free tier)
@@ -145,6 +158,7 @@ CIRCUIT_BREAKER_S = float(os.getenv("CIRCUIT_BREAKER_S", "60"))
 VERIFY_WORKER = os.getenv("VERIFY_WORKER", "inline").strip().lower()
 # Solver-first: SymPy giải trực tiếp bài chắc chắn trước khi gọi LLM.
 SOLVER_FIRST_ENABLED = os.getenv("SOLVER_FIRST_ENABLED", "1") not in {"0", "false", "False"}
+GEOMETRY_SOLVER_ENABLED = os.getenv("GEOMETRY_SOLVER_ENABLED", "1") not in {"0", "false", "False"}
 # RAG relevance gate: bài tham khảo có cosine cao nhất dưới ngưỡng -> bỏ context.
 RAG_GATE_COSINE = float(os.getenv("RAG_GATE_COSINE", "0.55"))
 # Ẩn đáp án bài tham khảo trong context (A/B experiment, mặc định giữ).
@@ -365,6 +379,22 @@ def runtime_config() -> dict:
         "local_n_gpu_layers": LOCAL_N_GPU_LAYERS,
         "local_server_url": LOCAL_SERVER_URL,
         "local_server_auto_start": LOCAL_AUTO_START,
+        "local_seed": os.getenv("LOCAL_SEED", ""),
+        "geometry_solver_enabled": GEOMETRY_SOLVER_ENABLED,
+        "temperature": TEMPERATURE,
+        "max_output_tokens": MAX_OUTPUT_TOKENS,
+        "local_enable_thinking": LOCAL_ENABLE_THINKING,
+        "local_sampling_env": {
+            "LOCAL_TEMPERATURE": os.getenv("LOCAL_TEMPERATURE", ""),
+            "LOCAL_TOP_P": os.getenv("LOCAL_TOP_P", ""),
+            "LOCAL_TOP_K": os.getenv("LOCAL_TOP_K", ""),
+            "LOCAL_MIN_P": os.getenv("LOCAL_MIN_P", ""),
+            "LOCAL_REPEAT_PENALTY": os.getenv("LOCAL_REPEAT_PENALTY", ""),
+            "LOCAL_REPEAT_LAST_N": os.getenv("LOCAL_REPEAT_LAST_N", ""),
+            "LOCAL_PRESENCE_PENALTY": os.getenv("LOCAL_PRESENCE_PENALTY", ""),
+            "LOCAL_FREQUENCY_PENALTY": os.getenv("LOCAL_FREQUENCY_PENALTY", ""),
+            "LOCAL_SEED": os.getenv("LOCAL_SEED", ""),
+        },
     }
 
 

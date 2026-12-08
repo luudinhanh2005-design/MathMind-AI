@@ -13,6 +13,22 @@ Câu hỏi
   → SymPy verifier (verified / unverified / failed) + retry 1 lần
 ```
 
+## V2 (local-first Qwen3-4B + LangGraph + Hybrid RAG)
+
+V2 bọc pipeline hiện có, **không retrain và không thay model**:
+
+- Qwen3-4B merged GGUF (`Qwen3-4B-math-v3-merged-Q4_K_M.gguf`) chạy local
+  qua llama-server `127.0.0.1:8381`, là provider **chính**.
+- Tự dò GPU/VRAM/backend CUDA, chọn `gpu` / `gpu_partial` / `cpu` và ghi rõ lý do.
+- LangGraph điều phối: retrieve → math tools → local solve → evaluator →
+  retry → cloud (có điều kiện) → verify.
+- Hybrid RAG: FAISS + BM25 + RRF; reranker tùy chọn (mặc định tắt).
+- Cloud chỉ sau khi local không đạt và theo `AI_MODE`; `local_only` tuyệt đối.
+- API mới `/api/ai/*`; `/api/math/*` giữ nguyên tương thích.
+
+Chi tiết: [`docs/V2_ARCHITECTURE_AUDIT.md`](docs/V2_ARCHITECTURE_AUDIT.md) và
+[`docs/V2_IMPLEMENTATION.md`](docs/V2_IMPLEMENTATION.md).
+
 ## Trạng thái
 
 | Phần | Nội dung | Trạng thái |

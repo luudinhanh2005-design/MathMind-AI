@@ -1,0 +1,19 @@
+{
+  "total": 100,
+  "by_group": {
+    "algebra": 13,
+    "geometry": 13,
+    "calculus": 13,
+    "probability": 13,
+    "number_theory": 12,
+    "prealgebra": 12,
+    "precalculus_graph": 12,
+    "advanced_multistep": 12
+  },
+  "by_difficulty": {
+    "Very Hard": 32,
+    "Easy": 25,
+    "Medium": 22,
+    "Hard": 21
+  }
+}

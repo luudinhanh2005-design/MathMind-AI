@@ -1,0 +1,7 @@
+﻿F-COURSE-03b | xp_awarded=15
+F-PRAC-02 | source=bank verified=True
+F-TEA-12 | grade submission
+F-PAR-05-stats | stats
+F-AI-03 | local_only=True cloud_enabled=False (must be False)
+F-MATH-04 | no_llm solve -> provider=retrieval answer=
+SEC-HASH-03 | 0 non-bcrypt hashes of 10

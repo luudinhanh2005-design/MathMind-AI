@@ -1,0 +1,81 @@
+﻿.....                                                                    [100%]
+============================== warnings summary ===============================
+.venv\lib\site-packages\starlette\testclient.py:37
+  D:\MathMind-AI\.venv\lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+backend\app\db\database.py:17
+  D:\MathMind-AI\backend\app\db\database.py:17: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+backend\app\schemas\math.py:32
+  D:\MathMind-AI\backend\app\schemas\math.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SourceSchema(BaseModel):
+
+backend\app\schemas\math.py:48
+  D:\MathMind-AI\backend\app\schemas\math.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class VerificationSchema(BaseModel):
+
+backend\app\schemas\math.py:58
+  D:\MathMind-AI\backend\app\schemas\math.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SolveResponse(BaseModel):
+
+backend\app\schemas\user.py:23
+  D:\MathMind-AI\backend\app\schemas\user.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class UserOut(BaseModel):
+
+backend\app\schemas\user.py:52
+  D:\MathMind-AI\backend\app\schemas\user.py:52: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ChatMessageOut(BaseModel):
+
+backend\app\schemas\user.py:63
+  D:\MathMind-AI\backend\app\schemas\user.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ChatSessionOut(BaseModel):
+
+backend\app\schemas\user.py:83
+  D:\MathMind-AI\backend\app\schemas\user.py:83: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PracticeAttemptOut(BaseModel):
+
+backend\app\schemas\parent.py:11
+  D:\MathMind-AI\backend\app\schemas\parent.py:11: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ParentChildOut(BaseModel):
+
+backend\app\schemas\parent.py:40
+  D:\MathMind-AI\backend\app\schemas\parent.py:40: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ParentMessageOut(BaseModel):
+
+backend\app\schemas\teacher.py:25
+  D:\MathMind-AI\backend\app\schemas\teacher.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeacherClassOut(BaseModel):
+
+backend\app\schemas\teacher.py:67
+  D:\MathMind-AI\backend\app\schemas\teacher.py:67: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeacherAssignmentOut(BaseModel):
+
+backend\app\schemas\teacher.py:80
+  D:\MathMind-AI\backend\app\schemas\teacher.py:80: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeacherSubmissionOut(BaseModel):
+
+backend\app\schemas\teacher.py:101
+  D:\MathMind-AI\backend\app\schemas\teacher.py:101: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeacherMessageOut(BaseModel):
+
+backend\app\main.py:47
+  D:\MathMind-AI\backend\app\main.py:47: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+.venv\lib\site-packages\fastapi\applications.py:4495
+  D:\MathMind-AI\.venv\lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

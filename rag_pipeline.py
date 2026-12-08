@@ -20,6 +20,7 @@ from config import (
     HARD_PROVIDERS,
     MAX_CONTEXT_CHARS,
     MAX_CONTEXT_CHARS_HARD,
+    MAX_RAG_CONTEXT_CHARS,
     MAX_OUTPUT_TOKENS,
     MODE_MAX_TOKENS,
     REPAIR_MAX_TOKENS,
@@ -27,6 +28,7 @@ from config import (
     RAG_CONTEXT_SHOW_ANSWERS,
     RAG_GATE_COSINE,
     SOLVER_FIRST_ENABLED,
+    GEOMETRY_SOLVER_ENABLED,
     QUESTION_CACHE_MAXSIZE,
     REASONING_EFFORT,
     REASONING_EFFORT_HARD,
@@ -57,6 +59,35 @@ from verifier import (
     VerificationResult,
     verify_answer,
 )
+
+
+def _fit_documents_to_context(
+    documents: list[Document],
+    max_total_chars: int,
+    max_solution_chars: int,
+    include_answer: bool = True,
+) -> tuple[list[Document], str]:
+    """Drop lowest-ranked documents until the RAG context fits the token budget.
+
+    A per-document cap alone is not enough: 16 hard-question documents at 900
+    chars each overflow a 4K llama.cpp slot, the local call fails, and the
+    pipeline silently returns retrieval-only text.  Trimming whole documents
+    keeps every retained solution intact and predictable.
+    """
+    selected = list(documents)
+    context = ""
+    while selected:
+        context = Retriever.format_context(
+            selected,
+            max_solution_chars=max_solution_chars,
+            include_answer=include_answer,
+        )
+        if len(context) <= max_total_chars:
+            break
+        selected.pop()
+    if not selected:
+        return [], ""
+    return selected, context
 
 
 @dataclass
@@ -94,6 +125,7 @@ class RAGAnswer:
     reasoning_effort: str = ""
     usage: dict = field(default_factory=dict)
     timings: dict = field(default_factory=dict)
+    geometry_trace: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -137,7 +169,16 @@ class RAGAnswer:
             "usage": self.usage,
             "attempts": self.attempts,
             "timings": self.timings,
+            "geometry_trace": self.geometry_trace,
         }
+
+
+# Chỉ những dạng solver tất định thật sự đáng tin mới được phép ghi đè đáp án
+# của model. Bài hình học / word problem KHÔNG nằm trong danh sách này: solver
+# hình học cũ đoán sai 31/32 câu và biến đáp án đúng thành sai.
+SOLVER_OVERRIDE_KINDS = frozenset(
+    {"equation", "system", "inequality", "derivative", "simplify", "math_tool"}
+)
 
 
 def _solver_first_reference(question: str) -> dict | None:
@@ -145,9 +186,14 @@ def _solver_first_reference(question: str) -> dict | None:
     try:
         from solver_first import try_solve
 
-        return try_solve(question)
+        result = try_solve(question)
     except Exception:  # noqa: BLE001 - solver lỗi: pipeline chạy thường
         return None
+    if not result:
+        return None
+    if result.get("kind") not in SOLVER_OVERRIDE_KINDS:
+        return None
+    return result
 
 
 def _apply_solver_first(text: str, det_result: dict | None):
@@ -157,6 +203,9 @@ def _apply_solver_first(text: str, det_result: dict | None):
     """
     if not det_result:
         return text, "", False
+    if det_result.get("kind") not in SOLVER_OVERRIDE_KINDS:
+        # Dạng không đủ tin cậy: giữ nguyên đáp án model đã đưa.
+        return text, extract_boxed(text), False
     det_answer = str(det_result["answer"]).strip()
     extracted = extract_boxed(text)
     if extracted and answers_equivalent(extracted, det_answer):
@@ -374,6 +423,9 @@ class RAGPipeline:
         source: str = "cli",
         retrieval_only: bool | None = None,
         mode: str = "solve",
+        prefetched_documents: list[Document] | None = None,
+        prefetched_difficulty: str | None = None,
+        prefetched_tool_result: dict | None = None,
     ) -> RAGAnswer:
         question = str(question).strip()
         if not question:
@@ -444,7 +496,7 @@ class RAGPipeline:
 
         # --- Phân loại độ khó ---
         t_classify = time.perf_counter()
-        difficulty = classify_difficulty(question)
+        difficulty = prefetched_difficulty or classify_difficulty(question)
         is_hard = difficulty == "hard"
         timings["classify_ms"] = round((time.perf_counter() - t_classify) * 1000, 1)
 
@@ -454,7 +506,10 @@ class RAGPipeline:
 
         t_retrieval = time.perf_counter()
         documents: list[Document] = []
-        if use_rag:
+        if prefetched_documents is not None:
+            # V2 orchestration đã retrieve ở node riêng; không retrieve lần 2.
+            documents = list(prefetched_documents) if use_rag else []
+        elif use_rag:
             documents = self.retriever.retrieve(
                 question,
                 top_k=effective_top_k,
@@ -470,17 +525,18 @@ class RAGPipeline:
                 documents = []
                 timings["gate_dropped"] = 1
 
-        context = (
-            Retriever.format_context(
-                documents,
-                max_solution_chars=(
-                    MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS
-                ),
-                include_answer=RAG_CONTEXT_SHOW_ANSWERS,
-            )
-            if documents
-            else ""
+        documents_retrieved = len(documents)
+        documents, context = _fit_documents_to_context(
+            documents,
+            MAX_RAG_CONTEXT_CHARS,
+            MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS,
+            include_answer=RAG_CONTEXT_SHOW_ANSWERS,
         )
+        timings["context_docs_retrieved"] = documents_retrieved
+        timings["context_docs_used"] = len(documents)
+        timings["context_chars"] = len(context)
+        if documents_retrieved > len(documents):
+            timings["context_trimmed"] = documents_retrieved - len(documents)
 
         sources = [
             Source(
@@ -514,9 +570,96 @@ class RAGPipeline:
         # chính xác cao ở Sprint 2.
         det_started = time.perf_counter()
         det_result = None
+        geometry_trace: dict = {
+            "geometry_detected": False,
+            "question_type": "",
+            "parser_status": "NOT_RUN",
+            "target_relation": "",
+            "target_confidence": None,
+            "solver_eligible": None,
+            "eligibility_reason": "",
+            "selected_solver": "",
+            "solver_executed": False,
+            "solver_status": "NOT_RUN",
+            "solver_result": "",
+            "verifier_status": "NOT_RUN",
+            "verifier_reason": "",
+            "solver_promoted": False,
+            "final_source": "LOCAL_LLM",
+            "fallback_reason": "",
+            "elapsed_ms": 0.0,
+        }
         if SOLVER_FIRST_ENABLED and mode == "solve":
             det_result = _solver_first_reference(question)
+        # V2 math tools (calculus/probability/number theory...) có thể cung cấp
+        # đáp án tất định đã được kiểm tra; dùng làm reference cho LLM.
+        if det_result is None and prefetched_tool_result:
+            tool_answer = str(prefetched_tool_result.get("answer", "") or "").strip()
+            if tool_answer and prefetched_tool_result.get("certain", True):
+                det_result = {
+                    "kind": "math_tool",
+                    "answer": tool_answer,
+                    "method": prefetched_tool_result.get("method", "math_tool"),
+                }
+        if GEOMETRY_SOLVER_ENABLED and det_result is None and prefetched_tool_result is None and mode == "solve":
+            try:
+                from ai_engine.orchestration.conditions import analyze_question
+
+                _analysis = analyze_question(question)
+                geometry_trace["question_type"] = str(_analysis.get("question_type", ""))
+                if _analysis.get("question_type") == "geometry":
+                    geometry_trace["geometry_detected"] = True
+                    from ai_engine.geometry import (
+                        GeometryParser,
+                        GeometrySolver,
+                        GeometryVerifier,
+                        SOLVED,
+                        VERIFIED,
+                    )
+
+                    geo_prob = GeometryParser().parse(question)
+                    geometry_trace["parser_status"] = str(getattr(geo_prob, "status", "UNKNOWN"))
+                    extraction = getattr(geo_prob, "target_extraction", None)
+                    if extraction is not None:
+                        targets = getattr(extraction, "requested_targets", None) or []
+                        geometry_trace["target_relation"] = str(getattr(targets[0], "relation", "")) if targets else ""
+                        geometry_trace["target_confidence"] = getattr(extraction, "target_confidence", None)
+                        geometry_trace["solver_eligible"] = bool(getattr(extraction, "solver_eligible", False))
+                        geometry_trace["eligibility_reason"] = str(getattr(extraction, "solver_ineligibility_reason", "") or "")
+                    geo_sol = GeometrySolver().solve(geo_prob)
+                    geometry_trace["solver_executed"] = True
+                    geometry_trace["selected_solver"] = str(getattr(geo_sol, "method", "") or "")
+                    geometry_trace["solver_status"] = str(getattr(geo_sol, "status", "UNKNOWN"))
+                    geometry_trace["solver_result"] = str(getattr(geo_sol, "final_answer", "") or getattr(geo_sol, "exact_expr", "") or "")[:500]
+                    geo_ver = GeometryVerifier().verify(geo_prob, geo_sol)
+                    geometry_trace["verifier_status"] = str(getattr(geo_ver, "status", "UNKNOWN"))
+                    geometry_trace["verifier_reason"] = str(getattr(geo_ver, "detail", "") or "")[:500]
+                    target_ok = True
+                    if extraction is not None:
+                        target_ok = bool(extraction.solver_eligible and extraction.requested_targets and extraction.target_confidence >= 0.55)
+                    if geo_sol.status == SOLVED and geo_ver.status == VERIFIED and target_ok:
+                        det_result = {
+                            "kind": "math_tool",
+                            "answer": geo_sol.exact_expr or geo_sol.final_answer,
+                            "method": geo_sol.method,
+                        }
+                        geometry_trace["solver_promoted"] = True
+                        geometry_trace["final_source"] = "GEOMETRY_SOLVER_REFERENCE"
+                    else:
+                        geometry_trace["solver_promoted"] = False
+                        geometry_trace["final_source"] = "LOCAL_LLM"
+                        if not target_ok:
+                            geometry_trace["fallback_reason"] = "target_not_ok"
+                        elif geo_sol.status != SOLVED:
+                            geometry_trace["fallback_reason"] = f"solver_{str(geo_sol.status).lower()}"
+                        elif geo_ver.status != VERIFIED:
+                            geometry_trace["fallback_reason"] = f"verifier_{str(geo_ver.status).lower()}"
+                        else:
+                            geometry_trace["fallback_reason"] = "not_promoted"
+            except Exception as error:  # noqa: BLE001 - lỗi geometry tool không làm hỏng pipeline
+                geometry_trace["fallback_reason"] = f"exception:{type(error).__name__}"
         timings["solver_first_ms"] = round((time.perf_counter() - det_started) * 1000, 1)
+        geometry_trace["elapsed_ms"] = round((time.perf_counter() - det_started) * 1000, 1)
 
         messages = build_messages(
             question,
@@ -721,13 +864,39 @@ class RAGPipeline:
         ):
             repair_started = time.perf_counter()
             try:
-                repair_messages = build_repair_messages(
-                    question,
-                    result.text,
-                    "Thiếu đáp án cuối cùng trong \\boxed{}.",
-                    context,
-                )
-                repair_kwargs = dict(kwargs, max_tokens=REPAIR_MAX_TOKENS)
+                if getattr(result, "truncated", False):
+                    # Bị cắt vì hết token: xin viết tiếp thật ngắn, không gửi
+                    # lại context RAG để tránh model lan man tiếp.
+                    tail = (result.text or "")[-600:]
+                    repair_messages = [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Bạn là MathMind. Hãy viết tiếp lời giải ĐANG DỞ "
+                                "một cách ngắn gọn và kết thúc bằng đúng một "
+                                "\\boxed{...} chứa đáp án cuối cùng."
+                            ),
+                        },
+                        {
+                            "role": "user",
+                            "content": (
+                                f"Đề bài:\n{question}\n\n"
+                                f"Phần lời giải đang viết dở (có thể bị cắt):\n...{tail}\n\n"
+                                "Viết tiếp thật ngắn, không giải lại từ đầu, "
+                                "kết thúc bằng đúng một \\boxed{...}."
+                            ),
+                        },
+                    ]
+                    repair_tokens = min(REPAIR_MAX_TOKENS, 320)
+                else:
+                    repair_messages = build_repair_messages(
+                        question,
+                        result.text,
+                        "Thiếu đáp án cuối cùng trong \\boxed{}.",
+                        context,
+                    )
+                    repair_tokens = REPAIR_MAX_TOKENS
+                repair_kwargs = dict(kwargs, max_tokens=repair_tokens)
                 repaired = self.generator(repair_messages, **repair_kwargs)
                 repaired_answer = (
                     extract_boxed(repaired.text) if repaired is not None else ""
@@ -803,6 +972,7 @@ class RAGPipeline:
             reasoning_effort=effective_reasoning or "",
             usage=usage,
             timings=timings,
+            geometry_trace=locals().get("geometry_trace", {}),
         )
         if answer_cache_key:
             try:
@@ -883,15 +1053,10 @@ class RAGPipeline:
                 top_k=effective_top_k,
                 min_score=min_score if min_score is not None else MIN_SCORE,
             )
-        context = (
-            Retriever.format_context(
-                documents,
-                max_solution_chars=(
-                    MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS
-                ),
-            )
-            if documents
-            else ""
+        documents, context = _fit_documents_to_context(
+            documents,
+            MAX_RAG_CONTEXT_CHARS,
+            MAX_CONTEXT_CHARS_HARD if is_hard else MAX_CONTEXT_CHARS,
         )
         sources = [
             Source(

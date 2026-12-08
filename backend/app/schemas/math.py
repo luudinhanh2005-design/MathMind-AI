@@ -23,6 +23,10 @@ class SolveRequest(BaseModel):
     )
     explain: bool = False
     mode: str = Field(default="solve", description="Chế độ: learn/solve/hint/practice/check/challenge")
+    user_confirmed_cloud: bool = Field(
+        default=False,
+        description="Người dùng đã xác nhận gửi câu hỏi lên cloud (nếu cần)",
+    )
 
 
 class SourceSchema(BaseModel):
@@ -71,9 +75,51 @@ class SolveResponse(BaseModel):
     usage: dict = {}
     attempts: List[dict] = []
     timings: dict = {}
+    # V2 orchestration metadata
+    evaluation: dict = {}
+    orchestration: dict = {}
+    model_source: str = ""
+    inference_device: str = ""
+    hardware: dict = {}
+    fallback_used: bool = False
+    fallback_reason: str = ""
+    cloud_confirmation_required: bool = False
+    execution_status: str = ""
+    error: str = ""
+    question_type: str = ""
+    cloud_error: str = ""
+    # V2 scope guard: math / non_math / needs_clarification
+    scope: dict = {}
+    # V2 step-by-step solution (additive; rỗng thì frontend dùng answer)
+    solution: dict = {}
 
     class Config:
         from_attributes = True
+
+
+class StepTutorStep(BaseModel):
+    id: str = ""
+    order: int = 0
+    title: str = ""
+    body: str = ""
+    math: List[str] = []
+
+
+class StepTutorRequest(BaseModel):
+    question: str = Field(..., min_length=1)
+    step: StepTutorStep
+    message: str = Field(..., min_length=1, max_length=2000)
+    history: List[dict] = []
+    user_confirmed_cloud: bool = False
+
+
+class StepTutorResponse(BaseModel):
+    answer: str
+    provider: str = ""
+    model: str = ""
+    scope: dict = {}
+    execution_status: str = "ok"
+    error: str = ""
 
 
 class VerifyRequest(BaseModel):

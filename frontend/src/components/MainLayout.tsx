@@ -16,7 +16,6 @@ import {
   Moon,
   Menu,
   X,
-  Search,
   Loader2,
 } from "lucide-react";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -26,8 +25,7 @@ const navGroups = [
   {
     title: "Học tập",
     items: [
-      { to: "/solve", label: "AI Tutor", icon: Bot },
-      { to: "/chat", label: "Lịch sử", icon: LayoutDashboard },
+      { to: "/solve", label: "Giải toán", icon: Bot },
       { to: "/practice", label: "Luyện tập", icon: Dumbbell },
       { to: "/courses", label: "Khóa học", icon: BookOpen },
       { to: "/formulas", label: "Công thức", icon: FlaskConical },
@@ -51,7 +49,11 @@ const navGroups = [
 ];
 
 const adminItems = [
-  { to: "/admin", label: "Quản trị", icon: Shield },
+  { to: "/admin", label: "Tổng quan", icon: Shield },
+  { to: "/admin/users", label: "Người dùng", icon: User },
+  { to: "/admin/classes", label: "Lớp học", icon: BookOpen },
+  { to: "/admin/ai", label: "Cấu hình AI", icon: Bot },
+  { to: "/admin/monitoring", label: "Giám sát", icon: LineChart },
 ];
 
 export default function MainLayout() {
@@ -88,7 +90,7 @@ export default function MainLayout() {
     typeof localStorage !== "undefined" && localStorage.getItem(GUEST_FLAG_KEY) === "1";
 
   // Lấy hồ sơ để biết có phải admin (mục "Quản trị" chỉ hiện với superuser).
-  const [me, setMe] = useState<{ username: string; is_superuser: boolean } | null>(null);
+  const [me, setMe] = useState<{ username: string; is_superuser: boolean; role?: string } | null>(null);
   useEffect(() => {
     let cancelled = false;
     if (!token) {
@@ -205,6 +207,58 @@ export default function MainLayout() {
               </div>
             </div>
           )}
+
+          {token && (me?.is_superuser || me?.role === "teacher") && (
+            <div>
+              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+                Giáo viên
+              </p>
+              <div className="space-y-1">
+                {[
+                  { to: "/teacher", label: "Lớp của tôi" },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
+                        isActive
+                          ? "bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
+                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      }`
+                    }
+                  >
+                    <BookOpen className="w-5 h-5" /> {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {token && (me?.is_superuser || me?.role === "parent") && (
+            <div>
+              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+                Phụ huynh
+              </p>
+              <div className="space-y-1">
+                {[{ to: "/parent", label: "Theo dõi con" }].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
+                        isActive
+                          ? "bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
+                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      }`
+                    }
+                  >
+                    <User className="w-5 h-5" /> {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          )}
         </nav>
 
         <div className="p-4 border-t border-slate-200 dark:border-slate-800">
@@ -233,10 +287,6 @@ export default function MainLayout() {
             <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 text-slate-600 dark:text-slate-300">
               <Menu className="w-6 h-6" />
             </button>
-            <div className="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-2 w-64 lg:w-80">
-              <Search className="w-4 h-4 text-slate-400" />
-              <input placeholder="Tìm bài toán, công thức..." className="bg-transparent ml-2 text-sm outline-none flex-1 text-slate-700 dark:text-slate-200 placeholder-slate-400" />
-            </div>
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setDark(!dark)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Toggle theme">

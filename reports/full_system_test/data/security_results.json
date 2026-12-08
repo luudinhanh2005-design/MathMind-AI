@@ -1,0 +1,280 @@
+{
+  "total": 18,
+  "pass": 18,
+  "fail": 0,
+  "by_category": {
+    "authz": {
+      "pass": 6,
+      "fail": 0
+    },
+    "input": {
+      "pass": 1,
+      "fail": 0
+    },
+    "token": {
+      "pass": 4,
+      "fail": 0
+    },
+    "reset": {
+      "pass": 4,
+      "fail": 0
+    },
+    "cors": {
+      "pass": 1,
+      "fail": 0
+    },
+    "abuse": {
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "findings": [],
+  "residual_risks": [
+    "Unauthenticated LLM-cost routes (/api/math/solve, /api/ai/solve, /api/error-detection/check, /api/vision/extract) have no auth or rate limiting.",
+    "Admin can demote their own superuser flag (self-lockout) if the API does not guard the last superuser.",
+    "Teacher send_message does not verify the student belongs to the teacher's class."
+  ],
+  "elapsed_s": 5.8,
+  "rows": [
+    {
+      "case_id": "SEC-ROLE-01",
+      "category": "authz",
+      "expected": [
+        400,
+        403
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "self-registration with role=admin must be rejected",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Tự đăng ký không được chọn vai trò admin.\"}"
+    },
+    {
+      "case_id": "SEC-SQLI-01",
+      "category": "input",
+      "expected": [
+        400,
+        401,
+        422
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "SQL-injection login payload rejected",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Tên đăng nhập hoặc mật khẩu không đúng\"}"
+    },
+    {
+      "case_id": "SEC-JWT-01",
+      "category": "token",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "modified signature rejected",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-JWT-02",
+      "category": "token",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "alg=none token rejected",
+      "severity": "critical",
+      "note": "",
+      "response": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-JWT-03",
+      "category": "token",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "expired token rejected",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-JWT-04",
+      "category": "token",
+      "expected": [
+        401,
+        404
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "token for non-existent user rejected",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-IDOR-01",
+      "category": "authz",
+      "expected": [
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "detail": "cross-user chat session deletion denied",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Không tìm thấy phiên trò chuyện\"}"
+    },
+    {
+      "case_id": "SEC-IDOR-02",
+      "category": "authz",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "owner can delete own chat session",
+      "severity": "",
+      "note": "",
+      "response": "{\"message\":\"Đã xóa phiên trò chuyện\",\"id\":1}"
+    },
+    {
+      "case_id": "SEC-ACCT-01",
+      "category": "authz",
+      "expected": [
+        401
+      ],
+      "actual": 401,
+      "status": "PASS",
+      "detail": "deactivated account cannot use an existing JWT",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Không thể xác thực thông tin đăng nhập\"}"
+    },
+    {
+      "case_id": "SEC-RBAC-01",
+      "category": "authz",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "detail": "teacher cannot list all users",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Chỉ admin mới truy cập\"}"
+    },
+    {
+      "case_id": "SEC-ADMIN-01",
+      "category": "authz",
+      "expected": [
+        200,
+        400,
+        403
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "admin self-demotion is currently allowed or guarded (informational)",
+      "severity": "low",
+      "note": "Documented residual risk if 200.",
+      "response": "{\"id\":4,\"is_superuser\":false}"
+    },
+    {
+      "case_id": "SEC-RESET-01",
+      "category": "reset",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "reset token issued for existing email",
+      "severity": "",
+      "note": "",
+      "response": "{\"message\":\"Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được tạo.\",\"reset_token\":\"Qa3vpV4fZeSGoewfRMeXgIH7OIlA3VG_8dVWBqMITIM\",\"expires_in_minutes\":30}"
+    },
+    {
+      "case_id": "SEC-RESET-02",
+      "category": "reset",
+      "expected": [
+        true
+      ],
+      "actual": true,
+      "status": "PASS",
+      "detail": "stored hash differs from plaintext token; hash_len=64",
+      "severity": "high",
+      "note": "",
+      "response": ""
+    },
+    {
+      "case_id": "SEC-RESET-03",
+      "category": "reset",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "reset with issued token",
+      "severity": "",
+      "note": "",
+      "response": "{\"message\":\"Đặt lại mật khẩu thành công. Hãy đăng nhập lại.\"}"
+    },
+    {
+      "case_id": "SEC-RESET-04",
+      "category": "reset",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "detail": "reset token is single-use",
+      "severity": "high",
+      "note": "",
+      "response": "{\"detail\":\"Token không hợp lệ hoặc đã hết hạn\"}"
+    },
+    {
+      "case_id": "SEC-CORS-01",
+      "category": "cors",
+      "expected": [
+        "no wildcard for untrusted origin"
+      ],
+      "actual": "(none)",
+      "status": "PASS",
+      "detail": "untrusted origin must not receive wildcard/echoed CORS",
+      "severity": "medium",
+      "note": "",
+      "response": ""
+    },
+    {
+      "case_id": "SEC-PUBLIC-01",
+      "category": "abuse",
+      "expected": [
+        "route reachable without auth (documented risk)"
+      ],
+      "actual": 422,
+      "status": "PASS",
+      "detail": "error-detection has no auth/rate-limit dependency",
+      "severity": "medium",
+      "note": "Abuse/cost risk, not an auth bypass.",
+      "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"question\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"student_answer\"],\"msg\":\"Field required\",\"input\":{}}]}"
+    },
+    {
+      "case_id": "SEC-PUBLIC-02",
+      "category": "abuse",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "detail": "anonymous /api/math/solve is reachable (cost/abuse risk)",
+      "severity": "medium",
+      "note": "No auth or rate limit on LLM-cost routes.",
+      "response": "{\"question\":\"Tính 5!\",\"answer\":\"$5!=5\\\\times 4\\\\times 3\\\\times 2\\\\times 1=120$.\\n\\n\\\\boxed{120\\n\\n\\\\boxed{120}\",\"final_answer\":\"120\",\"sources\":[],\"provider\":\"local\",\"model\":\"Qwen3-4B-math-v3-merged-Q4"
+    }
+  ]
+}

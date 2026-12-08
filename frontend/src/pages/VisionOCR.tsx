@@ -155,7 +155,7 @@ export default function VisionOCR() {
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button onClick={sendToTutor} className="flex-1">
-                  <Send className="w-4 h-4" /> Gửi cho AI Tutor
+                  <Send className="w-4 h-4" /> Gửi cho Giải toán
                 </Button>
                 <Button
                   variant="secondary"

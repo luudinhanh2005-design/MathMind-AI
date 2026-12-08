@@ -1,0 +1,54 @@
+[
+  {
+    "q": "Số nguyên x thỏa mãn 2^x=8 là bao nhiêu?",
+    "latency_s": 14.7,
+    "content": "Chúng ta có thể viết 8 dưới dạng $2^3$, vì vậy $2^x=8$",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 53,
+      "total_tokens": 77,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    }
+  },
+  {
+    "q": "Trung điểm của đoạn thẳng nối (2,3) và (6,13) có tung độ bằng bao nhiêu?",
+    "latency_s": 14.7,
+    "content": "Trung điểm của một đoạn thẳng có tọa độ $x$ là trung bình của tọa độ",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 63,
+      "total_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    }
+  },
+  {
+    "q": "Mỗi ounce nước vitamin chứa 125/8 calo. Một chai 12 ounce chứa bao nhiêu calo?",
+    "latency_s": 14.7,
+    "content": "Mỗi ounce nước vitamin chứa 125/8 calo, vì vậy 12 ounce chứa $1",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 63,
+      "total_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    }
+  },
+  {
+    "q": "Giá trị của 120% của 30 trừ 130% của 20 là bao nhiêu?",
+    "latency_s": 14.7,
+    "content": "120% của 30 là $120/100 \\times \\g<2>$",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 63,
+      "total_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    }
+  }
+]

@@ -1,0 +1,5 @@
+﻿['-ngl', '0', '-fa', 'off'] started= True probe= {'latency_s': 33.25, 'prompt_tokens': 504, 'completion_tokens': 32, 'tok_per_s': 0.96}
+['-ngl', '24', '-fa', 'off'] started= True probe= {'latency_s': 25.54, 'prompt_tokens': 504, 'completion_tokens': 32, 'tok_per_s': 1.25}
+['-ngl', '99', '-fa', 'off'] started= True probe= {'latency_s': 168.12, 'prompt_tokens': 504, 'completion_tokens': 32, 'tok_per_s': 0.19}
+['-ngl', '24', '-fa', 'on'] started= True probe= {'latency_s': 24.23, 'prompt_tokens': 504, 'completion_tokens': 32, 'tok_per_s': 1.32}
+LEFT RUNNING: ['-ngl', '24', '-fa', 'on']

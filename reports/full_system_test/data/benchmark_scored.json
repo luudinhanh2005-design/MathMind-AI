@@ -1,0 +1,112 @@
+{
+  "total": 500,
+  "correct": 131,
+  "accuracy": 26.2,
+  "errors": 0,
+  "empty_predictions": 0,
+  "by_group": {
+    "advanced_multistep": {
+      "total": 30,
+      "correct": 2,
+      "accuracy": 6.67
+    },
+    "algebra": {
+      "total": 90,
+      "correct": 27,
+      "accuracy": 30.0
+    },
+    "calculus": {
+      "total": 60,
+      "correct": 34,
+      "accuracy": 56.67
+    },
+    "geometry": {
+      "total": 110,
+      "correct": 24,
+      "accuracy": 21.82
+    },
+    "number_theory": {
+      "total": 55,
+      "correct": 12,
+      "accuracy": 21.82
+    },
+    "prealgebra": {
+      "total": 45,
+      "correct": 12,
+      "accuracy": 26.67
+    },
+    "precalculus_graph": {
+      "total": 55,
+      "correct": 7,
+      "accuracy": 12.73
+    },
+    "probability": {
+      "total": 55,
+      "correct": 13,
+      "accuracy": 23.64
+    }
+  },
+  "by_difficulty": {
+    "Easy": {
+      "total": 171,
+      "correct": 62,
+      "accuracy": 36.26
+    },
+    "Hard": {
+      "total": 101,
+      "correct": 22,
+      "accuracy": 21.78
+    },
+    "Medium": {
+      "total": 114,
+      "correct": 39,
+      "accuracy": 34.21
+    },
+    "Very Hard": {
+      "total": 114,
+      "correct": 8,
+      "accuracy": 7.02
+    }
+  },
+  "by_source": {
+    "MATH test split (held-out), problem_vi translation": {
+      "total": 440,
+      "correct": 97,
+      "accuracy": 22.05
+    },
+    "generated + SymPy-verified": {
+      "total": 60,
+      "correct": 34,
+      "accuracy": 56.67
+    }
+  },
+  "match_methods": {
+    "mismatch": 364,
+    "exact": 111,
+    "sympy": 19,
+    "empty": 5,
+    "set": 1
+  },
+  "latency_s": {
+    "mean": 15.28,
+    "median": 13.02,
+    "p95": 37.47,
+    "max": 67.96,
+    "total": 7637.7
+  },
+  "tokens": {
+    "prompt_total": 54316,
+    "completion_total": 2107,
+    "completion_mean": 4.21,
+    "generation_tokens_per_s": 0.28
+  },
+  "has_diagram": {
+    "total": 53,
+    "correct": 7
+  },
+  "caveats": [
+    "Direct-answer probe with assistant prefill '\\boxed{' and max_tokens=32; it measures the deployed local model's short-answer accuracy, not the full chain-of-thought pipeline.",
+    "GEOMETRY questions containing diagrams cannot be fully solved from text; see the subset results.",
+    "Calculus group is a transparent generated set because MATH has no calculus subject; references were computed and re-checked with SymPy."
+  ]
+}

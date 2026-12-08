@@ -1,0 +1,9 @@
+  bench_id  reference_answer  predicted_answer  correct  raw_output
+0     M032               4.0                 4     True    \boxed{4
+1     M033               8.0                12    False   \boxed{12
+2     M031              10.0                 6    False    \boxed{6
+3     M034             187.5               150    False  \boxed{150
+4     M037               6.0                 6     True    \boxed{6
+5     M036               4.0                 2    False    \boxed{2
+6     M035            3125.0               125    False  \boxed{125
+7     M038               8.0                18    False   \boxed{18

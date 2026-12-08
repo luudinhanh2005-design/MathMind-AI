@@ -1,0 +1,101 @@
+{
+  "run_id": "task06_trace_norag_nocache_20261208",
+  "num_error_questions": 64,
+  "verdicts": {
+    "FAIL": 59,
+    "UNPARSEABLE": 5
+  },
+  "primary_groups": {
+    "A": 2,
+    "B": 6,
+    "C": 7,
+    "D": 5,
+    "E": 42,
+    "H": 2
+  },
+  "primary_labels": {
+    "incorrect_geometric_relation": 24,
+    "diagram_perception_error": 12,
+    "arithmetic_error": 4,
+    "wrong_formula": 4,
+    "wrong_strategy": 3,
+    "invalid_inference": 3,
+    "evaluator_issue": 2,
+    "wrong_theorem_application": 2,
+    "coordinate_geometry_error": 2,
+    "wrong_theorem": 2,
+    "incorrect_angle_relation": 2,
+    "algebraic_manipulation_error": 1,
+    "incorrect_condition_interpretation": 1,
+    "incorrect_reasoning_chain": 1,
+    "incorrect_target_extraction": 1
+  },
+  "secondary_groups": {
+    "A": 2,
+    "B": 3,
+    "C": 6,
+    "D": 20,
+    "E": 23,
+    "G": 5,
+    "none": 5
+  },
+  "secondary_labels": {
+    "arithmetic_error": 18,
+    "incorrect_geometric_relation": 12,
+    "wrong_answer_format": 5,
+    "none": 5,
+    "invalid_inference": 4,
+    "area_volume_formula_error": 3,
+    "invalid_assumption": 2,
+    "algebraic_manipulation_error": 2,
+    "diagram_perception_error": 2,
+    "incorrect_length_relation": 2,
+    "missing_intermediate_step": 2,
+    "wrong_theorem_application": 2,
+    "incorrect_condition_interpretation": 2,
+    "wrong_formula": 1,
+    "incorrect_angle_relation": 1,
+    "coordinate_geometry_error": 1
+  },
+  "levels": {
+    "Level 1": 9,
+    "Level 2": 10,
+    "Level 3": 12,
+    "Level 4": 14,
+    "Level 5": 19
+  },
+  "diagram_dependent": {
+    "NO": 35,
+    "YES": 29
+  },
+  "confidence": {
+    "HIGH": 33,
+    "MEDIUM": 31
+  },
+  "solver_status": {
+    "UNSUPPORTED": 48,
+    "NOT_RUN": 15,
+    "INSUFFICIENT_DATA": 1
+  },
+  "model_vs_system": {
+    "model": 62,
+    "system": 2
+  },
+  "solver_help": {
+    "PARTIAL": 36,
+    "YES": 25,
+    "NO": 3
+  },
+  "sympy_verify": {
+    "YES": 61,
+    "NO": 3
+  },
+  "rag_help": {
+    "NO": 54,
+    "PARTIAL": 10
+  },
+  "fine_tuning": {
+    "YES": 57,
+    "NO": 7
+  }
+}

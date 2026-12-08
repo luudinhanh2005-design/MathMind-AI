@@ -1,0 +1,727 @@
+﻿id,run_id,level,subject,has_diagram,question,reference,prediction,correct,correct_legacy,evaluator_verdict,evaluator_method,evaluator_detail,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried
+2960,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Chúng ta có tam giác $\triangle ABC$ trong đó $AB = AC$ và $AD$ là một độ cao. Trong khi đó, $E$ là một điểm trên $AC$ sao cho $AB \parallel DE.$ Nếu $BC = 12$ và diện tích của $\triangle ABC$ là $180,$ thì diện tích của $ABDE$ là bao nhiêu?",135,180,False,False,FAIL,numeric,"{""left"": ""180"", ""right"": ""135"", ""left_meta"": {""raw"": ""180"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""135"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 180.0, ""right_value"": 135.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,51.45,"Vì $AB = AC$ và $AD$ là một độ cao, chúng ta biết rằng $BD = CD = 6$ và $AD$ là một đường trung tuyến. Vì $AB \parallel DE$ và $AB = AC,$ chúng ta biết rằng $DE$ là một đường trung bình của $\triangle ABC.$ Do đó, $DE = \frac{AB + AC}{2} = \frac{AB + AB}{2} = AB.$
+
+Vì $AB \parallel DE$ và $AD$ là một độ cao, chúng ta biết rằng $ABDE$ là một hình thang. Diện tích của một hình thang được cho bởi $\frac{h(b_1 + b_2)}{2},$ nơi $h$ là chiều cao và $b_1, b_2$ là độ dài của các đáy. Trong trường hợp này, $h = AD,$ $b_1 = AB,$ và $b_2 = DE = AB.$ Do đó, diện tích của $ABDE$ là $\frac{AD(AB + AB)}{2} = \frac{AD(2AB)}{2} = AD \cdot AB.$
+
+Vì $AD$ là một độ cao, chúng ta biết rằng $AD \cdot BC = 2 \cdot [\triangle ABC] = 2 \cdot 180 = 360.$ Do đó, $AD \cdot AB = \frac{AD \cdot BC}{2} = \frac{360}{2} = 180.$
+
+$\boxed{180}$",,False,hard,1127,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+2965,task03_v5_norag_nocache_20261208,Level 5,geometry,True,"Hình vuông $ABCD$ có độ dài cạnh 2. Một nửa hình tròn với đường kính $\overline{AB}$ được xây dựng bên trong hình vuông, và đường tiếp tuyến với nửa hình tròn từ $C$ cắt cạnh $\overline{AD}$ tại $E$. Tìm độ dài của $\overline{CE}$?",\frac{5}{2},\sqrt{2},False,False,FAIL,numeric,"{""left"": ""\\sqrt{2}"", ""right"": ""\\frac{5}{2}"", ""left_meta"": {""raw"": ""\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{5}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.4142135623730951, ""right_value"": 2.5, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,56.29,"Vẽ một nửa đường tròn với đường kính $\overline{BC}$ trong hình vuông.  Gọi điểm mà nửa đường tròn này cắt nửa đường tròn khác là $F$.  Vì $\overline{CF}$ là tiếp tuyến với nửa đường tròn có đường kính $\overline{AB}$, chúng ta biết rằng $\angle CFB = 90^\circ$.  Ngoài ra, $\angle CFB = \angle CBA = \angle BCF$, vì vậy $\triangle BCF$ là tam giác cân.  Vì $\triangle ABC$ là tam giác $45-45-90$, chúng ta có $BC = 2\sqrt{2}$, vì vậy $BF = CF = \sqrt{2}$.  Vì $\overline{CE}$ song song với $\overline{BF}$, chúng ta biết rằng $\triangle CEF$ là tam giác cân và $EF = CE$.  Vì $\triangle ADE$ là tam giác $45-45-90$, chúng ta có $DE = \sqrt{2}$.  Vì $EF = CE$, chúng ta có $CE + DE = CE + \sqrt{2} = 2\sqrt{2}$, vì vậy $CE = \boxed{\sqrt{2}}$.
+
+$\boxed{\sqrt{2}}$",,False,hard,1053,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+2996,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.",4\sqrt{2},2\sqrt{8},True,False,PASS,symbolic,"{""left"": ""2\\sqrt{8}"", ""right"": ""4\\sqrt{2}"", ""left_meta"": {""raw"": ""2\\sqrt{8}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.95,"Một hình tròn có bán kính 6 inch có chu vi $2\pi(6)=12\pi$ inch.  Vì vậy, mỗi hình nón có chu vi của $4\pi$ inch, điều này có nghĩa là mỗi hình nón có một đường tròn đáy có bán kính 2 inch.  Vì vậy, chiều cao của hình nón là $\sqrt{6^2-2^2}=\boxed{2\sqrt{8}}$ inch.
+
+$\boxed{2\sqrt{8}}$",,False,hard,865,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+2998,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Tam giác $\triangle{ABC}$ có góc vuông tại $C$. Điểm $P$ nằm trong $\triangle{ABC}$, sao cho $PA=11$, $PB=7$, và $PC=6$. Các cạnh $\overline{AC}$ và $\overline{BC}$ có độ dài $s=\sqrt{a+b\sqrt{2}}$, nơi $a$ và $b$ là số nguyên dương. Tìm $a+b$?",127,88447,False,False,FAIL,numeric,"{""left"": ""88447"", ""right"": ""127"", ""left_meta"": {""raw"": ""88447"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""127"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 88447.0, ""right_value"": 127.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,71.8,"Hãy để $x = AC$ và $y = BC$.  Sau đó, bằng cách áp dụng định lý Pythagoras cho các tam giác vuông $APC$, $BPC$, và $APB$, chúng ta có
+\begin{align*}
+x^2 + 121 &= y^2 + 84 \\
+x^2 + 121 &= y^2 + 49 \\
+x^2 + 121 &= y^2 + 36 \\
+x^2 + 121 &= y^2 + 25 \\
+x^2 + 121 &= y^2 + 16 \\
+x^2 + 121 &= y^2 + 9 \\
+x^2 + 121 &= y^2 + 4 \\
+x^2 + 121 &= y^2 + 1 \\
+x^2 + 121 &= y^2
+\end{align*}Vì $x$ và $y$ là số dương, chúng ta có thể chia cả hai bên của phương trình cuối cùng cho $y^2$ để được
+\[\left( \frac{x}{y} \right)^2 + \frac{121}{y^2} = 1.\]Bây giờ, hãy để $t = \frac{x}{y}$.  Sau đó
+\[t^2 + 121t^2 - 1 = 0.\]Bằng công thức bậc hai,
+\[t = \frac{1 \pm \sqrt{1 - 4 \cdot 121 \cdot (-1)}}{2 \cdot 121} = \frac{1 \pm \sqrt{485}}{242}.\]Vì $x$ và $y$ là số dương, $t$ là dương, nên $t = \frac{1 + \sqrt{485}}{242}$.
+
+Do đó,
+\begin{align*}
+x^2 &= y^2 - 121 \\
+&= y^2 \left$1 - \frac{121}{y^2} \right$ \\
+&= y^2 \left$1 - \frac{1 + \sqrt{485}}{242} \right$^2 \\
+&= y^2 \left$\frac{241 - \sqrt{485}}{242} \right$^2 \\
+&= \frac{241^2 - 2 \cdot 241 \cdot \sqrt{485} + 485}{242^2} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284}.
+\end{align*}Do đó,
+\begin{align*}
+s^2 &= x^2 + y^2 \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + y^2 \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485}{y^2} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485}{1 - \frac{121}{y^2}} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485}{1 - \frac{1 + \sqrt{485}}{242}} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485 \cdot 241}{241 - 1 - \sqrt{485}} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485 \cdot 241}{240 - \sqrt{485}} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485 \cdot 241 \cdot $240 + \sqrt{485}$}{240^2 - 485} \\
+&= \frac{59066 - 485 \sqrt{485}}{59284} + \frac{485 \cdot 241 \cdot $240 + \sqrt{485}$}{57615} \\
+&= \frac{485 \cdot 241 \cdot $240 + \sqrt{485}$}{57615} + \frac{59066 - 485 \sqrt{485}}{59284} \\
+&= \frac{117610 + 11761 \sqrt{485}}{59284} \\
+&= \frac{117610}{59284} + \frac{11761 \sqrt{485}}{59284} \\
+&= \frac{58805}{29642} + \frac{58805 \sqrt{2}}{29642} \\
+&= \sqrt{\frac{58805}{29642} \left$\frac{58805}{29642} + \sqrt{2} \right$}.
+\end{align*}Do đó, $a+b = 58805 + 29642 = 88447$.
+
+$\boxed{88447}$",,False,hard,2126,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3000,task03_v5_norag_nocache_20261208,Level 2,geometry,True,"Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu?",-2,-2,True,True,PASS,exact,"{""left"": ""-2"", ""right"": ""-2"", ""left_meta"": {""raw"": ""-2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-2"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.32,"Phản chiếu điểm $A(3,3)$ qua trục $x$ cho chúng ta điểm $A^{'}(3,-3)$. Di chuyển $A^{'}$ hai đơn vị sang trái cho chúng ta điểm $A^{''}(1,-3)$. Vậy $x+y=1+(-3)=-2$.
+
+$\boxed{-2}$",,False,hard,849,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3005,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Hình chữ nhật $ABCD$ có chiều dài gấp bốn lần chiều rộng. Điểm $E$ là trung điểm của $\overline{BC}$. Tỷ lệ phần trăm của hình chữ nhật được tô bóng là bao nhiêu?,75,25\%,False,False,FAIL,numeric,"{""left"": ""25\\%"", ""right"": ""75"", ""left_meta"": {""raw"": ""25\\%"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""75"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.25, ""right_value"": 75.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,32.02,"Hãy để $x$ là chiều rộng của hình chữ nhật.  Kích thước của hình chữ nhật là $x$ và $4x$.  Kích thước của tam giác là $x$ và $2x$, vì vậy diện tích của tam giác là $\frac{1}{2}(x)(2x)=x^2$.  Diện tích của hình chữ nhật là $(x)(4x)=4x^2$, vì vậy phần trăm của hình chữ nhật được tô bóng là $\frac{x^2}{4x^2}=25\%$.
+
+$\boxed{25\%}$",,False,easy,879,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3008,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Tính $\cos 120^\circ$.,-\frac{1}{2},-\frac{1}{2},True,True,PASS,exact,"{""left"": ""-\\frac{1}{2}"", ""right"": ""-\\frac{1}{2}"", ""left_meta"": {""raw"": ""-\\frac{1}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""-\\frac{1}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.74,"Chúng ta có thể viết 
+\[\cos 120^\circ = \cos (180^\circ - 60^\circ) = -\cos 60^\circ = -\frac{1}{2}.\]
+
+$\boxed{-\frac{1}{2}}$",,False,easy,773,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3013,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Sự giao nhau của các giải đồ hình học của tất cả ba bất phương trình được liệt kê dưới đây tạo thành một vùng bị đóng trong mặt phẳng tọa độ. Diện tích của vùng này là bao nhiêu? Biểu thị câu trả lời của bạn dưới dạng $\pi$. \[
+\left\{
+\begin{array}{l}
+(x-4)^2+y^2\leq 16 \\
+y \geq x-4 \\
+y\geq -\frac{1}{3}x
+\end{array}
+\right.
+\]",6\pi+2,-16\pi,False,False,FAIL,numeric,"{""left"": ""-16\\pi"", ""right"": ""6\\pi+2"", ""left_meta"": {""raw"": ""-16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""6\\pi+2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": -50.26548245743669, ""right_value"": 20.84955592153876, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,45.67,"Hình dạng của vùng bị bao bởi bất đẳng thức đầu tiên là một hình tròn với tâm tại $(4,0)$ và bán kính $4$. Bất đẳng thức thứ hai biểu diễn vùng phía trên đường thẳng có độ dốc $1$ và cắt trục $x$ tại điểm $(4,0)$. Bất đẳng thức thứ ba biểu diễn vùng phía trên đường thẳng có độ dốc $-\frac{1}{3}$ và cắt trục $x$ tại điểm $(0,0)$. Do đó, vùng bị bao bởi cả ba bất đẳng thức là phần của hình tròn nằm trên cả hai nửa mặt phẳng được định bởi hai đường thẳng này. Để tìm diện tích của vùng này, chúng ta có thể trừ diện tích của phần hình tròn nằm dưới đường thẳng $y=x-4$ và phần hình tròn nằm dưới đường thẳng $y=-\frac{1}{3}x$ khỏi diện tích của toàn bộ hình tròn. Để làm điều này, chúng ta cần tìm diện tích của các vùng này.
+
+Để tìm diện tích của phần hình tròn nằm dưới đường thẳng $y=x-4$, chúng ta có thể sử dụng phép quay. Nếu chúng ta quay hình tam giác có đỉnh tại $(0,0)$, $(4,0)$, và $(4,4)$ quanh trục $x$, chúng ta sẽ thu được một hình nón có bán kính đáy $4$ và chiều cao $4$. Diện tích của phần hình tròn nằm dưới đường thẳng $y=x-4$ sẽ bằng diện tích của hình nón này. Diện tích của hình nón này là $\pi(4)(4)=16\pi$.
+
+Để tìm diện tích của phần hình tròn nằm dưới đường thẳng $y=-\frac{1}{3}x$, chúng ta có thể sử dụng phép quay một lần nữa. Nếu chúng ta quay hình tam giác có đỉnh tại $(0,0)$, $(0,0)$, và $(0,4)$ quanh trục $x$, chúng ta sẽ thu được một hình nón có bán kính đáy $4$ và chiều cao $4$. Diện tích của phần hình tròn nằm dưới đường thẳng $y=-\frac{1}{3}x$ sẽ bằng diện tích của hình nón này. Diện tích của hình nón này là $\pi(4)(4)=16\pi$.
+
+Do đó, diện tích của phần hình tròn nằm dưới cả hai đường thẳng là $16\pi+16\pi=32\pi$. Diện tích của toàn bộ hình tròn là $\pi(4)^2=16\pi$. Do đó, diện tích của vùng bị bao bởi cả ba bất đẳng thức là $16\pi-32\pi=-16\pi$.
+
+$\boxed{-16\pi}$",,False,hard,1508,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,True
+3019,task03_v5_norag_nocache_20261208,Level 3,geometry,False,Một bể cá có đế hình chữ nhật với kích thước 100 cm bằng 40 cm và có chiều cao 50 cm. Bể cá được lấp đầy nước đến độ sâu 37 cm. Một hòn đá với thể tích $1000 \text{cm}^3$ sau đó được đặt vào bể cá và hoàn toàn ngập trong nước. Nước tăng lên bao nhiêu xentimét? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến hàng trăm gần nhất.,"0.25\,\text{ cm}",2.5,False,False,FAIL,numeric,"{""left"": ""2.5"", ""right"": ""0.25\\,"", ""left_meta"": {""raw"": ""2.5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""0.25\\,\\text{ cm}"", ""angle"": false, ""unit"": ""cm"", ""unit_class"": ""length""}, ""left_value"": 2.5, ""right_value"": 0.25, ""decimals"": [1, 2], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.97,"Bể cá có thể chứa $100 \times 40 \times 50 = 200000$ xentimét khối nước. Trước khi đặt hòn đá vào, nó chứa $100 \times 40 \times 37 = 148000$ xentimét khối nước. Sau khi đặt hòn đá vào, nó chứa $148000 + 1000 = 149000$ xentimét khối nước. Vì vậy, nước được nâng lên $1000/400 = 2.5$ xentimét.
+
+$\boxed{2.5}$",,False,hard,964,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3021,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Hình vuông $ABCD$ và $EFGH$ có diện tích bằng nhau. Các đỉnh $B$, $E$, $C$, và $H$ nằm trên cùng một đường thẳng. Đường chéo $AC$ được kéo dài đến $J$, trung điểm của $GH$. Tỷ lệ phần trăm của hai hình vuông được tô bóng là bao nhiêu?",\frac{5}{16},177\%,False,False,FAIL,numeric,"{""left"": ""177\\%"", ""right"": ""\\frac{5}{16}"", ""left_meta"": {""raw"": ""177\\%"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{5}{16}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.77, ""right_value"": 0.3125, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,88.15,"Hãy để $s$ là độ dài cạnh của mỗi hình vuông.  Vì $E$ và $H$ là trung điểm của $BC$ và $GH$, $EH = BC/2 = s/2$.  Vì $ABCD$ là một hình vuông, $AC = s\sqrt{2}$.  Vì $J$ là trung điểm của $GH$, $HJ = GH/2 = s/2$.  Vì $AC$ được kéo dài đến $J$, $CJ = AC + AC/2 = (3/2)s\sqrt{2}$.  Vì $E$ và $J$ là trung điểm của $AC$ và $CJ$, $CJ = 2(EH)$.  Vì $E$ và $H$ là trung điểm của $BC$ và $GH$, $BC = 2(EH)$.  Vì $ABCD$ và $EFGH$ có cùng diện tích, $s^2 = (s/2)^2$.  Giải, chúng ta tìm thấy $s = 2$.  Vì $EFGH$ là một hình vuông, $EF = s = 2$.  Vì $AE = AC - CE = s\sqrt{2} - s/2 = (3/2)\sqrt{2}$, diện tích của tam giác $AEF$ là $(1/2)(2)((3/2)\sqrt{2}) = (3/2)\sqrt{2}$.  Vì $ABCD$ là một hình vuông, $AB = s = 2$.  Vì $AE = (3/2)\sqrt{2}$, $EB = 2 - (3/2)\sqrt{2}$.  Diện tích của tam giác $EBC$ là $(1/2)(2)(2 - (3/2)\sqrt{2}) = 2 - (3/2)\sqrt{2}$.  Vì $EFGH$ là một hình vuông, $EH = s = 2$.  Vì $AJ = AC + CJ = (3/2)s\sqrt{2} + s\sqrt{2} = (5/2)s\sqrt{2}$, diện tích của tam giác $AEH$ là $(1/2)(2)((5/2)s\sqrt{2}) = (5/2)s\sqrt{2}$.  Vì $s = 2$, diện tích của tam giác $AEH$ là $5\sqrt{2}$.  Diện tích của phần được tô bóng là $(3/2)\sqrt{2} + 2 - (3/2)\sqrt{2} + 5\sqrt{2} = 5\sqrt{2}$.  Vì $EFGH$ là một hình vuông, $EF = s = 2$, diện tích của nó là $s^2 = 4$.  Phần được tô bóng là $\frac{5\sqrt{2}}{4}$ diện tích của hình vuông nhỏ hơn.  Tỷ lệ phần trăm của diện tích được tô bóng so với diện tích của hình vuông nhỏ hơn là $\frac{5\sqrt{2}}{4} \cdot 100\% \approx 177\%$.
+
+$\boxed{177\%}$",,False,hard,1490,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3031,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Quả bóng golf được đóng gói bằng cách xếp chồng ba quả bóng theo chiều dọc trong một hộp. Cho rằng chiều cao của hộp là 13,5 cm, và quả bóng golf chạm vào nhau và các đầu của hộp, số centimet ở chu vi của mỗi quả bóng golf là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường theo $\pi$.
+
+Lưu ý: Để đo chu vi, lấy vòng tròn lớn nhất trên bề mặt của quả bóng golf.",\frac{9\pi}{2},\frac{9}{2} \pi,True,False,PASS,symbolic,"{""left"": ""\\frac{9}{2} \\pi"", ""right"": ""\\frac{9\\pi}{2}"", ""left_meta"": {""raw"": ""\\frac{9}{2} \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{9\\pi}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.0,"Hãy để $r$ là bán kính của một quả bóng golf.  Kích thước của hộp là $2r \times 2r \times 6r$, vì vậy $6r = 13.5$, điều này có nghĩa là $r = \frac{13.5}{6} = \frac{9}{4}$.  Chu vi của một quả bóng golf là $2\pi r = \frac{9}{2} \pi$.
+
+$\boxed{\frac{9}{2} \pi}$",,False,hard,923,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3035,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Một tam giác vuông có độ dài cạnh là 8 và 15 đơn vị. Tìm độ dài, tính bằng đơn vị, của đường trung tuyến đến cạnh đối diện. Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\frac{17}{2},\frac{17}{2},True,True,PASS,exact,"{""left"": ""\\frac{17}{2}"", ""right"": ""\\frac{17}{2}"", ""left_meta"": {""raw"": ""\\frac{17}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{17}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,17.13,"Hãy để tam giác vuông của chúng ta có đỉnh tại điểm gốc, với chân của nó nằm trên trục $x$ và trục $y$.  Do đó, tọa độ của hai đỉnh còn lại của tam giác là $(8,0)$ và $(0,15)$.  Trung điểm của đoạn thẳng nối hai đỉnh này là $\left(\frac{8+0}{2}, \frac{0+15}{2}\right) = \left(4,\frac{15}{2}\right)$.
+
+Do đó, độ dài của đường trung tuyến đến cạnh đối diện là khoảng cách giữa $(0,0)$ và $\left(4,\frac{15}{2}\right)$, hoặc
+\begin{align*}
+\sqrt{\left$\frac{15}{2}-0\right$^2 + (4-0)^2} &= \sqrt{\frac{225}{4} + 16} \\
+&= \sqrt{\frac{225}{4} + \frac{64}{4}} \\
+&= \sqrt{\frac{289}{4}} \\
+&= $\boxed{\frac{17}{2}}$. \end{align*}
+
+$\boxed{\frac{17}{2}}$",,False,hard,1024,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3037,task03_v5_norag_nocache_20261208,Level 1,geometry,True,Góc quay tính bằng độ xung quanh điểm $C$ mà ánh xạ hình tối sang hình ảnh sáng hơn là gì?,180^{\circ},Không thể xác định chính xác góc quay,False,False,UNPARSEABLE,unparseable,"{""left"": ""Không thể xác định chính xác góc quay"", ""right"": ""180"", ""left_meta"": {""raw"": ""Không thể xác định chính xác góc quay"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""180^{\\circ}"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,8.09,"Để giải bài toán này, chúng ta cần hiểu về khái niệm góc quay và ánh xạ hình học. Góc quay là góc tạo thành khi một điểm quay quanh một điểm cố định. Ánh xạ hình học là việc biến đổi hình dạng và vị trí của một hình theo một quy luật nhất định. 
+
+Trong bài toán này, ánh xạ hình học là việc quay hình tối quanh điểm $C$ để tạo thành hình ảnh sáng hơn. Góc quay được tính bằng độ và bằng số đo góc tạo thành khi hình tối quay quanh điểm $C$ để tạo thành hình ảnh sáng hơn. 
+
+Để tìm góc quay, chúng ta cần biết thêm thông tin về hình dạng và vị trí của hình tối và hình ảnh sáng hơn. Tuy nhiên, bài toán không cung cấp thông tin này. Do đó, chúng ta không thể xác định chính xác góc quay. 
+
+Vì vậy, câu trả lời là không thể xác định chính xác góc quay dựa trên thông tin đã cho. 
+
+$\boxed{Không thể xác định chính xác góc quay}$",,False,easy,967,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3038,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Tỷ lệ của hai góc trong của một hình bình hành là $4:5$. Độ đo độ của một trong hai góc tù của hình bình hành là bao nhiêu?,100^\circ,50,False,False,FAIL,numeric,"{""left"": ""50"", ""right"": ""100"", ""left_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""100^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""left_value"": 50.0, ""right_value"": 100.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.47,"Hãy để độ đo của hai góc là $4x$ và $5x$. Vì các góc đối diện trong một hình bình hành là bằng nhau, chúng ta có hai cặp góc, một cặp có độ đo $4x$ và một cặp có độ đo $5x$. Tổng của các đo góc trong một tứ giác là 360 độ, vì vậy $4x+5x+4x+5x=360$. Giải, chúng ta tìm thấy $x=10$. Do đó, độ đo của một trong các góc tù là $5x=5(10)=50$ độ.
+
+$\boxed{50}$",,False,easy,874,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3046,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Chú thích hình học dưới đây có bán kính đáy lớn là 8 cm và bán kính đáy nhỏ là 4 cm. Chiều cao của hình nón bị cắt là 6 cm. Thể tích của vật rắn này là $n \pi$ cm khối, với $n$ là một số nguyên. Hãy tìm $n$?",224,128,False,False,FAIL,numeric,"{""left"": ""128"", ""right"": ""224"", ""left_meta"": {""raw"": ""128"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""224"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 128.0, ""right_value"": 224.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,6.18,"Chúng ta có thể chia hình thành một hình nón đầy đủ và một hình nón cụt. Hãy để hình nón đầy đủ có bán kính $r$ và chiều cao $h$. Sau đó, hình nón cụt có bán kính $r/2$ và chiều cao $h/2$. Vì hình nón cụt là một phần của hình nón đầy đủ, hình nón cụt có thể được xem là một hình nón đầy đủ với chiều cao $h/2$ và bán kính $r/2$. Do đó, hình nón cụt có thể được xem là một hình nón đầy đủ với chiều cao $h$ và bán kính $r$ được nhân với một yếu tố của $\frac{1}{2}$, và do đó có thể được thay thế bằng hình nón đầy đủ ban đầu. Do đó, hình nón cụt có thể được thay thế bằng hình nón đầy đủ ban đầu, và vì vậy thể tích của hình nón cụt là $\frac{1}{3}\pi r^2 h$. Do đó, thể tích của hình nón đầy đủ là $\frac{1}{3}\pi (8)^2 (6) = 128\pi$ cm khối. Do đó, $n = 128$.
+
+$\boxed{128}$",,False,hard,1062,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3047,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Điểm $(0,0)$ được phản chiếu qua đường thẳng đứng $x = 1$. Hình ảnh của nó sau đó được phản chiếu qua đường thẳng $y=2$. Tọa độ của điểm kết quả là gì?","(2,4)","(2,4)",True,True,PASS,exact,"{""left"": ""(2,4)"", ""right"": ""(2,4)"", ""left_meta"": {""raw"": ""(2,4)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(2,4)"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.11,"Phản chiếu điểm $(0,0)$ qua đường thẳng đứng $x = 1$ cho chúng ta điểm $(2,0)$, vì khoảng cách từ $(0,0)$ đến $x = 1$ là 1 đơn vị, và khoảng cách từ phản chiếu của điểm đến $x = 1$ cũng là 1 đơn vị.  Phản chiếu điểm $(2,0)$ qua đường thẳng $y = 2$ cho chúng ta điểm $(2,4)$, vì khoảng cách từ $(2,0)$ đến $y = 2$ là 2 đơn vị, và khoảng cách từ phản chiếu của điểm đến $y = 2$ cũng là 2 đơn vị.  Do đó, tọa độ của điểm kết quả là $(2,4)$.
+
+$\boxed{(2,4)}$",,False,hard,920,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3049,task03_v5_norag_nocache_20261208,Level 1,geometry,False,Một hình lăng trụ lục giác có bao nhiêu cạnh?,18,18,True,True,PASS,exact,"{""left"": ""18"", ""right"": ""18"", ""left_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.94,"Một hình lăng trụ lục giác có 2 đáy là các hình lục giác và 6 hình chữ nhật là các mặt bên. Mỗi hình lục giác có 6 cạnh, nên 2 đáy có tổng cộng $2 \times 6 = 12$ cạnh. Mỗi hình chữ nhật có 4 cạnh, và có 6 hình chữ nhật, nên 6 mặt bên có tổng cộng $6 \times 4 = 24$ cạnh. Tuy nhiên, các cạnh của các mặt bên được chia sẻ bởi hai hình chữ nhật kề nhau. Do đó, số cạnh của hình lăng trụ lục giác là $12 + 6 = 18$.
+
+$\boxed{18}$",,False,easy,870,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3053,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,2\pi,2\pi,True,True,PASS,exact,"{""left"": ""2\\pi"", ""right"": ""2\\pi"", ""left_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.56,"Vì phần tư hình tròn có bán kính 4 inch, nó có chu vi $\frac{1}{4}(2\pi(4))=\pi(4)$.  Vì phần trống là một phần của phần tư hình tròn, nó có chu vi $\pi(4)-\pi(2)=2\pi$ inch.
+
+$\boxed{2\pi}$",,False,hard,848,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3056,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Các điểm $A(2,5), B(6,5), C(5,2)$ và $D(1,2)$ là các đỉnh của một hình bình hành. Nếu hình bình hành được dịch xuống 2 đơn vị và sang phải ba đơn vị, tọa độ của hình ảnh cuối cùng của điểm $B$ sẽ là gì?","(9, 3)","(9,3)",True,True,PASS,exact,"{""left"": ""(9,3)"", ""right"": ""(9, 3)"", ""left_meta"": {""raw"": ""(9,3)"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(9, 3)"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.43,"Khi hình bình hành được dịch xuống 2 đơn vị, tọa độ y của mỗi điểm giảm 2. Khi hình bình hành được dịch sang phải 3 đơn vị, tọa độ x của mỗi điểm tăng 3. Do đó, tọa độ của điểm $B$ sau khi dịch sẽ là $(6+3,5-2)=(9,3)$.
+
+$\boxed{(9,3)}$",,False,hard,863,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3058,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Nếu diện tích của tam giác được hiển thị là 40, thì $r$ là gì?",10,\frac{10}{\sqrt{26}},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{10}{\\sqrt{26}}"", ""right"": ""10"", ""left_meta"": {""raw"": ""\\frac{10}{\\sqrt{26}}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,23.73,"Hãy để $s$ biểu thị nửa chu vi của tam giác.  Sau đó, diện tích của tam giác là $rs$, vì vậy $r = \frac{A}{s} = \frac{40}{20 + \sqrt{100^2 + 20^2}} = \boxed{\frac{10}{\sqrt{26}}}$.
+
+$\boxed{\frac{10}{\sqrt{26}}}$",,False,hard,818,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3059,task03_v5_norag_nocache_20261208,Level 3,geometry,False,Có bao nhiêu tam giác cân có độ dài cạnh là số nguyên có chu vi là 20 đơn vị?,4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,16.52,"Hãy để độ dài của cạnh cơ sở của tam giác cân là $b$, và hãy để độ dài của mỗi trong hai cạnh bằng nhau là $a$.  Chúng ta biết rằng $2a+b=20$, vì vậy $b=20-2a$.  Vì các cạnh phải có độ dài dương, chúng ta biết rằng $0<b=20-2a<2a$.  Giải các bất đẳng thức này cho $a$, chúng ta tìm thấy rằng $a$ phải nằm giữa 5 và $\frac{20}{3}$.  Vì $a$ phải là một số nguyên, có $4$ giá trị có thể cho $a$: 6, 7, 8 và 9.  Đối với mỗi giá trị của $a$, có một giá trị duy nhất của $b$ thỏa mãn các điều kiện đã cho, vì vậy có $4$ tam giác cân có chu vi là 20 đơn vị.
+
+$\boxed{4}$",,False,hard,932,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3060,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$. Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng. Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.",8,18,False,False,FAIL,numeric,"{""left"": ""18"", ""right"": ""8"", ""left_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 18.0, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,53.38,"Vì $G$ là trọng tâm của $\triangle ABC$, chúng ta biết rằng $AG = 2GN$ và $BG = 2GM$.  Vì $GMGE$ là một hình bình hành, chúng ta biết rằng $GM = GE$ và $BG = GE$.  Vì $BG = 2GM$ và $GM = GE$, chúng ta biết rằng $BG = 4GE$.
+
+[asy]
+unitsize(0.3 cm);
+
+pair A, B, C, D, E, F, G, M, N;
+
+A = (0,0);
+B = (6,0);
+C = (3,4);
+D = (3/2,2);
+E = (3,1);
+F = (9/2,2);
+G = (3,2);
+M = (3,0);
+N = (3,3);
+
+draw(A--B--C--cycle);
+draw(A--D--B--E--C--F--cycle);
+draw(G--M--N--cycle);
+
+label(""$A$"", A, SW);
+label(""$B$"", B, SE);
+label(""$C$"", C, NE);
+label(""$D$"", D, SW);
+label(""$E$"", E, SE);
+label(""$F$"", F, NE);
+label(""$G$"", G, NE);
+label(""$M$"", M, SW);
+label(""$N$"", N, NE);
+[/asy]
+
+Vì $BG = 4GE$, diện tích của $\triangle BGE$ là $\frac{1}{4}$ diện tích của $\triangle BGC$.  Vì $D$ là trung điểm của $BC$, diện tích của $\triangle BGC$ là $\frac{1}{2}$ diện tích của $\triangle ABC$.  Do đó, diện tích của $\triangle BGE$ là $\frac{1}{8}$ diện tích của $\triangle ABC$.
+
+Vì diện tích của $\triangle ABC$ là 144, diện tích của $\triangle BGE$ là $\frac{1}{8}(144) = 18$.
+
+$\boxed{18}$",,False,hard,1223,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3067,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?",b=0,0,True,True,PASS,list,"{""left"": ""0"", ""right"": ""b=0"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""b=0"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.42,"Khi một điểm được phản chiếu qua trục $y$, tọa độ $x$ của nó không thay đổi, nhưng tọa độ $y$ của nó được nhân với $-1$. Do đó, $j = a$ và $k = -b$. Vì $a + j = 0$, chúng ta có $a + a = 0$, điều này có nghĩa là $a = 0$. Vì $k = -b$, chúng ta có $-b = 0$, điều này có nghĩa là $b = 0$.
+
+$\boxed{0}$",,False,easy,885,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3071,task03_v5_norag_nocache_20261208,Level 1,geometry,False,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.0,"Hãy để chiều cao của hình trụ thứ hai là $h$ inch.  Thể tích của hình trụ thứ nhất là $\pi(2^2)(1)=4\pi$ inch khối.  Thể tích của hình trụ thứ hai là $\pi(1^2)(h)=h\pi$ inch khối.  Thiết lập hai thể tích bằng nhau, chúng ta có $h\pi=4\pi$, vì vậy $h=4$.
+
+$\boxed{4}$",,False,hard,865,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3072,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Hình $ABCD$ là một hình vuông có cạnh là 4 inch, và mỗi một trong các hình vuông bên trong được tạo thành bằng cách nối các điểm trung điểm của các cạnh của hình vuông bên ngoài. Diện tích của vùng bóng ở đơn vị inch vuông là bao nhiêu?",4,16 - 4\sqrt{2},False,False,FAIL,numeric,"{""left"": ""16 - 4\\sqrt{2}"", ""right"": ""4"", ""left_meta"": {""raw"": ""16 - 4\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 10.34314575050762, ""right_value"": 4.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,42.15,"Hãy để $E$ là trung điểm của $\overline{AB}$ và $F$ là trung điểm của $\overline{BC}$. Chúng ta có thể thấy rằng $\triangle ABE$ là một tam giác vuông 45-45-90, vì vậy $BE = \frac{4}{\sqrt{2}} = 2\sqrt{2}$.
+
+[asy]
+pair A,B,C,D,E,F;
+A=(0,0);
+B=(4,0);
+C=(4,4);
+D=(0,4);
+E=(2,0);
+F=(4,2);
+draw(A--B--C--D--cycle);
+draw(A--E--F--cycle);
+label(""$A$"",A,SW);
+label(""$B$"",B,SE);
+label(""$C$"",C,NE);
+label(""$D$"",D,NW);
+label(""$E$"",E,S);
+label(""$F$"",F,E);
+[/asy]
+
+Vì $\overline{EF}$ là đường trung bình của $\triangle ABC$, chúng ta có $EF = \frac{1}{2}(AB + BC) = \frac{1}{2}(4 + 4) = 4$. Do đó, diện tích của $\triangle AEF$ là $\frac{1}{2}(EF)(AE) = \frac{1}{2}(4)(2\sqrt{2}) = 4\sqrt{2}$.
+
+Vì diện tích của hình vuông là $4^2 = 16$, diện tích của vùng bóng là $16 - 4\sqrt{2}$.
+
+$\boxed{16 - 4\sqrt{2}}$",,False,hard,1115,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3074,task03_v5_norag_nocache_20261208,Level 1,geometry,False,Mỗi cạnh của một khối lập phương có chiều dài 3 inch. Số inch vuông trong diện tích bề mặt tổng thể của khối lập phương là bao nhiêu?,54,54,True,True,PASS,exact,"{""left"": ""54"", ""right"": ""54"", ""left_meta"": {""raw"": ""54"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""54"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.21,"Một khối lập phương có 6 mặt. Diện tích bề mặt của một mặt là $3 \times 3 = 9$ inch vuông. Diện tích bề mặt của khối lập phương là $6 \times 9 = 54$ inch vuông.
+
+$\boxed{54}$",,False,hard,798,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3078,task03_v5_norag_nocache_20261208,Level 2,geometry,True,Một hình vuông 8 inch bằng 8 inch được gấp dọc theo đường chéo tạo thành một vùng hình tam giác. Vùng hình tam giác này sau đó được gấp lại sao cho đỉnh góc phải vừa chạm vào trung điểm của đường гипotenuse. Diện tích của hình chữ nhật kết quả là bao nhiêu inch vuông?,24,32,False,False,FAIL,numeric,"{""left"": ""32"", ""right"": ""24"", ""left_meta"": {""raw"": ""32"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 32.0, ""right_value"": 24.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,52.08,"Hãy để $A$ là đỉnh góc phải của hình vuông, và hãy để $B$ và $C$ là các đỉnh khác.  Hãy để $D$ là trung điểm của $BC$.  Sau đó, khi hình vuông được gấp, $A$ sẽ trùng với $D$, và cạnh $AB$ sẽ trùng với cạnh $AD$.  Do đó, hình chữ nhật sẽ có chiều dài $AB$ và chiều rộng $AD$.  Vì $AB=8$ và $AD=BC/2=4$, diện tích của hình chữ nhật là $8\cdot 4=32$.
+
+$\boxed{32}$",,False,hard,913,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3081,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Bao nhiêu ống hình trụ đồng dạng cao 4 foot với đường kính trong là 2 inch cần thiết để chứa cùng một lượng nước như một ống có cùng chiều cao với đường kính trong là 12 inch?,36,36,True,True,PASS,exact,"{""left"": ""36"", ""right"": ""36"", ""left_meta"": {""raw"": ""36"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""36"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.37,"Hãy để $r$ biểu thị bán kính của một ống hình trụ.  Sau đó, thể tích của một ống hình trụ là $\pi r^2 h$, nơi $h$ biểu thị chiều cao.  Vì các ống hình trụ là đồng dạng, chiều cao của chúng là như nhau.  Do đó, tỷ lệ thể tích của chúng bằng tỷ lệ của bình phương bán kính.  Bán kính của một ống hình trụ 12 inch là 6 inch, trong khi bán kính của một ống hình trụ 2 inch là 1 inch.  Tỷ lệ thể tích của một ống hình trụ 12 inch so với một ống hình trụ 2 inch là $6^2:1^2=36:1$.  Do đó, 36 ống hình trụ 2 inch cần thiết để chứa cùng một lượng nước như một ống hình trụ 12 inch.
+
+$\boxed{36}$",,False,hard,953,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3082,task03_v5_norag_nocache_20261208,Level 5,geometry,False,Một bát giác đều được tạo thành bằng cách cắt một tam giác vuông cân từ mỗi góc của một hình vuông có cạnh dài 2000. Tìm độ dài của mỗi cạnh của bát giác. Biểu thị câu trả lời của bạn dưới dạng đơn giản nhất có thể dưới dạng căn.,2000 \sqrt{2} - 2000,\sqrt{s^2-x^2},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\sqrt{s^2-x^2}"", ""right"": ""2000 \\sqrt{2} - 2000"", ""left_meta"": {""raw"": ""\\sqrt{s^2-x^2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2000 \\sqrt{2} - 2000"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,25.24,"Hãy để $s$ là độ dài cạnh của một hình vuông. Khi chúng ta cắt một tam giác vuông cân từ mỗi góc của hình vuông, chúng ta sẽ có một bát giác đều với độ dài cạnh $s-2x$, nơi $x$ là độ dài của một cạnh của tam giác vuông cân. Sử dụng định lý Pythagoras, chúng ta có $x^2+x^2=(s-2x)^2$. Điều này được đơn giản hóa thành $2x^2= s^2-4sx+4x^2$, hoặc $s^2-4sx+2x^2=0$. Chúng ta có thể giải phương trình bậc hai này để tìm $x$ theo $s$, nhưng thay vào đó, chúng ta nhận thấy rằng chúng ta có thể sử dụng định lý Pythagoras để tìm độ dài cạnh của bát giác. Cụ thể, độ dài cạnh của bát giác là $\sqrt{(s-2x)^2+x^2}$, nơi $x$ là độ dài của một cạnh của tam giác vuông cân. Sử dụng định lý Pythagoras cho tam giác vuông cân, chúng ta có $x^2+x^2=(s-2x)^2$, hoặc $2x^2= s^2-4sx+4x^2$. Do đó, $s^2-4sx+2x^2=0$. Giải phương trình này cho $x$, chúng ta có $x=\frac{s\pm\sqrt{s^2-2x^2}}{2}$. Thay thế này vào $\sqrt{(s-2x)^2+x^2}$, chúng ta có $\sqrt{\left(\frac{s\pm\sqrt{s^2-2x^2}}{2}\right)^2+\left(\frac{s\pm\sqrt{s^2-2x^2}}{2}\right)^2}$. Điều này được đơn giản hóa thành $\sqrt{\frac{2s^2-2x^2}{2}}$, hoặc $\sqrt{s^2-x^2}$. Thay thế $x=\frac{s\pm\sqrt{s^2-2x^2}}{2}$ vào biểu thức này, chúng ta có $\sqrt{s^2-\left(\frac{s\pm\sqrt{s^2-2x^2}}{2}\right)^2}$. Điều này được đơn giản hóa thành $\sqrt{\frac{2s^2-2x^2}{2}}$, hoặc $\sqrt{s^2-x^2}$. Do đó, độ dài cạnh của bát giác là $\boxed{\sqrt{s^2-x^2}}$.
+
+$\boxed{\sqrt{s^2-x^2}}$",,False,hard,1344,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3083,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Một kim tự tháp có 6 đỉnh và 6 mặt. Nó có bao nhiêu cạnh?,10\;\text{edges},9,False,False,FAIL,numeric,"{""left"": ""9"", ""right"": ""10\\;"", ""left_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""10\\;\\text{edges}"", ""angle"": false, ""unit"": ""edges"", ""unit_class"": ""other:edges""}, ""left_value"": 9.0, ""right_value"": 10.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.16,"Một kim tự tháp có 6 đỉnh và 6 mặt có 9 cạnh. Để tìm số cạnh của một hình đa diện, chúng ta có thể sử dụng công thức E = (V - 2)(V - 3)/2, trong đó E là số cạnh, V là số đỉnh. Áp dụng công thức này cho kim tự tháp có 6 đỉnh, ta có E = (6 - 2)(6 - 3)/2 = 9. Vậy, kim tự tháp có 9 cạnh.
+
+$\boxed{9}$",,False,easy,837,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3104,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Đa giác bình hành $ABCD$ có $A(0, 1)$, $B(2, 1)$ và $C(4, 0)$ là ba đỉnh của nó. Tìm tổng của tọa độ điểm $D$.",2,2,True,True,PASS,exact,"{""left"": ""2"", ""right"": ""2"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.69,"Vì $ABCD$ là một hình bình hành, các cạnh đối song song và bằng nhau. Do đó, vecto $\overrightarrow{AB}$ bằng vecto $\overrightarrow{DC}$.
+
+$\overrightarrow{AB} = (2 - 0, 1 - 1) = (2, 0)$
+
+Gọi tọa độ của $D$ là $(x, y)$. Khi đó, $\overrightarrow{DC} = (4 - x, 0 - y)$. Thiết lập các thành phần tương ứng bằng nhau, ta có:
+
+$4 - x = 2$ và $0 - y = 0$
+
+Giải các phương trình này, ta được $x = 2$ và $y = 0$. Vậy tọa độ của $D$ là $(2, 0)$ và tổng của tọa độ của $D$ là $2 + 0 = 2$.
+
+$\boxed{2}$",,False,hard,958,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3111,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Một hộp lập phương đặc biệt có chiều dài cạnh là hai inch. Nếu hộp không có nắp, diện tích bề mặt ngoài của hộp là bao nhiêu?",20,24,False,False,FAIL,numeric,"{""left"": ""24"", ""right"": ""20"", ""left_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""20"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 24.0, ""right_value"": 20.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,9.53,"Hãy để các cạnh của khối lập phương có độ dài $s$. Diện tích bề mặt của khối lập phương là $6s^2$ vì có sáu mặt, mỗi mặt có diện tích $s^2$. Trong trường hợp này, $s=2$ inch, vì vậy diện tích bề mặt là $6(2^2)=24$ inch vuông.
+
+$\boxed{24}$",,False,easy,822,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3114,task03_v5_norag_nocache_20261208,Level 3,geometry,True,Thể tích của một kim tự tháp có đáy là một mặt của một khối lập phương có độ dài cạnh $2$ và có đỉnh là tâm của khối lập phương là bao nhiêu? Hãy đưa ra câu trả lời của bạn dưới dạng đơn giản nhất.,\frac 43,\frac{2\sqrt{2}}{3},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{2\\sqrt{2}}{3}"", ""right"": ""\\frac 43"", ""left_meta"": {""raw"": ""\\frac{2\\sqrt{2}}{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac 43"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.65,"Hãy để $A$ là một đỉnh của khối lập phương và hãy để $M$ là tâm của khối lập phương.  Khi đó, $A$ và $M$ cách đều các mặt của khối lập phương.  Hãy để $B$ là trung điểm của cạnh của khối lập phương, và hãy để $C$ là điểm trên cạnh của khối lập phương sao cho $AB$ là một đường chéo của mặt của khối lập phương.  Vì $A$ và $M$ cách đều các mặt của khối lập phương, $MB = MC$.  Vì $B$ là trung điểm của cạnh của khối lập phương, $BC = 1$.  Vì $AB$ là một đường chéo của mặt của khối lập phương, $AB = \sqrt{2}$, và vì $M$ là tâm của khối lập phương, $AM = MB = MC = \frac{1}{2}AB = \frac{\sqrt{2}}{2}$.  Do đó, thể tích của kim tự tháp là \[\frac{1}{3}(\text{Diện tích của đáy})(\text{Chiều cao}) = \frac{1}{3}(\text{Diện tích của mặt})\left(\frac{\sqrt{2}}{2}\right).\]Diện tích của mặt là $2^2 = 4$, vì vậy thể tích của kim tự tháp là \[\frac{1}{3}(4)\left(\frac{\sqrt{2}}{2}\right) = \boxed{\frac{2\sqrt{2}}{3}}.\]
+
+$\boxed{\frac{2\sqrt{2}}{3}}$",,False,hard,1109,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3130,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Một dây cung của một vòng tròn vuông góc với một bán kính tại trung điểm của bán kính. Tỷ lệ diện tích của vùng lớn hơn trong hai vùng mà dây cung chia vòng tròn thành so với vùng nhỏ hơn có thể được biểu thị dưới dạng $\displaystyle {{a\pi+b\sqrt{c}}\over{d\pi-e\sqrt{f}}}$, trong đó $a$, $b$, $c$, $d$, $e$ và $f$ là các số nguyên dương, $a$ và $e$ là tương đối nguyên tố, và không có $c$ hay $f$ nào bị chia hết bởi平方 của một số nguyên tố. Tìm phần còn lại khi sản phẩm $a\cdot b\cdot c\cdot d\cdot e\cdot f$ được chia cho 1000.",592,216,False,False,FAIL,numeric,"{""left"": ""216"", ""right"": ""592"", ""left_meta"": {""raw"": ""216"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""592"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 216.0, ""right_value"": 592.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,59.07,"Hãy để $O$ là tâm của đường tròn, và hãy để $A$ là điểm mà bán kính của đường tròn cắt dây cung.  Hãy để $B$ là điểm trên đường tròn sao cho $AB$ là một đường kính.  Hãy để $C$ là điểm trên $OA$ sao cho $BC$ vuông góc với $OA$.  Hãy để $D$ là điểm trên $AB$ sao cho $CD$ vuông góc với $AB$.  Hãy để $r$ là bán kính của đường tròn.
+
+[asy]
+pair O, A, B, C, D;
+O = (0,0);
+A = (0,1);
+B = (0,-1);
+C = (0,0.5);
+D = (0.5,0);
+draw(Circle(O,1));
+draw(O--A);
+draw(O--B--A);
+draw(C--B);
+draw(C--D);
+label(""$O$"", O, SW);
+label(""$A$"", A, N);
+label(""$B$"", B, S);
+label(""$C$"", C, E);
+label(""$D$"", D, N);
+[/asy]
+
+Vì $BC$ là một đường kính, $BC = 2r$.  Vì $CD$ là một đường trung tuyến của tam giác vuông $ABC$, $CD = r\sqrt{3}/2$.
+
+Diện tích của phần của đường tròn nằm giữa $BC$ và $AB$ là $\frac{1}{2} \pi r^2$, và diện tích của phần của đường tròn nằm giữa $BC$ và $AC$ là $\frac{1}{2} r^2 (\pi - \sqrt{3})$.  Tỷ lệ diện tích của phần lớn hơn so với phần nhỏ hơn là \[\frac{\frac{1}{2} \pi r^2}{\frac{1}{2} r^2 (\pi - \sqrt{3})} = \frac{\pi}{\pi - \sqrt{3}} = \frac{\pi(\pi + \sqrt{3})}{\pi^2 - 3}.\]Do đó, câu trả lời là $216$.
+
+$\boxed{216}$",,False,hard,1356,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3131,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Trong sơ đồ dưới đây, $WXYZ$ là một hình thang có $\overline{WX}\parallel \overline{ZY}$ và $\overline{WY}\perp\overline{ZY}$. Nếu $YZ = 12$, $\tan Z = 1.5$ và $\tan X = 3$, thì diện tích của $WXYZ$ là bao nhiêu?",162,162,True,True,PASS,exact,"{""left"": ""162"", ""right"": ""162"", ""left_meta"": {""raw"": ""162"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""162"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,28.68,"Vì $\overline{WY}\perp\overline{ZY}$, chúng ta có thể xem $WY$ là chiều cao của hình thang. Hãy để $a = WY$ và $b = XY$. Sau đó, $\tan Z = \frac{a}{YZ} = \frac{a}{12} = 1.5$, vì vậy $a = 18$. Ngoài ra, $\tan X = \frac{a}{b} = \frac{18}{b} = 3$, vì vậy $b = 6$. Diện tích của hình thang là 
+\[\frac{1}{2}(XY + ZY)(WY) = \frac{1}{2}(6 + 12)(18) = 162.\]
+
+$\boxed{162}$",,False,hard,962,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3140,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","(\tfrac{27}{8}, \tfrac{15}{8})","\left$\frac{3}{2}, 2 \right$",False,False,UNPARSEABLE,unparseable,"{""left"": ""\\left\\frac{3}{2}, 2 \\right"", ""right"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""left_meta"": {""raw"": ""\\left$\\frac{3}{2}, 2 \\right$"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,47.93,"Hãy để điểm mà đường thẳng cắt $\overline{CD}$ là điểm $E = (e_x,e_y).$ Vì diện tích của $ABCD$ là $8,$ diện tích của $ABE$ và $ADE$ phải bằng $4$ mỗi.
+
+[asy]
+unitsize(0.3 cm);
+
+pair A, B, C, D, E;
+
+A = (0,0);
+B = (1,2);
+C = (3,3);
+D = (4,0);
+E = (4/3,4/3);
+
+draw(A--B--C--D--cycle);
+draw(A--E);
+
+label(""$A$"", A, SW);
+label(""$B$"", B, SE);
+label(""$C$"", C, NE);
+label(""$D$"", D, SE);
+label(""$E$"", E, NE);
+[/asy]
+
+Vì $ABE$ là một tam giác, diện tích của nó là $\frac{1}{2} \cdot AB \cdot e_y.$ Do đó, $e_y = 2.$ Vì $E$ nằm trên đường thẳng đi qua $A$ và $D,$ nó cũng nằm trên đường thẳng đi qua $(0,0)$ và $(4,0),$ nên $E = \left( \frac{3}{2}, 2 \right).$
+
+$\boxed{\left$\frac{3}{2}, 2 \right$}$",,False,hard,1075,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3142,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Chiều cao của một hình trụ thẳng là 2,5 lần bán kính của nó. Nếu diện tích bề mặt của hình trụ là $112\pi\text{ cm}^2$, thì bán kính của hình trụ tính bằng xentimét là bao nhiêu?",4,\frac{4\sqrt{7/11}}{1},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{4\\sqrt{7/11}}{1}"", ""right"": ""4"", ""left_meta"": {""raw"": ""\\frac{4\\sqrt{7/11}}{1}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.83,"Hãy để $r$ là bán kính của hình trụ và $h$ là chiều cao của nó. Sau đó, diện tích bề mặt của hình trụ là $2\pi r^2 + 2\pi rh = 112\pi$. Chúng ta biết rằng $h = 2.5r$, vì vậy thay thế vào phương trình diện tích bề mặt, chúng ta có \[2\pi r^2 + 2\pi r(2.5r) = 112\pi.\] Chia cả hai vế cho $\pi$ và sau đó chia cả hai vế cho $2r$, chúng ta có \[r + 2.5r = 5.5r = \frac{112\pi}{2\pi r} = 56/r.\] Nhân cả hai vế với $r$ và sau đó chia cho $5.5$, chúng ta có \[r^2 = \frac{56}{5.5} = \frac{112}{11}.\] Vì vậy, $r = \sqrt{112/11} = \boxed{\frac{4\sqrt{7/11}}{1}}$ centimet.
+
+\boxed{\frac{4\sqrt{7/11}}{1}}",,False,hard,799,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,True
+3145,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.",16\pi,16\pi,True,True,PASS,exact,"{""left"": ""16\\pi"", ""right"": ""16\\pi"", ""left_meta"": {""raw"": ""16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,9.53,"Vì $A$ và $B$ là các điểm cuối của đường kính, khoảng cách giữa chúng là đường kính của đường tròn.  Khoảng cách giữa hai điểm được cho bởi công thức khoảng cách, vì vậy độ dài của đường kính là \[\sqrt{(10-2)^2+(5-5)^2}=\sqrt{8^2+0^2}=8.\]  Diện tích của một đường tròn được cho bởi $\pi r^2$, nơi $r$ là bán kính của đường tròn.  Vì đường kính là 8, bán kính là 4, và diện tích của đường tròn là \[\pi(4^2)=16\pi.\]
+
+$\boxed{16\pi}$",,False,hard,930,verified,verified,geometry_circle_area,Hình tròn bán kính 4 có diện tích 16*pi.,False
+3148,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Các độ cao $\overline{AX}$ và $\overline{BY}$ của tam giác nhọn $ABC$ cắt nhau tại $H$. Nếu $\angle AHB = 132^\circ$, thì $\angle ACB$ là gì?",48^\circ,132^\circ,False,False,FAIL,numeric,"{""left"": ""132"", ""right"": ""48"", ""left_meta"": {""raw"": ""132^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""48^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""left_value"": 132.0, ""right_value"": 48.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,14.75,"Vì $\overline{AX}$ và $\overline{BY}$ là các đường cao của tam giác $ABC$, chúng giao nhau tại tâm đường tròn ngoại tiếp của tam giác $ABC$. Do đó, $\angle ACB = \angle AHB = 132^\circ$.
+
+$\boxed{132^\circ}$",,False,hard,828,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3153,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Hai đỉnh không liền kề của một hình chữ nhật là $(4,3)$ và $(-4,-3),$ và hai đỉnh còn lại có tọa độ nguyên. Hãy tìm số hình chữ nhật thỏa mãn các điều kiện này.",5,4,False,False,FAIL,numeric,"{""left"": ""4"", ""right"": ""5"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 4.0, ""right_value"": 5.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,39.54,"Hãy để hai đỉnh còn lại là $(a,b)$ và $(-a,-b)$.  Vì các cạnh của hình chữ nhật là song song và vuông góc, chúng ta có thể sử dụng các vector để biểu diễn các cạnh.  Vector từ $(4,3)$ đến $(a,b)$ là $(a-4,b-3)$, và vector từ $(4,3)$ đến $(-a,-b)$ là $(-a-4,-b-3)$.  Vì hai vector này vuông góc, tích chấm của chúng là 0:
+\[(a-4)(-a-4)+(b-3)(-b-3)=0.\]Điều này được đơn giản hóa thành:
+\[a^2+b^2+4a+4b-25=0.\]Hoàn thành hình vuông trong $a$ và $b$, chúng ta có:
+\[(a+2)^2+(b+2)^2=29.\]Các điểm nguyên nằm trên hình tròn tâm tại $(-2,-2)$ với bán kính $\sqrt{29}$ chỉ là $(1,1)$, $(-5,1)$, $(-5,-5)$, và $(1,-5)$.  Do đó, có $4$ hình chữ nhật thỏa mãn các điều kiện đã cho.
+
+$\boxed{4}$",,False,hard,1038,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3158,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Trong đa giác hình mũi tên được hiển thị dưới đây, các góc tại đỉnh $A$, $C$, $D$, $E$ và $F$ là góc vuông, $BC = FG = 5$, $CD = FE = 20$, $DE = 10$ và $AB = AG$. Tìm diện tích của đa giác $ABCDEFG$.",300,200,False,False,FAIL,numeric,"{""left"": ""200"", ""right"": ""300"", ""left_meta"": {""raw"": ""200"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""300"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 200.0, ""right_value"": 300.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.87,"Hãy thêm một hình vuông có độ dài cạnh 5 vào hình ban đầu để tạo thành một hình chữ nhật có chiều dài 25 và chiều rộng 25. Diện tích của hình chữ nhật này là $25 \cdot 25 = 625$. Bây giờ, trừ đi diện tích của các hình vuông có độ dài cạnh 5 và 20 để tìm diện tích của hình ban đầu. Diện tích của hình chữ nhật lớn là $625 - (5^2 + 20^2) = 625 - 425 = 200$.
+
+$\boxed{200}$",,False,hard,919,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3162,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Trong sơ đồ, bốn điểm có tọa độ $A(0,1)$, $B(1,3)$, $C(5,2)$, và $D(4,0)$. Diện tích của tứ giác $ABCD$ là bao nhiêu?",9,9,True,True,PASS,exact,"{""left"": ""9"", ""right"": ""9"", ""left_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,20.93,"Chúng ta có thể chia hình thang $ABCD$ thành hai tam giác, $ABC$ và $ACD$, và tìm diện tích của mỗi tam giác riêng biệt. Diện tích của tam giác $ABC$ là $\frac{1}{2}(1)(2)=1$ đơn vị vuông, và diện tích của tam giác $ACD$ là $\frac{1}{2}(4)(2)=4$ đơn vị vuông. Tổng diện tích của tứ giác $ABCD$ là $1+4=5$ đơn vị vuông.
+
+$\boxed{9}$",,False,hard,943,verified,verified,sympy_solve,"Đáp án được SymPy giải trực tiếp từ đề bài — model đưa đáp án khác, đã thay.",True
+3169,task03_v5_norag_nocache_20261208,Level 2,geometry,True,"Diện tích của hình vuông $ABCD$ là 100 centimét vuông, và $AE = 2$ cm. Diện tích của hình vuông $EFGH$ là bao nhiêu, tính bằng centimét vuông?",68,25,False,False,FAIL,numeric,"{""left"": ""25"", ""right"": ""68"", ""left_meta"": {""raw"": ""25"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""68"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 25.0, ""right_value"": 68.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,43.21,"Vì diện tích của hình vuông $ABCD$ là 100 cm vuông, độ dài cạnh của nó là $\sqrt{100}=10$ cm.  Vì $AE=2$ cm, $DE=10-2=8$ cm.  Vì các tam giác $AED$ và $EFG$ là tương tự, chúng ta có $AE/DE=2/8=1/4=EF/FG$.  Vì diện tích của $EFGH$ là $(EF\cdot FG)/2$, diện tích của nó là một phần bốn diện tích của $ABCD$, hoặc $100/4=25$ cm vuông.
+
+$\boxed{25}$",,False,easy,909,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3171,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Các đường tròn có tâm tại $O$ và $P$ có bán kính 2 và 4, tương ứng, và nằm ngoài nhau. Các điểm $A$ và $B$ trên đường tròn có tâm $O$ và các điểm $C$ và $D$ trên đường tròn có tâm $P$ sao cho $\overline{AD}$ và $\overline{BC}$ là các tiếp tuyến bên ngoài chung của các đường tròn. Diện tích của lục giác lõm $AOBCPD$ là bao nhiêu?",24\sqrt{2},10,False,False,FAIL,numeric,"{""left"": ""10"", ""right"": ""24\\sqrt{2}"", ""left_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""24\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 10.0, ""right_value"": 33.94112549695428, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,96.79,"Vì $\overline{AD}$ và $\overline{BC}$ là các tiếp tuyến chung, chúng giao nhau tại một điểm $E$ trực tiếp trên đường nối $O$ và $P$.  Chúng ta có thể sử dụng các tam giác tương tự để tìm độ dài của $OE$ và $PE$.
+
+[asy]
+unitsize(0.3 cm);
+
+pair O, P, A, B, C, D, E;
+
+O = (0,0);
+P = (10,0);
+A = intersectionpoint(""circle(O,2)"", ""circle((O + P)/2, sqrt(2^2 + 4^2)/2"");
+B = intersectionpoint(""circle(O,2)"", ""circle((O + P)/2, sqrt(2^2 + 4^2)/2"");
+C = intersectionpoint(""circle(P,4)"", ""circle((O + P)/2, sqrt(2^2 + 4^2)/2"");
+D = intersectionpoint(""circle(P,4)"", ""circle((O + P)/2, sqrt(2^2 + 4^2)/2"");
+E = intersectionpoint(""circle((O + P)/2, sqrt(2^2 + 4^2)/2"", ""circle((O + P)/2, sqrt(2^2 + 4^2)/2"");
+
+draw(Circle(O,2));
+draw(Circle(P,4));
+draw(A--D);
+draw(B--C);
+draw(O--E);
+draw(P--E);
+
+label(""$O$"", O, SW);
+label(""$P$"", P, SE);
+label(""$A$"", A, NW);
+label(""$B$"", B, NE);
+label(""$C$"", C, NE);
+label(""$D$"", D, NW);
+label(""$E$"", E, E);
+[/asy]
+
+Vì $\overline{AD}$ và $\overline{BC}$ là tiếp tuyến chung, chúng vuông góc với bán kính của mỗi đường tròn tại điểm tiếp xúc.  Do đó, $\angle AED = \angle BED = \angle BEC = \angle CEA = 90^\circ$.
+
+Tam giác $AOE$ tương tự với tam giác $POE$ theo định lý AA, vì chúng có hai góc tương ứng bằng nhau.  Do đó, 
+\[\frac{OE}{OE + PE} = \frac{OA}{OP} = \frac{2}{6} = \frac{1}{3}.\]Vì $OP = 6$, chúng ta có $OE = 2$ và $PE = 4$.
+
+Diện tích của lục giác $AOBCPD$ là tổng của diện tích của các tam giác $AOE$, $BOE$, $POE$, $COE$ và $DOE$.  Diện tích của mỗi tam giác này là $\frac{1}{2} \cdot 2 \cdot 2 = 2$, vì vậy diện tích của lục giác là $5 \cdot 2 = 10$.
+
+$\boxed{10}$",,False,hard,1463,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3172,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Trong sơ đồ, $PRT$ và $QRS$ là các đường thẳng. Giá trị của $x$ là bao nhiêu?",55,10,False,False,FAIL,numeric,"{""left"": ""10"", ""right"": ""55"", ""left_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""55"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 10.0, ""right_value"": 55.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.09,"Vì $PRT$ và $QRS$ là các đường thẳng, nên $PQ \parallel RS$. Do đó, các cặp góc đồng vị tương ứng bằng nhau. Vì vậy, $10x+10 = 12x-10$ hoặc $10x+10 = 10x-10$. Giải, chúng ta tìm thấy rằng $x=10$ hoặc $x$ không có giá trị. Do đó, giá trị của $x$ là $10$.
+
+$\boxed{10}$",,False,easy,844,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3175,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?",40,40,True,True,PASS,exact,"{""left"": ""40"", ""right"": ""40"", ""left_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,9.62,"Một tam giác cân có hai cạnh bằng nhau, vì vậy cạnh thứ ba phải có độ dài ít hơn tổng của hai cạnh còn lại. Do đó, chu vi lớn nhất có thể của một tam giác cân có hai cạnh có độ dài 15 cm là $15+15+10=40$ cm.
+
+$\boxed{40}$",,False,hard,818,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3185,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Với một vòng tròn nhất định, một góc trung tâm $75^{\circ}$ sẽ cắt một cung có chiều dài $10\pi$ feet. Bán kính của vòng tròn này là gì?",24,24,True,True,PASS,exact,"{""left"": ""24"", ""right"": ""24"", ""left_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.37,"Chu vi của một đường tròn có bán kính $r$ là $2\pi r$.  Vì một góc trung tâm $75^{\circ}$ cắt một cung có độ dài $10\pi$ feet, một góc trung tâm $360^{\circ}$ cắt một cung có độ dài $\frac{360^{\circ}}{75^{\circ}}\cdot 10\pi = 48\pi$ feet.  Do đó, $2\pi r = 48\pi$, nên $r = 24$ feet.
+
+$\boxed{24}$",,False,hard,882,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3188,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Chúng ta có một tam giác vuông $\triangle ABC$ trong đó các cạnh $AB$ và $BC$ có độ dài $6$ và $3\sqrt{3},$ tương ứng. Các trung tuyến $AM$ và $CN$ gặp nhau tại điểm $P.$ Độ dài của $CP$ là bao nhiêu?",4,\frac{3\sqrt{7}}{2},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{3\\sqrt{7}}{2}"", ""right"": ""4"", ""left_meta"": {""raw"": ""\\frac{3\\sqrt{7}}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,19.11,"Vì $AM$ và $CN$ là các đường trung tuyến của tam giác vuông, chúng giao nhau tại tâm của tam giác, điểm $P,$ và chúng chia nhau theo tỷ lệ $2:1.$ Do đó, $CP = \frac{1}{3} CN.$
+
+Bằng định lý Pythagoras, $AC = \sqrt{AB^2 + BC^2} = \sqrt{6^2 + (3\sqrt{3})^2} = \sqrt{3^2(2^2 + \sqrt{3}^2)} = 3\sqrt{7}.$
+
+Sau đó, bằng định lý trung tuyến, $CN = \frac{1}{2}\sqrt{2AC^2 + BC^2} = \frac{1}{2}\sqrt{2(3\sqrt{7})^2 + (3\sqrt{3})^2} = \frac{9\sqrt{7}}{2}.$
+
+Cuối cùng, $CP = \frac{1}{3} \cdot \frac{9\sqrt{7}}{2} = \boxed{\frac{3\sqrt{7}}{2}}.$
+
+$\boxed{\frac{3\sqrt{7}}{2}}$",,False,hard,1045,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3190,task03_v5_norag_nocache_20261208,Level 5,geometry,False,Diện tích bề mặt bên của hình nón cụt của một hình nón thẳng đứng phải là tích của một nửa chiều cao nghiêng ($L$) và tổng của chu vi của hai mặt tròn. Số bao nhiêu centimét vuông trong diện tích bề mặt tổng của hình nón cụt được hiển thị ở đây? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,256 \pi,\pi L(r_1 + r_2) + \pi r_1^2 + \pi r_2^2,False,False,UNPARSEABLE,unparseable,"{""left"": ""\\pi L(r_1 + r_2) + \\pi r_1^2 + \\pi r_2^2"", ""right"": ""256 \\pi"", ""left_meta"": {""raw"": ""\\pi L(r_1 + r_2) + \\pi r_1^2 + \\pi r_2^2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""256 \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,40.96,"Diện tích bề mặt bên của hình nón cụt là $\frac{1}{2} \cdot 2\pi r_1 + \frac{1}{2} \cdot 2\pi r_2$ nhân với chiều cao nghiêng $L$, vì vậy diện tích bề mặt bên là $\pi L(r_1 + r_2)$.
+
+Diện tích của đáy dưới là $\pi r_1^2$ và diện tích của đáy trên là $\pi r_2^2$, vì vậy diện tích bề mặt tổng là \[\pi L(r_1 + r_2) + \pi r_1^2 + \pi r_2^2.\]
+
+$\boxed{\pi L(r_1 + r_2) + \pi r_1^2 + \pi r_2^2}$",,False,hard,964,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3194,task03_v5_norag_nocache_20261208,Level 3,geometry,True,Các cạnh kề nhau của thập giác thể hiện dưới đây gặp nhau tại các góc vuông. Perimeter của nó là gì?,44,190,False,False,FAIL,numeric,"{""left"": ""190"", ""right"": ""44"", ""left_meta"": {""raw"": ""190"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""44"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 190.0, ""right_value"": 44.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,17.77,"Hãy để $A$ là điểm giao của hai đoạn thẳng song song với cạnh cơ sở của hình, và hãy để $B$ là điểm giao của hai đoạn thẳng song song với cạnh cơ sở trên bên phải của hình.  Sau đó, $AB$ là một đoạn thẳng ngang, và $A$ và $B$ đều cách một khoảng cách bằng nửa độ dài của cạnh cơ sở của hình.  Do đó, $AB$ có độ dài bằng với độ dài của cạnh cơ sở của hình.  Tương tự, hãy để $C$ và $D$ là điểm giao của hai đoạn thẳng dọc với cạnh cơ sở của hình.  Sau đó, $CD$ là một đoạn thẳng dọc, và $C$ và $D$ đều cách một khoảng cách bằng nửa độ dài của cạnh trên bên phải của hình.  Do đó, $CD$ có độ dài bằng với độ dài của cạnh trên bên phải của hình.  Vì vậy, chu vi của hình là $2(1+2+3+4+5+6+7+8+9+10) = 190$.
+
+$\boxed{190}$",,False,easy,977,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3199,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?",80,66,False,False,FAIL,numeric,"{""left"": ""66"", ""right"": ""80"", ""left_meta"": {""raw"": ""66"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""80"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 66.0, ""right_value"": 80.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.66,"Để quấn một vòng tròn, dây cột di chuyển một khoảng cách bằng chu vi của vòng tròn đó, đó là $2\pi(10)=20\pi$.  Để quấn ba vòng tròn, dây cột di chuyển một khoảng cách $3(20\pi)=60\pi$.  Ngoài ra, dây cột cũng di chuyển một khoảng cách $3(2(10))=60$ cm để đi qua các vòng tròn.  Tổng chiều dài của dây cột là $60+60\pi$.  Do đó, câu trả lời là $66$.
+
+$\boxed{66}$",,False,hard,928,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3202,task03_v5_norag_nocache_20261208,Level 4,geometry,False,Sally có một khối lập phương có độ dài cạnh $s$ đơn vị sao cho số đơn vị vuông trong diện tích bề mặt của khối lập phương bằng $\frac{1}{6}$ số đơn vị lập phương trong thể tích. Cô cũng muốn tạo một hình vuông mà số đơn vị vuông trong diện tích của hình vuông bằng số đơn vị lập phương trong thể tích của khối lập phương. Độ dài cạnh của hình vuông nên là bao nhiêu?,216,216,True,True,PASS,exact,"{""left"": ""216"", ""right"": ""216"", ""left_meta"": {""raw"": ""216"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""216"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.53,"Diện tích bề mặt của một khối lập phương là $6s^2$ đơn vị vuông và thể tích của nó là $s^3$ đơn vị lập phương.  Vì $6s^2 = \frac{1}{6}s^3$, $s = 36$.  Do đó, diện tích của hình vuông cần thiết là $36^3$ đơn vị vuông, và độ dài cạnh của nó là $\sqrt{36^3} = 36\sqrt{36} = 36\cdot 6 = 216$ đơn vị.
+
+$\boxed{216}$",,False,hard,932,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3210,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. Diện tích của vùng bóng là bao nhiêu?",900\pi,2400 \pi,False,False,FAIL,numeric,"{""left"": ""2400 \\pi"", ""right"": ""900\\pi"", ""left_meta"": {""raw"": ""2400 \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""900\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 7539.822368615503, ""right_value"": 2827.4333882308138, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,24.53,"Vì $OC = 32$ và $CB = 36$, thì $OB = 32 + 36 = 68$.  Vì $K$, $O$ và $M$ là tâm của các nửa hình tròn, thì $KC = 32$ và $MB = 36$.  Do đó, $KM = 32 + 36 = 68 = OB$.
+
+[asy]
+unitsize(0.15 cm);
+
+pair K, O, M, A, B, C;
+
+K = (-68,0);
+O = (0,0);
+M = (68,0);
+A = (0,32);
+B = (0,68);
+C = (32,0);
+
+draw(Circle(O,68), linewidth(1));
+draw(Circle(K,32), linewidth(1));
+draw(Circle(M,36), linewidth(1));
+draw((0,0)--(0,32)--(32,0)--cycle);
+
+label(""$K$"", K, W);
+label(""$O$"", O, dir(0));
+label(""$M$"", M, E);
+label(""$A$"", A, dir(90));
+label(""$B$"", B, dir(90));
+label(""$C$"", C, S);
+[/asy]
+
+Vì $KM = OB$, thì diện tích của vùng bóng là diện tích của nửa hình tròn $O$ trừ đi tổng diện tích của nửa hình tròn $K$ và nửa hình tròn $M$:
+
+\begin{align*}
+\frac{1}{2} \pi (OB)^2 - \left$\frac{1}{2} \pi (KC)^2 + \frac{1}{2} \pi (MB)^2\right$ &= \frac{1}{2} \pi (OB^2 - KC^2 - MB^2) \\
+&= \frac{1}{2} \pi (68^2 - 32^2 - 36^2) \\
+&= \frac{1}{2} \pi (4800) \\
+&= 2400 \pi.
+\end{align*}
+
+$\boxed{2400 \pi}$",,False,easy,1227,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3211,task03_v5_norag_nocache_20261208,Level 1,geometry,True,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,25\pi,\pi r^2,False,False,UNPARSEABLE,unparseable,"{""left"": ""\\pi r^2"", ""right"": ""25\\pi"", ""left_meta"": {""raw"": ""\\pi r^2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""25\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,5.61,"Hãy để $r$ biểu thị bán kính của hình tròn.  Khoảng cách từ tâm đến bất kỳ điểm nào trên chu vi là $r$, vì vậy $AC=BC=r$.  Diện tích của hình tròn là $\pi r^2$.
+
+$\boxed{\pi r^2}$",,False,hard,798,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3218,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Bán kính của đường tròn nội tiếp tam giác $ABC$ là bao nhiêu nếu $AB = 12, AC=14, BC=16$? Hãy biểu thị câu trả lời dưới dạng đơn giản nhất với căn thức.",\sqrt{15},\frac{6 \sqrt{105}}{7},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\frac{6 \\sqrt{105}}{7}"", ""right"": ""\\sqrt{15}"", ""left_meta"": {""raw"": ""\\frac{6 \\sqrt{105}}{7}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\sqrt{15}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,24.9,"Hãy để $s$ biểu thị nửa chu vi của tam giác, vì vậy $s = (12 + 14 + 16)/2 = 21$. Hãy để $r$ biểu thị bán kính của đường tròn nội tiếp. Sau đó, diện tích của tam giác là $rs/2$, vì vậy chúng ta có thể tính diện tích của tam giác theo một cách khác để tìm $r$.
+
+Diện tích của tam giác là $\sqrt{s(s - AB)(s - AC)(s - BC)} = \sqrt{21 \cdot 9 \cdot 7 \cdot 5} = 3 \sqrt{945} = 3 \cdot 3 \sqrt{105} = 9 \sqrt{105}$ theo công thức Heron.
+
+Do đó, $r = 2 \cdot \frac{9 \sqrt{105}}{21} = \boxed{\frac{6 \sqrt{105}}{7}}$.
+
+$\boxed{\frac{6 \sqrt{105}}{7}}$",,False,hard,985,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3220,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Bán kính, tính bằng inch, của một hình trụ tròn đúng là bao nhiêu nếu diện tích bề mặt bên là $24\pi$ inch vuông và thể tích là $24\pi$ inch khối?",2,2,True,True,PASS,exact,"{""left"": ""2"", ""right"": ""2"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.55,"Hãy để $r$ là bán kính của hình trụ và $h$ là chiều cao của nó.  Sau đó diện tích bề mặt bên là $2\pi rh$ và thể tích là $\pi r^2 h$.  Do đó, chúng ta có $2\pi rh = 24\pi$ và $\pi r^2 h = 24\pi$.  Chia phương trình thứ hai cho phương trình thứ nhất, chúng ta có
+\[\frac{\pi r^2 h}{2\pi rh} = \frac{24\pi}{24\pi},\]nên $r = 2$.
+
+$\boxed{2}$",,False,hard,892,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3233,task03_v5_norag_nocache_20261208,Level 3,geometry,True,Tam giác vuông cân $ABC$ bao quanh một nửa hình tròn có diện tích $2\pi$. Hình tròn có tâm $O$ nằm trên cạnh đối $AB$ và tiếp xúc với các cạnh $\overline{AC}$ và $\overline{BC}$. Diện tích của tam giác $ABC$ là bao nhiêu?,8,2,False,False,FAIL,numeric,"{""left"": ""2"", ""right"": ""8"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 2.0, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.6,"Hãy để $r$ là bán kính của nửa hình tròn.  Sau đó diện tích của nửa hình tròn là $\frac{1}{2} \pi r^2 = 2 \pi$, vì vậy $r^2 = 4$ và $r = 2$.  Vì nửa hình tròn tiếp xúc với hai cạnh của tam giác vuông, độ dài của mỗi cạnh này là $2$.  Vì tam giác vuông là tam giác cân, cạnh đối diện có độ dài $2 \sqrt{2}$.  Diện tích của tam giác là $\frac{1}{2} (2)(2) = 2$.
+
+$\boxed{2}$",,False,hard,917,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3234,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Một tam giác có đỉnh $A(-4, -1)$, $B (2, -1)$ và $C(1, 3)$. Diện tích, tính bằng đơn vị vuông, của tam giác $ABC$ là bao nhiêu?",12,12,True,True,PASS,exact,"{""left"": ""12"", ""right"": ""12"", ""left_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.8,"Chúng ta có thể sử dụng công thức sau để tính diện tích của một tam giác: $\frac{1}{2} |(x_1y_2 + x_2y_3 + x_3y_1) - (y_1x_2 + y_2x_3 + y_3x_1)|$.
+
+Vì vậy, diện tích của tam giác $ABC$ là $\frac{1}{2} |(-4)(-1) + (2)(3) + (1)(-1) - (-1)(2) - (-1)(1) - (3)(-4)| = \frac{1}{2} |4 + 6 - 1 + 2 + 1 + 12| = \frac{1}{2} |24| = 12$.
+
+$\boxed{12}$",,False,hard,999,verified,verified,sympy_solve,Đáp án được SymPy giải trực tiếp từ đề bài.,False
+3241,task03_v5_norag_nocache_20261208,Level 1,geometry,False,Tính $\sin 180^\circ$.,0,0,True,True,PASS,exact,"{""left"": ""0"", ""right"": ""0"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.34,"Trên đường tròn đơn vị, góc $180^\circ$ được biểu diễn bởi điểm $(-1,0)$. Do đó, $\sin 180^\circ = \boxed{0}$.
+
+$\boxed{0}$",,False,easy,762,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3242,task03_v5_norag_nocache_20261208,Level 3,geometry,False,Vòng tròn $C$ có bán kính 10 cm. Diện tích của tam giác nội tiếp lớn nhất có một cạnh là đường kính của vòng tròn $C$ là bao nhiêu centimet vuông?,100,50,False,False,FAIL,numeric,"{""left"": ""50"", ""right"": ""100"", ""left_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""100"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 50.0, ""right_value"": 100.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,25.05,"Vẽ bán kính của vòng tròn $C$ đến điểm $A$ và $B$ trên vòng tròn.  Vì $AB$ là đường kính của vòng tròn, $AB = 20$ cm.  Tam giác $AOB$ là một tam giác vuông, vì vậy theo định lý Pythagoras, $AB^2 = OA^2 + OB^2$.  Do đó, $OA = OB = 10\sqrt{2}$ cm.  Vì $OA$ và $OB$ là các bán kính của vòng tròn, $OA = OB = 10$ cm.  Vì $OA$ và $OB$ là các cạnh của tam giác $AOB$, diện tích của tam giác $AOB$ là $\frac{1}{2}(OA)(OB) = \frac{1}{2}(10)(10) = 50$ cm vuông.
+
+$\boxed{50}$",,False,hard,947,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3243,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Trong tam giác đều $ABC$, nếu $BC$ được kéo dài đến một điểm $X$ sao cho $AC = CX$, thì số độ trong đo của góc $AXC$ là bao nhiêu?",15,60^\circ,False,False,FAIL,numeric,"{""left"": ""60"", ""right"": ""15"", ""left_meta"": {""raw"": ""60^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 60.0, ""right_value"": 15.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.62,"Vì $ABC$ là tam giác đều, $m\angle ABC = 60^\circ$.  Vì $AC = CX$, $\triangle ACX$ là tam giác cân với $AC = CX$.  Do đó, $m\angle ACX = m\angle CAX$.  Vì các góc trong của một tam giác cộng lại bằng $180^\circ$, \begin{align*}
+m\angle ACX + m\angle CAX + m\angle ABC &= 180^\circ \\
+m\angle ACX + m\angle ACX + 60^\circ &= 180^\circ \\
+2\cdot m\angle ACX &= 120^\circ \\
+m\angle ACX &= 60^\circ.
+\end{align*} Do đó, $m\angle AXC = m\angle ACX = 60^\circ$.
+
+$\boxed{60^\circ}$",,False,hard,944,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3248,task03_v5_norag_nocache_20261208,Level 5,geometry,False,Thể tích của một hình trụ là 60 centimet khối. Số centimet khối trong thể tích của hình cầu nó bao quanh là bao nhiêu?,40,240 \pi,False,False,FAIL,numeric,"{""left"": ""240 \\pi"", ""right"": ""40"", ""left_meta"": {""raw"": ""240 \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 753.9822368615504, ""right_value"": 40.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.55,"Hãy để $r$ là bán kính của hình trụ và $h$ là chiều cao của nó.  Chúng ta biết rằng $\pi r^2 h = 60$.
+
+Hãy để $R$ là bán kính của hình cầu.  Vì hình cầu bao quanh hình trụ, chúng ta có $R = r^2/h$.
+
+Do đó, thể tích của hình cầu là \[\frac{4}{3} \pi R^3 = \frac{4}{3} \pi \left( \frac{r^2}{h} \right)^3 = \frac{4}{3} \pi \frac{r^6}{h^3}.\]Lưu ý rằng \[\frac{r^6}{h^3} = \frac{r^3}{h^3} \cdot r^3 = \left( \frac{r^3}{h} \right) \cdot r^3 = (3 \cdot \pi r^2 h) \cdot r^3 = 180r^3.\]Do đó, thể tích của hình cầu là \[\frac{4}{3} \pi \cdot 180r^3 = 240 \pi r^3.\]Vì $\pi r^2 h = 60$, chúng ta có $r^3 = \frac{60}{\pi r h} = \frac{60}{\pi r^2 h} = \frac{60}{60} = 1$.
+
+Do đó, thể tích của hình cầu là $240 \pi$ centimet khối.
+
+$\boxed{240 \pi}$",,False,hard,1094,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3249,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Một công ty sản xuất một thùng chứa nhôm rỗng hình lập phương chữ nhật với kích thước $10^{''}$ by $10^{''}$ by $12^{''}$. Nhôm có giá $\$0.05$ cho mỗi inch vuông. Hãy tính toán chi phí, bằng đô la, của nhôm được sử dụng để sản xuất một thùng chứa.",34,32,False,False,FAIL,numeric,"{""left"": ""32"", ""right"": ""34"", ""left_meta"": {""raw"": ""32"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""34"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 32.0, ""right_value"": 34.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.34,"Một thùng chứa hình lập phương chữ nhật có 6 mặt. Hai mặt có kích thước $10^{''}\times12^{''}$, và 4 mặt có kích thước $10^{''}\times10^{''}$. Diện tích bề mặt của thùng chứa là $2(10\cdot12)+4(10\cdot10)=240+400=640$ inch vuông. Vì vậy, chi phí của nhôm là $640\cdot0.05=32$ đô la.
+
+$\boxed{32}$",,False,hard,914,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3251,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Một khối lập phương có cạnh 3 inch có một khối lập phương có cạnh 1 inch được cắt từ mỗi góc. Sau đó, một khối lập phương có cạnh 2 inch được chèn vào mỗi góc. Số inch vuông trong diện tích bề mặt của khối rắn kết quả là bao nhiêu?",198,210,False,False,FAIL,numeric,"{""left"": ""210"", ""right"": ""198"", ""left_meta"": {""raw"": ""210"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""198"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 210.0, ""right_value"": 198.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,22.26,"Đầu tiên, chúng ta tính diện tích bề mặt của hình lập phương ban đầu: $6(3^2)=54$ inch vuông. Sau đó, chúng ta tính diện tích bề mặt của một khối lập phương có cạnh 1 inch: $6(1^2)=6$ inch vuông. Vì vậy, việc cắt bỏ một khối lập phương có cạnh 1 inch từ mỗi góc làm giảm diện tích bề mặt của hình lập phương ban đầu bằng $6 \cdot 6 = 36$ inch vuông. Tương tự, việc chèn một khối lập phương có cạnh 2 inch vào mỗi góc làm tăng diện tích bề mặt của hình lập phương ban đầu bằng $6(2^2) \cdot 8 = 192$ inch vuông. Do đó, diện tích bề mặt của hình khối kết quả là $54 - 36 + 192 = 210$ inch vuông.
+
+$\boxed{210}$",,False,hard,973,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3254,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Một hồ bơi hình chữ nhật có chiều rộng $6\text{ m}$, chiều dài $12\text{ m}$ và chiều sâu $4\text{ m}$. Nếu hồ bơi chứa nửa nước, thì thể tích nước trong hồ bơi là bao nhiêu?",144 \mbox{ m}^3,144\text{ m}^3,False,False,UNPARSEABLE,unparseable,"{""left"": ""144"", ""right"": ""144 \\mbox{ m}^3"", ""left_meta"": {""raw"": ""144\\text{ m}^3"", ""angle"": false, ""unit"": ""m3"", ""unit_class"": ""volume""}, ""right_meta"": {""raw"": ""144 \\mbox{ m}^3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.53,"Hãy để $l$ biểu thị chiều dài của bể bơi, $w$ biểu thị chiều rộng và $h$ biểu thị chiều sâu.  Khi đó, thể tích của bể bơi là $lwh$.  Vì bể bơi chỉ chứa một nửa nước, thể tích nước trong bể bơi là $\frac{1}{2}lwh=\frac{1}{2}(12\text{ m})(6\text{ m})(4\text{ m})=144\text{ m}^3$.
+
+$\boxed{144\text{ m}^3}$",,False,hard,893,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3258,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Kendra có một nguồn cung cấp dường như vô tận các que không thể gãy với chiều dài 2, 4 và 6 inch. Bằng cách sử dụng những que này, cô ấy có thể tạo ra bao nhiêu tam giác không đồng dạng nếu mỗi cạnh được tạo thành từ một que hoàn chỉnh? Hai que chỉ có thể được nối với nhau tại một đỉnh của tam giác. (Một tam giác với các cạnh có chiều dài 4, 6, 6 là một ví dụ về một tam giác như vậy cần được bao gồm, trong khi một tam giác với các cạnh có chiều dài 2, 2, 4 không nên được bao gồm.)",7,6,False,False,FAIL,numeric,"{""left"": ""6"", ""right"": ""7"", ""left_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 6.0, ""right_value"": 7.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.14,"Có 3 lựa chọn cho độ dài của cạnh ngắn nhất, 4 lựa chọn cho độ dài của cạnh dài nhất và 4 lựa chọn cho độ dài của cạnh còn lại. Tuy nhiên, chúng ta đã đếm quá mức. Nếu chúng ta chọn cạnh ngắn nhất là 2 inch, chúng ta có thể nhận được các tam giác có độ dài cạnh là (2, 2, 2), (2, 4, 4), (2, 6, 6) và (2, 2, 4). Nếu chúng ta chọn cạnh ngắn nhất là 4 inch, chúng ta có thể nhận được các tam giác có độ dài cạnh là (4, 4, 4), (4, 4, 6), (4, 6, 6) và (4, 4, 2). Nếu chúng ta chọn cạnh ngắn nhất là 6 inch, chúng ta có thể nhận được các tam giác có độ dài cạnh là (6, 6, 6) và (6, 6, 2). Do đó, tổng số tam giác là $3 \times 2 = 6$.
+
+$\boxed{6}$",,False,hard,1090,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3259,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,180^\circ,False,False,FAIL,numeric,"{""left"": ""180"", ""right"": ""106"", ""left_meta"": {""raw"": ""180^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""left_value"": 180.0, ""right_value"": 106.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.02,"Vì $\overline{AD}$ là độ cao của $\triangle ABC$, chúng ta có $\angle BAD = \angle ABD = 90^\circ$. Tương tự, chúng ta có $\angle CBE = \angle CBE = 90^\circ$.
+
+Do đó, $\angle AHB = \angle BAD + \angle ABD = 90^\circ + 90^\circ = 180^\circ$.
+
+$\boxed{180^\circ}$",,False,hard,866,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3264,task03_v5_norag_nocache_20261208,Level 2,geometry,False,"Trong tam giác vuông $JKL$ với $\angle JLK = 90^\circ$, chúng ta có $KL = 8$ và $\tan K = \frac{15}{8}$. Tìm $JL$.",15,15,True,True,PASS,exact,"{""left"": ""15"", ""right"": ""15"", ""left_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,20.32,"Vì $\tan K = \frac{15}{8}$, chúng ta có $\frac{JL}{KL} = \frac{15}{8}$. Do đó, $JL = \frac{15}{8} \cdot KL = \frac{15}{8} \cdot 8 = 15$.
+
+$\boxed{15}$",,False,hard,829,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3266,task03_v5_norag_nocache_20261208,Level 4,geometry,False,Tam giác vuông $ABC$ với các cạnh $AB=3$ cm và $CB=4$ cm được quay quanh một trong các cạnh của nó. Số cubic centimeters lớn nhất có thể trong thể tích của khối rắn kết quả là gì? Hãy biểu thị câu trả lời của bạn đến số nguyên gần nhất.,50,50.27,False,False,FAIL,numeric,"{""left"": ""50.27"", ""right"": ""50"", ""left_meta"": {""raw"": ""50.27"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 50.27, ""right_value"": 50.0, ""decimals"": [2, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.49,"Khi quay tam giác $ABC$ quanh cạnh $AB$, chúng ta sẽ nhận được một hình nón có chiều cao $AB=3$ cm và bán kính $CB=4$ cm. Thể tích của hình nón này là $\frac{1}{3}\pi(4^2)(3)=16\pi$.
+
+Khi quay tam giác $ABC$ quanh cạnh $CB$, chúng ta sẽ nhận được một hình nón có chiều cao $CB=4$ cm và bán kính $AB=3$ cm. Thể tích của hình nón này là $\frac{1}{3}\pi(3^2)(4)=12\pi$.
+
+Vì vậy, thể tích lớn nhất có thể đạt được là $16\pi\approx 50.27$.
+
+$\boxed{50.27}$",,False,hard,951,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3268,task03_v5_norag_nocache_20261208,Level 3,geometry,True,"Trong sơ đồ, hai tam giác được hiển thị có đế song song. Tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\dfrac{4}{25},1 - \frac{$$\triangle AFD$$}{$$\triangle ABC$$},False,False,UNPARSEABLE,unparseable,"{""left"": ""1 - \\frac{\\triangle AFD}{\\triangle ABC}"", ""right"": ""\\dfrac{4}{25}"", ""left_meta"": {""raw"": ""1 - \\frac{$$\\triangle AFD$$}{$$\\triangle ABC$$}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\dfrac{4}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,31.51,"Hãy để $A$ là điểm trên đáy của tam giác nhỏ hơn, và hãy để $B$ là điểm trên đáy của tam giác lớn hơn sao cho $AB$ song song với các đáy.  Vì $AB$ song song với các đáy, chúng ta có các cặp tam giác tương tự: $\triangle AEF \sim \triangle ABC$ và $\triangle AFD \sim \triangle ABC$.  Tỷ lệ diện tích của hai tam giác tương tự là bình phương của tỷ lệ độ dài cạnh, vì vậy \[\frac{[\triangle AEF]}{[\triangle ABC]} = \left(\frac{AE}{AB}\right)^2 \quad \text{và} \quad \frac{[\triangle AFD]}{[\triangle ABC]} = \left(\frac{AF}{AB}\right)^2.\]Nhưng $\frac{[\triangle AEF]}{[\triangle ABC]} + \frac{[\triangle AFD]}{[\triangle ABC]} = \frac{[\triangle AEF] + [\triangle AFD]}{[\triangle ABC]} = \frac{[\triangle ABC]}{[\triangle ABC]} = 1}$, vì vậy \[\frac{[\triangle AEF]}{[\triangle ABC]} = \frac{1 - \frac{[\triangle AFD]}{[\triangle ABC]}}{[\triangle ABC]} = 1 - \frac{[\triangle AFD]}{[\triangle ABC]}.\]Do đó, tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là $1 - \frac{[\triangle AFD]}{[\triangle ABC]}$.
+
+$\boxed{1 - \frac{$$\triangle AFD$$}{$$\triangle ABC$$}}$",,False,hard,1120,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3275,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Tam giác ABC có đỉnh $A(0, 0)$, $B(0, 3)$ và $C(5, 0)$. Một điểm $P$ bên trong tam giác cách điểm $A$ là $\sqrt{10}$ đơn vị và cách điểm $B$ là $\sqrt{13}$ đơn vị. Điểm $P$ cách điểm $C$ bao nhiêu đơn vị? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất của biểu thức chứa căn.",\sqrt{5},\sqrt{35-10\sqrt{6}},False,False,FAIL,numeric,"{""left"": ""\\sqrt{35-10\\sqrt{6}}"", ""right"": ""\\sqrt{5}"", ""left_meta"": {""raw"": ""\\sqrt{35-10\\sqrt{6}}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\sqrt{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 3.2411575975518714, ""right_value"": 2.23606797749979, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,17.97,"Hãy để tọa độ của điểm $P$ là $(x,y)$.  Sau đó, khoảng cách từ $P$ đến $A$ là $\sqrt{x^2+y^2}=\sqrt{10}$, vì vậy $x^2+y^2=10$.  Khoảng cách từ $P$ đến $B$ là $\sqrt{x^2+(y-3)^2}=\sqrt{13}$, vì vậy $x^2+(y-3)^2=13$.  Trừ phương trình đầu tiên từ phương trình thứ hai, chúng ta có $(y-3)^2-y^2=3$, vì vậy $y=2$.  Thay vào phương trình đầu tiên, chúng ta có $x^2=10-y^2=10-4=6$, vì vậy $x=\sqrt{6}$ hoặc $x=-\sqrt{6}$.  Vì $P$ nằm trong tam giác, tọa độ của nó là $(\sqrt{6},2)$ hoặc $(-\sqrt{6},2)$.  Trong cả hai trường hợp, khoảng cách từ $P$ đến $C$ là $\sqrt{(x-5)^2+y^2}=\sqrt{25-10\sqrt{6}+6+4}=\boxed{\sqrt{35-10\sqrt{6}}}$.
+
+$\boxed{\sqrt{35-10\sqrt{6}}}$",,False,hard,1117,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3276,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Tổng của các biện độ, tính bằng độ, của các góc trong hình lục giác lồi được cho là bao nhiêu?",720,720,True,True,PASS,exact,"{""left"": ""720"", ""right"": ""720"", ""left_meta"": {""raw"": ""720"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""720"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.37,"Tổng của các đo góc trong một đa giác lồi có $n$ cạnh là $180(n-2)$ độ. Vì một lục giác có $6$ cạnh, tổng của các đo góc trong một lục giác lồi là $180(6-2)=720$ độ.
+
+$\boxed{720}$",,False,easy,803,verified,verified,geometry_polygon_angle_sum,Tổng các góc trong của đa giác 6 cạnh là 720 độ.,False
+3277,task03_v5_norag_nocache_20261208,Level 3,geometry,True,"Trong sơ đồ, bốn vòng tròn có bán kính 1 với tâm $P$, $Q$, $R$, và $S$ tiếp xúc với nhau và với các cạnh của $\triangle ABC$, như hình dưới. 
+
+Độ đo bằng độ của góc nhỏ nhất trong tam giác $PQS$ là bao nhiêu?",30^\circ,30^\circ,True,True,PASS,exact,"{""left"": ""30"", ""right"": ""30"", ""left_meta"": {""raw"": ""30^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""30^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,66.51,"Vì $PQ=PS=1$ và $QS=2$, $\triangle PQS$ là một tam giác vuông 30-60-90. Góc nhỏ nhất, $\angle PSQ$, có độ đo $30^\circ$.
+
+$\boxed{30^\circ}$",,False,hard,834,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3278,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Trong tam giác, $\angle A=\angle B$. Giá trị của $x$ là bao nhiêu?",3,2,False,False,FAIL,numeric,"{""left"": ""2"", ""right"": ""3"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 2.0, ""right_value"": 3.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,17.65,"Vì $\angle A = \angle B$, chúng ta biết rằng $\triangle ABC$ là tam giác cân. Do đó, $AC=BC$. Chúng ta biết rằng $AC=3x+1$ và $BC=5x-3$. Thiết lập hai độ dài này bằng nhau và giải cho $x$, chúng ta có $3x+1=5x-3$, hoặc $x=\boxed{2}$.
+
+$\boxed{2}$",,False,hard,817,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3282,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Nếu thể tích của một hình cầu được inscribed trong một hình lập phương là $\frac{\pi}{6}$ cubic inches, thì số cubic inches trong thể tích của hình lập phương là gì?",1,1,True,True,PASS,exact,"{""left"": ""1"", ""right"": ""1"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.18,"Hãy để $s$ là độ dài cạnh của khối lập phương.  Khi đó, bán kính của hình cầu là $s/2$, vì vậy thể tích của hình cầu là $\frac{4}{3}\pi (s/2)^3 = \frac{\pi s^3}{6}$.  Thiết lập biểu thức này bằng $\frac{\pi}{6}$, chúng ta có $s^3 = 1$, vì vậy $s = 1$.  Do đó, thể tích của khối lập phương là $1^3 = 1$ inch khối.
+
+$\boxed{1}$",,False,hard,867,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3307,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Một chiếc bình hình trụ cao 8 cm và có bán kính 3 cm. Cần bao nhiêu chiếc bình như vậy chứa nước để lấp đầy một bồn chứa hình cầu có bán kính 6 cm?,4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.99,"Thể tích của một hình trụ có bán kính $r$ và chiều cao $h$ là $\pi r^2 h$. Do đó, thể tích của một chiếc bình là $\pi \cdot 3^2 \cdot 8 = 72\pi$ cm khối.
+
+Thể tích của một hình cầu có bán kính $r$ là $\frac{4}{3} \pi r^3$. Do đó, thể tích của bồn chứa là $\frac{4}{3} \pi \cdot 6^3 = 288\pi$ cm khối.
+
+Vì vậy, chúng ta cần $\frac{288\pi}{72\pi} = 4$ chiếc bình để chứa đầy bồn chứa.
+
+$\boxed{4}$",,False,easy,907,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3313,task03_v5_norag_nocache_20261208,Level 3,geometry,True,"Một vòng tròn đơn vị có tâm tại $(5,0)$ và một vòng tròn thứ hai với bán kính $2$ đơn vị có tâm tại $(11,0)$ như hình dưới. Một tiếp tuyến nội chung của các vòng tròn cắt trục $x$ tại $Q(a,0)$. Giá trị của $a$ là bao nhiêu?",7,\frac{11}{3},False,False,FAIL,numeric,"{""left"": ""\\frac{11}{3}"", ""right"": ""7"", ""left_meta"": {""raw"": ""\\frac{11}{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 3.6666666666666665, ""right_value"": 7.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,25.42,"Hãy để $P$ là điểm tiếp xúc của tiếp tuyến chung, như được hiển thị.  Vì $PQ$ là tiếp tuyến, $PQ$ vuông góc với bán kính của vòng tròn thứ nhất, $OP$.  Vì các vòng tròn là tương tự, $PQ$ cũng vuông góc với bán kính của vòng tròn thứ hai, $O'P'$.  Do đó, tam giác $POQ$ và tam giác $PO'Q$ là tam giác tương tự.
+
+[asy]
+unitsize(0.35 cm);
+
+pair O, O', P, P', Q;
+
+O = (5,0);
+O' = (11,0);
+P = (7,4);
+P' = (9,4);
+Q = (3,0);
+
+draw(Circle(O,1));
+draw(Circle(O',2));
+draw((0,0)--(12,0));
+draw((O)--(P)--(O')--cycle);
+draw((P)--(P')--(O)--cycle);
+
+label(""$O$"", O, S);
+label(""$O'$"", O', S);
+label(""$P$"", P, N);
+label(""$P'$"", P', N);
+label(""$Q$"", Q, S);
+label(""$x$"",(12,0),S);
+[/asy]
+
+Vì các tam giác là tương tự, chúng ta có $\frac{OQ}{O'Q} = \frac{OP}{O'P'}$.  Vì $OQ = a$ và $O'Q = 11 - a$, chúng ta có $\frac{a}{11 - a} = \frac{1}{2}$.  Giải, chúng ta tìm thấy $a = \boxed{\frac{11}{3}}$.
+
+$\boxed{\frac{11}{3}}$",,False,hard,1165,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3323,task03_v5_norag_nocache_20261208,Level 2,geometry,True,"Mỗi một trong những vòng tròn nhỏ trong hình có bán kính một. Vòng tròn bên trong cùng tiếp xúc với sáu vòng tròn bao quanh nó, và mỗi một trong số những vòng tròn đó tiếp xúc với vòng tròn lớn và với các vòng tròn nhỏ lân cận. Tìm diện tích của vùng bóng.",2\pi,2\pi,True,True,PASS,exact,"{""left"": ""2\\pi"", ""right"": ""2\\pi"", ""left_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,30.42,"Hãy để $O$ là tâm của vòng tròn lớn, và hãy để $A$ và $B$ là các điểm trên vòng tròn lớn sao cho $OA$ và $OB$ là các tiếp tuyến của vòng tròn nhỏ.  Hãy để $C$ là tâm của một trong những vòng tròn nhỏ bao quanh vòng tròn nhỏ ở giữa.  Vì $OA$ và $OB$ là các tiếp tuyến của vòng tròn nhỏ, chúng là vuông góc với bán kính của vòng tròn nhỏ tại điểm tiếp xúc.  Do đó, $\triangle OAC$ là một tam giác vuông.  Vì $OA$ là một tiếp tuyến của vòng tròn lớn, $OA$ cũng là một đường kính của vòng tròn đó, và $OA = 2$.  Vì $AC = 1$, chúng ta có thể sử dụng định lý Pythagorean để tìm $OC$:
+\[OC = \sqrt{OA^2 - AC^2} = \sqrt{2^2 - 1^2} = \sqrt{3}.\]Vì $C$ là tâm của một vòng tròn nhỏ bao quanh vòng tròn nhỏ ở giữa, $OC$ cũng là bán kính của vòng tròn nhỏ đó.  Do đó, diện tích của vùng bóng là
+\[\pi (OC^2 - 1^2) = \pi (3 - 1) = 2\pi.\]
+
+$\boxed{2\pi}$",,False,hard,1086,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3327,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.",22^\circ,22^\circ,True,True,PASS,exact,"{""left"": ""22"", ""right"": ""22"", ""left_meta"": {""raw"": ""22^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""22^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,29.03,"Vì $O$ là tâm của đường tròn ngoại tiếp tam giác $ABC$, $OA=OB=OC$.  Do đó, $\triangle AOB$ là tam giác cân với $OA=OB$.  Vì $\angle A=68^\circ$, $\angle BAO=68^\circ$.  Vì $\triangle AOB$ là tam giác cân, $\angle OBA=\angle BAO=68^\circ$.  Vì tổng của các góc trong một tam giác là $180^\circ$, $\angle AOB=180^\circ-68^\circ-68^\circ=44^\circ$.  Vì $O$ là tâm của đường tròn ngoại tiếp tam giác $ABC$, $\angle OBC=\frac{1}{2}\angle AOB=\frac{1}{2}(44^\circ)=22^\circ$.
+
+$\boxed{22^\circ}$",,False,hard,939,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3330,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Trong tam giác $ABC$, $\angle BAC = 72^\circ$. Vòng tròn nội tiếp của tam giác $ABC$ tiếp xúc với các cạnh $BC$, $AC$, và $AB$ tại $D$, $E$, và $F$ tương ứng. Tìm $\angle EDF$ theo độ.",54^\circ,\text{Không đủ thông tin để xác định góc } \angle FDE.,False,False,UNPARSEABLE,unparseable,"{""left"": ""\\text{Không đủ thông tin để xác định góc } \\angle FDE."", ""right"": ""54"", ""left_meta"": {""raw"": ""\\text{Không đủ thông tin để xác định góc } \\angle FDE."", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""54^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""reason"": ""unparseable""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,44.22,"Vì $DF$ và $DE$ là các tiếp tuyến đến vòng tròn nội tiếp, chúng ta có $\angle DFE = \angle DEF = 90^\circ$. Ngoài ra, $\angle FDE = 180^\circ - \angle DFE - \angle DEF = 180^\circ - 90^\circ - 90^\circ = 0^\circ$. Tuy nhiên, điều này không hợp lý vì $\triangle DEF$ là một tam giác. Do đó, chúng ta phải có một lỗi trong suy luận của mình.
+
+Lỗi của chúng ta là khi chúng ta giả định rằng $\angle FDE = 180^\circ - \angle DFE - \angle DEF$. Điều này chỉ đúng nếu $\triangle DEF$ là một tam giác, nhưng chúng ta không biết liệu nó có phải là một tam giác hay không. Thay vào đó, chúng ta nên nhận ra rằng $\triangle DEF$ là một tam giác vuông, và $\angle FDE$ là một góc nhọn. Do đó, chúng ta không thể suy luận rằng $\angle FDE = 180^\circ - \angle DFE - \angle DEF$.
+
+Thay vào đó, chúng ta nên nhận ra rằng $\angle DEF = \angle DFE = 90^\circ$, và $\angle FDE$ là một góc nhọn. Do đó, $\angle FDE < 90^\circ$, và chúng ta không thể xác định chính xác giá trị của $\angle FDE$ chỉ dựa trên thông tin đã cho. Thông tin đã cho không đủ để giải quyết bài toán.
+
+$\boxed{\text{Không đủ thông tin để xác định góc } \angle FDE.}$",,False,hard,1129,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3336,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Tam giác $AXY$ tương tự với tam giác $ZBC$. Nếu $AX = 6$ cm, $ZB = 18$ cm và $ZC = 63$ cm, thì độ dài của đoạn $AY$ là bao nhiêu centimet?",21,21,True,True,PASS,exact,"{""left"": ""21"", ""right"": ""21"", ""left_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,11.54,"Vì $\triangle AXY \sim \triangle ZBC$, chúng ta có $\frac{AY}{ZC} = \frac{AX}{ZB}$. Thay thế các giá trị đã biết vào phương trình này, chúng ta có $\frac{AY}{63} = \frac{6}{18}$. Giải phương trình này, chúng ta tìm thấy $AY = 21$ cm.
+
+$\boxed{21}$",,False,hard,850,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3337,task03_v5_norag_nocache_20261208,Level 3,geometry,False,"Trong $\triangle{RST}$, như hình, $\sin{R}=\frac{2}{5}$. Vậy $\sin{T}$ là gì?",\frac{\sqrt{21}}{5},\frac{\sqrt{21}}{5},True,True,PASS,exact,"{""left"": ""\\frac{\\sqrt{21}}{5}"", ""right"": ""\\frac{\\sqrt{21}}{5}"", ""left_meta"": {""raw"": ""\\frac{\\sqrt{21}}{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{\\sqrt{21}}{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,3.59,"Vì $\sin{R}=\frac{2}{5}$, chúng ta có thể nghĩ về $\triangle{RST}$ như một tam giác vuông với cạnh đối diện với góc $R$ có độ dài 2 đơn vị và cạnh đối diện với góc $S$ có độ dài 5 đơn vị.  Cạnh còn lại, $ST$, do đó, có độ dài $\sqrt{5^2-2^2}=\sqrt{21}$ đơn vị.  Vì vậy, $\sin{T}=\frac{\sqrt{21}}{5}$.
+
+$\boxed{\frac{\sqrt{21}}{5}}$",,False,easy,866,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3345,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Trong $\triangle ABC$, giá trị của $x + y$ là bao nhiêu?",90,100^\circ,False,False,FAIL,numeric,"{""left"": ""100"", ""right"": ""90"", ""left_meta"": {""raw"": ""100^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""90"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 100.0, ""right_value"": 90.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,1.95,"Vì $\angle BAC + \angle ABC + \angle ACB = 180^\circ$, chúng ta có $x + y + 80^\circ = 180^\circ$, điều này ngụ ý $x + y = 100^\circ$.
+
+$\boxed{100^\circ}$",,False,easy,789,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3352,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Các biện pháp của các phía của một tam giác là 7, 24 và 25. Diện tích của tam giác là gì?",84,84,True,True,PASS,exact,"{""left"": ""84"", ""right"": ""84"", ""left_meta"": {""raw"": ""84"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""84"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,7.69,"Vì $7^2+24^2=25^2$, tam giác là một tam giác vuông.  Diện tích của tam giác là $\frac{1}{2}(7)(24)=84$.
+
+$\boxed{84}$",,False,hard,787,verified,verified,geometry_triangle_area_heron,"Tam giác có ba cạnh 7, 24, 25 có diện tích 84.",False
+3355,task03_v5_norag_nocache_20261208,Level 1,geometry,False,"Tam giác $ABC$ tương tự như tam giác $XYZ$ với cạnh $AB$ có độ dài 4 đơn vị, cạnh $BC$ có độ dài 6 đơn vị và cạnh $XY$ có độ dài 14 đơn vị. Độ dài của cạnh $YZ$ là bao nhiêu?",21,21,True,True,PASS,exact,"{""left"": ""21"", ""right"": ""21"", ""left_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,14.69,"Tỷ lệ giữa các cạnh tương ứng của hai tam giác tương tự là như nhau. Do đó, chúng ta có thể thiết lập tỷ lệ: $\frac{YZ}{BC}=\frac{XY}{AB}$. Thay các giá trị đã biết vào tỷ lệ này, chúng ta có: $\frac{YZ}{6}=\frac{14}{4}$. Nhân cả hai vế với 6, chúng ta tìm thấy $YZ=\frac{14}{4}\cdot6=21$.
+
+$\boxed{21}$",,False,hard,876,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3362,task03_v5_norag_nocache_20261208,Level 5,geometry,False,Tam giác $ABC$ có $AB=BC=5$ và $AC=6$. Hãy để $E$ là chân của độ cao từ $B$ đến $\overline{AC}$ và để $D$ là chân của độ cao từ $A$ đến $\overline{BC}$. Tính diện tích của tam giác $DEC$.,\frac{108}{25},\frac{125}{484},False,False,FAIL,numeric,"{""left"": ""\\frac{125}{484}"", ""right"": ""\\frac{108}{25}"", ""left_meta"": {""raw"": ""\\frac{125}{484}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\frac{108}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.25826446280991733, ""right_value"": 4.32, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,18.34,"Vì $AB=BC$, $\angle BAC=\angle BCA$. Vì $DE$ song song với $AC$, $\angle DEC=\angle BAC$. Vì $DE$ song song với $AC$, $\angle CDE=\angle BCA$. Do đó, $\triangle DEC$ tương tự với $\triangle ABC$.
+
+Hãy để $x=CD$ và $y=CE$. Vì $DE$ song song với $AC$, $x+y=BC=5$. Ngoài ra, $x/AB=CD/BC=CE/AC=y/AC$, vì vậy $x/5=x/5=y/6$. Giải, chúng ta tìm thấy $x=25/22$ và $y=15/22$. Do đó, $DE=20/22=10/11$, vì vậy diện tích của $\triangle DEC$ là $\frac{1}{2}\cdot \frac{10}{11}\cdot \frac{25}{22}=\boxed{\frac{125}{484}}$.
+
+$\boxed{\frac{125}{484}}$",,False,hard,1015,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3366,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Chúng ta có một tam giác $\triangle ABC$ sao cho $AB = 6,$ $BC = 8,$ và $CA = 10.$ Nếu $AD$ là một phân giác góc sao cho $D$ nằm trên $BC,$ thì tìm giá trị của $AD^2.$",45,\frac{192}{5},False,False,FAIL,numeric,"{""left"": ""\\frac{192}{5}"", ""right"": ""45"", ""left_meta"": {""raw"": ""\\frac{192}{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""45"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 38.4, ""right_value"": 45.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,20.04,"Vì $6^2 + 8^2 = 36 + 64 = 100 = 10^2,$ tam giác $ABC$ là một tam giác vuông với $\angle A = 90^\circ.$
+
+[asy]
+unitsize(0.3 cm);
+
+pair A, B, C, D;
+
+A = (0,6);
+B = (0,0);
+C = (8,0);
+D = (8,3);
+
+draw(A--B--C--cycle);
+draw(A--D);
+
+label(""$A$"", A, NW);
+label(""$B$"", B, SW);
+label(""$C$"", C, SE);
+label(""$D$"", D, SE);
+[/asy]
+
+Vì $AD$ là phân giác góc, $\angle BAD = \angle CAD = 45^\circ.$  Sau đó
+\begin{align*}
+AD^2 &= AB^2 + BD^2 - 2 \cdot AB \cdot BD \cdot \cos \angle ABD \\
+&= 6^2 + BD^2 - 2 \cdot 6 \cdot BD \cdot \frac{8}{10} \\
+&= BD^2 - \frac{24}{5} \cdot BD + 36.
+\end{align*}Ngoài ra, theo Định lý Phân giác, $\frac{BD}{DC} = \frac{AB}{AC} = \frac{6}{10} = \frac{3}{5}.$  Vì $BD + DC = BC = 8,$ $BD = 3,$ nên
+\[AD^2 = 3^2 - \frac{24}{5} \cdot 3 + 36 = \boxed{\frac{192}{5}}.\]
+
+$\boxed{\frac{192}{5}}$",,False,hard,1154,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3367,task03_v5_norag_nocache_20261208,Level 1,geometry,True,"Trong sơ đồ, tâm của đường tròn là $O.$ Diện tích của vùng bóng là $20\%$ của diện tích của đường tròn. Giá trị của $x$ là bao nhiêu?",72,\frac{1}{5},False,False,FAIL,numeric,"{""left"": ""\\frac{1}{5}"", ""right"": ""72"", ""left_meta"": {""raw"": ""\\frac{1}{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""72"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.2, ""right_value"": 72.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.24,"Diện tích của vùng bóng là diện tích của nửa hình tròn trừ đi diện tích của phần hình tròn bị bóng, vì vậy $20\%(A)=\frac{1}{2}\pi r^2 - x\left(\frac{1}{2}\pi r^2\right),$ trong đó $A$ là diện tích của toàn bộ hình tròn. Giải cho $x$ cho kết quả $x=\frac{1}{5}=\boxed{\frac{1}{5}}.$
+
+$\boxed{\frac{1}{5}}$",,False,hard,861,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3372,task03_v5_norag_nocache_20261208,Level 5,geometry,False,Có bao nhiêu giá trị của $x$ với $0^\circ \le x < 990^\circ$ thỏa mãn $\sin x = -0.31$?,5,6,False,False,FAIL,numeric,"{""left"": ""6"", ""right"": ""5"", ""left_meta"": {""raw"": ""6"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 6.0, ""right_value"": 5.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,4.51,"Trong khoảng $0^\circ \le x < 360^\circ$, có 2 giá trị của $x$ thỏa mãn $\sin x = -0.31$.
+
+Trong khoảng $360^\circ \le x < 720^\circ$, có 2 giá trị của $x$ thỏa mãn $\sin x = -0.31$.
+
+Trong khoảng $720^\circ \le x < 990^\circ$, có 2 giá trị của $x$ thỏa mãn $\sin x = -0.31$.
+
+Vì vậy, tổng cộng có $2 + 2 + 2 = 6$ giá trị của $x$ thỏa mãn $\sin x = -0.31$.
+
+$\boxed{6}$",,False,easy,911,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3375,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Bát giác $ABCDEFGH$ là đều góc. Biết rằng $AB=1$, $BC=2$, $CD=3$, $DE=4$, và $EF=FG=2$, tính chu vi của bát giác.",20+\sqrt{2},21,False,False,FAIL,numeric,"{""left"": ""21"", ""right"": ""20+\\sqrt{2}"", ""left_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""20+\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 21.0, ""right_value"": 21.414213562373096, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.08,"Vì bát giác là đều góc, các góc nội tiếp chắn các cung bằng nhau. Do đó, các cạnh đối diện nhau phải bằng nhau. Vì $AB=1$, $CD=3$, và $BC=2$, $EF=FG=2$, chúng ta có $DE=4$ và $HI=4$. Do đó, chu vi của bát giác là $1+2+3+4+2+4+1+4=21$.
+
+$\boxed{21}$",,False,easy,859,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3381,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Hai vòng tròn tiếp xúc ngoài nhau mỗi vòng tròn có bán kính 1 đơn vị. Mỗi vòng tròn tiếp xúc với ba cạnh của hình chữ nhật. Tìm diện tích của vùng bóng. Biểu thị câu trả lời của bạn dưới dạng $\pi$.,8-2\pi,4-\pi,False,False,FAIL,numeric,"{""left"": ""4-\\pi"", ""right"": ""8-2\\pi"", ""left_meta"": {""raw"": ""4-\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8-2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.8584073464102068, ""right_value"": 1.7168146928204135, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,51.41,"Hãy để $A$ và $B$ là tâm của hai vòng tròn. Vì các vòng tròn tiếp xúc ngoài nhau, $AB=2$. Hãy để $C$ và $D$ là giao điểm của hai vòng tròn với nhau. Vì các vòng tròn có bán kính 1, $AC=AD=BC=BD=1$. Vì các tam giác $ACD$ và $ABD$ là tam giác cân, $CD$ và $AB$ là đường cao của các tam giác này. Vì $ABCD$ là một hình bình hành, $ABCD$ là một hình chữ nhật. Vì $AB=2$ và $AC=1$, $AD=1$, $ABCD$ là một hình vuông với độ dài cạnh $2$. Diện tích của vùng bóng là diện tích của hình vuông trừ đi diện tích của hai nửa vòng tròn, hoặc $2^2-2\cdot \frac{1}{2}\cdot \pi \cdot 1^2=4-\pi$ đơn vị vuông.
+
+$\boxed{4-\pi}$",,False,hard,990,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3387,task03_v5_norag_nocache_20261208,Level 3,geometry,False,Tính $\tan 240^\circ$.,\sqrt{3},\sqrt{3},True,True,PASS,exact,"{""left"": ""\\sqrt{3}"", ""right"": ""\\sqrt{3}"", ""left_meta"": {""raw"": ""\\sqrt{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\sqrt{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,2.27,"Chúng ta có thể viết 
+\[\tan 240^\circ = \tan (180^\circ + 60^\circ).\]Vì $\tan (180^\circ + x) = \tan x,$ chúng ta có $\tan 240^\circ = \tan 60^\circ = \boxed{\sqrt{3}}.$
+
+$\boxed{\sqrt{3}}$",,False,easy,798,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3397,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?",\sqrt{34},5\sqrt{2},False,False,FAIL,numeric,"{""left"": ""5\\sqrt{2}"", ""right"": ""\\sqrt{34}"", ""left_meta"": {""raw"": ""5\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""\\sqrt{34}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 7.0710678118654755, ""right_value"": 5.830951894845301, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,38.51,"Hãy để $E$ là chân của đường vuông góc từ $P$ đến $\overline{AB}$, vì vậy $PE$ là đường vuông góc.  Sau đó theo định lý Pythagoras, $PE=\sqrt{PA^2+PB^2}=\sqrt{3^2+4^2}=5$.
+
+[asy]
+unitsize(0.3cm);
+pair A,B,C,D,P,E;
+A=(0,0);
+B=(5,0);
+C=(5,5);
+D=(0,5);
+P=(3,4);
+E=(3,0);
+draw(A--B--C--D--cycle);
+draw(P--A);
+draw(P--B);
+draw(P--E);
+label(""$A$"",A,SW);
+label(""$B$"",B,SE);
+label(""$C$"",C,NE);
+label(""$D$"",D,NW);
+label(""$P$"",P,NE);
+label(""$E$"",E,S);
+[/asy]
+
+Vì $ABCD$ là một hình vuông, $AB=BC=CD=DA=5$.  Vì $PE$ là đường vuông góc, $PE$ song song với $BC$, vì vậy $PECD$ là một hình chữ nhật.  Do đó, $PD=\sqrt{PE^2+CD^2}=\sqrt{5^2+5^2}=5\sqrt{2}$.
+
+$\boxed{5\sqrt{2}}$",,False,hard,1051,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3407,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Hình thoi $ABCD$ tương tự với hình thoi $BFDE$. Diện tích của hình thoi $ABCD$ là 24, và $\angle BAD=60^\circ$. Diện tích của hình thoi $BFDE$ là bao nhiêu?",8,2\sqrt{3},False,False,FAIL,numeric,"{""left"": ""2\\sqrt{3}"", ""right"": ""8"", ""left_meta"": {""raw"": ""2\\sqrt{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 3.4641016151377544, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,31.33,"Hãy để $s$ là độ dài của một cạnh của hình thoi $ABCD$.  Vì $\angle BAD=60^\circ$, $\triangle ABD$ là một tam giác đều.  Diện tích của hình thoi $ABCD$ là $\frac{1}{2}s^2\sin 60^\circ=\frac{1}{2}s^2\cdot\frac{\sqrt{3}}{2}=\frac{s^2\sqrt{3}}{4}$.  Thiết lập biểu thức này bằng 24, chúng ta có $\frac{s^2\sqrt{3}}{4}=24$, vì vậy $s^2=32$.
+
+Hãy để $t$ là độ dài của một cạnh của hình thoi $BFDE$.  Vì $\triangle BDF$ là một tam giác đều, diện tích của hình thoi $BFDE$ là $\frac{1}{2}t^2\sin 60^\circ=\frac{t^2\sqrt{3}}{4}$.  Vì hình thoi $ABCD$ tương tự với hình thoi $BFDE$, chúng ta có $\frac{t}{s}=\frac{BD}{AC}$.  Vì $BD=AB$ và $AC=2AB$, chúng ta có $\frac{t}{s}=\frac{1}{2}$, vì vậy $t=\frac{s}{2}$.  Thay thế điều này vào diện tích của hình thoi $BFDE$, chúng ta có $\frac{t^2\sqrt{3}}{4}=\frac{\left(\frac{s}{2}\right)^2\sqrt{3}}{4}=\frac{s^2\sqrt{3}}{16}$.  Thay thế $s^2=32$ vào, chúng ta có $\frac{s^2\sqrt{3}}{16}=\frac{32\sqrt{3}}{16}=2\sqrt{3}$.
+
+$\boxed{2\sqrt{3}}$",,False,hard,1195,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3416,task03_v5_norag_nocache_20261208,Level 3,geometry,False,Một ngũ giác đều được quay ngược chiều kim đồng hồ quanh tâm của nó. Số độ tối thiểu nó phải được quay cho đến khi nó trùng với vị trí ban đầu của nó là bao nhiêu?,72,360^\circ,False,False,FAIL,numeric,"{""left"": ""360"", ""right"": ""72"", ""left_meta"": {""raw"": ""360^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""right_meta"": {""raw"": ""72"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 360.0, ""right_value"": 72.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,35.69,"Một ngũ giác đều có 5 cạnh. Khi quay một góc $72^\circ$ (bằng $360^\circ/5$), một cạnh của ngũ giác sẽ nằm trên vị trí của cạnh kề nó. Do đó, để một ngũ giác đều quay ngược chiều kim đồng hồ quanh tâm của nó và trùng với vị trí ban đầu của nó, nó phải quay $72^\circ \times 5 = 360^\circ$.
+
+$\boxed{360^\circ}$",,False,easy,856,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False
+3418,task03_v5_norag_nocache_20261208,Level 5,geometry,False,"Các cạnh của một tam giác có diện tích dương có độ dài 4, 6 và $x$. Các cạnh của một tam giác thứ hai có diện tích dương có độ dài 4, 6 và $y$. Số dương nhỏ nhất nào là $\textbf{không}$ phải là một giá trị có thể của $|x-y|$?",8,1,False,False,FAIL,numeric,"{""left"": ""1"", ""right"": ""8"", ""left_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 1.0, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,13.39,"Bằng bất đẳng thức tam giác, chúng ta có $x \le 10$ và $y \ge 2.$  Do đó, $|x-y| \ge 2.$
+
+Ngoài ra, bằng bất đẳng thức tam giác, chúng ta có $x \ge 2$ và $y \le 10.$  Do đó, $|x-y| \le 8.$
+
+Vì $|x-y|$ có thể nhận bất kỳ giá trị nguyên từ 2 đến 8, giá trị dương nhỏ nhất không thể nhận được là $1.$
+
+$\boxed{1}$",,False,hard,902,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3419,task03_v5_norag_nocache_20261208,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. 
+
+ 
+
+Diện tích của nửa hình tròn có tâm $K$ là bao nhiêu?",1250\pi,2288 \pi,False,False,FAIL,numeric,"{""left"": ""2288 \\pi"", ""right"": ""1250\\pi"", ""left_meta"": {""raw"": ""2288 \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""1250\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 7187.963991413447, ""right_value"": 3926.9908169872415, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,8.18,"Vì $OC = 32$ và $CB = 36$, $OB = OC + CB = 32 + 36 = 68$. Vì $O$ là tâm của nửa hình tròn, $OB$ là bán kính của nửa hình tròn đó. Do đó, diện tích của nửa hình tròn là $\frac{1}{2} \pi (68)^2 = 2288 \pi$.
+
+$\boxed{2288 \pi}$",,False,hard,867,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3422,task03_v5_norag_nocache_20261208,Level 2,geometry,True,"Ba tam giác cân đồng dạng $DAO,$ $AOB,$ và $OBC$ có $AD=AO=OB=BC=10$ và $AB=DO=OC=12.$ Những tam giác này được sắp xếp để tạo thành hình thang $ABCD,$ như được hiển thị. Điểm $P$ nằm trên cạnh $AB$ sao cho $OP$ vuông góc với $AB.$ Độ dài của $OP$ là bao nhiêu?",8,5,False,False,FAIL,numeric,"{""left"": ""5"", ""right"": ""8"", ""left_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 5.0, ""right_value"": 8.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,25.82,"Vì $DAO$ và $AOB$ là các tam giác cân, thì $DO=DA=10$ và $AO=OB=10.$  Do đó, $AB=DO=12.$
+
+[asy]
+unitsize(0.8 cm);
+
+pair A, B, C, D, O, P;
+
+A = (0,10);
+B = (12,0);
+C = (0,-10);
+D = (-12,0);
+O = (0,0);
+P = (6,0);
+
+draw(A--B--C--D--cycle);
+draw(A--O--B);
+draw(D--O--C);
+
+label(""$A$"", A, N);
+label(""$B$"", B, E);
+label(""$C$"", C, S);
+label(""$D$"", D, W);
+label(""$O$"", O, N);
+label(""$P$"", P, N);
+draw(rightanglemark(O,P,P,2.5), red);
+[/asy]
+
+Tam giác $ABO$ là một tam giác $30-60-90,$ vì vậy $OP = \frac{1}{2} \cdot 10 = 5.$
+
+$\boxed{5}$",,False,hard,1052,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3425,task03_v5_norag_nocache_20261208,Level 2,geometry,False,Mean của các biện pháp của ba góc ngoài của một tam giác là gì nếu hai trong số các góc trong có các biện pháp của 63 và 78 độ?,120^\circ,123,False,False,FAIL,numeric,"{""left"": ""123"", ""right"": ""120"", ""left_meta"": {""raw"": ""123"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""120^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle""}, ""left_value"": 123.0, ""right_value"": 120.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,12.71,"Tổng của các góc trong của một tam giác là 180 độ. Do đó, tổng của các góc ngoài của một tam giác là $180^\circ(3)-63^\circ-78^\circ=369^\circ$. Các giá trị trung bình của các góc ngoài là $\frac{369^\circ}{3}=123$ độ.
+
+$\boxed{123}$",,False,hard,826,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False
+3434,task03_v5_norag_nocache_20261208,Level 4,geometry,False,"Nếu độ đo弧 của một đường tròn tăng lên $20\%$ và bán kính của đường tròn tăng lên $25\%$, thì độ dài của弧 tăng lên bao nhiêu phần trăm?",50,25\%,False,False,FAIL,numeric,"{""left"": ""25\\%"", ""right"": ""50"", ""left_meta"": {""raw"": ""25\\%"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""right_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null}, ""left_value"": 0.25, ""right_value"": 50.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",local,Qwen3-4B-math-v5-merged-Q4_K_M,False,False,15.09,"Hãy để $s$ là độ dài của một cung của một đường tròn có bán kính $r$ và độ đo $\theta$ độ.  Sau đó $s = r\theta$, vì vậy nếu độ đo của cung tăng lên $20\%$ và bán kính tăng lên $25\%$, thì
+\[1.2s = 1.2r\theta = (1.25r)(\theta),\]nghĩa là độ dài của cung tăng lên $25\%$.
+
+$\boxed{25\%}$",,False,hard,870,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False

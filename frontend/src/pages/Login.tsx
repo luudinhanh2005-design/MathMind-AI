@@ -80,6 +80,11 @@ export default function Login() {
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
+              <div className="mt-2 text-right">
+                <Link to="/forgot-password" className="text-xs text-primary-600 dark:text-primary-400 hover:underline">
+                  Quên mật khẩu?
+                </Link>
+              </div>
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full py-3">
               {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Đang đăng nhập...</> : "Đăng nhập"}

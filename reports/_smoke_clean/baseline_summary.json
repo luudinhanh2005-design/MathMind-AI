@@ -1,0 +1,514 @@
+{
+  "generated_from": "data\\evaluation\\runs\\smoke_verify",
+  "source_report": {
+    "run_id": "smoke_verify",
+    "run_dir": "D:\\MathMind-AI\\data\\evaluation\\runs\\smoke_verify",
+    "eval_csv": "data\\evaluation\\rag_eval_geometry.csv",
+    "eval_csv_sha256": "37f24dc5a7bf278b125152a3734e412868913fe04066fb2b227bd803f11b5c1f",
+    "server": {
+      "id": "local",
+      "size": 2491323904,
+      "ftype": "Q4_K - Medium",
+      "path": null,
+      "url": "http://127.0.0.1:8381/v1/models"
+    },
+    "gguf_model_path": "D:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "model_name": "Qwen3-4B-math-v5-merged-Q4_K_M",
+    "providers_arg": [
+      "local"
+    ],
+    "answer_equivalence": {
+      "max_decimals": 8,
+      "rtol": 1e-09,
+      "allow_unitless": true,
+      "allow_degrees": true
+    },
+    "evaluator": {
+      "pass": 0,
+      "fail": 2,
+      "unparseable": 0,
+      "methods": {
+        "numeric": 2
+      }
+    },
+    "legacy_accuracy": 0.0,
+    "evaluator_corrections": 0,
+    "evaluator_regressions": 0,
+    "latency_p50": 4.57,
+    "latency_p95": 5.4,
+    "num_questions": 2,
+    "num_evaluated": 2,
+    "num_errors": 0,
+    "use_rag": false,
+    "top_k": 8,
+    "workers": 1,
+    "git_commit": "ed34bac",
+    "prompt_version": "c9df9fa1",
+    "config": {
+      "provider": "local",
+      "fallbacks": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "mistral",
+        "cloudflare",
+        "qwen"
+      ],
+      "models": {
+        "groq": "openai/gpt-oss-120b",
+        "qwen": "qwen-plus",
+        "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "ollama": "qwen2.5:7b",
+        "gemini": "gemini-3.6-flash",
+        "mistral": "mistral-small-latest",
+        "cloudflare": "@cf/openai/gpt-oss-120b"
+      },
+      "top_k": 8,
+      "top_k_max": 16,
+      "min_score": 0.45,
+      "max_context_chars": 600,
+      "max_context_chars_hard": 900,
+      "hard_providers": [],
+      "auto_provider_order": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "mistral",
+        "cloudflare",
+        "qwen",
+        "ollama"
+      ],
+      "retrieval_only": "fallback",
+      "reasoning_effort": "auto (không gửi tham số)",
+      "reasoning_effort_hard": "high",
+      "self_consistency": false,
+      "self_consistency_n": 3,
+      "self_consistency_auto_hard": false,
+      "verify_enabled": true,
+      "verify_timeout": 5.0,
+      "provider_timeout": 30.0,
+      "verify_worker": "inline",
+      "solver_first_enabled": true,
+      "rag_gate_cosine": 0.55,
+      "rag_context_show_answers": false,
+      "solve_max_concurrency": 2,
+      "solve_deadline_s": 45.0,
+      "mode_max_tokens": {
+        "learn": 900,
+        "solve": 1800,
+        "hint": 350,
+        "practice": 900,
+        "check": 1000,
+        "challenge": 1200
+      },
+      "local_max_context": 12288,
+      "local_allow_download": false,
+      "local_backend": "gguf",
+      "local_gguf_model": "D:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+      "local_n_gpu_layers": -1,
+      "local_server_url": "http://127.0.0.1:8381",
+      "local_server_auto_start": true
+    },
+    "accuracy": 0.0,
+    "mean_latency": 4.57,
+    "cache_hit_rate": 0.0,
+    "rag_rate": 0.0,
+    "truncated": 0,
+    "total_tokens": 1962,
+    "verification": {
+      "verified": 0,
+      "failed": 0,
+      "unverified": 2,
+      "verified_rate": 0.0,
+      "failed_rate": 0.0,
+      "unverified_rate": 1.0,
+      "retried": 0,
+      "raw_false_negatives": 0,
+      "raw_false_negative_rate": 0.0,
+      "raw_false_negative_rate_correct": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "by_level": {
+      "Level 4": {
+        "n": 2,
+        "accuracy": 0.0,
+        "mean_latency": 4.57
+      }
+    },
+    "by_provider": {
+      "local": {
+        "n": 2,
+        "accuracy": 0.0
+      }
+    },
+    "by_difficulty": {
+      "hard": {
+        "n": 2,
+        "accuracy": 0.0,
+        "mean_latency": 4.57
+      }
+    },
+    "by_has_diagram": {
+      "no_diagram": {
+        "n": 1,
+        "accuracy": 0.0,
+        "unparseable": 0,
+        "mean_latency": 5.49
+      },
+      "has_diagram": {
+        "n": 1,
+        "accuracy": 0.0,
+        "unparseable": 0,
+        "mean_latency": 3.65
+      }
+    }
+  },
+  "derived": {
+    "accuracy": 0.0,
+    "num_evaluated": 2,
+    "num_errors": 0,
+    "evaluator_corrections": 0,
+    "evaluator_regressions": 0,
+    "by_level": {
+      "Level 4": {
+        "n": 2,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "by_category": {
+      "circle": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "triangle": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "by_has_diagram": {
+      "no_diagram": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "has_diagram": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "causes": {
+      "input_representation_candidate": 1,
+      "model_error": 1
+    },
+    "latency": {
+      "mean": 4.57,
+      "p50": 4.57,
+      "p95": 5.4,
+      "max": 5.49
+    },
+    "truncated": 0,
+    "verification": {
+      "unverified": 2
+    }
+  },
+  "evaluator_unit_tests": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "cases": [
+      {
+        "left": "106^\\circ",
+        "right": "106",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "exact",
+        "ok": true,
+        "note": "do = so",
+        "detail": {
+          "left": "106",
+          "right": "106"
+        }
+      },
+      {
+        "left": "80",
+        "right": "80^\\circ",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "exact",
+        "ok": true,
+        "note": "so = do",
+        "detail": {
+          "left": "80",
+          "right": "80"
+        }
+      },
+      {
+        "left": "0",
+        "right": "0^\\circ",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "exact",
+        "ok": true,
+        "note": "so = do",
+        "detail": {
+          "left": "0",
+          "right": "0"
+        }
+      },
+      {
+        "left": "\\sqrt{3}",
+        "right": "1.7320508",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "rounded_decimal",
+        "ok": true,
+        "note": "can bac 2 ~ so thap phan",
+        "detail": {
+          "left": "\\sqrt{3}",
+          "right": "1.7320508",
+          "left_value": 1.7320508075688772,
+          "right_value": 1.7320508,
+          "decimals": [
+            null,
+            7
+          ],
+          "rounded_to": 7
+        }
+      },
+      {
+        "left": "25\\pi",
+        "right": "78.5398",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "rounded_decimal",
+        "ok": true,
+        "note": "pi ~ so thap phan",
+        "detail": {
+          "left": "25\\pi",
+          "right": "78.5398",
+          "left_value": 78.53981633974483,
+          "right_value": 78.5398,
+          "decimals": [
+            null,
+            4
+          ],
+          "rounded_to": 4
+        }
+      },
+      {
+        "left": "\\sqrt{34}",
+        "right": "5.83",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "rounded_decimal",
+        "ok": true,
+        "note": "can bac 2 ~ so thap phan",
+        "detail": {
+          "left": "\\sqrt{34}",
+          "right": "5.83",
+          "left_value": 5.830951894845301,
+          "right_value": 5.83,
+          "decimals": [
+            null,
+            2
+          ],
+          "rounded_to": 2
+        }
+      },
+      {
+        "left": "40",
+        "right": "40 cm",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "exact",
+        "ok": true,
+        "note": "bo don vi",
+        "detail": {
+          "left": "40",
+          "right": "40"
+        }
+      },
+      {
+        "left": "\\frac{5}{16}",
+        "right": "0.3125",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "symbolic",
+        "ok": true,
+        "note": "phan so = so thap phan",
+        "detail": {
+          "left": "\\frac{5}{16}",
+          "right": "0.3125"
+        }
+      },
+      {
+        "left": "(\\tfrac{27}{8}, \\tfrac{15}{8})",
+        "right": "(3.375, 1.875)",
+        "expected": "PASS",
+        "actual": "PASS",
+        "method": "elements",
+        "ok": true,
+        "note": "cap so",
+        "detail": {
+          "left": "(\\tfrac{27}{8}, \\tfrac{15}{8})",
+          "right": "(3.375, 1.875)"
+        }
+      },
+      {
+        "left": "\\sqrt{3}",
+        "right": "-\\sqrt{3}",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "numeric",
+        "ok": true,
+        "note": "sai dau",
+        "detail": {
+          "left": "\\sqrt{3}",
+          "right": "-\\sqrt{3}",
+          "left_value": 1.7320508075688772,
+          "right_value": -1.7320508075688772,
+          "decimals": [
+            null,
+            null
+          ],
+          "reason": "numeric_not_equal"
+        }
+      },
+      {
+        "left": "40",
+        "right": "40.01",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "numeric",
+        "ok": true,
+        "note": "lam tron sai",
+        "detail": {
+          "left": "40",
+          "right": "40.01",
+          "left_value": 40.0,
+          "right_value": 40.01,
+          "decimals": [
+            null,
+            2
+          ],
+          "reason": "numeric_not_equal"
+        }
+      },
+      {
+        "left": "\\sqrt{34}",
+        "right": "5.9",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "numeric",
+        "ok": true,
+        "note": "lam tron sai",
+        "detail": {
+          "left": "\\sqrt{34}",
+          "right": "5.9",
+          "left_value": 5.830951894845301,
+          "right_value": 5.9,
+          "decimals": [
+            null,
+            1
+          ],
+          "reason": "numeric_not_equal"
+        }
+      },
+      {
+        "left": "40 cm",
+        "right": "40 m",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "unit_conflict",
+        "ok": true,
+        "note": "sai don vi",
+        "detail": {
+          "left": "40",
+          "right": "40",
+          "reason": "unit_mismatch:cm!=m"
+        }
+      },
+      {
+        "left": "40 \\text{ cm}",
+        "right": "40 \\text{ cm}^2",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "unit_conflict",
+        "ok": true,
+        "note": "sai lop don vi",
+        "detail": {
+          "left": "40",
+          "right": "40",
+          "reason": "unit_mismatch:cm!=cm2"
+        }
+      },
+      {
+        "left": "80^\\circ",
+        "right": "80 cm",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "unit_conflict",
+        "ok": true,
+        "note": "goc vs do dai",
+        "detail": {
+          "left": "80",
+          "right": "80",
+          "reason": "unit_mismatch:deg!=cm"
+        }
+      },
+      {
+        "left": "25\\pi",
+        "right": "78.6",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "numeric",
+        "ok": true,
+        "note": "lam tron sai",
+        "detail": {
+          "left": "25\\pi",
+          "right": "78.6",
+          "left_value": 78.53981633974483,
+          "right_value": 78.6,
+          "decimals": [
+            null,
+            1
+          ],
+          "reason": "numeric_not_equal"
+        }
+      },
+      {
+        "left": "55",
+        "right": "40",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "method": "numeric",
+        "ok": true,
+        "note": "khac gia tri",
+        "detail": {
+          "left": "55",
+          "right": "40",
+          "left_value": 55.0,
+          "right_value": 40.0,
+          "decimals": [
+            null,
+            null
+          ],
+          "reason": "numeric_not_equal"
+        }
+      }
+    ]
+  },
+  "question_categories": {
+    "circle": 1,
+    "triangle": 1
+  },
+  "notes": [
+    "Mọi số liệu đọc trực tiếp từ predictions.csv/report.json của run thật.",
+    "UNPARSEABLE không được tính là đúng; cần soát tay.",
+    "input_representation_candidate chỉ là nghi vấn do has_diagram=True, chưa khẳng định nguyên nhân."
+  ]
+}

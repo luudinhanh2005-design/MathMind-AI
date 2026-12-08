@@ -1,0 +1,42 @@
+@startuml
+' ============================================================
+' MathMind-AI — Authentication & Account Management
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI — Auth" <<System>> {
+  usecase "Đăng ký tài khoản" as UC_REGISTER
+  usecase "Đăng nhập" as UC_LOGIN
+  usecase "Đăng nhập khách (Guest)" as UC_GUEST
+  usecase "Nâng cấp cấp bậc tài khoản" as UC_UPGRADE
+  usecase "Quản lý hồ sơ cá nhân" as UC_PROFILE
+  usecase "Đăng xuất" as UC_LOGOUT
+}
+
+actor "Guest" as A_GUEST
+actor "Student" as A_STUDENT
+actor "Teacher" as A_TEACHER
+actor "Admin" as A_ADMIN
+
+A_GUEST --> UC_REGISTER
+A_GUEST --> UC_LOGIN
+A_GUEST --> UC_GUEST
+
+A_STUDENT --> UC_LOGIN
+A_STUDENT --> UC_PROFILE
+A_STUDENT --> UC_LOGOUT
+A_STUDENT ..> UC_UPGRADE : (nếu có quyền)
+
+A_TEACHER --> UC_LOGIN
+A_TEACHER --> UC_PROFILE
+A_TEACHER --> UC_LOGOUT
+
+A_ADMIN --> UC_LOGIN
+A_ADMIN --> UC_PROFILE
+A_ADMIN --> UC_LOGOUT
+
+@enduml

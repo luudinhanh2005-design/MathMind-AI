@@ -7,7 +7,7 @@ import { GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 const features = [
   {
     icon: Brain,
-    title: "AI Math Tutor",
+    title: "Giải toán",
     desc: "Gia sư AI 24/7, giải thích từng bước, tùy chỉnh theo trình độ của bạn.",
   },
   {
@@ -96,7 +96,7 @@ export default function Home() {
             </div>
             <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
               Master Mathematics with Your Personal{" "}
-              <span className="text-primary-600 dark:text-primary-400">AI Tutor</span>
+              <span className="text-primary-600 dark:text-primary-400">Giải toán</span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 dark:text-slate-300 max-w-lg">
               Learn, solve, visualize and understand mathematics with an intelligent AI learning companion.

@@ -1,0 +1,53 @@
+{
+  "chosen": [
+    "-c",
+    "4096",
+    "--parallel",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "results": [
+    {
+      "variant": [
+        "-c",
+        "4096",
+        "--parallel",
+        "1",
+        "-ngl",
+        "99",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-fa"
+      ],
+      "started": false,
+      "returncode": 1
+    },
+    {
+      "variant": [
+        "-c",
+        "4096",
+        "--parallel",
+        "1",
+        "-ngl",
+        "99"
+      ],
+      "started": true,
+      "returncode": null,
+      "probe": {
+        "latency_s": 54.64,
+        "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 24,
+          "total_tokens": 40,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

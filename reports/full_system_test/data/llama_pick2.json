@@ -1,0 +1,62 @@
+[
+  {
+    "variant": [
+      "-ngl",
+      "0",
+      "-fa",
+      "off"
+    ],
+    "started": true,
+    "probe": {
+      "latency_s": 33.25,
+      "prompt_tokens": 504,
+      "completion_tokens": 32,
+      "tok_per_s": 0.96
+    }
+  },
+  {
+    "variant": [
+      "-ngl",
+      "24",
+      "-fa",
+      "off"
+    ],
+    "started": true,
+    "probe": {
+      "latency_s": 25.54,
+      "prompt_tokens": 504,
+      "completion_tokens": 32,
+      "tok_per_s": 1.25
+    }
+  },
+  {
+    "variant": [
+      "-ngl",
+      "99",
+      "-fa",
+      "off"
+    ],
+    "started": true,
+    "probe": {
+      "latency_s": 168.12,
+      "prompt_tokens": 504,
+      "completion_tokens": 32,
+      "tok_per_s": 0.19
+    }
+  },
+  {
+    "variant": [
+      "-ngl",
+      "24",
+      "-fa",
+      "on"
+    ],
+    "started": true,
+    "probe": {
+      "latency_s": 24.23,
+      "prompt_tokens": 504,
+      "completion_tokens": 32,
+      "tok_per_s": 1.32
+    }
+  }
+]

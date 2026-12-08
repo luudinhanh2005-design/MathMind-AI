@@ -1,0 +1,87 @@
+[
+  {
+    "ngl": 0,
+    "started": true,
+    "probe": {
+      "latency_s": 8.8,
+      "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 24,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "offload": ""
+  },
+  {
+    "ngl": 16,
+    "started": true,
+    "probe": {
+      "latency_s": 6.42,
+      "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 24,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "offload": ""
+  },
+  {
+    "ngl": 24,
+    "started": true,
+    "probe": {
+      "latency_s": 5.53,
+      "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 24,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "offload": ""
+  },
+  {
+    "ngl": 28,
+    "started": true,
+    "probe": {
+      "latency_s": 3.49,
+      "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 24,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "offload": ""
+  },
+  {
+    "ngl": 32,
+    "started": true,
+    "probe": {
+      "latency_s": 4.0,
+      "content": "2+2=4\n\n</think>\n2+2=4\n\n</think>\n",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 24,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "offload": ""
+  }
+]

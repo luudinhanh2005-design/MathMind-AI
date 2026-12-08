@@ -61,6 +61,24 @@ def test_word_problem_is_not_solved():
     )
 
 
+def test_geometry_is_not_solved():
+    """Solver hình học cũ đoán sai gần như toàn bộ, phải trả None."""
+    questions = (
+        # Hỏi chu vi, nhưng solver cũ trả diện tích 15*10/2 = 75.
+        "Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. "
+        "Chu vi lớn nhất có thể của tam giác này là bao nhiêu?",
+        # Góc 90 bị lấy làm cạnh: 90*8/2 = 360.
+        "Trong tam giác vuông JKL, góc JLK = 90 độ, KL = 8 và tan K = 15/8. "
+        "Tìm JL.",
+        # Hỏi độ dài cung, solver cũ trả diện tích pi*4^2.
+        "Một phần tư hình tròn có bán kính 4 inch. "
+        "Độ dài cung của phần tư hình tròn là bao nhiêu?",
+        "Tính diện tích hình chữ nhật có chiều dài 5 và chiều rộng 3.",
+    )
+    for question in questions:
+        assert solver_first.try_solve(question) is None
+
+
 def test_multi_inequality_is_solved():
     # Hai bất phương trình nối bằng "và" -> solver gộp về tập nghiệm giao.
     result = solver_first.try_solve("Giải bất phương trình 2x + 1 > 7 và x < 20")

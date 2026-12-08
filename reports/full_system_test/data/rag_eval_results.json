@@ -1,0 +1,154 @@
+{
+  "benchmark": "D:\\MathMind-AI\\reports\\full_system_test\\data\\benchmark_500.csv",
+  "num_corpus_documents": 7495,
+  "min_score_gate": 0.45,
+  "bm25_enabled": true,
+  "reranker_enabled": false,
+  "hybrid": true,
+  "ungated": {
+    "condition": "ungated_ranking",
+    "top_k": 8,
+    "n": 100,
+    "recall_at_k": 0.26,
+    "mrr": 0.25,
+    "answer_recall_at_k": 0.29,
+    "answer_mrr": 0.117,
+    "coverage_at_k": 1.0,
+    "mean_docs": 8.0,
+    "mean_top1_cosine": 0.6983,
+    "by_group": {
+      "advanced_multistep": {
+        "n": 6,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.1667,
+        "coverage": 1.0
+      },
+      "algebra": {
+        "n": 20,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.45,
+        "coverage": 1.0
+      },
+      "calculus": {
+        "n": 12,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.0,
+        "coverage": 1.0
+      },
+      "geometry": {
+        "n": 20,
+        "recall_at_k": 0.85,
+        "mrr": 0.8,
+        "answer_recall_at_k": 0.2,
+        "coverage": 1.0
+      },
+      "number_theory": {
+        "n": 10,
+        "recall_at_k": 0.9,
+        "mrr": 0.9,
+        "answer_recall_at_k": 0.9,
+        "coverage": 1.0
+      },
+      "prealgebra": {
+        "n": 10,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.2,
+        "coverage": 1.0
+      },
+      "precalculus_graph": {
+        "n": 10,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.3,
+        "coverage": 1.0
+      },
+      "probability": {
+        "n": 12,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.0833,
+        "coverage": 1.0
+      }
+    }
+  },
+  "production_gate": {
+    "condition": "production_gate",
+    "top_k": 8,
+    "n": 100,
+    "recall_at_k": 0.26,
+    "mrr": 0.25,
+    "answer_recall_at_k": 0.26,
+    "answer_mrr": 0.1089,
+    "coverage_at_k": 0.97,
+    "mean_docs": 7.28,
+    "mean_top1_cosine": 0.6892,
+    "by_group": {
+      "advanced_multistep": {
+        "n": 6,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.1667,
+        "coverage": 1.0
+      },
+      "algebra": {
+        "n": 20,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.45,
+        "coverage": 0.95
+      },
+      "calculus": {
+        "n": 12,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.0,
+        "coverage": 1.0
+      },
+      "geometry": {
+        "n": 20,
+        "recall_at_k": 0.85,
+        "mrr": 0.8,
+        "answer_recall_at_k": 0.2,
+        "coverage": 1.0
+      },
+      "number_theory": {
+        "n": 10,
+        "recall_at_k": 0.9,
+        "mrr": 0.9,
+        "answer_recall_at_k": 0.8,
+        "coverage": 0.9
+      },
+      "prealgebra": {
+        "n": 10,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.1,
+        "coverage": 0.9
+      },
+      "precalculus_graph": {
+        "n": 10,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.2,
+        "coverage": 1.0
+      },
+      "probability": {
+        "n": 12,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "answer_recall_at_k": 0.0833,
+        "coverage": 1.0
+      }
+    }
+  },
+  "elapsed_s": 47.7,
+  "caveats": [
+    "Subject recall uses benchmark-group -> corpus-subject mapping, not per-question human relevance judgements.",
+    "Answer recall is a lower bound: held-out problems and their exact solutions need not exist in the retrieval corpus.",
+    "Calculus has no corpus subject; it is mapped to precalculus."
+  ]
+}

@@ -121,6 +121,7 @@ def generate_practice(
     session_id: Optional[str] = None,
     use_bank: bool = True,
     lesson_id: Optional[int] = None,
+    prompt: Optional[str] = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -130,10 +131,16 @@ def generate_practice(
     ngân hàng thiếu câu phù hợp hoặc người dùng đã làm hết. Khi có ``lesson_id``,
     cấu hình luyện tập của bài học quyết định nguồn câu (bank hoặc generator
     cho khối mầm non – lớp 5).
+
+    ``prompt`` cho phép người dùng mô tả ví dụ mình muốn (ví dụ "có hai nghiệm
+    nguyên"); khi có ``prompt`` thì bỏ qua ngân hàng và sinh bằng LLM.
     """
     topic_name = normalize_topic(topic)
     difficulty_name = normalize_difficulty(difficulty)
     qtype = _canonical_type(question_type)
+    custom_prompt = (prompt or "").strip()
+    if len(custom_prompt) > 300:
+        raise HTTPException(status_code=400, detail="Mô tả ví dụ quá dài (tối đa 300 ký tự)")
 
     lesson = None
     if lesson_id is not None:
@@ -187,7 +194,7 @@ def generate_practice(
 
     rng = random.Random()
 
-    if use_bank:
+    if use_bank and not custom_prompt:
         bank_question = sample_question(topic_name, difficulty_name, recent_hashes, rng)
         if bank_question is not None:
             options: list[dict[str, str]] = []
@@ -220,7 +227,40 @@ def generate_practice(
                 )
 
     # Fallback: sinh bằng LLM (đánh dấu verified=False vì chưa kiểm chứng)
-    generated = _generate_with_llm(topic_name, difficulty_name, qtype)
+    generated: Optional[dict] = None
+    try:
+        generated = _generate_with_llm(
+            topic_name, difficulty_name, qtype, custom_prompt or None
+        )
+    except HTTPException:
+        # Mô tả tự do mà LLM lỗi/không trả JSON hợp lệ: quay về ngân hàng câu
+        # hỏi cùng chủ đề để người dùng vẫn có đề hợp lệ (bỏ qua mô tả).
+        if not custom_prompt or qtype != "tu_luan":
+            raise
+
+    if generated is None:
+        bank_question = sample_question(
+            topic_name, difficulty_name, recent_hashes, rng
+        )
+        if bank_question is None:
+            raise HTTPException(
+                status_code=502,
+                detail="Không tạo được câu hỏi, vui lòng thử lại",
+            )
+        return _issue_question(
+            question=bank_question.question,
+            answer=bank_question.answer,
+            solution=bank_question.solution,
+            topic=bank_question.topic,
+            difficulty=bank_question.difficulty,
+            question_type=qtype,
+            options=[],
+            verified=True,
+            source="bank",
+            question_hash=bank_question.hash,
+            session_id=session_id,
+        )
+
     return _issue_question(
         question=generated["question"],
         answer=generated["answer"],
@@ -274,14 +314,22 @@ def _issue_question(
     )
 
 
-def _generate_with_llm(topic: str, difficulty: str, qtype: str) -> dict:
+def _generate_with_llm(
+    topic: str, difficulty: str, qtype: str, extra_request: str | None = None
+) -> dict:
     type_instruction = {
         "tu_luan": 'tự luận (options = [])',
         "trac_nghiem": "trắc nghiệm 4 phương án A/B/C/D (answer là một trong A/B/C/D)",
         "dung_sai": 'đúng/sai (answer là "true" hoặc "false")',
     }[qtype]
 
-    prompt = f"""Tạo một câu toán lớp THPT về chủ đề "{topic}", độ khó {difficulty}, loại {type_instruction}.
+    extra_line = (
+        f'\nYêu cầu riêng của học sinh: "{extra_request}". Đề phải cùng dạng với yêu cầu này.'
+        if extra_request
+        else ""
+    )
+
+    prompt = f"""Tạo một câu toán lớp THPT về chủ đề "{topic}", độ khó {difficulty}, loại {type_instruction}.{extra_line}
 Chỉ trả về JSON đúng schema sau, không thêm chữ nào khác:
 {{"question": "đề bài (LaTeX trong $...$)", "answer": "đáp án ngắn", "solution": "lời giải ngắn gọn", "options": [{{"id": "A", "text": "..."}}]}}
 Toàn bộ nội dung bằng tiếng Việt."""

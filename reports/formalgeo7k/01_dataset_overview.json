@@ -1,0 +1,183 @@
+{
+  "dataset_path": "D:\\MathMind-AI\\data\\raw\\formalgeo7k",
+  "total_samples": 6995,
+  "splits": {
+    "train": {
+      "count": 5595,
+      "missing_ids": 0,
+      "unique_ids": 5595,
+      "duplicate_ids": 0,
+      "exact_duplicate_problems": 33
+    },
+    "validation": {
+      "count": 1400,
+      "missing_ids": 0,
+      "unique_ids": 1400,
+      "duplicate_ids": 0,
+      "exact_duplicate_problems": 2
+    }
+  },
+  "columns": [
+    "images",
+    "problem",
+    "answer",
+    "proID"
+  ],
+  "missing_data": {
+    "images": {
+      "total": 6995,
+      "missing": 0,
+      "null": 0,
+      "empty": 0,
+      "invalid": 0,
+      "valid": 6995
+    },
+    "problem": {
+      "total": 6995,
+      "missing": 0,
+      "null": 0,
+      "empty": 0,
+      "invalid": 0,
+      "valid": 6995
+    },
+    "answer": {
+      "total": 6995,
+      "missing": 0,
+      "null": 0,
+      "empty": 0,
+      "invalid": 0,
+      "valid": 6995
+    },
+    "proID": {
+      "total": 6995,
+      "missing": 0,
+      "null": 0,
+      "empty": 0,
+      "invalid": 0,
+      "valid": 6995
+    }
+  },
+  "images": {
+    "total_with_images": 6995,
+    "readable": 6995,
+    "unreadable": 0,
+    "size_distribution": {
+      "255x255": 6995
+    },
+    "format_distribution": {
+      "PNG": 6995
+    },
+    "unique_hashes": 6984,
+    "duplicate_hashes": 11
+  },
+  "cdl": {
+    "has_consCDL": 6995,
+    "has_imgCDL": 6995,
+    "has_textCDL": 6995,
+    "has_all_three": 6995,
+    "parse_errors": 0,
+    "total": 6995
+  },
+  "problem": {
+    "min_length": 215,
+    "max_length": 580,
+    "avg_length": 276,
+    "total_with_problem": 6995,
+    "contains_image_tag": 6995,
+    "empty": 0,
+    "samples": [
+      {
+        "index": 0,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, triangle RST is congruent to triangle XYZ, TR=x+21, ZX=2*x-14, ∠TRS=4*y-10°, ∠ZXY=3*y+5°. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its cap"
+      },
+      {
+        "index": 1,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, MN=3*x-4, NQ=15, PN=2*y+5, PQ=12, RM=18, RP=20, RQ=3*z-3, ∠MRQ=38°, ∠NQP=83°, ∠QNM=33°, MN and RP are opposite sides of the ▱ MRPN. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagra"
+      },
+      {
+        "index": 2,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, BT=SB, QA=RA, QT=86, RS=54, the midsegment of quadrilateral AQTB is JK. Find JK. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 3,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, WZ=23, XY=23, ∠ZWX=112°, XW is parallel to YZ, XYZW is a trapezoid. Find the measure of ∠YZW. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 4,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AC=20, CM=12, MB=30, CM is perpendicular to AM. Find the perimeter of triangle AMB. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 5,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=4/7, AC=x, BC=5/7, BA⊥CA. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 6,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, JK=10, MN=16, ∠KMN=98°, K is the center of ⊙K, MP is perpendicular to KP. Find the length of line LN. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 7,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠FCD=x°, arc EDB=10*x°, arc EFD=40°, E is the center of ⊙E, CD is the tangent to circle E. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its ca"
+      },
+      {
+        "index": 8,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠CFK=28°, ∠GKF=35°, ∠KAC=25°, ∠KHC=51°, EG is perpendicular to FG, HC is perpendicular to KC, KF is perpendicular to EF. Find ∠FEK. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the tex"
+      },
+      {
+        "index": 9,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=30, CD=30, ∠XCZ=40°, X is the center of circle X, AM⊥YM, DN is perpendicular to ZN. Find the measure of arc XBA. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on it"
+      },
+      {
+        "index": 10,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AJ=2*x+3, CJ=8*y-36, JB=5*x, JD=4*y, AD and CB are opposite sides of the parallelogram ACBD. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its "
+      },
+      {
+        "index": 11,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, IB=1/2*x-7, JI=1/4*x+5, LD=66-2/3*y, NL=1/3*y-6, NL=LD, CJ is perpendicular to NJ, IB⊥DB, JI⊥LI. Find the value of x. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on "
+      },
+      {
+        "index": 12,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=10, AC=y, BC=x, ∠ABC=60°, BC is perpendicular to AC. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 13,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=8, AD=27, AE=12, CD is parallel to BE. Find BC. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 14,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AB=4*x-17, CD=2*x-1, ∠BCD=4*y-19°, ∠CBA=3*y+3°, ACDB is a parallelogram. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 15,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, AE=BE, BA=8, BC=8, BE=CE, DA=10, DC=10, ∠ADE=x°, DE is perpendicular to AE. Find sin(x). Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 16,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠ABX=5*y-6°, ∠BXC=2*x+24°, ∠CAB=3*x-17°, ∠XCA=y+58°, quadrilateral ABXC is a ▱. Find the value of y. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 17,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, ∠NJK=101°, JA∥NF. Find ∠HNJ. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 18,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, SR=3*x-5, TR=2*x+7, TS=22, ∠RST=∠STR. Find RS. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      },
+      {
+        "index": 19,
+        "problem": "<image>The Caption of this geometric diagram is:As shown in the diagram, YX=24, YZ=28, ∠XWZ=105°, WZYX is a parallelogram. Find ∠WZY. Please provide the consCDL and imgCDL based on this given geometric diagram and provide the textCDL based on its caption."
+      }
+    ]
+  },
+  "ids": {
+    "total": 6995,
+    "missing_ids": 0,
+    "unique_ids": 6995,
+    "duplicate_ids_within_split": 0,
+    "duplicate_ids_between_splits": 0,
+    "cross_split_duplicate_details": {}
+  },
+  "duplicates": {
+    "exact_duplicate_problems": 35,
+    "duplicate_problem_count": 0
+  }
+}

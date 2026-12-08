@@ -1,0 +1,117 @@
+@startuml
+' ============================================================
+' MathMind-AI — Overall Use Case Diagram
+' Chỉ vẽ các Actor và Use Case THỰC TẾ đã triển khai trong code.
+' Thành phần nội bộ (Qwen3-4B, llama-server, FAISS, SymPy, LangGraph...)
+' KHÔNG được đưa vào đây (không phải Actor).
+' ============================================================
+
+skinparam rectangle {
+  BackgroundColor<<System>> #LightBlue
+  BorderColor<<System>> #RoyalBlue
+}
+
+rectangle "MathMind-AI" <<System>> {
+  package "Xác thực & Tài khoản" {
+    usecase "Đăng ký" as UC_REGISTER
+    usecase "Đăng nhập" as UC_LOGIN
+    usecase "Đăng nhập khách (Guest)" as UC_GUEST
+    usecase "Quản lý hồ sơ cá nhân" as UC_PROFILE
+    usecase "Đăng xuất" as UC_LOGOUT
+  }
+
+  package "Giải toán AI" {
+    usecase "Nhập câu hỏi toán học" as UC_ASK
+    usecase "Giải từng bước (solve)" as UC_SOLVE
+    usecase "Xem lời giải từng bước" as UC_VIEW_STEPS
+    usecase "Xem trạng thái kiểm chứng" as UC_VERIFY
+    usecase "Xem nguồn kiến thức RAG" as UC_RAG_SOURCE
+    usecase "Lưu / xem lại lịch sử giải toán" as UC_HISTORY
+    usecase "Xóa lịch sử (theo quyền)" as UC_DELETE_HISTORY
+  }
+
+  package "Gia sư tương tác" {
+    usecase "Chế độ Gợi ý (không giải ngay)" as UC_HINT
+    usecase "Chế độ Học kiến thức nền" as UC_LEARN
+    usecase "Chế độ Luyện tập (tự giải, AI chấm)" as UC_PRACTICE
+    usecase "Chế độ Kiểm tra bài làm" as UC_CHECK
+    usecase "Chế độ Thử thách nâng cao" as UC_CHALLENGE
+    usecase "Tạo bài tập tương tự" as UC_SIMILAR
+    usecase "Giải thích công thức / kiến thức" as UC_EXPLAIN
+  }
+
+  package "Hình học & Đồ thị" {
+    usecase "Giải toán hình học phẳng" as UC_GEOMETRY_SOLVE
+    usecase "Yêu cầu vẽ hình minh họa" as UC_DRAW_FIGURE
+    usecase "Vẽ đồ thị hàm số" as UC_GRAPH_FUNC
+    usecase "Khảo sát hàm số (cực trị, tiệm cận...)" as UC_GRAPH_STUDY
+  }
+
+  package "Quản trị & Hiệu năng" {
+    usecase "Kiểm tra trạng thái Local LLM / GPU / CPU" as UC_ADMIN_LLM
+    usecase "Kiểm tra trạng thái RAG" as UC_ADMIN_RAG
+    usecase "Kiểm tra trạng thái Cloud Provider" as UC_ADMIN_CLOUD
+    usecase "Quản lý cấu hình AI" as UC_ADMIN_AI_CFG
+    usecase "Theo dõi lỗi & hiệu năng" as UC_ADMIN_MONITOR
+  }
+}
+
+' ---- Actors ----
+actor "Guest" as A_GUEST
+actor "Student" as A_STUDENT
+actor "Teacher" as A_TEACHER
+actor "Admin" as A_ADMIN
+actor "External LLM API" as A_CLOUD
+
+' ---- Associations (chỉ điều hướng thực tế) ----
+A_GUEST --> UC_REGISTER
+A_GUEST --> UC_LOGIN
+A_GUEST --> UC_GUEST
+
+A_STUDENT --> UC_LOGIN
+A_STUDENT --> UC_PROFILE
+A_STUDENT --> UC_LOGOUT
+A_STUDENT --> UC_ASK
+A_STUDENT --> UC_SOLVE
+A_STUDENT --> UC_VIEW_STEPS
+A_STUDENT --> UC_VERIFY
+A_STUDENT --> UC_RAG_SOURCE
+A_STUDENT --> UC_HISTORY
+A_STUDENT --> UC_DELETE_HISTORY
+A_STUDENT --> UC_HINT
+A_STUDENT --> UC_LEARN
+A_STUDENT --> UC_PRACTICE
+A_STUDENT --> UC_CHECK
+A_STUDENT --> UC_CHALLENGE
+A_STUDENT --> UC_SIMILAR
+A_STUDENT --> UC_EXPLAIN
+A_STUDENT --> UC_GEOMETRY_SOLVE
+A_STUDENT --> UC_DRAW_FIGURE
+A_STUDENT --> UC_GRAPH_FUNC
+A_STUDENT --> UC_GRAPH_STUDY
+
+A_TEACHER --> UC_LOGIN
+A_TEACHER --> UC_PROFILE
+A_TEACHER --> UC_LOGOUT
+A_TEACHER --> UC_EXPLAIN
+
+A_ADMIN --> UC_LOGIN
+A_ADMIN --> UC_PROFILE
+A_ADMIN --> UC_LOGOUT
+A_ADMIN --> UC_ADMIN_LLM
+A_ADMIN --> UC_ADMIN_RAG
+A_ADMIN --> UC_ADMIN_CLOUD
+A_ADMIN --> UC_ADMIN_AI_CFG
+A_ADMIN --> UC_ADMIN_MONITOR
+
+' ---- External LLM API (chỉ tương tác qua Cloud Fallback) ----
+A_CLOUD ..> UC_SOLVE : (khi fallback được phép)
+
+' ---- Include / Extend (chỉ khi có bằng chứng nghiệp vụ thực tế) ----
+UC_SOLVE ..> UC_VERIFY : <<include>>  ' kiểm chứng là bước bắt buộc trong pipeline V2
+UC_SOLVE ..> UC_RAG_SOURCE : <<include>>  ' RAG luôn được truy vấn trước khi giải
+UC_HINT ..> UC_SOLVE : <<extend>>  ' gợi ý là luồng mở rộng của giải toán
+UC_DRAW_FIGURE ..> UC_GEOMETRY_SOLVE : <<extend>>  ' vẽ hình mở rộng khi cần minh họa
+UC_GRAPH_FUNC ..> UC_GRAPH_STUDY : <<extend>>  ' khảo sát mở rộng vẽ đồ thị
+
+@enduml

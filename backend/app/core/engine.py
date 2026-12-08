@@ -13,6 +13,7 @@ Module này điều phối:
 from __future__ import annotations
 
 import importlib
+import re
 import sys
 import threading
 import time
@@ -87,6 +88,61 @@ def release_solve_slot() -> None:
         pass
 
 
+def _v2_enabled() -> bool:
+    try:
+        from ai_engine.settings import get_settings
+
+        return bool(get_settings().orchestrator_enabled)
+    except Exception:  # noqa: BLE001 - thiếu package V2: dùng pipeline cũ
+        return False
+
+
+def _scope_block(
+    question: str,
+    mode: str,
+    enforce_scope: bool,
+) -> Optional[dict]:
+    """Chặn/hỏi lại câu ngoài phạm vi toán *trước* khi lấy slot và gọi LLM.
+
+    Trả ``None`` nếu câu thuộc phạm vi toán (hoặc guard bị tắt). Trả payload
+    tương thích ``SolveResponse`` nếu cần chặn. Guard là tất định, không gọi
+    local/cloud.
+    """
+    if not enforce_scope:
+        return None
+    try:
+        from ai_engine.guardrails.scope import build_blocked_payload, classify_scope
+    except Exception:  # noqa: BLE001 - thiếu module guardrail: giữ hành vi cũ
+        return None
+    decision = classify_scope(question, mode=mode)
+    if decision.is_math:
+        return None
+    return build_blocked_payload(question, decision)
+
+
+def _attach_solution(result: dict, question: str) -> dict:
+    """Gắn lời giải từng bước vào payload mà không làm thay đổi ``answer``.
+
+    Builder tất định chạy trước; nếu không nhận dạng được dạng bài thì tách
+    các bước đã có trong lời giải model. Không gọi thêm LLM, không bịa bước.
+    """
+    if not isinstance(result, dict):
+        return result
+    if result.get("solution"):
+        return result
+    if str(result.get("provider", "")) == "scope_guard":
+        result["solution"] = {}
+        return result
+    try:
+        from ai_engine.steps import build_solution
+
+        solution = build_solution(question, str(result.get("answer", "") or ""))
+    except Exception:  # noqa: BLE001 - step builder lỗi không được làm hỏng request
+        solution = None
+    result["solution"] = solution or {}
+    return result
+
+
 def solve_math(
     *,
     question: str,
@@ -103,9 +159,21 @@ def solve_math(
     explain: bool = False,
     mode: str = "solve",
     user_id: Optional[int] = None,
+    user_confirmed_cloud: bool = False,
+    enforce_scope: bool = True,
 ) -> dict:
     """Giải một bài toán toán học, trả về dict tương tự RAGAnswer.to_dict()."""
     started = time.perf_counter()
+    blocked = _scope_block(question, mode, enforce_scope)
+    if blocked is not None:
+        elapsed = round(time.perf_counter() - started, 3)
+        blocked["latency"] = elapsed
+        blocked["timings"] = {
+            "guardrail_ms": round(elapsed * 1000, 1),
+            "total_ms": round(elapsed * 1000, 1),
+        }
+        blocked["solution"] = {}
+        return blocked
     ok, queue_ms = acquire_solve_slot()
     if not ok:
         raise SolverOverloadedError(
@@ -113,6 +181,36 @@ def solve_math(
         )
     try:
         pipeline = get_pipeline()
+        # V2: local-first + math tools + evaluator + cloud có điều kiện.
+        # Chỉ dùng đường cũ khi caller chọn provider cụ thể, retrieval-only,
+        # hoặc cần vẽ hình/giải thích (các tính năng on-demand của pipeline cũ).
+        if (
+            _v2_enabled()
+            and provider is None
+            and not no_llm
+            and not draw
+            and not explain
+        ):
+            from ai_engine.orchestration import get_orchestrator
+
+            result = get_orchestrator(pipeline).solve(
+                question,
+                mode=mode,
+                use_rag=use_rag,
+                use_cache=use_cache,
+                user_confirmed_cloud=user_confirmed_cloud,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            timings = dict(result.get("timings") or {})
+            timings["queue_ms"] = queue_ms
+            timings["total_ms"] = timings.get("total_ms") or round(
+                (time.perf_counter() - started) * 1000, 1
+            )
+            result["timings"] = timings
+            result.setdefault("latency", round((time.perf_counter() - started), 2))
+            return _attach_solution(result, question)
+
         providers = [p.strip() for p in provider.split(",")] if provider else None
 
         result = pipeline.answer(
@@ -156,7 +254,7 @@ def solve_math(
             (time.perf_counter() - started) * 1000, 1
         )
         payload["timings"] = timings
-        return payload
+        return _attach_solution(payload, question)
     finally:
         release_solve_slot()
 
@@ -171,14 +269,107 @@ def solve_math_stream(
     max_tokens: Optional[int] = None,
     reasoning_effort: Optional[str] = None,
     mode: str = "solve",
+    user_confirmed_cloud: bool = False,
+    enforce_scope: bool = True,
 ):
     """Generator phát các event stream (stage/sources/delta/verification/done).
 
     Caller chịu trách nhiệm lấy/nhả solve slot và bắt SolverOverloadedError.
+    Với V2, graph được chạy một lần rồi phát kết quả theo đúng giao thức SSE
+    (một delta lớn) — không giả lập token streaming, nhưng giữ tương thích UI.
     """
+    blocked = _scope_block(question, mode, enforce_scope)
+    if blocked is not None:
+        yield {"type": "stage", "stage": "classify"}
+        yield {
+            "type": "stage",
+            "stage": "guardrail",
+            "scope": blocked.get("scope"),
+        }
+        yield {"type": "delta", "text": blocked["answer"]}
+        yield {
+            "type": "done",
+            "answer": blocked["answer"],
+            "final_answer": "",
+            "provider": blocked.get("provider", "scope_guard"),
+            "model": blocked.get("model", "scope_guard"),
+            "latency": blocked.get("latency", 0),
+            "difficulty": "easy",
+            "used_rag": False,
+            "attempts": [],
+            "verification": None,
+            "evaluation": blocked.get("evaluation"),
+            "model_source": blocked.get("model_source", ""),
+            "inference_device": "",
+            "fallback_used": False,
+            "fallback_reason": "",
+            "execution_status": blocked.get("execution_status", ""),
+            "cloud_confirmation_required": False,
+            "scope": blocked.get("scope"),
+            "solution": {},
+        }
+        return
+
     pipeline = get_pipeline()
+    if _v2_enabled() and provider is None:
+        from ai_engine.orchestration import get_orchestrator
+
+        yield {"type": "stage", "stage": "classify"}
+        result = get_orchestrator(pipeline).solve(
+            question,
+            mode=mode,
+            use_rag=use_rag,
+            use_cache=True,
+            user_confirmed_cloud=user_confirmed_cloud,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+        _attach_solution(result, question)
+        yield {
+            "type": "sources",
+            "sources": result.get("sources", []),
+            "used_rag": result.get("used_rag", False),
+        }
+        yield {
+            "type": "stage",
+            "stage": "generate",
+            "provider": result.get("provider", ""),
+            "model": result.get("model", ""),
+            "model_source": result.get("model_source", ""),
+            "inference_device": result.get("inference_device", ""),
+        }
+        if result.get("answer"):
+            yield {"type": "delta", "text": result["answer"]}
+        if result.get("verification") is not None:
+            yield {
+                "type": "verification",
+                "verification": result.get("verification"),
+            }
+        yield {
+            "type": "done",
+            "answer": result.get("answer", ""),
+            "final_answer": result.get("final_answer", ""),
+            "provider": result.get("provider", ""),
+            "model": result.get("model", ""),
+            "latency": result.get("latency", 0),
+            "difficulty": result.get("difficulty", "easy"),
+            "used_rag": result.get("used_rag", False),
+            "attempts": result.get("attempts", []),
+            "verification": result.get("verification"),
+            "evaluation": result.get("evaluation"),
+            "model_source": result.get("model_source", ""),
+            "inference_device": result.get("inference_device", ""),
+            "fallback_used": result.get("fallback_used", False),
+            "fallback_reason": result.get("fallback_reason", ""),
+            "execution_status": result.get("execution_status", ""),
+            "cloud_confirmation_required": result.get("cloud_confirmation_required", False),
+            "scope": result.get("scope"),
+            "solution": result.get("solution", {}),
+        }
+        return
+
     providers = [p.strip() for p in provider.split(",")] if provider else None
-    return pipeline.answer_stream(
+    for event in pipeline.answer_stream(
         question,
         top_k=TOP_K,
         use_rag=use_rag,
@@ -189,7 +380,17 @@ def solve_math_stream(
         reasoning_effort=reasoning_effort,
         source="api",
         mode=mode,
-    )
+    ):
+        if isinstance(event, dict) and event.get("type") == "done":
+            try:
+                from ai_engine.steps import build_solution
+
+                event["solution"] = (
+                    build_solution(question, str(event.get("answer", "") or "")) or {}
+                )
+            except Exception:  # noqa: BLE001
+                event["solution"] = {}
+        yield event
 
 
 def quick_text(
@@ -230,6 +431,137 @@ def quick_text(
         "provider": result.provider,
         "model": result.model,
         "cached": result.cached,
+        "error": "",
+    }
+
+
+def step_tutor(
+    *,
+    question: str,
+    step: dict,
+    message: str,
+    history: Optional[list[dict]] = None,
+) -> dict:
+    """Trả lời câu hỏi của học sinh về **một bước** trong lời giải.
+
+    Tất định ở phần kiểm tra phạm vi; chỉ gọi model local một lần, không RAG.
+    Không có cloud fallback: ``providers=["local"]`` là tuyệt đối.
+    """
+    from ai_engine.guardrails.scope import (
+        MESSAGE_NEEDS_CLARIFICATION,
+        MESSAGE_NON_MATH,
+        classify_scope,
+    )
+
+    message = str(message or "").strip()
+    if not message:
+        return {
+            "answer": MESSAGE_NEEDS_CLARIFICATION,
+            "provider": "scope_guard",
+            "model": "scope_guard",
+            "scope": {"intent": "needs_clarification", "category": "empty"},
+            "execution_status": "needs_clarification",
+            "error": "",
+        }
+
+    question_scope = classify_scope(question)
+    if not question_scope.is_math:
+        status = "out_of_scope" if question_scope.intent == "non_math" else "needs_clarification"
+        return {
+            "answer": question_scope.message,
+            "provider": "scope_guard",
+            "model": "scope_guard",
+            "scope": {"intent": question_scope.intent, "category": question_scope.category},
+            "execution_status": status,
+            "error": "",
+        }
+
+    message_scope = classify_scope(message)
+    anchored = bool(
+        re.search(
+            r"\b(?:bước|tại\s+sao|vì\s+sao|giải\s+thích|từ\s+đâu|dựa\s+vào|"
+            r"công\s+thức|kiểm\s+tra|sai|đúng|áp\s+dụng|tính|biến\s+đổi|cách)\b",
+            message,
+            flags=re.IGNORECASE,
+        )
+    )
+    if message_scope.intent == "non_math":
+        return {
+            "answer": MESSAGE_NON_MATH,
+            "provider": "scope_guard",
+            "model": "scope_guard",
+            "scope": {"intent": "non_math", "category": message_scope.category},
+            "execution_status": "out_of_scope",
+            "error": "",
+        }
+    if message_scope.intent == "needs_clarification" and not anchored:
+        return {
+            "answer": MESSAGE_NEEDS_CLARIFICATION,
+            "provider": "scope_guard",
+            "model": "scope_guard",
+            "scope": {
+                "intent": "needs_clarification",
+                "category": message_scope.category,
+            },
+            "execution_status": "needs_clarification",
+            "error": "",
+        }
+
+    step = step if isinstance(step, dict) else {}
+    math_lines = [str(item) for item in (step.get("math") or []) if str(item).strip()]
+    step_text = (
+        f"Bước {step.get('order', '')}: {step.get('title', '')}\n"
+        f"{step.get('body', '')}"
+    )
+    if math_lines:
+        step_text += "\nCông thức trong bước: " + "; ".join(math_lines)
+    history = history or []
+    history_text = ""
+    for item in history[-4:]:
+        role = "Học sinh" if str(item.get("role")) == "user" else "Gia sư"
+        text = str(item.get("text") or item.get("content") or "").strip()
+        if text:
+            history_text += f"\n{role}: {text}"
+
+    system = (
+        "Bạn là gia sư toán của MathMind-AI. Chỉ trả lời về đúng bài toán và "
+        "đúng bước đang xét. Không bịa thêm đề, không bịa số liệu, không đổi "
+        "đáp án. Nếu câu hỏi ngoài phạm vi toán hoặc không đủ dữ kiện, hãy nói "
+        "rõ là không thể trả lời và đề nghị học sinh bổ sung. Trả lời ngắn gọn, "
+        "dễ hiểu, dùng công thức trong $...$ khi cần."
+    )
+    user_prompt = (
+        f"Đề bài:\n{question}\n\n"
+        f"Bước đang xét:\n{step_text}\n"
+        f"{history_text}\n\n"
+        f"Câu hỏi của học sinh: {message}"
+    )
+    result = quick_text(
+        user_prompt,
+        system=system,
+        temperature=0.2,
+        max_tokens=700,
+        use_cache=False,
+        providers=["local"],
+    )
+    if not result.get("text"):
+        return {
+            "answer": (
+                "Gia sư local chưa trả lời được câu hỏi này. Bạn thử hỏi ngắn hơn "
+                "hoặc kiểm tra lại bước đang xét nhé."
+            ),
+            "provider": result.get("provider", "none"),
+            "model": result.get("model", ""),
+            "scope": {"intent": "math", "category": question_scope.category},
+            "execution_status": "error",
+            "error": result.get("error", ""),
+        }
+    return {
+        "answer": str(result["text"]).strip(),
+        "provider": result.get("provider", "local"),
+        "model": result.get("model", ""),
+        "scope": {"intent": "math", "category": question_scope.category},
+        "execution_status": "ok",
         "error": "",
     }
 

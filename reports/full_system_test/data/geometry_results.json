@@ -1,0 +1,463 @@
+{
+  "deterministic": {
+    "cases": 4,
+    "rendered": 4,
+    "valid": 4,
+    "rows": [
+      {
+        "name": "triangle_3_4_5",
+        "error": "",
+        "valid": true,
+        "max_residual": 0.0,
+        "issues": [],
+        "points": 3,
+        "segments": 3,
+        "circles": 0,
+        "constraints": 4,
+        "file": {
+          "exists": true,
+          "bytes": 20328,
+          "png": true
+        },
+        "spec": {
+          "title": "Tam giac ABC vuong tai A",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              4.0,
+              0.0
+            ],
+            "C": [
+              0.0,
+              3.0
+            ]
+          },
+          "segments": [
+            {
+              "points": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "points": [
+                "B",
+                "C"
+              ]
+            },
+            {
+              "points": [
+                "C",
+                "A"
+              ]
+            }
+          ],
+          "lines": [],
+          "circles": [],
+          "arcs": [],
+          "polygons": [],
+          "marks": [],
+          "constraints": [
+            {
+              "type": "distance",
+              "a": "A",
+              "b": "B",
+              "value": 4
+            },
+            {
+              "type": "distance",
+              "a": "A",
+              "b": "C",
+              "value": 3
+            },
+            {
+              "type": "distance",
+              "a": "B",
+              "b": "C",
+              "value": 5
+            },
+            {
+              "type": "angle",
+              "vertex": "A",
+              "arms": [
+                "AB",
+                "AC"
+              ],
+              "value": 90
+            }
+          ]
+        },
+        "latency_ms": 2215.3
+      },
+      {
+        "name": "rectangle_5_3",
+        "error": "",
+        "valid": true,
+        "max_residual": 0.0,
+        "issues": [],
+        "points": 4,
+        "segments": 4,
+        "circles": 0,
+        "constraints": 4,
+        "file": {
+          "exists": true,
+          "bytes": 14959,
+          "png": true
+        },
+        "spec": {
+          "title": "Hinh chu nhat ABCD",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              5.0,
+              0.0
+            ],
+            "C": [
+              5.0,
+              3.0
+            ],
+            "D": [
+              0.0,
+              3.0
+            ]
+          },
+          "segments": [
+            {
+              "points": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "points": [
+                "B",
+                "C"
+              ]
+            },
+            {
+              "points": [
+                "C",
+                "D"
+              ]
+            },
+            {
+              "points": [
+                "D",
+                "A"
+              ]
+            }
+          ],
+          "lines": [],
+          "circles": [],
+          "arcs": [],
+          "polygons": [
+            {
+              "points": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ],
+          "marks": [],
+          "constraints": [
+            {
+              "type": "distance",
+              "a": "A",
+              "b": "B",
+              "value": 5
+            },
+            {
+              "type": "distance",
+              "a": "B",
+              "b": "C",
+              "value": 3
+            },
+            {
+              "type": "perpendicular",
+              "segments": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "C"
+                ]
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "D",
+                  "C"
+                ]
+              ]
+            }
+          ]
+        },
+        "latency_ms": 184.5
+      },
+      {
+        "name": "circle_radius_3",
+        "error": "",
+        "valid": true,
+        "max_residual": 0.0,
+        "issues": [],
+        "points": 3,
+        "segments": 2,
+        "circles": 1,
+        "constraints": 2,
+        "file": {
+          "exists": true,
+          "bytes": 56525,
+          "png": true
+        },
+        "spec": {
+          "title": "Duong tron tam O ban kinh 3",
+          "points": {
+            "O": [
+              0.0,
+              0.0
+            ],
+            "A": [
+              3.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              3.0
+            ]
+          },
+          "segments": [
+            {
+              "points": [
+                "O",
+                "A"
+              ]
+            },
+            {
+              "points": [
+                "O",
+                "B"
+              ]
+            }
+          ],
+          "lines": [],
+          "circles": [
+            {
+              "center": "O",
+              "radius": 3.0
+            }
+          ],
+          "arcs": [],
+          "polygons": [],
+          "marks": [],
+          "constraints": [
+            {
+              "type": "on_circle",
+              "point": "A",
+              "center": "O",
+              "radius": 3
+            },
+            {
+              "type": "on_circle",
+              "point": "B",
+              "center": "O",
+              "radius": 3
+            }
+          ]
+        },
+        "latency_ms": 207.5
+      },
+      {
+        "name": "midpoint_ab",
+        "error": "",
+        "valid": true,
+        "max_residual": 1.3e-07,
+        "issues": [],
+        "points": 3,
+        "segments": 3,
+        "circles": 0,
+        "constraints": 2,
+        "file": {
+          "exists": true,
+          "bytes": 10104,
+          "png": true
+        },
+        "spec": {
+          "title": "Trung diem M cua AB",
+          "points": {
+            "A": [
+              -0.033333,
+              0.066666
+            ],
+            "B": [
+              3.966667,
+              0.066666
+            ],
+            "M": [
+              1.966666,
+              0.066667
+            ]
+          },
+          "segments": [
+            {
+              "points": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "points": [
+                "A",
+                "M"
+              ]
+            },
+            {
+              "points": [
+                "M",
+                "B"
+              ]
+            }
+          ],
+          "lines": [],
+          "circles": [],
+          "arcs": [],
+          "polygons": [],
+          "marks": [],
+          "constraints": [
+            {
+              "type": "distance",
+              "a": "A",
+              "b": "B",
+              "value": 4
+            },
+            {
+              "type": "midpoint",
+              "point": "M",
+              "of": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        },
+        "latency_ms": 124.5
+      }
+    ]
+  },
+  "verifier": {
+    "cases": 6,
+    "correct": 2,
+    "rows": [
+      {
+        "question": "Cho tam giác vuông tại A có AB=3, AC=4. Tính BC.",
+        "kind": "hypotenuse",
+        "expected": "5",
+        "actual": "5",
+        "correct": true,
+        "detail": "Tam giác vuông tại A có cạnh huyền 5."
+      },
+      {
+        "question": "Cho hình chữ nhật ABCD có AB=5, BC=3. Tính diện tích.",
+        "kind": null,
+        "expected": "15",
+        "actual": "None",
+        "correct": false,
+        "detail": ""
+      },
+      {
+        "question": "Cho hình vuông ABCD có cạnh 4. Tính chu vi.",
+        "kind": null,
+        "expected": "16",
+        "actual": "None",
+        "correct": false,
+        "detail": ""
+      },
+      {
+        "question": "Tính khoảng cách giữa A(0,0) và B(3,4).",
+        "kind": null,
+        "expected": "5",
+        "actual": "None",
+        "correct": false,
+        "detail": ""
+      },
+      {
+        "question": "Tổng các góc trong của ngũ giác là bao nhiêu độ?",
+        "kind": "polygon_angle_sum",
+        "expected": "540",
+        "actual": "540",
+        "correct": true,
+        "detail": "Tổng các góc trong của đa giác 5 cạnh là 540 độ."
+      },
+      {
+        "question": "Cho đường tròn tâm O bán kính 5. Tính chu vi.",
+        "kind": null,
+        "expected": "10*pi",
+        "actual": "None",
+        "correct": false,
+        "detail": ""
+      }
+    ],
+    "note": "Natural paraphrases; the verifier is intentionally conservative."
+  },
+  "verifier_canonical": {
+    "cases": 4,
+    "correct": 4,
+    "rows": [
+      {
+        "question": "Cho hình chữ nhật có chiều dài 5, chiều rộng 3. Tính diện tích hình chữ nhật.",
+        "kind": "rectangle_area",
+        "expected": "15",
+        "actual": "15",
+        "correct": true,
+        "detail": "Hình chữ nhật 5 × 3 có diện tích 15."
+      },
+      {
+        "question": "Cho hình vuông cạnh 4. Tính chu vi hình vuông.",
+        "kind": "square_perimeter",
+        "expected": "16",
+        "actual": "16",
+        "correct": true,
+        "detail": "Hình vuông cạnh 4 có chu vi 16."
+      },
+      {
+        "question": "Cho đường tròn bán kính 5. Tính chu vi đường tròn.",
+        "kind": "circle_perimeter",
+        "expected": "10*pi",
+        "actual": "10*pi",
+        "correct": true,
+        "detail": "Hình tròn bán kính 5 có chu vi 10*pi."
+      },
+      {
+        "question": "Tính độ dài AB, biết A(0,0) và B(3,4).",
+        "kind": "segment_length",
+        "expected": "5",
+        "actual": "5",
+        "correct": true,
+        "detail": "Độ dài AB = 5 từ toạ độ đã cho."
+      }
+    ]
+  },
+  "llm_end_to_end": {
+    "cases": 0,
+    "rendered": 0,
+    "rows": []
+  },
+  "graphing": {
+    "note": "Function graphing is handled by the deterministic graph math tool (samples + critical points), evaluated in math_tools_eval.py; the V2 pipeline does not render function plots server-side."
+  }
+}

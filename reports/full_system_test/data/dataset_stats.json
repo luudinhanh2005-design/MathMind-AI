@@ -1,0 +1,67 @@
+{
+  "data/processed/math_all_test.csv": {
+    "rows": 4996,
+    "subjects": {
+      "algebra": 1187,
+      "intermediate_algebra": 903,
+      "prealgebra": 867,
+      "precalculus": 546,
+      "number_theory": 540,
+      "geometry": 479,
+      "counting_and_probability": 474
+    },
+    "types": {
+      "Algebra": 1187,
+      "Intermediate Algebra": 903,
+      "Prealgebra": 867,
+      "Precalculus": 546,
+      "Number Theory": 540,
+      "Geometry": 479,
+      "Counting & Probability": 474
+    },
+    "levels": {
+      "Level 5": 1323,
+      "Level 4": 1214,
+      "Level 3": 1131,
+      "Level 2": 893,
+      "Level 1": 435
+    },
+    "with_reference": 4996,
+    "unique_problems": 4996
+  },
+  "data/processed/math_all_train.csv": {
+    "rows": 7495,
+    "subjects": {
+      "algebra": 1743,
+      "intermediate_algebra": 1295,
+      "prealgebra": 1201,
+      "geometry": 870,
+      "number_theory": 869,
+      "counting_and_probability": 771,
+      "precalculus": 746
+    },
+    "types": {
+      "Algebra": 1743,
+      "Intermediate Algebra": 1295,
+      "Prealgebra": 1201,
+      "Geometry": 870,
+      "Number Theory": 869,
+      "Counting & Probability": 771,
+      "Precalculus": 746
+    },
+    "levels": {
+      "Level 5": 2304,
+      "Level 4": 1688,
+      "Level 3": 1591,
+      "Level 2": 1347,
+      "Level 1": 563,
+      "Level ?": 2
+    },
+    "with_reference": 7491,
+    "unique_problems": 7495
+  },
+  "train_test_problem_overlap": 6,
+  "vi_gsm8k_test": {
+    "rows": 1319
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "total_unsupported": 69,
+  "primary_counts": {
+    "Triangle": 25,
+    "Solid": 16,
+    "Circle": 14,
+    "Quadrilateral": 8,
+    "Polygon": 3,
+    "Coordinate": 3
+  },
+  "verdict_counts": {
+    "FAIL": 45,
+    "PASS": 21,
+    "UNPARSEABLE": 3
+  },
+  "failure_type_counts": {
+    "unsupported_subtype": 52,
+    "target_extraction": 17
+  },
+  "diagram_counts": {
+    "Circle": 9,
+    "Coordinate": 0,
+    "Polygon": 0,
+    "Quadrilateral": 6,
+    "Solid": 2,
+    "Triangle": 5
+  },
+  "eligible_counts": {
+    "True": 52,
+    "False": 17
+  },
+  "target_counts": {
+    "area": 26,
+    "NONE": 17,
+    "length": 11,
+    "volume": 5,
+    "perimeter": 3,
+    "radius": 2,
+    "angle": 2,
+    "height": 1,
+    "coordinate": 1,
+    "diameter": 1
+  },
+  "candidate_counts": {
+    "NONE": 61,
+    "CANDIDATE_A_TRIANGLE_CEVIAN": 5,
+    "CANDIDATE_B_POLYGON_COMPOSITE": 3
+  },
+  "target_not_ok_ids": [
+    2998,
+    3005,
+    3019,
+    3021,
+    3046,
+    3130,
+    3148,
+    3153,
+    3243,
+    3275,
+    3277,
+    3278,
+    3313,
+    3366,
+    3367,
+    3418,
+    3425
+  ]
+}
