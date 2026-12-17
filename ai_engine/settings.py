@@ -82,7 +82,7 @@ def _float(name: str, default: float) -> float:
         return default
 
 
-VALID_AI_MODES = {"local_first", "local_only", "cloud_fallback_disabled"}
+VALID_AI_MODES = {"local_first", "local_only", "cloud_fallback_disabled", "cloud_first"}
 
 
 @dataclass(frozen=True)
@@ -137,6 +137,10 @@ class Settings:
     @property
     def local_only(self) -> bool:
         return self.ai_mode == "local_only"
+
+    @property
+    def primary_is_cloud(self) -> bool:
+        return self.ai_mode == "cloud_first"
 
     @property
     def cloud_allowed(self) -> bool:

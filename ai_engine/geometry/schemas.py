@@ -194,6 +194,7 @@ class GeometryVerificationResult:
     comparison: dict[str, Any] = dataclasses.field(default_factory=dict)
     detail: str = ""
     log_info: dict[str, Any] = dataclasses.field(default_factory=dict)
+    constraint_results: list[dict[str, Any]] = dataclasses.field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -204,4 +205,5 @@ class GeometryVerificationResult:
             "comparison": dict(self.comparison),
             "detail": self.detail,
             "log_info": dict(self.log_info),
+            "constraint_results": list(self.constraint_results),
         }

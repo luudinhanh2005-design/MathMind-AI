@@ -221,15 +221,13 @@ GEOMETRY_TOLERANCE = float(os.getenv("GEOMETRY_TOLERANCE", "0.02"))
 GEOMETRY_DPI = int(os.getenv("GEOMETRY_DPI", "200"))
 
 VISION_ENABLED = os.getenv("VISION_ENABLED", "1") not in {"0", "false", "False"}
-VISION_PROVIDER = os.getenv("VISION_PROVIDER", "openrouter").strip().lower()
-VISION_MODEL = os.getenv(
-    "VISION_MODEL", "nvidia/nemotron-3.5-super-vl:free"
-).strip()
+VISION_PROVIDER = os.getenv("VISION_PROVIDER", "gemini,easyocr,pix2text").strip().lower()
+VISION_MODEL = os.getenv("VISION_MODEL", "gemini-3.5-flash").strip()
 VISION_MODELS = [
     item.strip()
     for item in os.getenv(
         "VISION_MODELS",
-        "nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free",
+        "gemini-3.5-flash,gemini-3.5-flash-lite",
     ).split(",")
     if item.strip()
 ]
@@ -259,7 +257,7 @@ PROVIDER_MODELS = {
         "OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free"
     ),
     "ollama": os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
-    "gemini": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
+    "gemini": os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
     "mistral": os.getenv("MISTRAL_MODEL", "mistral-small-latest"),
     "cloudflare": os.getenv("CLOUDFLARE_MODEL", "@cf/openai/gpt-oss-120b"),
 }

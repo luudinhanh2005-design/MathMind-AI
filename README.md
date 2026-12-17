@@ -1,12 +1,34 @@
 # MathMind-AI
 
-Trợ lý giải toán tiếng Việt dùng **RAG + LLM free tier**, chạy CLI trên máy không có GPU.
-Không dùng Gemini, không LangChain/LlamaIndex.
+**Vietnamese Math Tutoring Assistant** — RAG + LangGraph agent + fine-tuned LLM.
+`Python` · `PyTorch` · `Transformers/PEFT` · `LangGraph` · `FastAPI` · `React` · `FAISS` · `SymPy` · `llama.cpp` · `Docker`
+
+- **RAG:** Built a Vietnamese math retrieval system (BKAI embeddings, FAISS, BM25 + RRF hybrid
+  search, optional reranker) that finds similar solved problems to guide the LLM and reduce
+  made-up answers.
+- **Fine-tuned LLM:** Fine-tuned Qwen3-4B with QLoRA on a self-built Vietnamese math dataset
+  (16.5K samples; cleaned, deduplicated, no train/test leakage); merged and quantized (Q4_K_M)
+  to write step-by-step solutions locally with llama.cpp.
+- **Agent (LangGraph):** Designed a 9-node workflow (retrieve → math tools → local solve →
+  evaluate → retry → cloud fallback → verify) that decides when to use tools, retry, or call a
+  cloud model.
+- **Math tools:** Used SymPy and a geometry solver for problems with exact answers, so the LLM
+  only explains the solution.
+- **Hallucination control:** Built an evaluator (PASS / NEED_RETRY / NEED_CLOUD) that checks
+  answers with verifiable signals (SymPy recomputation, tool cross-check, format and step-count
+  checks) instead of the model's own confidence, then retries or escalates to a cloud model
+  when needed.
+- **Vision (OCR):** Added image input with a VLM that reads the problem, with a preview so users
+  can fix OCR errors before solving.
+- **Speed & product:** Sped up the local model with a persistent llama.cpp server and 4-bit
+  quantization; shipped as a working web app (FastAPI + React) with automated tests.
+
+## Luồng xử lý
 
 ```
 Câu hỏi
   → BKAI Vietnamese bi-encoder (embedding)
-  → FAISS top-k (1.744 bài đại số)
+  → FAISS top-k (7.495 bài Vietnamese-MATH)
   → prompt có bài tham khảo
   → Router: Groq → Gemini → OpenRouter → Mistral → Cloudflare → Qwen → Ollama → (retrieval-only khi hết LLM)
   → lời giải + đáp án \boxed{}
@@ -280,7 +302,21 @@ Cấu trúc: `web/server.py` (FastAPI + SSE) · `web/service.py` (singleton `RAG
 
 ### Đọc ảnh đề bài
 
-Cần `OPENROUTER_API_KEY` và model hỗ trợ ảnh (mặc định `nvidia/nemotron-3.5-super-vl:free`, miễn phí trên OpenRouter). Ảnh tối đa 8 MB.
+Ba cách đọc ảnh, cấu hình bằng `VISION_PROVIDER` trong `.env` (phân tách bằng dấu phẩy, thử lần lượt):
+
+| Giá trị | Mô tả |
+|---|---|
+| `easyocr` | OCR chữ Việt có dấu + tiếng Anh, chạy CPU — phù hợp đề in/screenshot |
+| `easyocr,pix2text` | EasyOCR cho chữ, Pix2Text fallback cho công thức |
+| `openrouter` / `ollama` | VLM đọc ảnh (cần `OPENROUTER_API_KEY` hoặc Ollama) |
+
+Cài OCR local (CPU, không cần GPU):
+
+```powershell
+pip install -r requirements-ocr.txt
+```
+
+Ảnh tối đa 8 MB. Trước khi OCR, ảnh nền tối được tự đảo sang nền trắng, ảnh nhỏ được phóng to và làm nét; kết quả được chuẩn hoá (bỏ `$...$`, `\mathbf{}`, đổi `x²` → `x^2`, sửa nhãn `A/B/C/D`).
 
 ### Cấu hình retrieval & routing
 
@@ -550,6 +586,57 @@ Tỉ lệ `unverified` cao là dự kiến: phần lớn eval set là bài đế
 Ngoài ra `evaluate_rag.py` vẫn giữ một guard: nếu đáp án khớp reference nhưng verifier
 báo `failed`, trạng thái được hạ xuống `unverified` và **false negative thô vẫn được
 ghi riêng** trong cột `verification_raw_status` / `rag_report.json`.
+
+### Kiểm chứng ràng buộc toán học (`math_constraints/`)
+
+`math_constraints/` là lớp kiểm tra deterministic (không gọi LLM, không thêm token,
+không sửa đáp án) dùng để chặn các đáp án vi phạm điều kiện toán học chắc chắn.
+Mặc định `UNKNOWN` (không đủ dữ kiện); chỉ kết luận `FAIL` khi chắc chắn, mục tiêu
+là false-reject = 0%.
+
+**Các rule chính (mã và module):**
+
+| Rule | Nhóm | Ý nghĩa | Module |
+|---|---|---|---|
+| DOM-01..11 | miền xác định | mẫu ≠ 0, căn ≥ 0, log > 0, tan/cot xác định, độ dài/tích thể tích > 0, xác suất ∈ [0,1], hệ số lượng giác ∈ [-1,1], chữ số, số nguyên, vận tốc | `domain.py` |
+| EXO-01..03 | nghiệm ngoại lai | thế nghiệm vào phương trình gốc, nghiệm phức, ngoài khoảng | `roots.py` |
+| ALG-01..05 | đại số | Δ, Vieta, dấu nghiệm, tham số (a=0), |kc|sin x + b cos x| ≤ c | `algebra_rules.py` |
+| GEO-01..24+ | hình học | bất đẳng thức tam giác, góc, tiếp xúc, Heron, … | `geometry_rules.py` |
+| EQV-01/02 | tương đương | hiệu biểu thức rút gọn = 0; numeric spot-check 10 điểm | `equivalence.py` |
+| SET-01 | tập nghiệm | khoảng/đoạn/hợp/giao/`R \\ {0}`/tập hữu hạn | `intervals.py` |
+| UNIT-01/02 | đơn vị | quy đổi cùng chiều trước khi so; cảnh báo trộn đơn vị (advisory) | `units.py` |
+| TRG-01/02 | lượng giác | sin/cos trong [-1,1]; độ–radian mơ hồ → UNKNOWN | `trig_rules.py` |
+| CMP-01 | đầy đủ nghiệm | phát hiện đáp án **thiếu nghiệm** của phương trình đa thức/hữu tỉ bậc ≤ 4 | `completeness.py` |
+| SBOX-00 | hạ tầng | vượt budget/timeout trong sandbox → UNKNOWN | `sandbox.py`, `pipeline.py` |
+
+**Pipeline** (`pipeline evaluate_answer`) chạy theo thứ tự:
+Pre-solve → CMP-01 → Roots → Answer → TRG-01/02, dừng sớm khi chắc chắn `FAIL`.
+Mọi bước nặng chạy trong worker sandbox (subprocess + timeout 1.5 s + complexity gate),
+để biểu thức xấu không treo request (Windows không có `signal.alarm`).
+
+**Cấu hình trong `.env`:**
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `MATH_CONSTRAINTS_P2_ENABLED` | `1` | ALG-01/02 (đã đạt ngưỡng GO: catch 100%, false-reject 0%, p95 ≈ 15ms). |
+| `MATH_CONSTRAINTS_PIPELINE` | `0` | Bật pipeline gom Pre-solve → CMP → Roots → Answer → Trig. Nên gọi `math_constraints.warmup()` lúc startup. |
+| `MATH_CONSTRAINTS_CMP_ENABLED` | `0` | CMP-01 phát hiện thiếu nghiệm (chỉ phương trình đa thức/hữu tỉ bậc ≤ 4). |
+| `ANSWER_SETS_ENABLED` | `0` | So tập nghiệm/khoảng trong `answer_equivalence.compare_answers` (SET-01). |
+| `MATH_CONSTRAINTS_ADVISORY` | `0` | Ghi log làn B, không đổi `certain`/status. |
+
+Thứ tự rollout khuyến nghị: `CMP_ENABLED=1` → theo dõi false-reject; sau đó
+`ANSWER_SETS_ENABLED=1`; cuối cùng `PIPELINE=1`. Rollback chỉ cần đặt env về `0`.
+
+Chạy benchmark deterministic (không gọi LLM):
+
+```powershell
+$env:PYTHONPATH='E:\MathMind-AI'
+$env:PYTHONIOENCODING='utf-8'
+.\.venv\Scripts\python.exe scripts\evaluate_constraints.py --min-trap 95 --max-false-reject 0 --show-failures
+```
+
+Khi branch này được merge vào CI, bước benchmark trong
+`.github/workflows/ci.yml` sẽ chặn build nếu trap < 95% hoặc valid false-reject > 0.
 
 ### Kiểm chứng hình học 2D
 

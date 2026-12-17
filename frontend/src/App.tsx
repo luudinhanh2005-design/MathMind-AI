@@ -7,8 +7,6 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import MainLayout from "./components/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
-import RequireTeacher from "./components/RequireTeacher";
-import RequireParent from "./components/RequireParent";
 import RequireAdmin from "./components/RequireAdmin";
 import { ToastHost } from "./components/Toast";
 
@@ -30,10 +28,6 @@ const ErrorDetection = lazy(() => import("./pages/ErrorDetection"));
 const Courses = lazy(() => import("./pages/Courses"));
 const Lesson = lazy(() => import("./pages/Lesson"));
 const FormulaLibrary = lazy(() => import("./pages/FormulaLibrary"));
-const TeacherDashboard = lazy(() => import("./pages/TeacherDashboard"));
-const TeacherClassDetail = lazy(() => import("./pages/TeacherClassDetail"));
-const ParentDashboard = lazy(() => import("./pages/ParentDashboard"));
-const ParentChildReport = lazy(() => import("./pages/ParentChildReport"));
 
 function PageFallback() {
   return (
@@ -71,17 +65,6 @@ function App() {
             <Route path="/courses/:courseSlug" element={<Courses />} />
             <Route path="/courses/:courseSlug/lessons/:lessonSlug" element={<Lesson />} />
             <Route path="/formulas" element={<FormulaLibrary />} />
-
-            {/* Teacher / Admin */}
-            <Route element={<RequireTeacher />}>
-              <Route path="/teacher" element={<TeacherDashboard />} />
-              <Route path="/teacher/classes/:klassId" element={<TeacherClassDetail />} />
-            </Route>
-
-            <Route element={<RequireParent />}>
-              <Route path="/parent" element={<ParentDashboard />} />
-              <Route path="/parent/children/:studentId" element={<ParentChildReport />} />
-            </Route>
 
             <Route element={<ProtectedRoute />}>
               <Route path="/change-password" element={<ChangePassword />} />

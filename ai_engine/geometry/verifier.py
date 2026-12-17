@@ -129,6 +129,66 @@ def _solution_matches_target(problem: GeometryProblem, solution: GeometrySolutio
     return True
 
 
+def _run_constraint_checks(
+    question: str,
+    answer: str,
+    problem: Any = None,
+    solution: Any = None,
+) -> tuple[bool, list[dict[str, Any]], list[str]]:
+    """Chạy lớp ràng buộc deterministic; lỗi thiếu package = bỏ qua an toàn."""
+
+    try:
+        from math_constraints import (
+            check_answer,
+            check_geometry_givens,
+            validate_geometry_solution,
+        )
+        from math_constraints.status import Status
+    except Exception:  # noqa: BLE001
+        return True, [], []
+
+    items = []
+    try:
+        report = check_answer(question, answer or "")
+        items.extend(report.results)
+    except Exception:  # noqa: BLE001
+        pass
+
+    # Dữ liệu hình học có cấu trúc (nếu verifier được gọi từ GeometryProblem).
+    # Hàm structured đã tự fallback về text khi thiếu dữ liệu.
+    geometry_checked = False
+    if problem is not None:
+        try:
+            report = validate_geometry_solution(problem, solution)
+            items.extend(report.results)
+            geometry_checked = True
+        except Exception:  # noqa: BLE001
+            geometry_checked = False
+
+    if not geometry_checked:
+        try:
+            items.extend(check_geometry_givens(question))
+        except Exception:  # noqa: BLE001
+            pass
+
+    results = []
+    for item in items:
+        payload = {
+            "rule_id": item.rule_id,
+            "status": item.status.value,
+            "message": item.message,
+        }
+        if getattr(item, "source", ""):
+            payload["source"] = item.source
+        results.append(payload)
+    failures = [
+        f"[{item.rule_id}] {item.message}"
+        for item in items
+        if item.status is Status.FAIL
+    ]
+    return (not failures), results, failures
+
+
 class GeometryVerifier:
     """Bộ kiểm chứng độc lập cho bài toán hình học."""
 
@@ -317,10 +377,42 @@ class GeometryVerifier:
                 }
             )
 
+        # 6) Cổng ràng buộc deterministic trên đáp án cuối cùng.
+        answer_for_constraints = llm_final_answer or solution.final_answer
+        constraints_ok, constraint_results, constraint_errors = _run_constraint_checks(
+            problem.original_text,
+            answer_for_constraints,
+            problem=problem,
+            solution=solution,
+        )
+        checks.append(
+            {
+                "name": "constraint_validation",
+                "ok": constraints_ok,
+                "detail": (
+                    "Đáp án thỏa ràng buộc."
+                    if constraints_ok
+                    else "; ".join(constraint_errors)
+                ),
+            }
+        )
+        if not constraints_ok:
+            errors.extend(constraint_errors)
+            return GeometryVerificationResult(
+                status=FAILED,
+                checks=checks,
+                errors=errors,
+                comparison=comparison,
+                detail="; ".join(constraint_errors),
+                log_info={"method": solution.method, "problem_type": problem.problem_type},
+                constraint_results=constraint_results,
+            )
+
         return GeometryVerificationResult(
             status=VERIFIED,
             checks=checks,
             comparison=comparison,
             detail=f"Đã kiểm chứng bằng {solution.method}.",
             log_info={"method": solution.method, "problem_type": problem.problem_type},
+            constraint_results=constraint_results,
         )

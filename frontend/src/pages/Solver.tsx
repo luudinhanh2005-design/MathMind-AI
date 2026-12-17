@@ -1,17 +1,23 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Image as ImageIcon, Loader2, Sparkles, Square, X } from "lucide-react";
+import { Check, FilePlus2, Image as ImageIcon, Loader2, Pencil, Sparkles, Square, X } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { getApiClient } from "../services/api";
 import { toast } from "../components/Toast";
 import { Button } from "../components/ui";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import {
+  addSolverHistory,
+  clearSolverHistory,
+  clearSolverState,
+  loadSolverHistory,
   loadSolverState,
   saveSolverState,
+  type SolverHistoryItem,
   type SolverMessage,
 } from "../lib/solverSession";
 import { friendlyOcrError } from "../lib/ocrError";
+import { resolveFigureUrl } from "../lib/figureUrl";
 import { buildSimilarQuadratic } from "../lib/similarProblem";
 import { MathText } from "../components/MathExpr";
 import {
@@ -20,6 +26,7 @@ import {
   StepList,
   StepTutor,
   ConclusionCard,
+  HistoryPanel,
 } from "../components/solver";
 import type {
   SolutionStep,
@@ -45,6 +52,7 @@ interface RestoredTurn {
   solution: SolverSolution | null;
   question: string;
   answer: string;
+  figureUrl: string;
 }
 
 function stepKey(step: SolutionStep): string {
@@ -60,15 +68,21 @@ function lastTurn(messages: SolverMessage[]): RestoredTurn {
         ? message.solution
         : null;
     if (solution) {
-      return { solution, question: message.question || "", answer: "" };
+      return {
+        solution,
+        question: message.question || "",
+        answer: "",
+        figureUrl: message.figureUrl || "",
+      };
     }
     return {
       solution: null,
       question: message.question || "",
       answer: message.content || "",
+      figureUrl: message.figureUrl || "",
     };
   }
-  return { solution: null, question: "", answer: "" };
+  return { solution: null, question: "", answer: "", figureUrl: "" };
 }
 
 function stageLabel(stage?: string) {
@@ -114,6 +128,7 @@ export default function Solver() {
   );
   const [question, setQuestion] = useState(initialTurn.question);
   const [fallbackAnswer, setFallbackAnswer] = useState(initialTurn.answer);
+  const [constraintWarnings, setConstraintWarnings] = useState<string[]>([]);
   const [activeStepId, setActiveStepId] = useState<string | null>(() =>
     initialTurn.solution?.steps[0]
       ? stepKey(initialTurn.solution.steps[0])
@@ -124,9 +139,14 @@ export default function Solver() {
   const [tutorLoading, setTutorLoading] = useState(false);
   const [graphOpen, setGraphOpen] = useState(false);
   const [similarRequest, setSimilarRequest] = useState(0);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyItems, setHistoryItems] = useState<SolverHistoryItem[]>(() =>
+    typeof localStorage === "undefined"
+      ? []
+      : loadSolverHistory(localStorage, token)
+  );
 
-  const [figureUrl, setFigureUrl] = useState<string>("");
-  const [figureLoading, setFigureLoading] = useState(false);
+  const [figureUrl, setFigureUrl] = useState<string>(initialTurn.figureUrl);
   const [figureError, setFigureError] = useState("");
   const [loading, setLoading] = useState(false);
   const [stage, setStage] = useState("");
@@ -156,6 +176,10 @@ export default function Solver() {
     setTutorMessages([]);
     setUnderstood(new Set());
     setGraphOpen(false);
+    setFigureUrl(turn.figureUrl);
+    setFigureError("");
+    setHistoryItems(loadSolverHistory(localStorage, token));
+    setHistoryOpen(false);
   }, [token]);
 
   useEffect(() => {
@@ -202,6 +226,7 @@ export default function Solver() {
   const [extractedText, setExtractedText] = useState("");
   const [extracting, setExtracting] = useState(false);
   const [extractError, setExtractError] = useState("");
+  const [editingOcr, setEditingOcr] = useState(false);
 
   const clearAttach = (revoke = true) => {
     if (attach && revoke) URL.revokeObjectURL(attach.preview);
@@ -209,6 +234,7 @@ export default function Solver() {
     setExtractedText("");
     setExtractError("");
     setExtracting(false);
+    setEditingOcr(false);
     if (fileRef.current) fileRef.current.value = "";
   };
 
@@ -241,6 +267,7 @@ export default function Solver() {
     setAttach({ file, preview: URL.createObjectURL(file), name: file.name });
     setExtractedText("");
     setExtractError("");
+    setEditingOcr(false);
     runOcr(file);
   };
 
@@ -337,9 +364,32 @@ export default function Solver() {
     text: string,
     answer: string,
     solved: SolverSolution | null,
-    attachName?: string | null
+    attachName?: string | null,
+    verification?: any,
+    constraintViolations?: string[],
+    figureUrlValue?: string | null
   ) => {
     const now = Date.now();
+    const violations = Array.isArray(constraintViolations) ? constraintViolations : [];
+    const verificationResults = Array.isArray(verification?.constraint_results)
+      ? verification.constraint_results
+      : [];
+    const failedConstraints = verificationResults.filter(
+      (item: any) => item?.status === "fail"
+    );
+    const warningLines = [
+      ...violations,
+      ...failedConstraints.map((item: any) => `[${item.rule_id}] ${item.message}`),
+    ].filter(Boolean);
+    const uniqueWarnings = [...new Set(warningLines)];
+    const base = answer || solved?.conclusion || "";
+    const content =
+      uniqueWarnings.length > 0
+        ? `${base}\n\n⚠️ Cảnh báo ràng buộc:\n${uniqueWarnings
+            .map((line) => `- ${line}`)
+            .join("\n")}`
+        : base;
+
     setMessages((list) => [
       ...list.slice(-58),
       {
@@ -351,9 +401,12 @@ export default function Solver() {
       {
         id: now + 1,
         role: "assistant",
-        content: answer || solved?.conclusion || "",
+        content,
         question: text,
         solution: solved,
+        verification: verification ?? null,
+        constraintViolations: uniqueWarnings,
+        figureUrl: figureUrlValue || null,
       },
     ]);
   };
@@ -362,23 +415,35 @@ export default function Solver() {
     text: string,
     answerText: string,
     rawSolution: unknown,
-    attachName?: string | null
+    attachName?: string | null,
+    verification?: any,
+    constraintViolations?: string[],
+    figureUrlValue?: string
   ) => {
     const solved =
       rawSolution && isValidSolution(rawSolution) ? rawSolution : null;
+    const vResults = Array.isArray(verification?.constraint_results) ? verification.constraint_results : [];
+    const vFails = vResults.filter((item: any) => item?.status === "fail").map((item: any) => `[${item.rule_id}] ${item.message}`);
+    const warnings = [...new Set([...(constraintViolations || []), ...vFails].filter(Boolean))];
+    setConstraintWarnings(warnings);
+    setInput("");
     if (solved) {
       setSolution(solved);
+      const nextHistory = addSolverHistory(localStorage, token, {
+        id: Date.now(),
+        question: text,
+        solution: solved,
+        figureUrl: figureUrlValue || "",
+        savedAt: Date.now(),
+      });
+      setHistoryItems(nextHistory);
       setActiveStepId(
         solved.steps[0] ? stepKey(solved.steps[0]) : null
       );
-      setFigureUrl("");
-      setFigureError("");
       setFallbackAnswer("");
       setTutorMessages([]);
       setUnderstood(new Set());
       setGraphOpen(false);
-      setFigureUrl("");
-      setFigureError("");
       setMobileTab("solution");
     } else {
       setSolution(null);
@@ -387,12 +452,21 @@ export default function Solver() {
         answerText || "Không tạo được lời giải từng bước cho đề này."
       );
     }
-    commitTurn(text, answerText, solved, attachName);
+    commitTurn(
+      text,
+      answerText,
+      solved,
+      attachName,
+      verification,
+      constraintViolations,
+      figureUrlValue
+    );
   };
 
   const resetForNewSolve = (text: string) => {
     setSolution(null);
     setFallbackAnswer("");
+    setConstraintWarnings([]);
     setQuestion(text);
     setActiveStepId(null);
     setTutorMessages([]);
@@ -400,10 +474,79 @@ export default function Solver() {
     setGraphOpen(false);
     setFigureUrl("");
     setFigureError("");
-    setFigureLoading(false);
     setMobileTab("solution");
     setLoading(true);
     setStage("Đang phân tích đề bài...");
+  };
+
+  const startNewSolve = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    clearAttach(true);
+    setLoading(false);
+    setStage("");
+    setMessages([]);
+    setInput("");
+    setSolution(null);
+    setQuestion("");
+    setFallbackAnswer("");
+    setConstraintWarnings([]);
+    setActiveStepId(null);
+    setTutorMessages([]);
+    setTutorLoading(false);
+    setUnderstood(new Set());
+    setGraphOpen(false);
+    setSimilarRequest(0);
+    setFigureUrl("");
+    setFigureError("");
+    setMobileTab("solution");
+    setHistoryOpen(false);
+    clearSolverState(localStorage, token);
+  };
+
+  const selectHistoryItem = (item: SolverHistoryItem) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
+    setStage("");
+    const now = Date.now();
+    setQuestion(item.question);
+    setInput("");
+    setSolution(item.solution);
+    setFallbackAnswer("");
+    setConstraintWarnings([]);
+    setActiveStepId(
+      item.solution.steps[0] ? stepKey(item.solution.steps[0]) : null
+    );
+    setTutorMessages([]);
+    setTutorLoading(false);
+    setUnderstood(new Set());
+    setGraphOpen(false);
+    setFigureUrl(item.figureUrl || "");
+    setFigureError("");
+    setMobileTab("solution");
+    setHistoryOpen(false);
+    setMessages([
+      {
+        id: now,
+        role: "user",
+        content: item.question,
+        attach: null,
+      },
+      {
+        id: now + 1,
+        role: "assistant",
+        content: item.solution.conclusion || "",
+        question: item.question,
+        solution: item.solution,
+        figureUrl: item.figureUrl || null,
+      },
+    ]);
+  };
+
+  const clearHistory = () => {
+    clearSolverHistory(localStorage, token);
+    setHistoryItems([]);
   };
 
   const sendQuestion = async (
@@ -421,9 +564,45 @@ export default function Solver() {
     const controller = new AbortController();
     abortRef.current = controller;
     let handled = false;
+    let figureUrlValue = "";
 
     try {
       const tokenValue = localStorage.getItem("mathmind_token");
+      // Bài hình học phẳng 2D: bắt buộc dựng + kiểm chứng hình trước khi giải.
+      setStage("Đang dựng và kiểm chứng hình vẽ...");
+      const figureResponse = await fetch(`${baseUrl}/api/math/figure`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          ...(tokenValue ? { Authorization: `Bearer ${tokenValue}` } : {}),
+        },
+        body: JSON.stringify({ question: text }),
+      });
+      let figureData: any = null;
+      try {
+        figureData = await figureResponse.json();
+      } catch {
+        figureData = null;
+      }
+      if (!figureResponse.ok) {
+        const detail =
+          typeof figureData?.detail === "string"
+            ? figureData.detail
+            : `Không dựng được hình chính xác (lỗi ${figureResponse.status}).`;
+        setFigureError(detail);
+        return;
+      }
+      if (figureData?.is_geometry) {
+        if (!figureData?.verified || !figureData?.image_url) {
+          setFigureError("Hình vẽ chưa được kiểm chứng chính xác.");
+          return;
+        }
+        figureUrlValue = resolveFigureUrl(baseUrl, String(figureData.image_url));
+        setFigureUrl(figureUrlValue);
+      }
+      setStage("Đang giải từng bước...");
+
       const response = await fetch(`${baseUrl}/api/math/solve/stream`, {
         method: "POST",
         signal: controller.signal,
@@ -456,6 +635,8 @@ export default function Solver() {
       const decoder = new TextDecoder();
       let buffer = "";
       let answer = "";
+      let verification: any = null;
+      let constraintViolations: string[] = [];
 
       while (true) {
         const { done, value } = await reader.read();
@@ -466,14 +647,7 @@ export default function Solver() {
         for (const part of parts) {
           const line = part.trim();
           if (!line.startsWith("data:")) continue;
-          let data: {
-            type?: string;
-            stage?: string;
-            text?: string;
-            answer?: string;
-            error?: string;
-            solution?: unknown;
-          };
+          let data: any;
           try {
             data = JSON.parse(line.slice(5).trim());
           } catch {
@@ -483,23 +657,43 @@ export default function Solver() {
             setStage(stageLabel(data.stage));
           } else if (data.type === "delta") {
             answer += data.text || "";
+          } else if (data.type === "verification") {
+            verification = data.verification ?? verification;
           } else if (data.type === "done") {
             answer = data.answer || answer;
-            applyResult(text, answer, data.solution, attachName);
+            verification = data.verification ?? verification;
+            constraintViolations = data.constraint_violations ?? constraintViolations;
+            applyResult(
+              text,
+              answer,
+              data.solution,
+              attachName,
+              verification,
+              constraintViolations,
+              figureUrlValue
+            );
             handled = true;
           } else if (data.type === "error") {
-            throw new Error(data.error || "Lỗi streaming");
+            throw new Error(data.error || "L?i streaming");
           }
         }
       }
       if (!handled) {
-        applyResult(text, answer, null, attachName);
+        applyResult(
+          text,
+          answer,
+          null,
+          attachName,
+          verification,
+          constraintViolations,
+          figureUrlValue
+        );
       }
     } catch (error) {
       const err = error as { name?: string; message?: string };
       if (err?.name === "AbortError") return;
       if (handled) return;
-      // Fallback: gọi endpoint blocking nếu stream không khả dụng.
+      // Fallback: g?i endpoint blocking n?u stream kh?ng kh? d?ng.
       try {
         const res = await api.post("/api/math/solve", {
           question: text,
@@ -513,7 +707,10 @@ export default function Solver() {
           text,
           res.data?.answer || "",
           res.data?.solution ?? null,
-          attachName
+          attachName,
+          res.data?.verification ?? null,
+          res.data?.constraint_violations ?? [],
+          figureUrlValue
         );
       } catch {
         const message =
@@ -523,7 +720,15 @@ export default function Solver() {
             : err?.message
               ? err.message
               : "Có lỗi xảy ra khi gọi API. Hãy kiểm tra backend.";
-        applyResult(text, message, null, attachName);
+        applyResult(
+          text,
+          message,
+          null,
+          attachName,
+          undefined,
+          undefined,
+          figureUrlValue
+        );
       }
     } finally {
       setLoading(false);
@@ -546,29 +751,6 @@ export default function Solver() {
       return;
     }
     void sendQuestion(text, attach);
-  };
-
-  const requestFigure = async () => {
-    const q = question.trim() || input.trim();
-    if (!q) {
-      toast("Chưa có đề bài để vẽ hình.", "error");
-      return;
-    }
-    setFigureLoading(true);
-    setFigureError("");
-    try {
-      const res = await api.post("/api/math/figure", { question: q });
-      const url = String(res.data?.image_url || "");
-      if (!url) throw new Error("empty-figure");
-      setFigureUrl(url.startsWith("http") ? url : `${baseUrl}${url}`);
-    } catch (err) {
-      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-      const msg = detail || (err instanceof Error ? err.message : "");
-      setFigureError(msg || "Không tạo được hình minh họa cho đề này.");
-      toast(msg || "Không tạo được hình minh họa cho đề này.", "error");
-    } finally {
-      setFigureLoading(false);
-    }
   };
 
   const generateSimilar = async (prompt: string) => {
@@ -622,11 +804,24 @@ export default function Solver() {
           onChange={setInput}
           onSubmit={() => void sendQuestion(input, null)}
           onPickImage={() => fileRef.current?.click()}
+          onToggleHistory={() => setHistoryOpen((value) => !value)}
+          historyOpen={historyOpen}
           onFileChange={selectImageFile}
           fileInputRef={fileRef}
           loading={loading}
           stage={stage}
         />
+
+        {historyOpen ? (
+          <div className="px-4 md:px-6">
+            <HistoryPanel
+              items={historyItems}
+              onSelect={selectHistoryItem}
+              onClear={clearHistory}
+              onClose={() => setHistoryOpen(false)}
+            />
+          </div>
+        ) : null}
 
         {attach ? (
           <div className="mx-auto mt-3 max-w-4xl rounded-xl border border-primary-200 bg-primary-50 p-3 dark:border-primary-800 dark:bg-primary-900/20">
@@ -634,7 +829,7 @@ export default function Solver() {
               <img
                 src={attach.preview}
                 alt={attach.name}
-                className="h-24 w-16 shrink-0 rounded-lg border border-primary-200 object-cover dark:border-primary-800"
+                className="h-24 w-24 shrink-0 rounded-lg border border-primary-200 bg-white object-contain dark:border-primary-800 dark:bg-slate-950"
               />
               <div className="min-w-0 flex-1">
                 <div className="mb-1 flex items-center justify-between gap-2">
@@ -667,19 +862,59 @@ export default function Solver() {
                   </div>
                 ) : (
                   <>
-                    <label
-                      htmlFor="ocr-text"
-                      className="text-[10px] uppercase tracking-wide text-slate-400"
-                    >
-                      AI đọc được — kiểm tra &amp; sửa:
-                    </label>
-                    <textarea
-                      id="ocr-text"
-                      value={extractedText}
-                      onChange={(event) => setExtractedText(event.target.value)}
-                      className="input-base mt-1 h-20 font-mono text-xs"
-                      placeholder="Nội dung đề..."
-                    />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        AI đọc được — xem trước như ảnh:
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setEditingOcr((value) => !value)}
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium text-primary-700 hover:bg-primary-100 dark:text-primary-300 dark:hover:bg-primary-900/40"
+                      >
+                        {editingOcr ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" /> Xong
+                          </>
+                        ) : (
+                          <>
+                            <Pencil className="h-3.5 w-3.5" /> Sửa
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    {editingOcr ? (
+                      <div className="mt-1 space-y-2">
+                        <textarea
+                          id="ocr-text"
+                          value={extractedText}
+                          onChange={(event) => setExtractedText(event.target.value)}
+                          className="input-base h-24 font-mono text-xs"
+                          placeholder="Nội dung đề..."
+                        />
+                        {extractedText.trim() ? (
+                          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                            <ErrorBoundary fallbackTitle="Không hiển thị được công thức">
+                              <MathText text={extractedText} />
+                            </ErrorBoundary>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <div
+                        id="ocr-preview"
+                        className="mt-1 max-h-44 overflow-y-auto rounded-lg border border-primary-200 bg-white px-3 py-2.5 text-sm leading-relaxed text-slate-900 dark:border-primary-800 dark:bg-slate-900 dark:text-slate-100"
+                      >
+                        {extractedText.trim() ? (
+                          <ErrorBoundary fallbackTitle="Không hiển thị được công thức">
+                            <MathText text={extractedText} />
+                          </ErrorBoundary>
+                        ) : (
+                          <span className="text-xs text-slate-400">
+                            Chưa nhận diện được nội dung. Nhấn &ldquo;Sửa&rdquo; để nhập tay.
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <div className="mt-2 flex items-center gap-2">
                       <Button
                         size="sm"
@@ -738,28 +973,69 @@ export default function Solver() {
           <section className="min-w-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
             <div className="mx-auto max-w-3xl space-y-4">
               {loading && !solution ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-800">
-                  <Loader2 className="mx-auto h-7 w-7 animate-spin text-primary-600" />
-                  <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">
-                    Đang giải từng bước…
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {stage || "Đang phân tích đề bài..."}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={stopGeneration}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-500 hover:text-red-600 dark:border-slate-600 dark:text-slate-400"
-                  >
-                    <Square className="h-3 w-3 fill-current" /> Dừng
-                  </button>
+                <div className="space-y-4">
+                  {figureUrl ? (
+                    <figure className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+                      <figcaption className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        <ImageIcon className="h-4 w-4 text-primary-600" /> Hình vẽ
+                      </figcaption>
+                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
+                        <img
+                          src={figureUrl}
+                          alt="Hình minh họa"
+                          className="mx-auto max-h-[420px] w-auto max-w-full object-contain"
+                        />
+                      </div>
+                    </figure>
+                  ) : null}
+                  <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-800">
+                    <Loader2 className="mx-auto h-7 w-7 animate-spin text-primary-600" />
+                    <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                      {figureUrl ? "Đã dựng hình, đang giải…" : "Đang giải từng bước…"}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      {figureUrl ? "Đang giải từng bước..." : stage || "Đang phân tích đề bài..."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={stopGeneration}
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-500 hover:text-red-600 dark:border-slate-600 dark:text-slate-400"
+                    >
+                      <Square className="h-3 w-3 fill-current" /> Dừng
+                    </button>
+                  </div>
                 </div>
               ) : solution ? (
                 <>
+                  {constraintWarnings.length > 0 && (
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+                      <p className="font-semibold">⚠️ Cảnh báo ràng buộc</p>
+                      <ul className="mt-2 list-disc space-y-1 pl-5">
+                        {constraintWarnings.map((w, i) => (
+                          <li key={i}>{w}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {figureUrl ? (
+                    <figure className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+                      <figcaption className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        <ImageIcon className="h-4 w-4 text-primary-600" /> Hình vẽ
+                      </figcaption>
+                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
+                        <img
+                          src={figureUrl}
+                          alt="Hình minh họa"
+                          className="mx-auto max-h-[420px] w-auto max-w-full object-contain"
+                        />
+                      </div>
+                    </figure>
+                  ) : null}
                   <SolutionHeader
                     solution={solution}
                     question={question}
                     onSimilar={openSimilar}
+                    onNew={startNewSolve}
                   />
                   <StepList
                     steps={solution.steps}
@@ -778,37 +1054,46 @@ export default function Solver() {
                     graphOpen={graphOpen}
                     onToggleGraph={() => setGraphOpen((value) => !value)}
                   />
-                  <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Hình minh họa</p>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Tạo hình từ đề bài (hình học phẳng).</p>
-                      </div>
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => void requestFigure()}
-                        disabled={figureLoading}
-                      >
-                        {figureLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4" />}
-                        {figureLoading ? "Đang vẽ..." : (figureUrl ? "Vẽ lại" : "Vẽ hình")}
-                      </Button>
-                    </div>
-                    {figureError ? (
-                      <p className="mt-3 text-xs text-red-600 dark:text-red-300">{figureError}</p>
-                    ) : null}
-                    {figureUrl ? (
-                      <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
-                        <img src={figureUrl} alt="Hình minh họa" className="mx-auto max-h-[420px] w-auto max-w-full object-contain" />
-                      </div>
-                    ) : null}
-                  </div>
                 </>
+              ) : figureError ? (
+                <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800 dark:border-red-800/60 dark:bg-red-950/30 dark:text-red-200">
+                  <p className="font-semibold">
+                    Chưa thể giải vì chưa dựng được hình chính xác
+                  </p>
+                  <p className="mt-2 whitespace-pre-wrap">{figureError}</p>
+                  <Button
+                    size="sm"
+                    className="mt-3"
+                    onClick={() => void sendQuestion(question, null)}
+                  >
+                    Thử lại
+                  </Button>
+                </div>
               ) : fallbackAnswer ? (
                 <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    <Sparkles className="h-4 w-4 text-primary-600" />
-                    Trả lời
+                  {constraintWarnings.length > 0 && (
+                    <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+                      <p className="font-semibold">⚠️ Cảnh báo ràng buộc</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5">
+                        {constraintWarnings.map((w, i) => (
+                          <li key={i}>{w}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      <Sparkles className="h-4 w-4 text-primary-600" />
+                      Trả lời
+                    </div>
+                    <button
+                      type="button"
+                      onClick={startNewSolve}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-primary-400 hover:text-primary-600 dark:border-slate-600 dark:text-slate-200"
+                    >
+                      <FilePlus2 className="h-3.5 w-3.5" />
+                      Bài mới
+                    </button>
                   </div>
                   <div className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                     <ErrorBoundary fallbackTitle="Không hiển thị được câu trả lời">

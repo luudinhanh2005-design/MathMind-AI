@@ -47,6 +47,7 @@ from math_utils import (
     extract_boxed,
     normalize_question,
     replace_final_boxed,
+    strip_diagram_code,
     wrap_math_segments,
 )
 from observability import build_record, config_hash, log_run
@@ -126,8 +127,21 @@ class RAGAnswer:
     usage: dict = field(default_factory=dict)
     timings: dict = field(default_factory=dict)
     geometry_trace: dict = field(default_factory=dict)
+    constraint_violations: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        verification = None
+        if self.verification:
+            verification = {
+                "status": self.verification.status,
+                "method": self.verification.method,
+                "detail": self.verification.detail,
+                "retried": self.verification.retried,
+            }
+            constraint_results = getattr(self.verification, "constraint_results", None)
+            if constraint_results:
+                verification["constraint_results"] = list(constraint_results)
+
         return {
             "question": self.question,
             "answer": self.answer,
@@ -152,14 +166,7 @@ class RAGAnswer:
                 }
                 for source in self.sources
             ],
-            "verification": {
-                "status": self.verification.status if self.verification else None,
-                "method": self.verification.method if self.verification else None,
-                "detail": self.verification.detail if self.verification else None,
-                "retried": self.verification.retried if self.verification else False,
-            }
-            if self.verification
-            else None,
+            "verification": verification,
             "figure": self.figure,
             "explanation": self.explanation,
             "difficulty": self.difficulty,
@@ -170,7 +177,13 @@ class RAGAnswer:
             "attempts": self.attempts,
             "timings": self.timings,
             "geometry_trace": self.geometry_trace,
+            "constraint_violations": list(self.constraint_violations),
         }
+
+
+def _clean_answer_text(text: str) -> str:
+    """Bỏ mã vẽ hình model chèn vào rồi bọc LaTeX trần vào $...$."""
+    return wrap_math_segments(strip_diagram_code(text or ""))
 
 
 # Chỉ những dạng solver tất định thật sự đáng tin mới được phép ghi đè đáp án
@@ -362,8 +375,8 @@ class RAGPipeline:
         timings["cache_hit_ms"] = round(payload.get("retrieval_cache_ms", 0.0), 1)
         return RAGAnswer(
             question=payload.get("question", ""),
-            answer=payload.get("answer", ""),
-            final_answer=payload.get("final_answer", ""),
+            answer=_clean_answer_text(payload.get("answer", "")),
+            final_answer=_clean_answer_text(payload.get("final_answer", "")),
             sources=sources,
             provider=payload.get("provider", "cache"),
             model=payload.get("model", "cache"),
@@ -432,6 +445,85 @@ class RAGPipeline:
             raise ValueError("Câu hỏi rỗng")
         started = time.perf_counter()
         timings: dict = {}
+
+        # Cổng ràng buộc trước khi giải: chỉ chặn khi dữ kiện chắc chắn vô lý
+        # (ví dụ ba cạnh vi phạm bất đẳng thức tam giác). Không gọi LLM.
+        pre_solve_report = None
+        try:
+            from math_constraints import check_pre_solve
+            from math_constraints.status import Status as ConstraintStatus
+
+            pre_solve_report = check_pre_solve(question)
+        except Exception:  # noqa: BLE001 - thiếu package/lỗi thì bỏ qua cổng
+            pre_solve_report = None
+
+        if (
+            pre_solve_report is not None
+            and pre_solve_report.overall_status is ConstraintStatus.FAIL
+        ):
+            reasons = [
+                item.message
+                for item in pre_solve_report.results
+                if item.status is ConstraintStatus.FAIL
+            ]
+            message = "Không tồn tại hình thỏa mãn dữ kiện đề bài."
+            if reasons:
+                message = f"{message} {' '.join(reasons)}"
+            elapsed = time.perf_counter() - started
+            presolve_answer = RAGAnswer(
+                question=question,
+                answer=message,
+                final_answer=message,
+                sources=[],
+                provider="math_constraints",
+                model="pre_solve",
+                used_rag=False,
+                difficulty=classify_difficulty(question),
+                latency=round(elapsed, 3),
+                top_k=top_k,
+                timings={
+                    "pre_solve_ms": round(pre_solve_report.latency_ms, 2),
+                    "total_ms": round(elapsed * 1000, 1),
+                },
+                geometry_trace={
+                    "pre_solve": [
+                        {
+                            "rule_id": item.rule_id,
+                            "status": item.status.value,
+                            "message": item.message,
+                        }
+                        for item in pre_solve_report.results
+                    ]
+                },
+            )
+            log_run(
+                build_record(
+                    source=source,
+                    question=question[:800],
+                    provider=presolve_answer.provider,
+                    model=presolve_answer.model,
+                    latency=round(elapsed, 2),
+                    llm_latency=0.0,
+                    cached=False,
+                    used_rag=False,
+                    num_sources=0,
+                    truncated=False,
+                    difficulty=presolve_answer.difficulty,
+                    top_k=top_k,
+                    reasoning_effort="",
+                    self_consistency=False,
+                    prompt_version=PROMPT_VERSION,
+                    final_answer=message[:200],
+                    verification=None,
+                    verification_method=None,
+                    verification_retried=False,
+                    prompt_tokens=0,
+                    completion_tokens=0,
+                    total_tokens=0,
+                    timings=presolve_answer.timings,
+                )
+            )
+            return presolve_answer
 
         # Answer cache: trả kết quả hoàn chỉnh, bỏ qua retrieval + LLM.
         answer_cache_key = ""
@@ -746,8 +838,8 @@ class RAGPipeline:
                     result = all_results[0]
             else:
                 result = self.generator(messages, **kwargs)
-            # Gói LaTeX trần tả vào $...$ để Web UI/KaTeX render đúng.
-            result.text = wrap_math_segments(result.text)
+            # Lọc mã vẽ hình + gói LaTeX trần tả vào $...$ để Web UI render đúng.
+            result.text = _clean_answer_text(result.text)
         except router.AllProvidersFailed:
             # Hết quota/mất mạng: nếu cấu hình cho phép, trả bài tương tự thay
             # vì làm hỏng cả câu trả lời.
@@ -842,6 +934,8 @@ class RAGPipeline:
                 repaired = None
             timings["repair_ms"] = round((time.perf_counter() - repair_started) * 1000, 1)
 
+            if repaired is not None:
+                repaired.text = _clean_answer_text(repaired.text)
             repaired_answer = (
                 extract_boxed(repaired.text) if repaired is not None else ""
             )
@@ -898,6 +992,8 @@ class RAGPipeline:
                     repair_tokens = REPAIR_MAX_TOKENS
                 repair_kwargs = dict(kwargs, max_tokens=repair_tokens)
                 repaired = self.generator(repair_messages, **repair_kwargs)
+                if repaired is not None:
+                    repaired.text = _clean_answer_text(repaired.text)
                 repaired_answer = (
                     extract_boxed(repaired.text) if repaired is not None else ""
                 )
@@ -1219,8 +1315,8 @@ class RAGPipeline:
             return
 
         full_text = "".join(collected)
-        # Gói LaTeX trần tả vào $...$ để Web UI/KaTeX render đúng.
-        full_text = wrap_math_segments(full_text)
+        # Lọc mã vẽ hình + gói LaTeX trần tả vào $...$ để Web UI render đúng.
+        full_text = _clean_answer_text(full_text)
         elapsed = time.perf_counter() - started
 
         # Solver-first: thay boxed bằng đáp án tất định nếu model đưa khác.
@@ -1279,7 +1375,7 @@ class RAGPipeline:
                 repaired = self.generator(repair_messages, **repair_kwargs)
                 repaired_text = getattr(repaired, "text", "") or ""
                 if repaired_text:
-                    repaired_text = wrap_math_segments(repaired_text)
+                    repaired_text = _clean_answer_text(repaired_text)
                     repaired_answer = extract_boxed(repaired_text)
                     if repaired_answer:
                         full_text = repaired_text

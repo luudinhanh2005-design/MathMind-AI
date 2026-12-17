@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseMathLines, splitPendingMath, stripDelimiters } from "./mathText";
+import { parseMathLines, splitPendingMath, stripDelimiters, stripDiagramCode } from "./mathText";
 
 function displayExpressions(text: string): string[] {
   return parseMathLines(text)
@@ -103,6 +103,32 @@ describe("parseMathLines", () => {
     expect(displays).toHaveLength(1);
     expect(displays[0]).toBe("x + 1");
   });
+
+  it("nhận diện \\frac, \\sqrt, x^{2} đứng lẻ ngoài $...$ thành inline math", () => {
+    const lines = parseMathLines("Tính \\frac{1}{2} + \\sqrt{x+1} với x^{2} = 4");
+    expect(lines).toHaveLength(1);
+    expect(lines[0].filter((s) => s.kind === "inline").map((s) => (s as { kind: "inline"; expr: string }).expr)).toEqual([
+      "\\frac{1}{2}",
+      "\\sqrt{x+1}",
+      "x^{2}",
+    ]);
+  });
+
+  it("render hệ phương trình \\begin{cases}...\\end{cases} thành khối display", () => {
+    const text = "Giải hệ phương trình:\n\\begin{cases} 2x + y = 5 \\\\ 3x - 2y = 4 \\end{cases}";
+    const displays = displayExpressions(text);
+    expect(displays).toHaveLength(1);
+    expect(displays[0]).toContain("2x + y = 5");
+    expect(displays[0]).toContain("3x - 2y = 4");
+  });
+
+  it("không để sót dấu $ khi \\begin{cases}...\\end{cases} bị bọc trong $...$", () => {
+    const text = "Giải hệ:\n$\\begin{cases} 2x + y = 5 \\\\ 3x - 2y = 4 \\end{cases}$";
+    const displays = displayExpressions(text);
+    expect(displays).toHaveLength(1);
+    expect(displays[0].startsWith("\\begin{cases}")).toBe(true);
+    expect(textOnly(text)).not.toContain("$");
+  });
 });
 
 describe("splitPendingMath", () => {
@@ -122,6 +148,37 @@ describe("splitPendingMath", () => {
     const text = "Ta có $x = 1$ và \\begin{align*}a &= 2\\end{align*} xong.";
     expect(splitPendingMath(text).settled).toBe(text);
     expect(splitPendingMath(text).pending).toBe("");
+  });
+});
+
+describe("stripDiagramCode", () => {
+  it("bỏ khối [asy]...[/asy] và giữ nội dung toán", () => {
+    const text = [
+      "Ta có:",
+      "[asy]",
+      "unitsize(2 cm);",
+      "pair A,B;",
+      'label("$A$", A, A);',
+      "draw(A--B);",
+      "[/asy]",
+      "Vậy $\\boxed{30^\\circ}$.",
+    ].join("\n");
+    const cleaned = stripDiagramCode(text);
+    expect(cleaned).not.toContain("[asy]");
+    expect(cleaned).not.toContain("label(");
+    expect(cleaned).toContain("$\\boxed{30^\\circ}$");
+  });
+
+  it("bỏ khối chưa đóng do bị cắt token", () => {
+    expect(stripDiagramCode("Mở bài\n[asy]\npair A;\ndraw(A--B);")).toBe("Mở bài");
+    expect(stripDiagramCode("Mở bài\n\\begin{asy}\npair A;")).toBe("Mở bài");
+  });
+
+  it("parseMathLines lọc mã vẽ trước khi render", () => {
+    const text = "Lời giải\n[asy]\npair A;\nlabel(\"$A$\", A);\n[/asy]\nKết quả 30°";
+    expect(textOnly(text)).not.toContain("pair A");
+    expect(textOnly(text)).not.toContain("label(");
+    expect(textOnly(text)).toContain("Kết quả 30°");
   });
 });
 

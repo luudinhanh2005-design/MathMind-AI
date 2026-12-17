@@ -68,7 +68,7 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     # Tự đăng ký chỉ được chọn các vai trò tự phục vụ. Vai trò "admin" chỉ có
     # thể được gán bởi admin hiện có (hoặc user thật đầu tiên qua is_superuser),
     # nếu không bất kỳ ai cũng có thể tự nâng quyền.
-    if requested_role not in {"student", "teacher", "parent"}:
+    if requested_role not in {"student"}:
         raise HTTPException(
             status_code=400,
             detail="Tự đăng ký không được chọn vai trò admin.",

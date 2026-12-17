@@ -174,3 +174,95 @@ def test_model_fallback_with_steps():
     assert solution is not None
     assert solution["source"] == "model"
     assert len(solution["steps"]) >= 2
+    # Tiêu đề không được lặp tiền tố "Bước N" (frontend tự đánh số).
+    assert all(not s["title"].lower().startswith("bước") for s in solution["steps"])
+
+
+def test_circle_equation_and_tangent():
+    solution = _first(
+        build_solution(
+            "Trong mặt phẳng Oxy, cho đường tròn (C): x^2 + y^2 - 4x + 6y - 12 = 0. "
+            "a) Tìm tọa độ tâm I và bán kính R của đường tròn (C). "
+            "b) Viết phương trình tiếp tuyến của (C) tại điểm M(5; 1)."
+        )
+    )
+    assert solution["source"] == "sympy"
+    math_text = " ".join(
+        line for s in solution["steps"] for line in s["math"]
+    )
+    assert "I(2; -3)" in math_text
+    assert "R = \\sqrt{25} = 5" in math_text
+    assert "3 x + 4 y - 19 = 0" in solution["conclusion"]
+
+
+def test_external_tangents_solution_is_correct():
+    solution = _first(
+        build_solution(
+            "Cho đường tròn (O; R) và một điểm A nằm ngoài đường tròn sao cho OA = 2R. "
+            "Từ A kẻ hai tiếp tuyến AB, AC đến đường tròn (O) (B, C là các tiếp điểm). "
+            "Gọi H là giao điểm của OA và BC. "
+            "a) Chứng minh tứ giác ABOC nội tiếp được đường tròn. "
+            "b) Tính độ dài đoạn thẳng AB và BC theo R. "
+            "c) Kẻ đường kính BD của đường tròn (O). Chứng minh DC song song với OA."
+        )
+    )
+    assert solution["source"] == "sympy"
+    assert "ABOC nội tiếp" in solution["conclusion"]
+    assert "AB = R√3" in solution["conclusion"]
+    assert "BC = R√3" in solution["conclusion"]
+    assert "DC ∥ OA" in solution["conclusion"]
+    math_text = " ".join(line for s in solution["steps"] for line in s["math"])
+    assert "\\angle ABO = \\angle ACO = 90^\\circ" in math_text
+    # Không còn kết luận vô lý kiểu góc 0° hay BC = 0.
+    assert "= 0^\\circ" not in math_text
+    assert "\\angle BOC" not in math_text
+
+
+def test_right_triangle_with_altitude_solves_all_parts():
+    solution = _first(
+        build_solution(
+            "Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. "
+            "Kẻ đường cao AH (H thuộc BC). "
+            "a) Vẽ hình minh họa bài toán (ký hiệu đầy đủ các góc vuông) "
+            "và tính độ dài cạnh huyền BC. "
+            "b) Tính độ dài đường cao AH và đoạn thẳng BH."
+        )
+    )
+    assert solution["source"] == "sympy"
+    assert "BC = 10" in solution["conclusion"]
+    assert "AH = 24/5" in solution["conclusion"]
+    assert "BH = 18/5" in solution["conclusion"]
+    math_text = " ".join(line for s in solution["steps"] for line in s["math"])
+    assert "AH^2 = BH \\cdot CH" in math_text
+    step5 = next(s for s in solution["steps"] if s["order"] == 5)
+    assert "AB² = BH·BC" in step5["body"]
+    assert "b'·c'" not in step5["body"]
+    assert "AH = \\sqrt{\\frac{576}{25}} = \\frac{24}{5}" in math_text
+
+
+def test_latex_wrapped_external_tangents_uses_builder():
+    question = (
+        "Đề bài: Cho đường tròn $(O; R)$ và một điểm $A$ nằm ngoài đường tròn "
+        "sao cho $OA = 2R$. Từ $A$ kẻ hai tiếp tuyến $AB, AC$ đến đường tròn "
+        "$(O)$ ($B, C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$. "
+        "a) Vẽ hình minh họa bài toán và chứng minh tứ giác $ABOC$ nội tiếp được "
+        "đường tròn. b) Tính độ dài đoạn thẳng $AB$ và $BC$ theo $R$. "
+        "c) Kẻ đường kính $BD$ của đường tròn $(O)$. Chứng minh $DC$ song song với $OA$."
+    )
+    solution = _first(build_solution(question, answer="a) Vẽ hình. Ta có OH."))
+    assert solution["source"] == "sympy"
+    assert "ABOC nội tiếp" in solution["conclusion"]
+    assert "AB = R√3" in solution["conclusion"]
+    assert "BC = R√3" in solution["conclusion"]
+    assert "DC ∥ OA" in solution["conclusion"]
+
+
+def test_repetitive_model_answer_is_cut():
+    repetitive = "Ta có OH song song với BC. " * 60
+    answer = "Bước 1: Vẽ hình minh họa.\nBước 2: " + repetitive
+    solution = _first(build_solution("Viết một đoạn văn về mùa thu", answer=answer))
+    body = solution["steps"][-1]["body"]
+    assert body.count("song song với BC") <= 8
+    assert body.endswith("…")
+    assert solution["steps"][-1].get("warning")
+

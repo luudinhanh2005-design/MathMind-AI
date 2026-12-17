@@ -28,7 +28,7 @@ export function ConclusionCard({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-4 w-4" />
-            Kết luận tập nghiệm
+            Kết luận
           </div>
           {graph && onToggleGraph ? (
             <button

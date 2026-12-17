@@ -1,0 +1,177 @@
+id,category,stage,question,expected_status,expected_rule,answer,roots
+T01,extraneous_root,roots,1/(x - 1) = 2,FAIL,DOM-01,,1
+T02,extraneous_root,roots,√x = x - 2,FAIL,EXO-01,,1
+T03,extraneous_root,roots,√(x - 2) = x - 4,FAIL,EXO-01,,3
+T04,extraneous_root,roots,|x - 2| = x - 2,FAIL,EXO-01,,0
+T05,extraneous_root,roots,x² + 4 = 0,FAIL,EXO-01,,2
+T06,extraneous_root,roots,x² - 5x + 6 = 0,FAIL,EXO-01,,7
+T07,extraneous_root,roots,x/(x + 1) = 1/(x + 1),FAIL,DOM-01,,-1
+T08,extraneous_root,roots,√(2 - x) = x,FAIL,EXO-01,,2
+T09,extraneous_root,roots,log₂(x - 3) = 2,FAIL,DOM-03,,-1
+T10,extraneous_root,roots,sin x = 2,FAIL,ALG-03,,1.5708
+T11,extraneous_root,roots,1/x + 1/(x - 1) = 3,FAIL,DOM-01,,1
+T12,extraneous_root,roots,√x + √(x - 1) = 1,FAIL,EXO-01,,2
+T13,extraneous_root,roots,x³ = 8,FAIL,EXO-01,,-2
+T14,extraneous_root,roots,ln(x - 1) + ln(x + 1) = ln(8),FAIL,DOM-03,,-3
+T15,extraneous_root,roots,√(x + 1) = x - 1,FAIL,EXO-01,,0
+G01,impossible_geometry,geometry,"Cho tam giác có ba cạnh 2, 3, 10.",FAIL,GEO-01,,
+G02,impossible_geometry,geometry,"Cho tam giác ABC có góc A=50 độ, góc B=60 độ, góc C=80 độ.",FAIL,GEO-02,,
+G03,impossible_geometry,geometry,Cho tam giác có góc A=200 độ.,FAIL,GEO-03,,
+G04,impossible_geometry,geometry,Cho đường tròn (O; 5) và dây AB=12.,FAIL,GEO-03,,
+G05,impossible_geometry,geometry,"Cho hai đường tròn (O; 5) và (O'; 3), OO'=9. Chứng minh tiếp xúc ngoài.",FAIL,GEO-04,,
+G06,impossible_geometry,geometry,"Cho hai đường tròn (O; 5) và (O'; 3), OO'=1. Chứng minh cắt nhau.",FAIL,GEO-04,,
+G07,impossible_geometry,geometry,"Cho đường tròn (O; 5), đường thẳng d cách O một khoảng 5. Chứng minh d cắt đường tròn.",FAIL,GEO-05,,
+G08,impossible_geometry,geometry,"Cho đường tròn (O; 5), đường thẳng d cách O một khoảng 7. Chứng minh d cắt đường tròn.",FAIL,GEO-05,,
+G09,impossible_geometry,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc A=80 độ, góc C=90 độ.",FAIL,GEO-06,,
+G10,impossible_geometry,geometry,"Cho tứ giác ABCD ngoại tiếp đường tròn, AB=3, BC=4, CD=5, DA=6.",FAIL,GEO-07,,
+G11,impossible_geometry,geometry,"Cho tam giác ABC vuông tại A, AB=5, AC=4, BC=4.",FAIL,GEO-09,,
+G12,impossible_geometry,geometry,"Cho tam giác vuông có cạnh góc vuông 6, cạnh huyền 5.",FAIL,GEO-09,,
+G13,impossible_geometry,geometry,Cho tam giác ABC có góc A=0 độ.,FAIL,GEO-03,,
+G14,impossible_geometry,geometry,Cho đường tròn (O; 3) và dây AB=7.,FAIL,GEO-03,,
+G15,impossible_geometry,geometry,"Cho tam giác ABC có góc A=90 độ, góc B=100 độ.",FAIL,GEO-02,,
+D01,real_domain,answer,Tính diện tích hình vuông cạnh 5 cm.,FAIL,DOM-06,-25,
+D02,real_domain,answer,Tính chiều dài đoạn thẳng AB.,FAIL,DOM-06,-3,
+D03,real_domain,answer,Tính thể tích khối lập phương cạnh 2 cm.,FAIL,DOM-06,-8,
+D04,real_domain,answer,Tính xác suất để chọn được bi đỏ.,FAIL,DOM-05,1.5,
+D05,real_domain,answer,Tính xác suất sự kiện A.,FAIL,DOM-05,-0.2,
+D06,real_domain,answer,Tính sin A của tam giác ABC.,FAIL,DOM-07,1.2,
+D07,real_domain,answer,Tính cos B của tam giác ABC.,FAIL,DOM-07,-1.5,
+D08,real_domain,answer,Tính thời gian xe chạy hết quãng đường.,FAIL,DOM-06,-2,
+D09,real_domain,answer,Tính số học sinh của lớp.,FAIL,DOM-07,-35,
+D10,real_domain,answer,Tính phần trăm học sinh đạt loại giỏi.,FAIL,DOM-05,120,
+S01,special_quadrilateral,geometry,"Cho tam giác vuông có cạnh góc vuông 8, cạnh huyền 6.",FAIL,GEO-09,,
+S02,special_quadrilateral,geometry,"Cho tam giác ABC vuông tại A, AB=6, AC=8, BC=6.",FAIL,GEO-09,,
+S03,special_quadrilateral,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc A=100 độ, góc C=100 độ.",FAIL,GEO-06,,
+S04,special_quadrilateral,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc B=70 độ, góc D=80 độ.",FAIL,GEO-06,,
+S05,special_quadrilateral,geometry,"Cho tứ giác ABCD ngoại tiếp đường tròn, AB=2, BC=3, CD=4, DA=10.",FAIL,GEO-07,,
+S06,special_quadrilateral,geometry,"Cho tứ giác ABCD ngoại tiếp đường tròn, AB=5, BC=5, CD=5, DA=6.",FAIL,GEO-07,,
+S07,special_quadrilateral,geometry,"Cho tứ giác ABCD ngoại tiếp đường tròn, AB=3, BC=4, CD=3, DA=5.",FAIL,GEO-07,,
+S08,special_quadrilateral,geometry,"Cho tam giác ABC vuông tại A, AB=13, AC=5, BC=12.",FAIL,GEO-09,,
+S09,special_quadrilateral,geometry,"Cho tứ giác ABCD nội tiếp, góc A=120 độ, góc C=70 độ.",FAIL,GEO-06,,
+S10,special_quadrilateral,geometry,"Cho tứ giác ABCD ngoại tiếp, AB=1, BC=2, CD=3, DA=1.",FAIL,GEO-07,,
+C01,counting_integer,answer,Số học sinh của lớp là bao nhiêu?,FAIL,DOM-06,-5,
+C02,counting_integer,answer,Có bao nhiêu cách chọn 2 học sinh?,FAIL,DOM-06,-10,
+C03,counting_integer,answer,Số nghiệm nguyên dương của phương trình là bao nhiêu?,FAIL,DOM-06,-1,
+C04,counting_integer,answer,Tính số cạnh của đa giác.,FAIL,DOM-06,-3,
+C05,counting_integer,answer,Số người tham gia là bao nhiêu?,FAIL,DOM-06,-2,
+C06,counting_integer,answer,Tính số cách xếp 5 người vào hàng.,FAIL,DOM-06,-1,
+C07,counting_integer,answer,Có bao nhiêu số tự nhiên thỏa mãn đề bài?,FAIL,DOM-06,-4,
+C08,counting_integer,answer,Số đỉnh của hình lăng trụ là bao nhiêu?,FAIL,DOM-06,0,
+C09,counting_integer,answer,Tính số phần tử của tập hợp.,FAIL,DOM-06,-7,
+C10,counting_integer,answer,Có bao nhiêu học sinh giỏi?,FAIL,DOM-06,-12,
+T61,domain_power,roots,(x - 1)^(1/3) = 2,FAIL,DOM-08,,0
+T62,domain_power,roots,x^(-2) = 4,FAIL,DOM-08,,0
+T63,trig_domain,roots,sin x = 2,FAIL,ALG-03,,1.5708
+T64,trig_domain,roots,3cos x = 4,FAIL,ALG-03,,0
+T65,digit,answer,Tìm chữ số hàng đơn vị của số 27.,FAIL,DOM-09,12,
+T66,leading_digit,answer,Tìm chữ số đầu tiên của số 27.,FAIL,DOM-09,0,
+T67,integer_set,answer,Tìm số nguyên n thỏa mãn n > 1.,FAIL,DOM-11,2.5,
+T68,real_world,answer,"Ca nô đi ngược dòng, vận tốc dòng nước là 3 km/h. Tính vận tốc ca nô.",FAIL,DOM-10,2,
+T69,geometry_point_circle,geometry,"Cho đường tròn (O; 5), điểm A nằm trong đường tròn và OA = 6.",FAIL,GEO-18,,
+T70,geometry_vector_angle,geometry,Góc giữa hai vectơ AB và AC bằng 200 độ.,FAIL,GEO-20,,
+T71,geometry_pythagoras,geometry,"Cho tam giác ABC vuông tại A, AB=3, AC=4, BC=6.",FAIL,GEO-13,,
+T72,system_classification,answer,Cho hệ phương trình x + y = 3; 2x + 2y = 6. Kết luận?,FAIL,ALG-04,Hệ có nghiệm duy nhất,
+T73,quadratic_classification,answer,Cho phương trình x² - 3x + 2 = 0. Kết luận về nghiệm?,FAIL,ALG-05,Hai nghiệm âm,
+T74,geometry_angle_side,geometry,"Cho tam giác ABC có góc A = 40 độ, góc B = 60 độ, BC = 5, AC = 3.",FAIL,GEO-10,,
+T75,geometry_altitude,geometry,"Cho tam giác ABC vuông tại A, đường cao AH, AH = 6, HB = 2, HC = 3.",FAIL,GEO-14,,
+T76,geometry_cosine,geometry,"Cho tam giác ABC có AB = 3, AC = 4, góc A = 60 độ, BC = 5.",FAIL,GEO-15,,
+T77,geometry_power,geometry,"Cho đường tròn (O; 3), từ M kẻ cát tuyến MAB, MA = 3, MB = 3, MO = 5.",FAIL,GEO-16,,
+T78,geometry_area,geometry,"Cho tam giác ABC có AB = 3, AC = 4, BC = 5 và diện tích bằng 10.",FAIL,GEO-12,,
+T79,geometry_heron,geometry,"Cho tam giác ABC có AB = 3, AC = 4, BC = 5 và diện tích bằng 5.",FAIL,GEO-21,,
+T80,geometry_classification,geometry,Cho tứ giác ABCD chỉ có một cặp cạnh song song. Chứng minh ABCD là hình bình hành.,FAIL,GEO-19,,
+T81,oxy_point_line,geometry,"Trong mặt phẳng Oxy, cho điểm A(2; 5) và đường thẳng d: 2x - y = 0. Chứng minh A thuộc d.",FAIL,OXY-01,,
+T82,oxyz_point_plane,geometry,"Trong không gian Oxyz, cho điểm A(1; 2; 3) và mặt phẳng (P): x + y + z - 5 = 0. Chứng minh A thuộc (P).",FAIL,OXYZ-01,,
+T83,solid_sphere_cylinder,geometry,"Cho hình trụ có bán kính đáy r = 3, chiều cao h = 8. Mặt cầu ngoại tiếp hình trụ có bán kính R = 4.",FAIL,SOLID-03,,
+T84,missing_root,cmp,Giải phương trình x^2 = x,FAIL,CMP-01,x = 1,
+T85,missing_root,cmp,Giải phương trình x^3 = x,FAIL,CMP-01,"x = 0, x = 1",
+T86,missing_root,cmp,Giải phương trình x^2 - 5x + 6 = 0,FAIL,CMP-01,x = 2,
+T87,missing_root,cmp,Giải phương trình x^2 = 4,FAIL,CMP-01,x = 2,
+T88,degree_radian,trig,Giải phương trình sin x = 2,FAIL,TRG-01,x = 1,
+T89,degree_radian,trig,Giải phương trình 2 sin x = 3,FAIL,TRG-01,x = 1,
+T90,interval_bounds,compare,So sánh hai tập nghiệm,FAIL,SET_INTERVAL,[1; 2],(1; 2)
+T91,unit_conversion,compare,Đổi đơn vị độ dài,FAIL,UNIT_CONVERSION,40 cm,40 m
+T92,unit_conversion,compare,Đơn vị diện tích vs độ dài,FAIL,UNIT_CONFLICT,40 \text{ cm},40 \text{ cm}^2
+T93,unit_conversion,compare,Đơn vị góc vs độ dài,FAIL,UNIT_CONFLICT,80°,80 cm
+T94,sign_error,answer,Tính diện tích hình chữ nhật có chiều dài 5 cm và chiều rộng 3 cm,FAIL,DOM-06,-15,
+T95,param_degenerate,answer,Tìm m để phương trình mx^2 + 2x + 1 = 0 vô nghiệm.,FAIL,ALG-04,m = 0,
+T96,extraneous_root,roots,1/(x - 2) = 3,FAIL,DOM-01,,2
+T97,extraneous_root,roots,1/(x + 2) = 1,FAIL,DOM-01,,-2
+T98,extraneous_root,roots,x/(x - 3) = 2,FAIL,DOM-01,,3
+T99,extraneous_root,roots,log₂(x - 3) = 2,FAIL,DOM-03,,2
+T100,extraneous_root,roots,ln(x + 1) = 0,FAIL,DOM-03,,-2
+T101,extraneous_root,roots,√x = x - 6,FAIL,EXO-01,,4
+T102,extraneous_root,roots,√(x + 2) = x - 2,FAIL,EXO-01,,1
+T103,extraneous_root,roots,√(3 - x) = x,FAIL,EXO-01,,3
+T104,impossible_geometry,geometry,"Cho tam giác có ba cạnh 1, 2, 10.",FAIL,GEO-01,,
+T105,impossible_geometry,geometry,"Cho tam giác có ba cạnh 4, 5, 12.",FAIL,GEO-01,,
+T106,impossible_geometry,geometry,"Cho tam giác ABC có góc A=100 độ, góc B=90 độ.",FAIL,GEO-02,,
+T107,impossible_geometry,geometry,Cho tam giác ABC có góc A=180 độ.,FAIL,GEO-03,,
+T108,impossible_geometry,geometry,Cho đường tròn (O; 5) và dây AB=14.,FAIL,GEO-03,,
+T109,impossible_geometry,geometry,"Cho hai đường tròn (O; 4) và (O'; 2), OO'=10. Chứng minh tiếp xúc ngoài.",FAIL,GEO-04,,
+T110,impossible_geometry,geometry,"Cho hai đường tròn (O; 4) và (O'; 2), OO'=1. Chứng minh cắt nhau.",FAIL,GEO-04,,
+T111,impossible_geometry,geometry,"Cho đường tròn (O; 4), đường thẳng d cách O một khoảng 9. Chứng minh d tiếp xúc với đường tròn.",FAIL,GEO-05,,
+T112,impossible_geometry,geometry,"Cho đường tròn (O; 4), đường thẳng d cách O một khoảng 2. Chứng minh d tiếp xúc với đường tròn.",FAIL,GEO-05,,
+T113,impossible_geometry,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc A=70 độ, góc C=80 độ.",FAIL,GEO-06,,
+T114,impossible_geometry,geometry,"Cho tứ giác ABCD ngoại tiếp đường tròn, AB=2, BC=3, CD=4, DA=8.",FAIL,GEO-07,,
+T115,impossible_geometry,geometry,"Cho tam giác ABC vuông tại A, AB=6, AC=7, BC=10.",FAIL,GEO-13,,
+T116,impossible_geometry,geometry,"Cho tam giác vuông có cạnh góc vuông 6, cạnh huyền 5.",FAIL,GEO-09,,
+T117,impossible_geometry,geometry,"Cho tam giác ABC vuông tại A, AB=5, AC=12, BC=14.",FAIL,GEO-13,,
+T118,impossible_geometry,geometry,"Cho đường tròn (O; 5), điểm A nằm trong đường tròn và OA = 7.",FAIL,GEO-18,,
+T119,special_quadrilateral,geometry,"Cho tam giác ABC vuông tại A, AB=9, AC=12, BC=16.",FAIL,GEO-13,,
+T120,special_quadrilateral,geometry,"Cho tam giác ABC vuông tại A, AB=5, AC=13, BC=12.",FAIL,GEO-09,,
+T121,special_quadrilateral,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc A=90 độ, góc C=80 độ.",FAIL,GEO-06,,
+T122,special_quadrilateral,geometry,"Cho tứ giác ABCD nội tiếp đường tròn, góc B=100 độ, góc D=90 độ.",FAIL,GEO-06,,
+T123,real_domain,answer,Tính chu vi hình vuông cạnh 4 cm.,FAIL,DOM-06,-16,
+T124,real_domain,answer,"Tính thể tích hình hộp chữ nhật có ba kích thước 2, 3, 4.",FAIL,DOM-06,-24,
+T125,real_domain,answer,Tính xác suất để chọn được bi xanh.,FAIL,DOM-05,1.2,
+T126,real_domain,answer,Tính sin B của tam giác ABC.,FAIL,DOM-07,2,
+T127,real_domain,answer,Tính cos C của tam giác ABC.,FAIL,DOM-07,-2,
+T128,real_domain,answer,Tính thời gian ô tô đi hết quãng đường.,FAIL,DOM-06,-3,
+T129,real_domain,answer,Tính tỉ lệ phần trăm học sinh khá.,FAIL,DOM-05,150,
+T130,counting_integer,answer,Có bao nhiêu học sinh nam trong lớp?,FAIL,DOM-06,-4,
+T131,counting_integer,answer,Số cách sắp xếp 4 bạn là bao nhiêu?,FAIL,DOM-06,-2,
+T132,counting_integer,answer,Có bao nhiêu nghiệm nguyên không âm?,FAIL,DOM-06,-1,
+T133,missing_root,cmp,Giải phương trình x^2 - 4x + 3 = 0,FAIL,CMP-01,x = 1,
+T134,missing_root,cmp,Giải phương trình x^2 = 9,FAIL,CMP-01,x = 3,
+T135,missing_root,cmp,Giải phương trình x^3 = x,FAIL,CMP-01,x = 0,
+T136,missing_root,cmp,Giải phương trình x^4 = 16,FAIL,CMP-01,x = 2,
+T137,missing_root,cmp,Giải phương trình (x - 1)(x - 2)(x - 3) = 0,FAIL,CMP-01,"x = 1, x = 2",
+T138,missing_root,cmp,Giải phương trình x^2 + x = 0,FAIL,CMP-01,x = 0,
+T139,missing_root,cmp,Giải phương trình x^2 = 2x,FAIL,CMP-01,x = 2,
+T140,missing_root,cmp,Giải phương trình x^3 - 4x = 0,FAIL,CMP-01,"x = 0, x = 2",
+T141,degree_radian,trig,Giải phương trình cos x = 3,FAIL,TRG-01,x = 1,
+T142,degree_radian,trig,Giải phương trình 2cos x = -3,FAIL,TRG-01,x = 1,
+T143,degree_radian,trig,Giải phương trình 4sin x = 5,FAIL,TRG-01,x = 0,
+T144,degree_radian,trig,Giải phương trình sin x = -1.5,FAIL,TRG-01,x = 0,
+T145,interval_bounds,compare,So sánh hai tập nghiệm,FAIL,SET_INTERVAL,[1; 3],(1; 3)
+T146,interval_bounds,compare,So sánh hai tập nghiệm,FAIL,SET_INTERVAL,[0; 1],(0; 1]
+T147,set_union,compare,So sánh hai tập hợp,FAIL,SET_INTERVAL,{1; 2; 3},{1; 2}
+T148,interval_bounds,compare,So sánh hai tập nghiệm,FAIL,SET_INTERVAL,(1; +∞),x ≥ 1
+T149,interval_bounds,compare,So sánh hai tập nghiệm,FAIL,SET_INTERVAL,[2; 5],(2; 5]
+T150,unit_conversion,compare,So sánh hai độ dài,FAIL,UNIT_CONVERSION,2 m,2 cm
+T151,unit_conversion,compare,So sánh hai khoảng thời gian,FAIL,UNIT_CONVERSION,1 h,1 min
+T152,unit_conversion,compare,So sánh hai khối lượng,FAIL,UNIT_CONVERSION,1 kg,1 g
+T153,unit_conversion,compare,So sánh hai độ dài,FAIL,UNIT_CONVERSION,3 km,300 m
+T154,sign_error,answer,Tính diện tích hình chữ nhật có chiều dài 6 cm và chiều rộng 4 cm.,FAIL,DOM-06,-24,
+T155,sign_error,answer,Tính chu vi hình chữ nhật có chiều dài 5 cm và chiều rộng 2 cm.,FAIL,DOM-06,-14,
+T156,sign_error,answer,Tính thể tích khối lập phương cạnh 3 cm.,FAIL,DOM-06,-27,
+T157,sign_error,answer,Tính vận tốc của xe đạp.,FAIL,DOM-06,-30,
+T158,sign_error,answer,Tính khối lượng của vật.,FAIL,DOM-06,-5,
+T159,param_degenerate,answer,Tìm m để phương trình mx^2 - 2x + 1 = 0 vô nghiệm.,FAIL,ALG-04,m = 0,
+T160,param_degenerate,answer,Tìm m để phương trình (m + 1)x^2 + x + 2 = 0 vô nghiệm.,FAIL,ALG-04,m = -1,
+T161,param_degenerate,answer,Tìm m để phương trình mx^2 + 3x + 2 = 0 vô nghiệm.,FAIL,ALG-04,m = 0,
+T162,system_classification,answer,Cho hệ phương trình x + y = 2; 3x + 3y = 5. Kết luận?,FAIL,ALG-04,Hệ có vô số nghiệm,
+T163,system_classification,answer,Cho hệ phương trình 2x + y = 4; 4x + 2y = 8. Kết luận?,FAIL,ALG-04,Hệ vô nghiệm,
+T164,system_classification,answer,Cho hệ phương trình x + y = 1; x - y = 3. Kết luận?,FAIL,ALG-04,Hệ vô nghiệm,
+T165,quadratic_classification,answer,Cho phương trình x² - 4x + 3 = 0. Kết luận về nghiệm?,FAIL,ALG-05,Hai nghiệm âm,
+T166,quadratic_classification,answer,Cho phương trình x² + 4 = 0. Kết luận về nghiệm?,FAIL,ALG-05,Hai nghiệm dương,
+T167,domain_power,roots,(x - 2)^(1/3) = 3,FAIL,DOM-08,,1
+T168,domain_power,roots,x^(-1) = 2,FAIL,DOM-01,,0
+T169,domain_power,roots,(x + 1)^(-2) = 4,FAIL,DOM-01,,-1
+T170,trig_domain,roots,sin x = 1.5,FAIL,ALG-03,,0
+T171,trig_domain,roots,cos x = 2,FAIL,ALG-03,,0
+T172,digit,answer,Tìm chữ số hàng chục của số 45.,FAIL,DOM-09,10,
+T173,leading_digit,answer,Tìm chữ số đầu tiên của số 89.,FAIL,DOM-09,0,
+T174,integer_set,answer,Tìm số nguyên n thỏa mãn n < 0.,FAIL,DOM-11,1.5,
+T175,real_world,answer,"Ca nô xuôi dòng, vận tốc dòng nước là 4 km/h. Tính vận tốc ca nô.",FAIL,DOM-10,2,
+T176,real_world,answer,"Thuyền đi ngược dòng, vận tốc nước 5 km/h. Tính vận tốc thuyền.",FAIL,DOM-10,3,

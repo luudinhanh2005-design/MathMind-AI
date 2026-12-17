@@ -54,6 +54,7 @@ class MathToolResult:
     expression: str = ""
     certain: bool = True
     data: dict[str, Any] = dataclasses.field(default_factory=dict)
+    constraint_violations: list[str] = dataclasses.field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -64,6 +65,7 @@ class MathToolResult:
             "expression": self.expression,
             "certain": self.certain,
             "data": self.data,
+            "constraint_violations": list(self.constraint_violations),
         }
 
 
@@ -414,6 +416,87 @@ def solve_number_theory(question: str) -> MathToolResult | None:
     return None
 
 
+def _steps_enabled() -> bool:
+    """Bật kiểm tra từng bước (mặc định bật, tắt bằng ``MATH_CONSTRAINTS_STEPS=0``)."""
+
+    import os
+
+    value = os.environ.get("MATH_CONSTRAINTS_STEPS", "1").strip().lower()
+    return value in {"1", "true", "yes", "on"}
+
+
+def _apply_constraint_guards(question: str, result: MathToolResult) -> MathToolResult:
+    """Đánh dấu ``certain=False`` nếu đáp án vi phạm ràng buộc chắc chắn.
+
+    Chỉ áp dụng trên đáp án cuối cùng; mọi trường hợp không chắc chắn đều
+    được bỏ qua (UNKNOWN), tránh chấm oan.
+    """
+
+    try:
+        from math_constraints import check_answer, check_roots, split_root_text
+        from math_constraints.status import Status
+    except Exception:  # noqa: BLE001 - thiếu package thì giữ nguyên hành vi cũ
+        return result
+
+    violations: list[str] = []
+    steps_text = "\n".join(str(step) for step in (result.steps or []))
+    solution = steps_text if (_steps_enabled() and steps_text.strip()) else None
+
+    # Pipeline mới (mặc định tắt): gom mọi rule deterministic vào một chỗ.
+    try:
+        from math_constraints.pipeline import evaluate_answer, is_pipeline_enabled
+
+        if is_pipeline_enabled():
+            roots = (
+                split_root_text(result.answer or "")
+                if result.kind == "equation"
+                else None
+            )
+            report = evaluate_answer(
+                question, result.answer, roots, solution=solution
+            )
+            violations.extend(report.get_failure_reasons())
+            if violations:
+                result.constraint_violations = list(dict.fromkeys(violations))
+                result.certain = False
+            return result
+    except Exception:  # noqa: BLE001 - pipeline lỗi thì rơi về hành vi cũ
+        pass
+
+    try:
+        report = check_answer(question, result.answer)
+        violations.extend(report.get_failure_reasons())
+    except Exception:  # noqa: BLE001 - lỗi kiểm tra không được làm hỏng request
+        pass
+
+    if result.kind == "equation":
+        roots = split_root_text(result.answer or "")
+        if roots:
+            try:
+                for item in check_roots(question, roots):
+                    if item.status is Status.FAIL:
+                        violations.append(f"[{item.rule_id}] {item.message}")
+            except Exception:  # noqa: BLE001
+                pass
+
+    if solution:
+        try:
+            from math_constraints import check_solution_steps
+
+            for item in check_solution_steps(solution):
+                if item.status is Status.FAIL:
+                    violations.append(f"[{item.rule_id}] {item.message}")
+        except Exception:  # noqa: BLE001
+            pass
+
+    if violations:
+        # Giữ đáp án gốc để debug nhưng đánh dấu không chắc chắn để pipeline
+        # chuyển sang xác minh/fallback thay vì dùng ngay.
+        result.constraint_violations = list(dict.fromkeys(violations))
+        result.certain = False
+    return result
+
+
 def solve_algebra(question: str) -> MathToolResult | None:
     try:
         from solver_first import try_solve
@@ -425,13 +508,14 @@ def solve_algebra(question: str) -> MathToolResult | None:
     kind = str(result.get("kind", "algebra"))
     if kind not in {"equation", "system", "inequality", "derivative", "simplify"}:
         return None
-    return MathToolResult(
+    tool_result = MathToolResult(
         kind=kind,
         answer=str(result.get("answer", "")),
         method="sympy_solver_first",
         steps=list(result.get("steps", []) or []),
         certain=True,
     )
+    return _apply_constraint_guards(question, tool_result)
 
 
 def solve(question: str) -> MathToolResult | None:

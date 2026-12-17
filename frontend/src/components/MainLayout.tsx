@@ -35,7 +35,7 @@ const navGroups = [
     title: "Công cụ",
     items: [
       { to: "/studio", label: "Math Studio", icon: LineChart },
-      { to: "/vision", label: "Đọc ảnh", icon: Sigma },
+      { to: "/vision", label: "Máy tính", icon: Sigma },
       { to: "/error-check", label: "Sửa lỗi", icon: FlaskConical },
     ],
   },
@@ -85,9 +85,6 @@ export default function MainLayout() {
     setToken(null);
     navigate("/login");
   };
-
-  const isGuest =
-    typeof localStorage !== "undefined" && localStorage.getItem(GUEST_FLAG_KEY) === "1";
 
   // Lấy hồ sơ để biết có phải admin (mục "Quản trị" chỉ hiện với superuser).
   const [me, setMe] = useState<{ username: string; is_superuser: boolean; role?: string } | null>(null);
@@ -208,57 +205,6 @@ export default function MainLayout() {
             </div>
           )}
 
-          {token && (me?.is_superuser || me?.role === "teacher") && (
-            <div>
-              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-                Giáo viên
-              </p>
-              <div className="space-y-1">
-                {[
-                  { to: "/teacher", label: "Lớp của tôi" },
-                ].map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
-                        isActive
-                          ? "bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-                      }`
-                    }
-                  >
-                    <BookOpen className="w-5 h-5" /> {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {token && (me?.is_superuser || me?.role === "parent") && (
-            <div>
-              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-                Phụ huynh
-              </p>
-              <div className="space-y-1">
-                {[{ to: "/parent", label: "Theo dõi con" }].map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
-                        isActive
-                          ? "bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-                      }`
-                    }
-                  >
-                    <User className="w-5 h-5" /> {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          )}
         </nav>
 
         <div className="p-4 border-t border-slate-200 dark:border-slate-800">
@@ -331,24 +277,9 @@ export default function MainLayout() {
               </div>
             </div>
           ) : (
-            <>
-              {isGuest && (
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-200">
-                  <span>
-                    Bạn đang ở <b>chế độ khách</b>. Đăng ký để giữ tiến độ, XP và lịch sử làm bài.
-                  </span>
-                  <NavLink
-                    to="/register"
-                    className="rounded-lg bg-amber-600 px-3 py-1.5 font-medium text-white hover:bg-amber-700"
-                  >
-                    Đăng ký ngay
-                  </NavLink>
-                </div>
-              )}
-              <ErrorBoundary>
-                <Outlet />
-              </ErrorBoundary>
-            </>
+            <ErrorBoundary>
+              <Outlet />
+            </ErrorBoundary>
           )}
         </main>
       </div>

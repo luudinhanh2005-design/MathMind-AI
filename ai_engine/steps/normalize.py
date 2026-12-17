@@ -206,6 +206,16 @@ def nice_number(value: Any) -> str:
         return sp.sstr(expr)
 
 
+_STEP_PREFIX_RE = re.compile(
+    r"^\s*(?:bước|step)\s*\d+\s*[:.)\-–]?\s*", re.IGNORECASE
+)
+
+
+def clean_step_title(title: str) -> str:
+    """Bỏ tiền tố ``Bước N:`` để frontend không in lặp ``Bước N: Bước N``."""
+    return _STEP_PREFIX_RE.sub("", str(title or "")).strip()
+
+
 def step(
     *,
     order: int,
@@ -225,7 +235,7 @@ def step(
     return {
         "id": f"s{order}",
         "order": order,
-        "title": title,
+        "title": clean_step_title(title),
         "body": body,
         "math": list(math or []),
         "kind": kind,

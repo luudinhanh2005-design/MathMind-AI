@@ -1,5 +1,4 @@
 """API routes for math solving."""
-
 from __future__ import annotations
 
 import json
@@ -21,6 +20,8 @@ from app.core.engine import (
 from app.db.database import get_db
 from app.models.chat import ChatSession, ChatMessage
 from app.schemas.math import (
+    CalculatorRequest,
+    CalculatorResponse,
     SolveRequest,
     SolveResponse,
     VerifyRequest,
@@ -31,8 +32,24 @@ from app.schemas.math import (
     StepTutorRequest,
     StepTutorResponse,
 )
+from math_constraints.domain import check_answer
+from math_constraints.status import Status
+from pydantic import BaseModel
+
+
+class MathCheckRequest(BaseModel):
+    question: str = ""
+    answer: str = ""
 
 router = APIRouter()
+
+
+@router.post("/calculate", response_model=CalculatorResponse, tags=["math"])
+def calculate_endpoint(request: CalculatorRequest):
+    """Máy tính tất định: SymPy/math tools, không gọi AI/RAG."""
+    from ai_engine.math_tools.calculator import calculate
+
+    return calculate(request.question)
 
 
 @router.post("/solve", response_model=SolveResponse, tags=["math"])
@@ -68,11 +85,7 @@ def solve_endpoint(
 
 @router.post("/solve/stream", tags=["math"])
 def solve_stream_endpoint(request: SolveRequest):
-    """Stream lời giải theo SSE (event-stream).
-
-    Mỗi dòng là một JSON event: stage / sources / delta / verification /
-    fallback / error / done. Frontend có thể hiển thị token ngay khi tới.
-    """
+    """Stream lời giải theo SSE (event-stream)."""
     ok, queue_ms = acquire_solve_slot()
     if not ok:
         raise HTTPException(
@@ -155,7 +168,7 @@ def explain_endpoint(request: ExplainRequest):
             max_tokens=3000,
         )
         return {"text": result.get("text", "")}
-    except Exception as exc:  # noqa: BLE001
+    except Exception:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=f"Lỗi khi tạo giải thích: {exc}")
 
 
@@ -167,20 +180,55 @@ def math_config():
 
 @router.post("/figure", tags=["math"])
 def create_figure(request: FigureRequest):
-    """Tao hinh ve 2D tu de bai (on-demand, khong chan cau tra loi)."""
+    """Dựng và kiểm chứng hình vẽ 2D trước khi giải bài hình học phẳng.
+
+    - Câu không phải bài hình phẳng 2D: trả ``is_geometry: false`` ngay.
+    - Bài hình phẳng 2D: chỉ trả ảnh khi hình đã kiểm chứng chính xác; nếu
+      không dựng/kiểm chứng được thì trả 422 để frontend chặn giải.
+    """
     try:
-        from geometry_pipeline import create_figure  # noqa: E402
-        result = create_figure(request.question, "", output_path=None)
+        from geometry import is_3d_geometry_problem  # noqa: E402
+        from geometry_pipeline import (  # noqa: E402
+            create_figure as build_figure,
+            is_plane_geometry_problem,
+        )
+
+        if is_3d_geometry_problem(request.question):
+            return {
+                "is_geometry": False,
+                "is_3d": True,
+                "reason": "3d_unsupported",
+                "image_url": None,
+            }
+        if not is_plane_geometry_problem(request.question):
+            return {
+                "is_geometry": False,
+                "is_3d": False,
+                "reason": "not_geometry",
+                "image_url": None,
+            }
+
+        result = build_figure(request.question, "", output_path=None)
+        if not result.get("verified"):
+            issues = result.get("issues") or ["Hình chưa được kiểm chứng"]
+            raise HTTPException(
+                status_code=422,
+                detail="Hình vẽ chưa được kiểm chứng chính xác: " + "; ".join(issues[:3]),
+            )
         path = result.get("image_path") or result.get("path") or ""
         filename = path.rsplit("/", 1)[-1].rsplit("\\", 1)[-1] if path else ""
         if not filename:
             raise HTTPException(status_code=422, detail="Không tạo được hình minh họa cho đề bài này.")
         return {
+            "is_geometry": True,
+            "is_3d": False,
+            "verified": True,
             "figure_path": path,
             "image_url": f"/figures/{filename}" if filename else None,
             "title": result.get("title"),
             "spec": result.get("spec"),
             "assessment": result.get("assessment"),
+            "issues": result.get("issues") or [],
         }
     except ModuleNotFoundError as exc:
         missing = getattr(exc, "name", "") or str(exc)
@@ -190,3 +238,26 @@ def create_figure(request: FigureRequest):
     except Exception as exc:  # noqa: BLE001
         detail = str(exc).strip() or exc.__class__.__name__
         raise HTTPException(status_code=422, detail=f"Chưa vẽ được hình cho đề này ({detail}).")
+
+
+@router.post("/check", tags=["math"])
+def check_endpoint(request: MathCheckRequest):
+    """Kiểm tra đáp án bằng hệ ràng buộc math_constraints.
+
+    Trả về overall_status và chi tiết các rule.
+    """
+    try:
+        report = check_answer(request.question or "", request.answer or "")
+        return {
+            "overall_status": report.overall_status.value,
+            "results": [
+                {
+                    "rule_id": item.rule_id,
+                    "status": item.status.value,
+                    "message": item.message,
+                }
+                for item in report.results
+            ],
+        }
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail=f"Lỗi khi kiểm tra: {exc}")

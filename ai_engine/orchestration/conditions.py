@@ -66,5 +66,22 @@ def after_cloud(state: dict[str, Any]) -> str:
     return str(evaluation.get("status", "FAILED"))
 
 
+def after_cloud_primary(state: dict[str, Any]) -> str:
+    """Điều kiện sau cloud_solve trong chế độ cloud_first.
+
+    PASS -> verify. Mọi trường hợp còn lại -> local fallback.
+    (Fallback chỉ do lỗi API/không có đáp án/verify fail; router đã tự thử Groq->Gemini.)
+    """
+    if state.get("cloud_skipped") == "tool_reference":
+        return PASS
+    if state.get("cloud_error"):
+        return "FALLBACK_TO_LOCAL"
+    evaluation = state.get("cloud_evaluation") or {}
+    status = str(evaluation.get("status", ""))
+    if status == PASS:
+        return PASS
+    return "FALLBACK_TO_LOCAL"
+
+
 def route_after_evaluation(state: dict[str, Any]) -> str:
     return after_local(state)

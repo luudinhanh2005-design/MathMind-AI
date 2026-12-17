@@ -80,6 +80,29 @@ def _detect_unit(text: str) -> str:
     return ""
 
 
+_PROOF_CLAUSE_RE = re.compile(
+    r"[^.!?]*(?:chứng\s*minh|cmr|chứng\s*tỏ)[^.!?]*", re.IGNORECASE
+)
+
+
+def _proof_spans(text: str) -> list[tuple[int, int]]:
+    """Vị trí các mệnh đề chứng minh để không thu chúng làm giả thiết."""
+    return [(m.start(), m.end()) for m in _PROOF_CLAUSE_RE.finditer(text)]
+
+
+def _in_spans(position: int, spans: list[tuple[int, int]]) -> bool:
+    return any(start <= position < end for start, end in spans)
+
+
+def _has_non_proof_occurrence(
+    text: str, keyword: str, spans: list[tuple[int, int]]
+) -> bool:
+    for match in re.finditer(re.escape(keyword), text, flags=re.IGNORECASE):
+        if not _in_spans(match.start(), spans):
+            return True
+    return False
+
+
 class GeometryParser:
     """Bộ phân tích đề toán hình học tiếng Việt."""
 
@@ -102,6 +125,7 @@ class GeometryParser:
         norm = _clean_latex_text(original)
         lowered = norm.lower()
         unit = _detect_unit(lowered)
+        proof_spans = _proof_spans(norm)
 
         objects: list[GeometryObject] = []
         givens: list[GeometryRelation] = []
@@ -255,6 +279,8 @@ class GeometryParser:
             r"\b([A-Z]{2}|d\d*)\s+(?:vuông\s+góc(?:\s+với)?|⊥)\s+([A-Z]{2}|d\d*)\b",
             norm,
         ):
+            if _in_spans(m.start(), proof_spans):
+                continue
             rel = GeometryRelation(
                 relation="perpendicular",
                 objects=[m.group(1), m.group(2)],
@@ -267,6 +293,8 @@ class GeometryParser:
             r"\b([A-Z]{2}|d\d*)\s+(?:song\s+song(?:\s+với)?|//)\s+([A-Z]{2}|d\d*)\b",
             norm,
         ):
+            if _in_spans(m.start(), proof_spans):
+                continue
             rel = GeometryRelation(
                 relation="parallel",
                 objects=[m.group(1), m.group(2)],
@@ -317,7 +345,7 @@ class GeometryParser:
             ("nằm trên", "on_line"),
             ("cắt nhau", "intersect"),
         ):
-            if kw in lowered:
+            if _has_non_proof_occurrence(norm, kw, proof_spans):
                 relations.append(GeometryRelation(relation=rel_name))
 
         # Độ dài đoạn thẳng: AB = 3 cm, AC = 4
@@ -335,6 +363,17 @@ class GeometryParser:
                     objects=[seg[0], seg[1]],
                     value=val,
                     unit=unit,
+                )
+            )
+
+        # Độ dài là bội của bán kính: OA = 2R (giữ ký hiệu R).
+        for m in re.finditer(rf"\b([A-Z]{{2}})\s*=\s*({_POS_NUM})\s*[Rr]\b", norm):
+            seg = m.group(1)
+            givens.append(
+                GeometryRelation(
+                    relation="length",
+                    objects=[seg[0], seg[1]],
+                    value=f"{m.group(2)}*R",
                 )
             )
 

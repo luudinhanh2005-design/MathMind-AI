@@ -10,9 +10,16 @@ import type { SolverSolution } from "../types/solution";
 
 export type SolverRole = "user" | "assistant";
 
+export interface SolverConstraintResult {
+  rule_id: string;
+  status: string;
+  message: string;
+}
+
 export interface SolverVerification {
   status?: string | null;
   detail?: string | null;
+  constraint_results?: SolverConstraintResult[];
 }
 
 export interface SolverAttachment {
@@ -33,6 +40,7 @@ export interface SolverMessage {
   inferenceDevice?: string;
   fallbackUsed?: boolean;
   evaluationStatus?: string;
+  constraintViolations?: string[];
   /** math / non_math / needs_clarification — dùng để ẩn badge và nút vẽ hình. */
   scopeIntent?: string;
   scopeCategory?: string;
@@ -50,7 +58,17 @@ export interface SolverStoredState {
 
 export const SOLVER_STATE_VERSION = 1;
 export const SOLVER_STATE_PREFIX = "mathmind_solver_state_v1";
+export const SOLVER_HISTORY_PREFIX = "mathmind_solver_history_v1";
 export const MAX_STORED_MESSAGES = 60;
+export const MAX_HISTORY_ITEMS = 50;
+
+export interface SolverHistoryItem {
+  id: number;
+  question: string;
+  solution: SolverSolution;
+  figureUrl: string;
+  savedAt: number;
+}
 
 /** Khóa lưu theo tài khoản để không lẫn dữ liệu giữa các tài khoản. */
 export function solverStorageKey(token?: string | null): string {
@@ -107,6 +125,7 @@ function stripUiFields(message: MaybeUiMessage): SolverMessage {
     inferenceDevice: message.inferenceDevice,
     fallbackUsed: message.fallbackUsed,
     evaluationStatus: message.evaluationStatus,
+    constraintViolations: message.constraintViolations ?? [],
     scopeIntent: message.scopeIntent,
     scopeCategory: message.scopeCategory,
     solution: message.solution ?? null,
@@ -214,6 +233,71 @@ export function clearSolverState(
 ): void {
   try {
     storage.removeItem(solverStorageKey(token));
+  } catch {
+    // ignore
+  }
+}
+
+/** Khóa lưu lịch sử các bài đã giải, theo từng tài khoản. */
+export function solverHistoryKey(token?: string | null): string {
+  return `${SOLVER_HISTORY_PREFIX}:${tokenSubject(token)}`;
+}
+
+function isHistoryItem(value: unknown): value is SolverHistoryItem {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<SolverHistoryItem>;
+  return (
+    typeof item.id === "number" &&
+    typeof item.question === "string" &&
+    typeof item.savedAt === "number" &&
+    typeof item.solution === "object" &&
+    item.solution !== null
+  );
+}
+
+export function loadSolverHistory(
+  storage: Pick<Storage, "getItem">,
+  token?: string | null
+): SolverHistoryItem[] {
+  try {
+    const raw = storage.getItem(solverHistoryKey(token));
+    if (!raw) return [];
+    const data = JSON.parse(raw) as unknown;
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter(isHistoryItem)
+      .map((item) => ({ ...item, figureUrl: item.figureUrl || "" }))
+      .slice(0, MAX_HISTORY_ITEMS);
+  } catch {
+    return [];
+  }
+}
+
+/** Thêm một bài vào đầu lịch sử; bỏ mục trùng đề cũ và giới hạn số mục. */
+export function addSolverHistory(
+  storage: Pick<Storage, "getItem" | "setItem">,
+  token: string | null | undefined,
+  item: SolverHistoryItem
+): SolverHistoryItem[] {
+  const question = item.question.trim();
+  const current = loadSolverHistory(storage, token).filter(
+    (entry) => entry.question.trim() !== question
+  );
+  const next = [{ ...item, question }, ...current].slice(0, MAX_HISTORY_ITEMS);
+  try {
+    storage.setItem(solverHistoryKey(token), JSON.stringify(next));
+  } catch {
+    // Hết quota hoặc localStorage bị chặn: bỏ qua.
+  }
+  return next;
+}
+
+export function clearSolverHistory(
+  storage: Pick<Storage, "removeItem">,
+  token?: string | null
+): void {
+  try {
+    storage.removeItem(solverHistoryKey(token));
   } catch {
     // ignore
   }

@@ -15,7 +15,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.core.security import get_current_user, get_db
 from app.models.chat import ChatMessage, ChatSession
 from app.models.practice import PracticeAttempt
-from app.models.teacher import TeacherAssignment, TeacherClass
 from app.models.user import User
 
 router = APIRouter()
@@ -61,8 +60,6 @@ def monitoring_system(_=Depends(_require_admin), db=Depends(get_db)):
         "chat_sessions": db.query(ChatSession).count(),
         "chat_messages": db.query(ChatMessage).count(),
         "practice_attempts": db.query(PracticeAttempt).count(),
-        "teacher_classes": db.query(TeacherClass).count(),
-        "teacher_assignments": db.query(TeacherAssignment).count(),
     }
 
     process_memory_mb = None

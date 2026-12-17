@@ -52,6 +52,11 @@ ALLOW_DEGREES = os.getenv("ANSWER_ALLOW_DEGREES", "1").strip().lower() not in {
     "false",
     "no",
 }
+ANSWER_SETS_ENABLED = os.getenv("ANSWER_SETS_ENABLED", "0").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
 
 VERDICT_PASS = "PASS"
 VERDICT_FAIL = "FAIL"
@@ -276,6 +281,57 @@ def _unit_conflict(meta_a: dict[str, Any], meta_b: dict[str, Any]) -> str | None
     return None
 
 
+def _try_unit_conversion(
+    left_text: str,
+    left_meta: dict[str, Any],
+    right_text: str,
+    right_meta: dict[str, Any],
+    rtol: float,
+) -> dict[str, Any] | None:
+    """Quy đổi hai đáp án cùng chiều về đơn vị chuẩn rồi so số."""
+
+    left_unit_raw = left_meta.get("unit")
+    right_unit_raw = right_meta.get("unit")
+    if not left_unit_raw or not right_unit_raw:
+        return None
+    if left_meta.get("unit_class") != right_meta.get("unit_class"):
+        return None
+    if left_meta.get("unit_class") == "angle":
+        return None
+    try:
+        from math_constraints.units import normalize_unit, to_canonical, unit_dimension
+    except Exception:  # noqa: BLE001 - thiếu package thì giữ hành vi cũ
+        return None
+    left_unit = normalize_unit(str(left_unit_raw))
+    right_unit = normalize_unit(str(right_unit_raw))
+    if left_unit is None or right_unit is None:
+        return None
+    left_dimension = unit_dimension(left_unit)
+    right_dimension = unit_dimension(right_unit)
+    if left_dimension is None or left_dimension != right_dimension:
+        return None
+    left_value = _maybe_float(left_text)
+    right_value = _maybe_float(right_text)
+    if left_value is None or right_value is None:
+        return None
+    converted_left = to_canonical(left_value, left_unit)
+    converted_right = to_canonical(right_value, right_unit)
+    if converted_left is None or converted_right is None:
+        return None
+    detail: dict[str, Any] = {
+        "unit_conversion": {
+            "dimension": left_dimension,
+            "left": converted_left,
+            "right": converted_right,
+        }
+    }
+    scale = max(1.0, abs(converted_left), abs(converted_right))
+    if abs(converted_left - converted_right) <= rtol * scale:
+        return {"verdict": VERDICT_PASS, "method": "unit_conversion", "detail": detail}
+    detail["reason"] = "numeric_not_equal"
+    return {"verdict": VERDICT_FAIL, "method": "unit_conversion", "detail": detail}
+
+
 def _strip_outer_brackets(text: str) -> str:
     """Bỏ một lớp ngoặc bao ngoài nếu cân bằng (``(a,b)`` → ``a,b``)."""
     value = str(text).strip()
@@ -340,6 +396,13 @@ def compare_answers(
     if not left_text or not right_text:
         detail["reason"] = "empty_answer"
         return {"verdict": VERDICT_UNPARSEABLE, "method": "empty", "detail": detail}
+
+    converted = _try_unit_conversion(
+        left_text, left_meta, right_text, right_meta, rtol
+    )
+    if converted is not None:
+        converted["detail"] = {**detail, **converted.get("detail", {})}
+        return converted
 
     conflict = _unit_conflict(left_meta, right_meta)
     if conflict:
@@ -483,6 +546,22 @@ def compare_answers(
 
         detail["reason"] = "numeric_not_equal"
         return {"verdict": VERDICT_FAIL, "method": "numeric", "detail": detail}
+
+    # Tập nghiệm/khoảng: chỉ bật khi ANSWER_SETS_ENABLED=1.
+    if ANSWER_SETS_ENABLED:
+        try:
+            from math_constraints.intervals import sets_equivalent
+
+            sets_result = sets_equivalent(str(answer_a), str(answer_b))
+        except Exception:  # noqa: BLE001 - parser tập lỗi thì bỏ qua
+            sets_result = None
+        if sets_result is not None:
+            detail["set_interval"] = True
+            return {
+                "verdict": VERDICT_PASS if sets_result else VERDICT_FAIL,
+                "method": "set_interval",
+                "detail": detail,
+            }
 
     # Không khớp quy tắc nào và có vế không phân tích được: cần soát tay.
     detail["reason"] = "unparseable"

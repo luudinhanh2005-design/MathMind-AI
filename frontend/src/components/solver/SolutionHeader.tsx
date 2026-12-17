@@ -1,4 +1,4 @@
-import { Loader2, Sparkles, Wand2 } from "lucide-react";
+import { FilePlus2, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { Badge } from "../ui";
 import { MathText } from "../MathExpr";
 import type { SolverSolution } from "../../types/solution";
@@ -7,6 +7,7 @@ interface Props {
   solution: SolverSolution;
   question?: string;
   onSimilar: () => void;
+  onNew?: () => void;
   similarLoading?: boolean;
 }
 
@@ -27,6 +28,7 @@ export function SolutionHeader({
   solution,
   question = "",
   onSimilar,
+  onNew,
   similarLoading = false,
 }: Props) {
   const stepCount = solution.steps.length;
@@ -40,19 +42,31 @@ export function SolutionHeader({
           </span>
           {sourceBadge(solution.source)}
         </div>
-        <button
-          type="button"
-          onClick={onSimilar}
-          disabled={similarLoading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-primary-400 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-200"
-        >
-          {similarLoading ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Wand2 className="h-3.5 w-3.5" />
-          )}
-          Làm bài tương tự
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {onNew ? (
+            <button
+              type="button"
+              onClick={onNew}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-primary-400 hover:text-primary-600 dark:border-slate-600 dark:text-slate-200"
+            >
+              <FilePlus2 className="h-3.5 w-3.5" />
+              Bài mới
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={onSimilar}
+            disabled={similarLoading}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-primary-400 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-200"
+          >
+            {similarLoading ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Wand2 className="h-3.5 w-3.5" />
+            )}
+            Làm bài tương tự
+          </button>
+        </div>
       </div>
 
       <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-slate-100">

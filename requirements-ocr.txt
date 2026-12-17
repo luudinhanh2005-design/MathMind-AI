@@ -1,0 +1,11 @@
+# OCR đọc đề toán từ ảnh — chạy local trên CPU (không cần GPU)
+#
+# easyocr : nhận diện chữ Việt có dấu + tiếng Anh (đề in, screenshot)
+# pix2text: nhận diện công thức toán -> LaTeX (fallback)
+#
+# Lưu ý: pix2text 1.1.7 gọi `resolve_model_key` từ rapidocr.utils.model_resolver.
+# Hàm này chỉ có ở rapidocr <= 3.9.2 (bản 3.10+ đổi thành route_to_model_key),
+# nên phải ghim rapidocr==3.9.2.
+easyocr>=1.7,<2.0
+pix2text>=1.1,<2.0
+rapidocr==3.9.2

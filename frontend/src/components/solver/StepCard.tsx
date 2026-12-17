@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  AlertTriangle,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -32,6 +33,8 @@ export function StepCard({
   const [showHints, setShowHints] = useState(false);
   const hints = step.hints ?? [];
   const emphasis = step.emphasis ?? [];
+  const title = (step.title ?? "").trim();
+  const heading = title ? `Bước ${step.order}: ${title}` : `Bước ${step.order}`;
 
   const status = busy ? (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
@@ -70,7 +73,7 @@ export function StepCard({
 
   return (
     <section
-      aria-label={`Bước ${step.order}: ${step.title}`}
+      aria-label={heading}
       aria-current={active ? "step" : undefined}
       tabIndex={0}
       onClick={onSelect}
@@ -99,12 +102,18 @@ export function StepCard({
             {step.order}
           </span>
           <h4 className="font-semibold leading-7 text-slate-900 dark:text-slate-100">
-            Bước {step.order}: {step.title}
+            {heading}
           </h4>
         </div>
         <div className="shrink-0">{status}</div>
       </div>
 
+      {step.warning ? (
+        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span>{step.warning}</span>
+        </div>
+      ) : null}
       {step.concept ? (
         <p className="mt-2 text-xs text-primary-600 dark:text-primary-400">
           {step.concept}

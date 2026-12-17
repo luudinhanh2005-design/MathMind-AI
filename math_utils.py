@@ -21,6 +21,58 @@ def normalize_question(text: str) -> str:
     return value.strip().lower()
 
 
+_ASY_BLOCK_RE = re.compile(r"\[asy\][\s\S]*?(?:\[/asy\]|$)", re.IGNORECASE)
+_ASY_ENV_RE = re.compile(
+    r"\\begin\{asy\}[\s\S]*?(?:\\end\{asy\}|$)", re.IGNORECASE
+)
+_ASY_LINE_RE = re.compile(
+    r"^\s*(?:unitsize|size|import|include|draw|fill|filldraw|label|dot|"
+    r"pair|path|pen|transform|picture|real|int|bool|string|Label|guide|"
+    r"frame|arrowbar)\b.*;\s*$",
+    re.IGNORECASE,
+)
+_MARKDOWN_FENCE_RE = re.compile(r"^\s*```[a-zA-Z0-9_-]*\s*$")
+
+
+def strip_diagram_code(text: str) -> str:
+    r"""Bỏ mã vẽ hình (Asymptote) mà model đôi khi chèn vào lời giải.
+
+    Model local được học từ dữ liệu có kèm khối ``[asy]...[/asy]``. Khối này
+    không phải lời giải, lại chứa ``$A$``, ``label(...)`` khiến frontend hiểu
+    nhầm là công thức và in lặp ký tự. Chỉ lọc mã vẽ, giữ nguyên nội dung toán.
+    """
+    if not text:
+        return text
+    raw = str(text)
+    if not re.search(
+        r"\[asy\]|\[/asy\]|\\begin\{asy\}|\\end\{asy\}|"
+        r"^\s*(?:unitsize|draw|label|fill|filldraw|pair|path|pen)\b",
+        raw,
+        flags=re.IGNORECASE | re.MULTILINE,
+    ):
+        return raw
+
+    cleaned = raw.replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = _ASY_BLOCK_RE.sub("", cleaned)
+    cleaned = _ASY_ENV_RE.sub("", cleaned)
+    # Khối chưa đóng (do output bị cắt token) hoặc thẻ sót lại.
+    cleaned = re.sub(r"\[/?asy\]", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\\begin\{asy\}|\\end\{asy\}", "", cleaned, flags=re.IGNORECASE)
+
+    lines: list[str] = []
+    for line in cleaned.split("\n"):
+        if (
+            _ASY_LINE_RE.match(line)
+            or _MARKDOWN_FENCE_RE.match(line)
+            or line.strip() == "```"
+        ):
+            continue
+        lines.append(line.rstrip())
+    cleaned = "\n".join(lines)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
+
+
 def replace_final_boxed(text: str, new_value: str) -> str:
     r"""Thay nội dung ``\boxed{...}`` cuối cùng bằng ``new_value``.
 

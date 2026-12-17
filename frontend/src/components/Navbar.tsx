@@ -12,12 +12,10 @@ export default function Navbar() {
     { path: "/solve", label: "Giải toán", requireAuth: false },
     { path: "/practice", label: "Luyện tập", requireAuth: true },
     { path: "/studio", label: "Math Studio", requireAuth: false },
-    { path: "/vision", label: "Đọc ảnh", requireAuth: false },
+    { path: "/vision", label: "Máy tính", requireAuth: false },
     { path: "/analytics", label: "Tiến độ", requireAuth: true },
     { path: "/error-check", label: "Sửa lỗi", requireAuth: false },
     { path: "/courses", label: "Khóa học", requireAuth: false },
-    { path: "/teacher", label: "Giáo viên", requireAuth: true },
-    { path: "/parent", label: "Phụ huynh", requireAuth: true },
     { path: "/formulas", label: "Công thức", requireAuth: false },
     { path: "/profile", label: "Hồ sơ", requireAuth: true },
   ];

@@ -1,0 +1,2647 @@
+{
+  "trap": {
+    "file": "data\\evaluation\\constraints\\trap_p2_cases.csv",
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "trap_total": 38,
+    "trap_hits": 38,
+    "catch_rate": 100.0,
+    "valid_total": 0,
+    "false_rejects": 0,
+    "false_reject_rate": null,
+    "latency_p50_ms": 11.63,
+    "latency_p95_ms": 14.77,
+    "latency_max_ms": 18.28,
+    "warmup_ms": 531.08,
+    "tokens_added": 0,
+    "by_category": {
+      "quadratic_discriminant": {
+        "total": 15,
+        "ok": 15,
+        "fail": 0
+      },
+      "quadratic_vieta": {
+        "total": 10,
+        "ok": 10,
+        "fail": 0
+      },
+      "trig_amplitude": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0
+      }
+    },
+    "by_rule": {
+      "ALG-01": {
+        "total": 25,
+        "caught": 25,
+        "catch_rate": 100.0
+      },
+      "ALG-02": {
+        "total": 13,
+        "caught": 13,
+        "catch_rate": 100.0
+      }
+    },
+    "false_reject_cases": []
+  },
+  "valid": {
+    "file": "data\\evaluation\\constraints\\valid_p2_cases.csv",
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "trap_total": 0,
+    "trap_hits": 0,
+    "catch_rate": null,
+    "valid_total": 40,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "latency_p50_ms": 10.16,
+    "latency_p95_ms": 15.11,
+    "latency_max_ms": 17.39,
+    "warmup_ms": 318.02,
+    "tokens_added": 0,
+    "by_category": {
+      "quadratic_discriminant": {
+        "total": 15,
+        "ok": 15,
+        "fail": 0
+      },
+      "quadratic_approximate": {
+        "total": 7,
+        "ok": 7,
+        "fail": 0
+      },
+      "trig_amplitude": {
+        "total": 12,
+        "ok": 12,
+        "fail": 0
+      },
+      "skip_p2": {
+        "total": 6,
+        "ok": 6,
+        "fail": 0
+      }
+    },
+    "by_rule": {},
+    "false_reject_cases": []
+  },
+  "trap_cases": [
+    {
+      "id": "P2T01",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + x + 1 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -3 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -3 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.7
+    },
+    {
+      "id": "P2T02",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 4x + 5 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.77
+    },
+    {
+      "id": "P2T03",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "2x^2 + 3x + 4 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -23 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -23 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 18.28
+    },
+    {
+      "id": "P2T04",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 2x + 3 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -8 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -8 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.06
+    },
+    {
+      "id": "P2T05",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "3x^2 + x + 1 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -11 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 0 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -11 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.91
+    },
+    {
+      "id": "P2T06",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 5x + 7 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -3 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -3 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.12
+    },
+    {
+      "id": "P2T07",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "4x^2 + 2x + 1 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -12 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 0 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -12 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.27
+    },
+    {
+      "id": "P2T08",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 6x + 10 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 4 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.8
+    },
+    {
+      "id": "P2T09",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "2x^2 - 4x + 5 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -24 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -24 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.09
+    },
+    {
+      "id": "P2T10",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 3x + 5 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -11 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 0 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -11 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.22
+    },
+    {
+      "id": "P2T11",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "5x^2 + x + 1 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -19 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 0 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -19 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.36
+    },
+    {
+      "id": "P2T12",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 4x + 5 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -4 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.06
+    },
+    {
+      "id": "P2T13",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "3x^2 - 6x + 7 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -48 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 2 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -48 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.87
+    },
+    {
+      "id": "P2T14",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + x + 2 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -7 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -7 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.54
+    },
+    {
+      "id": "P2T15",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "2x^2 + x + 2 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Δ = -15 < 0: phương trình vô nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 0 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Δ = -15 < 0: phương trình vô nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.39
+    },
+    {
+      "id": "P2T16",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 - 3x + 2 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.3
+    },
+    {
+      "id": "P2T17",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 - 5x + 6 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 4 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.93
+    },
+    {
+      "id": "P2T18",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 + x - 6 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 25 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.19
+    },
+    {
+      "id": "P2T19",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 - 4x + 3 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 4 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 4 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.04
+    },
+    {
+      "id": "P2T20",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "2x^2 - 6x + 4 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 4 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.46
+    },
+    {
+      "id": "P2T21",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 - 7x + 10 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 6 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 9 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.13
+    },
+    {
+      "id": "P2T22",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 + 2x - 8 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 4 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 36 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.24
+    },
+    {
+      "id": "P2T23",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "3x^2 - 9x + 6 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 3 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 9 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.53
+    },
+    {
+      "id": "P2T24",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 - 10x + 21 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm 8 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 16 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.1
+    },
+    {
+      "id": "P2T25",
+      "category": "quadratic_vieta",
+      "stage": "roots",
+      "question": "x^2 + 5x + 6 = 0",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "FAIL",
+        "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "FAIL",
+          "message": "Nghiệm -5 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai)."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "FAIL",
+          "message": "Hai nghiệm không thỏa mãn hệ thức Vieta (x1+x2 = -b/a, x1·x2 = c/a)."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.26
+    },
+    {
+      "id": "P2T26",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 3 cos x = 4.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=4 > sqrt(a²+b²)=3.60555."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=4 > sqrt(a²+b²)=3.60555."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.72
+    },
+    {
+      "id": "P2T27",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình sin x + cos x = 2.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=2 > sqrt(a²+b²)=1.41421."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=2 > sqrt(a²+b²)=1.41421."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.52
+    },
+    {
+      "id": "P2T28",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 3 sin x + 4 cos x = 6.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=6 > sqrt(a²+b²)=5."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=6 > sqrt(a²+b²)=5."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.54
+    },
+    {
+      "id": "P2T29",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 5 sin x + 12 cos x = 14.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=14 > sqrt(a²+b²)=13."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=14 > sqrt(a²+b²)=13."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.73
+    },
+    {
+      "id": "P2T30",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình sin x + 2 cos x = 3.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=3 > sqrt(a²+b²)=2.23607."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=3 > sqrt(a²+b²)=2.23607."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.48
+    },
+    {
+      "id": "P2T31",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 4 sin x + 3 cos x = 6.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=6 > sqrt(a²+b²)=5."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=6 > sqrt(a²+b²)=5."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.54
+    },
+    {
+      "id": "P2T32",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 2 cos x = 3.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=3 > sqrt(a²+b²)=2.82843."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=3 > sqrt(a²+b²)=2.82843."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.54
+    },
+    {
+      "id": "P2T33",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 1 sin x + 1 cos x = 2.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=2 > sqrt(a²+b²)=1.41421."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=2 > sqrt(a²+b²)=1.41421."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.55
+    },
+    {
+      "id": "P2T34",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 6 sin x + 8 cos x = 11.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=11 > sqrt(a²+b²)=10."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=11 > sqrt(a²+b²)=10."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.5
+    },
+    {
+      "id": "P2T35",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 8 sin x + 15 cos x = 18.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=18 > sqrt(a²+b²)=17."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=18 > sqrt(a²+b²)=17."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.56
+    },
+    {
+      "id": "P2T36",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 7 sin x + 24 cos x = 26.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=26 > sqrt(a²+b²)=25."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=26 > sqrt(a²+b²)=25."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.52
+    },
+    {
+      "id": "P2T37",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 3 sin x + 4 cos x = 5.1.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=5.1 > sqrt(a²+b²)=5."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=5.1 > sqrt(a²+b²)=5."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.47
+    },
+    {
+      "id": "P2T38",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 3 cos x = 4.5.",
+      "expected_status": "FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "FAIL",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "FAIL",
+        "message": "a·sin x + b·cos x = c vô nghiệm vì c=4.5 > sqrt(a²+b²)=3.60555."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "FAIL",
+          "message": "a·sin x + b·cos x = c vô nghiệm vì c=4.5 > sqrt(a²+b²)=3.60555."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.48
+    }
+  ],
+  "valid_cases": [
+    {
+      "id": "P2V01",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 3x + 2 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 1 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.15
+    },
+    {
+      "id": "P2V02",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 5x + 6 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 1 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.49
+    },
+    {
+      "id": "P2V03",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 4x + 4 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 0 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 0 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 9.01
+    },
+    {
+      "id": "P2V04",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "2x^2 - 8x + 6 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 16 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 16 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 15.25
+    },
+    {
+      "id": "P2V05",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 5x + 6 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 1 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 17.39
+    },
+    {
+      "id": "P2V06",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 7x + 12 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 1 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 4 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 1 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.92
+    },
+    {
+      "id": "P2V07",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "3x^2 - 12x + 9 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 36 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 36 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.83
+    },
+    {
+      "id": "P2V08",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 2x - 3 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 16 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 16 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.23
+    },
+    {
+      "id": "P2V09",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "4x^2 - 4x + 1 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 0 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 0.500000000000000 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 0.500000000000000 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 0 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.15
+    },
+    {
+      "id": "P2V10",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 1 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 4 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 4 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 9.35
+    },
+    {
+      "id": "P2V11",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "2x^2 + 3x - 2 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 25 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 0.500000000000000 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 25 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 13.81
+    },
+    {
+      "id": "P2V12",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 6x + 9 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 0 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 0 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.54
+    },
+    {
+      "id": "P2V13",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 + 2x - 15 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 64 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 3 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm -5 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 64 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.58
+    },
+    {
+      "id": "P2V14",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "5x^2 - 5x = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 25 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 0 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 1 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 25 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.07
+    },
+    {
+      "id": "P2V15",
+      "category": "quadratic_discriminant",
+      "stage": "roots",
+      "question": "x^2 - 8x + 16 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 0 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 4 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 4 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 0 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.17
+    },
+    {
+      "id": "P2V16",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "x^2 - 2 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 8 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 1.41420000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -1.41420000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 8 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.27
+    },
+    {
+      "id": "P2V17",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "x^2 - 3 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 12 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 1.73200000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -1.73200000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 12 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.8
+    },
+    {
+      "id": "P2V18",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "2x^2 - 1 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 8 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 0.707100000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -0.707100000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 8 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 11.51
+    },
+    {
+      "id": "P2V19",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "x^2 - 5 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 20 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 2.23610000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -2.23610000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 20 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 10.97
+    },
+    {
+      "id": "P2V20",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "3x^2 - 2 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 24 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 0.816500000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -0.816500000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 24 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 12.81
+    },
+    {
+      "id": "P2V21",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "x^2 + x - 1 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 5 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm 0.618000000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "UNKNOWN",
+          "message": "Nghiệm -1.61800000000000 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai). (nghiệm là số làm tròn nên không kết luận sai.)"
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 5 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 15.11
+    },
+    {
+      "id": "P2V22",
+      "category": "quadratic_approximate",
+      "stage": "roots",
+      "question": "2x^2 - 5x + 2 = 0",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-01",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-01",
+        "status": "PASS",
+        "message": "Δ = 9 ≥ 0: có nghiệm thực."
+      },
+      "results": [
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 2 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "EXO-01",
+          "status": "PASS",
+          "message": "Nghiệm 0.500000000000000 thỏa mãn phương trình gốc."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Δ = 9 ≥ 0: có nghiệm thực."
+        },
+        {
+          "rule_id": "ALG-01",
+          "status": "PASS",
+          "message": "Hai nghiệm thỏa mãn hệ thức Vieta."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 14.69
+    },
+    {
+      "id": "P2V23",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 3 cos x = 3.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=3 ≤ sqrt(a²+b²)=3.60555: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=3 ≤ sqrt(a²+b²)=3.60555: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.59
+    },
+    {
+      "id": "P2V24",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình sin x + cos x = 1.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=1 ≤ sqrt(a²+b²)=1.41421: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=1 ≤ sqrt(a²+b²)=1.41421: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.5
+    },
+    {
+      "id": "P2V25",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 3 sin x + 4 cos x = 5.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=5 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=5 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.49
+    },
+    {
+      "id": "P2V26",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 5 sin x + 12 cos x = 13.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=13 ≤ sqrt(a²+b²)=13: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=13 ≤ sqrt(a²+b²)=13: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.5
+    },
+    {
+      "id": "P2V27",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 4 sin x + 3 cos x = 5.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=5 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=5 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.55
+    },
+    {
+      "id": "P2V28",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 2 cos x = 2.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=2 ≤ sqrt(a²+b²)=2.82843: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=2 ≤ sqrt(a²+b²)=2.82843: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.71
+    },
+    {
+      "id": "P2V29",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 1 sin x + 1 cos x = 1.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=1 ≤ sqrt(a²+b²)=1.41421: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=1 ≤ sqrt(a²+b²)=1.41421: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.51
+    },
+    {
+      "id": "P2V30",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 6 sin x + 8 cos x = 10.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=10 ≤ sqrt(a²+b²)=10: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=10 ≤ sqrt(a²+b²)=10: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.46
+    },
+    {
+      "id": "P2V31",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 8 sin x + 15 cos x = 17.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=17 ≤ sqrt(a²+b²)=17: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=17 ≤ sqrt(a²+b²)=17: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.61
+    },
+    {
+      "id": "P2V32",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 7 sin x + 24 cos x = 25.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=25 ≤ sqrt(a²+b²)=25: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=25 ≤ sqrt(a²+b²)=25: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.52
+    },
+    {
+      "id": "P2V33",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 3 sin x + 4 cos x = 4.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=4 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=4 ≤ sqrt(a²+b²)=5: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.46
+    },
+    {
+      "id": "P2V34",
+      "category": "trig_amplitude",
+      "stage": "pre_solve",
+      "question": "Giải phương trình 2 sin x + 3 cos x = 3.6.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "ALG-02",
+      "actual_status": "PASS",
+      "matched_rule": {
+        "rule_id": "ALG-02",
+        "status": "PASS",
+        "message": "c=3.6 ≤ sqrt(a²+b²)=3.60555: có thể có nghiệm."
+      },
+      "results": [
+        {
+          "rule_id": "ALG-02",
+          "status": "PASS",
+          "message": "c=3.6 ≤ sqrt(a²+b²)=3.60555: có thể có nghiệm."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.47
+    },
+    {
+      "id": "P2V35",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Tìm m để phương trình x^2 + mx + 1 = 0 có nghiệm kép.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "CTX-00",
+          "status": "UNKNOWN",
+          "message": "Câu hỏi tham số/biện luận: bỏ qua pre-solve."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "P2V36",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Giải hệ x + y = 5, x - y = 1.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "GEO-00",
+          "status": "UNKNOWN",
+          "message": "Không đủ dữ kiện hình học chắc chắn để kiểm tra trước khi giải."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.4
+    },
+    {
+      "id": "P2V37",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Giải bất phương trình x^2 - 4 <= 0.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "GEO-00",
+          "status": "UNKNOWN",
+          "message": "Không đủ dữ kiện hình học chắc chắn để kiểm tra trước khi giải."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.45
+    },
+    {
+      "id": "P2V38",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Tập nghiệm của x^2 - 1 = 0.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "CTX-00",
+          "status": "UNKNOWN",
+          "message": "Câu hỏi tham số/biện luận: bỏ qua pre-solve."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.1
+    },
+    {
+      "id": "P2V39",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Khoảng nghiệm của x^2 - 2 = 0.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "CTX-00",
+          "status": "UNKNOWN",
+          "message": "Câu hỏi tham số/biện luận: bỏ qua pre-solve."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.11
+    },
+    {
+      "id": "P2V40",
+      "category": "skip_p2",
+      "stage": "pre_solve",
+      "question": "Biện luận phương trình x^2 + mx = 0.",
+      "expected_status": "NO_FAIL",
+      "expected_rule": "",
+      "actual_status": "UNKNOWN",
+      "matched_rule": null,
+      "results": [
+        {
+          "rule_id": "CTX-00",
+          "status": "UNKNOWN",
+          "message": "Câu hỏi tham số/biện luận: bỏ qua pre-solve."
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "latency_ms": 0.12
+    }
+  ]
+}

@@ -58,9 +58,24 @@ class BrokenPipeline:
 @pytest.fixture(autouse=True)
 def reset(monkeypatch):
     monkeypatch.setenv("V2_CHECKPOINT_ENABLED", "0")
+    monkeypatch.setenv("AI_MODE", "local_first")
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("LLM_FALLBACKS", "gemini,local")
     settings_module.reset_settings_cache()
+    try:
+        from ai_engine.orchestration.graph import build_graph
+
+        build_graph.cache_clear()
+    except Exception:
+        pass
     yield
     settings_module.reset_settings_cache()
+    try:
+        from ai_engine.orchestration.graph import build_graph
+
+        build_graph.cache_clear()
+    except Exception:
+        pass
 
 
 def _solve(pipeline, question="Giải phương trình x + 1 = 2"):
@@ -114,3 +129,116 @@ def test_math_tool_answer_without_llm_available():
     result = _solve(EmptyPipeline(), question="ƯCLN(12, 18) bằng bao nhiêu?")
     # Math tool đã tính được 6 dù LLM lỗi; node verify dùng tool result.
     assert result["final_answer"] == "6"
+
+
+class CloudPipeline:
+    def __init__(self, *, fail: bool = False):
+        self.retriever = FakeRetriever()
+        self.calls: list[dict] = []
+        self.fail = fail
+
+    def answer(self, **kwargs):
+        self.calls.append(dict(kwargs))
+        providers = kwargs.get("providers") or []
+        if providers == ["local"]:
+            return {
+                "answer": "Bước 1: Phân tích.\nBước 2: Kết luận.\n\\boxed{2}",
+                "final_answer": "2",
+                "provider": "local",
+                "model": "qwen3-4b",
+                "verification": {
+                    "status": "verified",
+                    "method": "sympy_equation",
+                    "detail": "ok",
+                    "retried": False,
+                },
+                "sources": [],
+                "used_rag": False,
+                "truncated": False,
+                "difficulty": "easy",
+                "timings": {"total_ms": 10.0},
+            }
+        if self.fail:
+            raise RuntimeError("cloud timeout")
+        provider = providers[0] if providers else "groq"
+        return {
+            "answer": "Bước 1: Phân tích bài toán.\nBước 2: Kết luận.\n\\boxed{3}",
+            "final_answer": "3",
+            "provider": provider,
+            "model": "openai/gpt-oss-120b",
+            "verification": {
+                "status": "verified",
+                "method": "sympy_equation",
+                "detail": "ok",
+                "retried": False,
+            },
+            "sources": [],
+            "used_rag": False,
+            "truncated": False,
+            "difficulty": "easy",
+            "timings": {"total_ms": 10.0},
+        }
+
+
+def test_cloud_first_uses_cloud_before_local(monkeypatch):
+    monkeypatch.setenv("AI_MODE", "cloud_first")
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("LLM_FALLBACKS", "gemini,local")
+    settings_module.reset_settings_cache()
+    import router as router_module
+
+    monkeypatch.setattr(router_module, "provider_order", lambda providers=None: ["groq", "gemini", "local"])
+    pipeline = CloudPipeline()
+    result = Orchestrator(pipeline, ai_mode="cloud_first").solve(
+        "Hãy giải thích vì sao tổng ba góc trong tam giác bằng 180 độ.",
+        use_rag=True,
+        use_cache=False,
+    )
+    assert result["execution_status"] == "ok"
+    assert result["provider"] == "groq"
+    assert result["fallback_used"] is False
+    assert result["final_answer"] == "3"
+    assert len(pipeline.calls) == 1
+    assert pipeline.calls[0]["providers"] == ["groq", "gemini"]
+    assert pipeline.calls[0]["model"] is None
+
+
+def test_cloud_first_falls_back_to_local_on_api_error(monkeypatch):
+    monkeypatch.setenv("AI_MODE", "cloud_first")
+    monkeypatch.setenv("CLOUD_FALLBACK_REQUIRE_CONFIRMATION", "0")
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("LLM_FALLBACKS", "gemini,local")
+    settings_module.reset_settings_cache()
+    import router as router_module
+
+    monkeypatch.setattr(router_module, "provider_order", lambda providers=None: ["groq", "gemini", "local"])
+    pipeline = CloudPipeline(fail=True)
+    result = Orchestrator(pipeline, ai_mode="cloud_first").solve(
+        "Hãy giải thích vì sao tổng ba góc trong tam giác bằng 180 độ.",
+        use_rag=True,
+        use_cache=False,
+    )
+    assert result["provider"] == "local"
+    assert result["final_answer"] == "2"
+    assert result["fallback_used"] is True
+    assert len(pipeline.calls) == 2
+    assert pipeline.calls[0]["providers"] == ["groq", "gemini"]
+    assert pipeline.calls[0]["model"] is None
+    assert pipeline.calls[1]["providers"] == ["local"]
+
+
+def test_cloud_first_skips_cloud_when_math_tool_certain(monkeypatch):
+    monkeypatch.setenv("AI_MODE", "cloud_first")
+    settings_module.reset_settings_cache()
+
+    class EmptyPipeline:
+        retriever = FakeRetriever()
+
+        def answer(self, **kwargs):
+            raise RuntimeError("should not be called")
+
+    result = Orchestrator(EmptyPipeline(), ai_mode="cloud_first").solve(
+        "ƯCLN(12, 18) bằng bao nhiêu?", use_rag=True, use_cache=False
+    )
+    assert result["final_answer"] == "6"
+    assert result["fallback_used"] is False

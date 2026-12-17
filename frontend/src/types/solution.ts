@@ -11,6 +11,8 @@ export interface SolutionStep {
   hints: string[];
   /** Đoạn LaTeX cần tô đỏ (chỗ dễ sai) — backend tính sẵn. */
   emphasis?: string[];
+  /** Cảnh báo bước có dấu hiệu sai do backend kiểm chứng. */
+  warning?: string;
 }
 
 export interface SolutionGraphPoint {

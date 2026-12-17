@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { User, Award, Target, Flame, KeyRound } from "lucide-react";
 import { useAPI } from "../context/APIContext";
-import { getApiClient } from "../services/api";
+import { getApiClient, GUEST_FLAG_KEY } from "../services/api";
 import { Card, PageHeader, Badge, LoadingCard } from "../components/ui";
 
 export default function Profile() {
@@ -36,10 +36,25 @@ export default function Profile() {
   }
 
   const xpProgress = game?.progress_to_next_level ?? 0;
+  const isGuest = typeof localStorage !== "undefined" && localStorage.getItem(GUEST_FLAG_KEY) === "1";
 
   return (
     <div className="max-w-4xl mx-auto">
       <PageHeader title="Hồ sơ của tôi" subtitle="Theo dõi tiến độ và thành tích học tập" />
+
+      {isGuest && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-200">
+          <span>
+            Bạn đang ở <b>chế độ khách</b>. Đăng ký để giữ tiến độ, XP và lịch sử làm bài.
+          </span>
+          <Link
+            to="/register"
+            className="rounded-lg bg-amber-600 px-3 py-1.5 font-medium text-white hover:bg-amber-700"
+          >
+            Đăng ký ngay
+          </Link>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <Card className="p-6 flex flex-col items-center text-center">

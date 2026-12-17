@@ -48,7 +48,7 @@ _OBJECT_HINTS: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 _UNIT_HINTS = (
-    (r"độ\b|°|\\circ|góc", "độ"),
+    (r"độ\b(?!\s*dài)|°|\\circ|\bgóc\b", "độ"),
     (r"cm\s*\^?\s*2|cm²|centimet\s*vuông|cm\s*vuông", "cm2"),
     (r"cm\s*\^?\s*3|cm³|centimet\s*khối|cm\s*khối", "cm3"),
     (r"cm\b|centimet", "cm"),
@@ -87,8 +87,8 @@ def _find_question_clause(text: str) -> str:
 
 
 def _is_proof(text: str) -> bool:
-    clause = _find_question_clause(text)
-    norm = clause.lower()
+    """Đề có mệnh đề chứng minh ở bất kỳ vế nào (đề nhiều ý a/b/c)."""
+    norm = str(text or "").lower()
     return any(re.search(p, norm, flags=re.I) for p in _PROOF_PATTERNS)
 
 
@@ -222,6 +222,30 @@ def _detect_target_relations(clause: str) -> list[str]:
     return out
 
 
+_SEGMENT_REQUEST_RE = re.compile(
+    r"(?:độ\s+dài|đoạn\s+thẳng|đường\s+cao|cạnh\s+huyền|trung\s+tuyến|"
+    r"trung\s+trực|dây\s+cung|tiếp\s+tuyến|đường\s+kính|bán\s+kính)\s+([A-Z]{2})\b"
+)
+_REQUEST_VERB_RE = re.compile(r"\b(?:tính|tìm|xác\s*định|hỏi)\b", re.IGNORECASE)
+
+
+def _requested_segments(text: str) -> list[str]:
+    """Các đoạn thẳng được hỏi trong mọi vế (BC, AH, BH...), giữ thứ tự."""
+    segments: list[str] = []
+    for sentence in _split_sentences(text):
+        if not _REQUEST_VERB_RE.search(sentence):
+            continue
+        for match in _SEGMENT_REQUEST_RE.finditer(sentence):
+            segment = match.group(1)
+            if segment not in segments:
+                segments.append(segment)
+        for match in re.finditer(r"(?:và|,)\s*([A-Z]{2})\b", sentence):
+            segment = match.group(1)
+            if segment not in segments:
+                segments.append(segment)
+    return segments
+
+
 def _extract_target_objects(clause: str, relation: str) -> tuple[list[str], list[str]]:
     norm = clause
     objects: list[str] = []
@@ -292,6 +316,19 @@ def extract_target(problem_text: str) -> TargetExtraction:
     for rel in relations:
         objs, pts = _extract_target_objects(clause, rel)
         targets.append(GeometryTarget(relation=rel, objects=objs, points=pts, unit=unit_hint))
+
+    # Đề nhiều vế: gom đủ các đoạn thẳng được hỏi (BC, AH, BH...), không chỉ một.
+    requested_segments = _requested_segments(original)
+    if requested_segments:
+        targets = [t for t in targets if t.relation != "length"]
+        for segment in requested_segments:
+            targets.append(
+                GeometryTarget(
+                    relation="length",
+                    objects=[segment[0], segment[1]],
+                    unit=unit_hint,
+                )
+            )
 
     is_multi = len(targets) > 1
     confidence = 0.0

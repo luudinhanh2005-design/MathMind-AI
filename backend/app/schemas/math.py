@@ -50,6 +50,7 @@ class VerificationSchema(BaseModel):
     method: Optional[str] = None
     detail: Optional[str] = None
     retried: bool = False
+    constraint_results: List[dict] = []
 
     class Config:
         from_attributes = True
@@ -75,6 +76,7 @@ class SolveResponse(BaseModel):
     usage: dict = {}
     attempts: List[dict] = []
     timings: dict = {}
+    constraint_violations: List[str] = []
     # V2 orchestration metadata
     evaluation: dict = {}
     orchestration: dict = {}
@@ -95,6 +97,30 @@ class SolveResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class CalculatorRequest(BaseModel):
+    question: str = Field(
+        ...,
+        min_length=1,
+        max_length=2000,
+        description="Biểu thức, phương trình hoặc bài cần Máy tính tất định xử lý",
+    )
+
+
+class CalculatorResponse(BaseModel):
+    status: str = "ok"
+    question: str = ""
+    answer: str = ""
+    final_answer: str = ""
+    kind: str = ""
+    method: str = ""
+    exact: bool = True
+    approximation: str = ""
+    steps: List[str] = Field(default_factory=list)
+    verification: dict = Field(default_factory=dict)
+    timings: dict = Field(default_factory=dict)
+    reason: str = ""
 
 
 class StepTutorStep(BaseModel):

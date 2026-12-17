@@ -1,11 +1,13 @@
 import type { FormEvent, RefObject } from "react";
-import { Camera, Loader2, Sparkles } from "lucide-react";
+import { Camera, History, Loader2, Sparkles } from "lucide-react";
 
 interface Props {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
   onPickImage: () => void;
+  onToggleHistory?: () => void;
+  historyOpen?: boolean;
   onFileChange: (file: File) => void;
   fileInputRef: RefObject<HTMLInputElement | null>;
   loading: boolean;
@@ -21,6 +23,8 @@ export function SolveBar({
   onChange,
   onSubmit,
   onPickImage,
+  onToggleHistory,
+  historyOpen = false,
   onFileChange,
   fileInputRef,
   loading,
@@ -54,6 +58,23 @@ export function SolveBar({
         >
           <Camera className="h-5 w-5" />
         </button>
+        {onToggleHistory ? (
+          <button
+            type="button"
+            onClick={onToggleHistory}
+            className={`flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-medium transition ${
+              historyOpen
+                ? "bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"
+                : "text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
+            }`}
+            aria-label="Lịch sử các bài đã giải"
+            aria-pressed={historyOpen}
+            title="Lịch sử các bài đã giải"
+          >
+            <History className="h-5 w-5" />
+            <span className="hidden sm:inline">Lịch sử</span>
+          </button>
+        ) : null}
         <input
           value={value}
           onChange={(event) => onChange(event.target.value)}

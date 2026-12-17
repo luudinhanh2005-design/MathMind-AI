@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from collections import Counter
+
 from ai_engine.steps import (
     advanced_multistep,
     arithmetic,
@@ -15,6 +17,8 @@ from ai_engine.steps import (
     quadratic,
 )
 from ai_engine.steps.normalize import make_solution, normalize_text, step
+from ai_engine.steps.verify import annotate_step_warnings
+from math_utils import strip_diagram_code
 
 _BUILDERS = (
     number_theory.build,
@@ -121,13 +125,54 @@ def _extract_math(body: str) -> list[str]:
     return items
 
 
+_MAX_NGRAM_REPEAT = 8
+
+
+def _cut_repetition(text: str) -> tuple[str, bool]:
+    """Cắt đoạn lặp bất thường do model thoái hoá; trả ``(text, đã cắt?)``.
+
+    - Bỏ các dòng giống hệt nhau liền kề.
+    - Nếu một cụm 3 từ vừa lặp nhiều lần vừa chiếm tỉ lệ lớn trong đoạn văn,
+      cắt tại chỗ bắt đầu lặp thừa (tránh cắt oan lời giải dài hợp lệ).
+    """
+    lines = text.splitlines()
+    deduped: list[str] = []
+    repeated = False
+    for line in lines:
+        if deduped and line.strip() and line.strip() == deduped[-1].strip():
+            repeated = True
+            continue
+        deduped.append(line)
+    cleaned = "\n".join(deduped)
+
+    words = cleaned.split()
+    if len(words) < 60:
+        return cleaned, repeated
+    grams = [tuple(words[index : index + 3]) for index in range(len(words) - 2)]
+    counts = Counter(grams)
+    if not counts:
+        return cleaned, repeated
+    worst, worst_count = counts.most_common(1)[0]
+    if worst_count <= _MAX_NGRAM_REPEAT or worst_count <= 0.1 * len(grams):
+        return cleaned, repeated
+    seen = 0
+    for index, gram in enumerate(grams):
+        if gram != worst:
+            continue
+        seen += 1
+        if seen > _MAX_NGRAM_REPEAT:
+            cleaned = " ".join(words[:index]).rstrip(" .,;:-") + " …"
+            return cleaned, True
+    return cleaned, repeated
+
+
 def from_model_answer(answer: str) -> dict | None:
     """Tách các bước đã có trong lời giải model, không thêm/bớt nội dung.
 
     Chỉ nhận khi lời giải có ít nhất hai bước được đánh dấu rõ ràng. Nếu model
     viết một đoạn văn liền mạch, trả ``None`` để frontend dùng ``answer`` gốc.
     """
-    text = str(answer or "").strip()
+    text = strip_diagram_code(str(answer or "")).strip()
     if not text:
         return None
 
@@ -185,24 +230,29 @@ def from_model_answer(answer: str) -> dict | None:
     for order, (_, body) in enumerate(chunks, start=1):
         math = _extract_math(body)
         clean_body = _MATH_BLOCK_RE.sub("", body).strip()
+        clean_body, degenerated = _cut_repetition(clean_body)
         if not clean_body and math:
             clean_body = "Thực hiện phép biến đổi."
-        title = f"Bước {order}"
+        title = ""
         first_line = clean_body.splitlines()[0].strip()
         if 0 < len(first_line) <= 60 and first_line.endswith(":"):
-            title = first_line.rstrip(":").strip() or title
+            title = first_line.rstrip(":").strip()
             clean_body = "\n".join(clean_body.splitlines()[1:]).strip()
-        steps.append(
-            step(
-                order=order,
-                title=title,
-                body=clean_body,
-                math=math,
-                kind="model",
-                concept="",
-                hints=[],
-            )
+        new_step = step(
+            order=order,
+            title=title,
+            body=clean_body,
+            math=math,
+            kind="model",
+            concept="",
+            hints=[],
         )
+        if degenerated:
+            new_step["warning"] = (
+                "Đoạn văn bản bị lặp bất thường đã được cắt bớt; "
+                "lời giải model có thể không đáng tin."
+            )
+        steps.append(new_step)
 
     # Lay dap an cuoi cung tu bieu thuc toan (boxed hoac bieu thuc cuoi cung)
     all_math: list[str] = []
@@ -215,13 +265,15 @@ def from_model_answer(answer: str) -> dict | None:
         conclusion = steps[-1]["body"]
     else:
         conclusion = ""
-    return make_solution(
-        topic="general",
-        topic_label="Lời giải",
-        title="Lời giải từng bước",
-        steps=steps,
-        conclusion=conclusion,
-        source="model",
+    return annotate_step_warnings(
+        make_solution(
+            topic="general",
+            topic_label="Lời giải",
+            title="Lời giải từng bước",
+            steps=steps,
+            conclusion=conclusion,
+            source="model",
+        )
     )
 
 

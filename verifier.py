@@ -22,7 +22,7 @@ import sys
 import threading
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeoutError
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import sympy
@@ -218,14 +218,18 @@ class VerificationResult:
     method: str = "none"
     detail: str = ""
     retried: bool = False
+    constraint_results: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
-        return {
+        payload = {
             "status": self.status,
             "method": self.method,
             "detail": self.detail,
             "retried": self.retried,
         }
+        if self.constraint_results:
+            payload["constraint_results"] = list(self.constraint_results)
+        return payload
 
 
 @dataclass
@@ -1665,11 +1669,181 @@ def _run_child(question: str, final_answer: str) -> VerificationResult:
     )
 
 
+def _steps_enabled() -> bool:
+    """Có bật kiểm tra tương đương từng bước (STEP-01..04) không?
+
+    Mặc định bật; đặt ``MATH_CONSTRAINTS_STEPS=0`` để tắt (ví dụ khi muốn
+    giữ hành vi cũ hoàn toàn).
+    """
+
+    value = os.environ.get("MATH_CONSTRAINTS_STEPS", "1").strip().lower()
+    return value in {"1", "true", "yes", "on"}
+
+
+def _apply_constraint_checks(
+    question: str,
+    final_answer: str,
+    result: VerificationResult,
+    solution: str = "",
+) -> VerificationResult:
+    """Áp lớp ràng buộc deterministic lên đáp án cuối cùng.
+
+    ``solution`` (tuỳ chọn): lời giải từng bước; khi có, chạy thêm kiểm tra
+    tương đương giữa các bước (STEP-01..04).
+
+    Chỉ nâng thành ``failed`` khi có vi phạm chắc chắn; mọi trường hợp không
+    chắc chắn đều giữ nguyên kết quả verifier cũ.
+    """
+
+    if result.status == STATUS_FAILED:
+        return result
+    try:
+        from math_constraints import check_answer
+        from math_constraints.status import Status
+    except Exception:  # noqa: BLE001 - thiếu package thì bỏ qua
+        return result
+
+    has_solution = _steps_enabled() and bool(str(solution or "").strip())
+
+    # Pipeline mới (mặc định tắt): một lần chạy gom pre-solve + CMP + roots +
+    # steps + domain/units + trig; FAIL ở bất kỳ bước nào cũng nâng thành failed.
+    try:
+        from math_constraints.pipeline import evaluate_answer, is_pipeline_enabled
+
+        if is_pipeline_enabled():
+            pipeline_report = evaluate_answer(
+                question,
+                final_answer,
+                solution=str(solution) if has_solution else None,
+            )
+            result.constraint_results = [
+                {
+                    "rule_id": item.rule_id,
+                    "status": item.status.value,
+                    "message": item.message,
+                }
+                for item in pipeline_report.results
+            ]
+            failures = pipeline_report.get_failure_reasons()
+            if failures:
+                detail = "; ".join(failures)
+                result.status = STATUS_FAILED
+                result.method = (
+                    f"{result.method}+constraints"
+                    if result.method
+                    else "constraints"
+                )
+                result.detail = f"{result.detail} | {detail}".strip(" |")
+            return result
+    except Exception:  # noqa: BLE001 - lỗi pipeline thì rơi về check_answer cũ
+        pass
+
+    try:
+        report = check_answer(question, final_answer)
+    except Exception:  # noqa: BLE001 - lỗi kiểm tra không được làm hỏng request
+        return result
+
+    result.constraint_results = [
+        {
+            "rule_id": item.rule_id,
+            "status": item.status.value,
+            "message": item.message,
+        }
+        for item in report.results
+    ]
+
+    # Làn B (tùy chọn): chỉ ghi nhận tư vấn, không bao giờ đổi trạng thái.
+    try:
+        from math_constraints import ADVISORY_ENABLED, check_advisory
+
+        if ADVISORY_ENABLED:
+            advisory_report = check_advisory(question, final_answer)
+            for item in advisory_report.results:
+                result.constraint_results.append(
+                    {
+                        "rule_id": item.rule_id,
+                        "status": item.status.value,
+                        "message": item.message,
+                        "source": item.source or "advisory",
+                    }
+                )
+    except Exception:  # noqa: BLE001
+        pass
+
+    failures = [
+        f"[{item.rule_id}] {item.message}"
+        for item in report.results
+        if item.status is Status.FAIL
+    ]
+
+    # Kiểm tra từng bước (STEP-01..04) ngay cả khi pipeline mới đang tắt.
+    # Chạy trong sandbox để lời giải dài/expr xấu không treo request.
+    if has_solution:
+        try:
+            from math_constraints import sandbox as constraints_sandbox
+
+            data = constraints_sandbox.run_with_budget(
+                "steps",
+                {"solution": str(solution), "variable": None},
+                timeout=1.5,
+            )
+            for item in data or []:
+                if not isinstance(item, dict):
+                    continue
+                status = str(item.get("status", "UNKNOWN")).upper()
+                rule_id = str(item.get("rule_id", ""))
+                message = str(item.get("message", ""))
+                result.constraint_results.append(
+                    {"rule_id": rule_id, "status": status, "message": message}
+                )
+                if status == "FAIL":
+                    failures.append(f"[{rule_id}] {message}")
+        except Exception:  # noqa: BLE001 - lỗi/vượt ngân sách không làm hỏng request
+            pass
+
+    # Solution Consistency Checker (P1): chặn mâu thuẫn giữa kết luận lời giải
+    # và đáp án cuối cùng. Chỉ chạy khi có lời giải và đáp án cuối.
+    if has_solution and str(final_answer or "").strip():
+        try:
+            from math_constraints import check_solution_consistency
+            from math_constraints.status import Status
+
+            cons_report = check_solution_consistency(
+                question, str(solution), str(final_answer)
+            )
+            for item in cons_report.results:
+                result.constraint_results.append(
+                    {
+                        "rule_id": item.rule_id,
+                        "status": item.status.value,
+                        "message": item.message,
+                        "source": item.source or "consistency",
+                    }
+                )
+                if item.status is Status.FAIL:
+                    failures.append(f"[{item.rule_id}] {item.message}")
+        except Exception:  # noqa: BLE001 - lỗi consistency không làm hỏng request
+            pass
+
+    if failures:
+        detail = "; ".join(failures)
+        result.status = STATUS_FAILED
+        result.method = (
+            f"{result.method}+constraints" if result.method else "constraints"
+        )
+        result.detail = f"{result.detail} | {detail}".strip(" |")
+    return result
+
+
 def verify_answer(
     question: str, solution: str, final_answer: str
 ) -> VerificationResult:
-    """Kiểm chứng ``final_answer`` của lời giải bằng SymPy."""
-    del solution  # hiện chỉ kiểm tra đáp án cuối; giữ tham số cho tương lai
+    """Kiểm chứng ``final_answer`` của lời giải bằng SymPy và ràng buộc.
+
+    ``solution`` là toàn văn lời giải; khi bật ``MATH_CONSTRAINTS_STEPS``
+    (mặc định), verifier so tập nghiệm giữa các bước liên tiếp.
+    """
+
     if not VERIFY_ENABLED or VERIFY_MODE == "off":
         return VerificationResult(
             STATUS_UNVERIFIED, "none", "Verifier đang tắt trong cấu hình."
@@ -1707,12 +1881,14 @@ def verify_answer(
             "Không có phương trình/biểu thức để kiểm chứng.",
         )
 
+    result: VerificationResult
     try:
         if worker == "inline":
-            return _run_inline(question, final_answer)
-        if worker == "subprocess":
-            return _run_child(question, final_answer)
-        return _run_pool(question, final_answer)
+            result = _run_inline(question, final_answer)
+        elif worker == "subprocess":
+            result = _run_child(question, final_answer)
+        else:
+            result = _run_pool(question, final_answer)
     except subprocess.TimeoutExpired:
         return VerificationResult(
             STATUS_UNVERIFIED,
@@ -1721,11 +1897,13 @@ def verify_answer(
         )
     except Exception as error:  # noqa: BLE001 - lỗi hạ tầng: chạy trực tiếp
         try:
-            return _run_inline(question, final_answer)
+            result = _run_inline(question, final_answer)
         except Exception:  # noqa: BLE001
             return VerificationResult(
                 STATUS_UNVERIFIED, "none", f"Không chạy được verifier: {error}"
             )
+
+    return _apply_constraint_checks(question, final_answer, result, solution or "")
 
 
 def main() -> None:

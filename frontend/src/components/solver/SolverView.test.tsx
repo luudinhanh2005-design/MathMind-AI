@@ -83,6 +83,33 @@ describe("StepCard", () => {
     expect(html).toContain("Đang xem");
     expect(html).toContain("#dc2626");
   });
+
+  it("không in lặp tiền tố Bước khi title rỗng", () => {
+    const html = renderToStaticMarkup(
+      <StepCard
+        step={{ ...deltaStep, order: 3, title: "" }}
+        active={false}
+        understood={false}
+        onSelect={() => undefined}
+        onToggleUnderstood={() => undefined}
+      />
+    );
+    expect(html).toContain("Bước 3");
+    expect(html).not.toContain("Bước 3: Bước");
+  });
+
+  it("hiện cảnh báo khi backend đánh dấu bước đáng ngờ", () => {
+    const html = renderToStaticMarkup(
+      <StepCard
+        step={{ ...deltaStep, warning: "Góc 0° là không thể." }}
+        active={false}
+        understood={false}
+        onSelect={() => undefined}
+        onToggleUnderstood={() => undefined}
+      />
+    );
+    expect(html).toContain("Góc 0° là không thể.");
+  });
 });
 
 describe("ConclusionCard", () => {
@@ -94,7 +121,7 @@ describe("ConclusionCard", () => {
         onToggleGraph={() => undefined}
       />
     );
-    expect(html).toContain("Kết luận tập nghiệm");
+    expect(html).toContain("Kết luận");
     expect(html).toContain("Vẽ đồ thị parabol");
   });
 

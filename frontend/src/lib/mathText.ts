@@ -17,10 +17,14 @@ export type MathLine = MathSegment[];
 
 /** Khối toán chiếm nguyên dòng (có thể nhiều dòng). */
 const DISPLAY_SPLIT =
-  /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\begin\{[a-zA-Z0-9*]+\}[\s\S]*?\\end\{[a-zA-Z0-9*]+\})/g;
+  /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$?\s*\\begin\{[a-zA-Z0-9*]+\}[\s\S]*?\\end\{[a-zA-Z0-9*]+\}\s*\$?)/g;
 
 /** Công thức nằm trong một dòng văn bản. */
 const INLINE_SPLIT = /(\$[^$\n]*\$|\\\([\s\S]*?\\\))/g;
+
+/** Lệnh LaTeX đứng lẻ ngoài $...$ (do OCR/VLM trả về) vẫn được render bằng KaTeX. */
+const BARE_INLINE_LATEX =
+  /(\\frac\s*\{[^{}]*\}\s*\{[^{}]*\}|\\sqrt\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}|[A-Za-z0-9)]\s*\^\s*\{[^{}]+\})/g;
 
 const ENV_BEGIN = /\\begin\{[a-zA-Z0-9*]+\}/g;
 const ENV_END = /\\end\{[a-zA-Z0-9*]+\}/g;
@@ -74,6 +78,34 @@ function closeDanglingEnvironments(text: string): string {
   return result;
 }
 
+const ASY_LINE =
+  /^\s*(?:unitsize|size|import|include|draw|fill|filldraw|label|dot|pair|path|pen|transform|picture|real|int|bool|string|Label|guide|frame|arrowbar)\b.*;\s*$/i;
+const ASY_FENCE = /^\s*```[a-zA-Z0-9_-]*\s*$/;
+
+/** Bỏ mã vẽ hình Asymptote mà model đôi khi chèn vào lời giải (kể cả khối chưa đóng). */
+export function stripDiagramCode(input: string): string {
+  if (!input) return input;
+  const raw = input.replace(/\r\n?/g, "\n");
+  if (
+    !/\[asy\]|\[\/asy\]|\\begin\{asy\}|\\end\{asy\}|^\s*(?:unitsize|draw|label|fill|filldraw|pair|path|pen)\b/im.test(
+      raw,
+    )
+  ) {
+    return raw;
+  }
+  let cleaned = raw.replace(/\[asy\][\s\S]*?(?:\[\/asy\]|$)/gi, "");
+  cleaned = cleaned.replace(/\\begin\{asy\}[\s\S]*?(?:\\end\{asy\}|$)/gi, "");
+  cleaned = cleaned
+    .replace(/\[\/?asy\]/gi, "")
+    .replace(/\\begin\{asy\}|\\end\{asy\}/gi, "");
+  cleaned = cleaned
+    .split("\n")
+    .filter((line) => !ASY_LINE.test(line) && !ASY_FENCE.test(line) && line.trim() !== "```")
+    .map((line) => line.replace(/\s+$/, ""))
+    .join("\n");
+  return cleaned.replace(/\n{3,}/g, "\n\n").trim();
+}
+
 /** Tự đóng `$$` / `\[` nếu output bị cắt giữa công thức. */
 function closeDanglingDelimiters(text: string): string {
   let result = text;
@@ -86,6 +118,17 @@ function closeDanglingDelimiters(text: string): string {
   return result;
 }
 
+function pushBareLatexOrText(segments: MathSegment[], chunk: string): void {
+  chunk.split(BARE_INLINE_LATEX).forEach((sub, idx) => {
+    if (!sub) return;
+    if (idx % 2 === 1) {
+      segments.push({ kind: "inline", expr: sub.trim() });
+    } else {
+      segments.push({ kind: "text", text: sub });
+    }
+  });
+}
+
 function parseInlineLine(line: string): MathLine {
   const segments: MathSegment[] = [];
   line.split(INLINE_SPLIT).forEach((part, index) => {
@@ -93,7 +136,7 @@ function parseInlineLine(line: string): MathLine {
     if (index % 2 === 1) {
       segments.push({ kind: "inline", expr: stripDelimiters(part) });
     } else {
-      segments.push({ kind: "text", text: part });
+      pushBareLatexOrText(segments, part);
     }
   });
   return segments.length > 0 ? segments : [{ kind: "text", text: "" }];
@@ -106,7 +149,7 @@ function parseInlineLine(line: string): MathLine {
  */
 export function parseMathLines(input: string): MathLine[] {
   if (!input) return [];
-  const normalized = input.replace(/\r\n?/g, "\n");
+  const normalized = stripDiagramCode(input).replace(/\r\n?/g, "\n");
   const text = closeDanglingDelimiters(closeDanglingEnvironments(normalized));
   const parts = text.split(DISPLAY_SPLIT);
   const lines: MathLine[] = [];
@@ -136,7 +179,7 @@ export function parseMathLines(input: string): MathLine[] {
  * (tránh nhấp nháy `\begin{align*}` thô trên màn hình).
  */
 export function splitPendingMath(input: string): { settled: string; pending: string } {
-  const text = input.replace(/\r\n?/g, "\n");
+  const text = stripDiagramCode(input).replace(/\r\n?/g, "\n");
   let settled = text;
 
   const beginCount = () => (settled.match(ENV_BEGIN) || []).length;

@@ -179,6 +179,7 @@ export default function AdminAIConfig() {
                 onChange={(e) => update("ai_mode", e.target.value)}
                 className="input-base"
               >
+                <option value="cloud_first">cloud_first — Groq → Gemini → local (khuyến nghị)</option>
                 <option value="local_first">local_first — local trước, cloud khi cần</option>
                 <option value="local_only">local_only — chỉ local, cấm cloud</option>
                 <option value="cloud_fallback_disabled">cloud_fallback_disabled — local, không fallback</option>

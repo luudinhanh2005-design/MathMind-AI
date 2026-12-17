@@ -123,7 +123,9 @@ export function StepTutor({
             Gia sư AI
           </p>
           <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-            {step ? `Đang xem: Bước ${step.order} · ${step.title}` : "Chọn một bước để hỏi"}
+            {step
+              ? `Đang xem: Bước ${step.order}${step.title ? ` · ${step.title}` : ""}`
+              : "Chọn một bước để hỏi"}
           </p>
         </div>
       </div>

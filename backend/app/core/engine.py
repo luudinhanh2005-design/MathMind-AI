@@ -70,6 +70,14 @@ def warmup_pipeline() -> None:
         pipeline.retriever.retrieve("khởi động mô hình", top_k=1)
     except Exception:  # noqa: BLE001 - FAISS/model chưa sẵn sàng vẫn bỏ qua
         pass
+    try:
+        # Nạp trước SymPy/parser của lớp ràng buộc để request đầu không bị
+        # chậm thêm vài chục ms khi kiểm tra nghiệm phương trình.
+        from math_constraints import warmup as warmup_constraints
+
+        warmup_constraints()
+    except Exception:  # noqa: BLE001 - warmup ràng buộc lỗi thì bỏ qua
+        pass
 
 
 def acquire_solve_slot(timeout_s: float | None = None) -> tuple[bool, float]:
@@ -120,6 +128,414 @@ def _scope_block(
     return build_blocked_payload(question, decision)
 
 
+def _normalize_calc_text(text: str) -> str:
+    s = (text or "").strip()
+    if not s:
+        return ""
+    s = s.replace("$", "")
+    # common unicode/math symbols
+    repl = {
+        "−": "-",
+        "×": "*",
+        "·": "*",
+        "÷": "/",
+        "＝": "=",
+        "：": ":",
+        "，": ",",
+        "π": "pi",
+    }
+    for k, v in repl.items():
+        s = s.replace(k, v)
+    s = s.replace("\\left", "").replace("\\right", "")
+    s = s.replace("\\cdot", "*").replace("\\times", "*").replace("\\div", "/")
+    s = s.replace("\\pi", "pi")
+    # remove LaTeX spacing
+    s = re.sub(r"\\[,;! ]", "", s)
+    # fractions: \frac{a}{b} -> ((a)/(b))
+    for _ in range(6):
+        m = re.search(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", s)
+        if not m:
+            break
+        s = s[: m.start()] + f"(({m.group(1)})/({m.group(2)}))" + s[m.end() :]
+    # sqrt: \sqrt{x} -> sqrt(x), \sqrt[n]{x} -> root(x,n)
+    for _ in range(6):
+        m = re.search(r"\\sqrt\[([^\]]+)\]\{([^{}]+)\}", s)
+        if not m:
+            break
+        s = s[: m.start()] + f"root(({m.group(2)}),({m.group(1)}))" + s[m.end() :]
+    for _ in range(6):
+        m = re.search(r"\\sqrt\{([^{}]+)\}", s)
+        if not m:
+            break
+        s = s[: m.start()] + f"sqrt({m.group(1)})" + s[m.end() :]
+    # powers with braces: x^{2} -> x**(2)
+    s = re.sub(r"\^\{([^{}]+)\}", r"**(\1)", s)
+    # simple power: x^2 -> x**2
+    s = re.sub(r"\^([0-9A-Za-z]+)", r"**\1", s)
+    # remove remaining braces used as grouping in simple cases
+    s = s.replace("{", "(").replace("}", ")")
+    # trailing equation marker from user input
+    s = re.sub(r"\s*=\s*\?$", "", s)
+    s = s.strip()
+    if s.endswith("="):
+        s = s[:-1].strip()
+    return s
+
+
+def _try_matrix_answer(question: str) -> dict | None:
+    """Giải ma trận bằng SymPy: định thức, nghịch đảo, hạng.
+
+    Chấp nhận r"\begin{pmatrix} ... \end{pmatrix}" (từ OCR/VLM) hoặc "[[...]]".
+    Chạy deterministic, không gọi LLM, không tốn quota.
+    """
+    import sympy as sp
+
+    text = question.strip()
+    m = re.search(r"\\begin\{(pmatrix|bmatrix|vmatrix|matrix)\}(.*?)\\end\{\1\}", text, re.S)
+    if not m:
+        m = re.search(r"\[\[\s*(.*?)\s*\]\]", text, re.S)
+        if not m:
+            return None
+        inner = m.group(1)
+        row_strs = [r.strip() for r in re.split(r"\]\s*\s*\[" , inner) if r.strip()]
+    else:
+        inner = m.group(2)
+        row_strs = [r.strip() for r in inner.split("\\\\") if r.strip()]
+
+    if not row_strs:
+        return None
+
+    matrix_rows = []
+    ncols = None
+    for row in row_strs:
+        cells = [c.strip() for c in row.split("&") if c.strip()]
+        if ncols is None:
+            ncols = len(cells)
+        elif len(cells) != ncols:
+            return None
+        try:
+            matrix_rows.append([sp.sympify(c) for c in cells])
+        except Exception:
+            return None
+
+    if not matrix_rows or ncols is None or ncols < 1:
+        return None
+
+    try:
+        mat = sp.Matrix(matrix_rows)
+    except Exception:
+        return None
+
+    lower = text.lower()
+    is_det = any(k in lower for k in ("định thức", "determinant", "det "))
+    is_inv = any(k in lower for k in ("nghịch đảo", "inverse"))
+    is_rank = any(k in lower for k in ("hạng", "rank"))
+
+    if not (is_det or is_inv or is_rank):
+        # Mặc định: nếu chỉ có ma trận và số, tính định thức (ma trận vuông)
+        if mat.rows == mat.cols and not any(k in lower for k in ("cộng", "nhân", "trừ", "chia")):
+            is_det = True
+
+    try:
+        if is_det:
+            val = mat.det()
+            final = sp.sstr(val)
+        elif is_inv:
+            if mat.det() == 0:
+                final = "Ma trận không khả nghịch (định thức = 0)"
+            else:
+                final = sp.sstr(mat.inv())
+        elif is_rank:
+            final = sp.sstr(mat.rank())
+        else:
+            return None
+    except Exception:
+        return None
+
+    return _calculator_payload(question, final)
+
+
+def _calculator_payload(question: str, final: str) -> dict:
+    return {
+        "question": question,
+        "answer": final,
+        "final_answer": final,
+        "provider": "calculator",
+        "model": "sympy",
+        "sources": [],
+        "difficulty": "easy",
+        "verification": {
+            "status": "pass",
+            "method": "sympy",
+            "detail": "Tính toán trực tiếp bằng SymPy",
+            "retried": False,
+            "constraint_results": [],
+        },
+        "explanation": "",
+        "graph_svg": None,
+        "graph_series": [],
+        "graph_kind": None,
+        "graph_points": [],
+        "graph_parameter": None,
+        "graph_explain": "",
+        "graph_url": None,
+        "graph_links": [],
+        "graph_mode": "off",
+        "graph_payload": None,
+        "timings": {"calculator_ms": 0.0},
+        "cache_hit": False,
+        "retrieval_only": False,
+        "mode": "solve",
+        "used_context_chars": 0,
+        "budget": {},
+        "pipeline": "calculator",
+        "orchestration": {"strategy": "calculator"},
+        "math_tool": {"name": "sympy", "ok": True},
+        "used_math_tool": True,
+        "self_consistency": False,
+        "consistency_runs": 0,
+        "consistency_agreement": 0.0,
+        "consistency_samples": [],
+        "answer_kind": "math",
+        "scope": {"is_math": True, "confidence": 1.0, "reason": "calculator"},
+        "solution": {},
+    }
+
+
+def _looks_like_math_query(text: str) -> bool:
+    s = _normalize_calc_text(text)
+    if not s:
+        return False
+    # has math chars
+    if not re.search(r"[0-9+\-*/^=().,%]|sqrt|sin|cos|tan|log|ln|pi", s.lower()):
+        return False
+    # avoid long natural-language questions
+    letters = re.findall(r"[A-Za-zÀ-ỹ]", text)
+    if len(letters) > 24 and not re.search(r"[=^]|sqrt|frac|\\|pmatrix|matrix", text):
+        # likely sentence; still allow if contains equation
+        if "=" not in s:
+            return False
+    return True
+
+
+def _try_calculator_answer(question: str) -> dict | None:
+    raw = (question or "").strip()
+    if not raw:
+        return None
+    if not _looks_like_math_query(raw):
+        return None
+
+    # Ma trận: định thức / nghịch đảo / hạng (deterministic, không gọi LLM).
+    mat = _try_matrix_answer(raw)
+    if mat is not None:
+        return mat
+
+    expr_text = _normalize_calc_text(raw)
+    if not expr_text:
+        return None
+    # block obviously unsafe chars
+    if re.search(r"[^0-9A-Za-z_+\-*/().,= <>\s]", expr_text):
+        # allow only simple math tokens after normalization
+        return None
+
+    try:
+        import sympy as sp
+        from sympy.parsing.sympy_parser import (
+            implicit_multiplication_application,
+            parse_expr,
+            standard_transformations,
+        )
+
+        transformations = standard_transformations + (implicit_multiplication_application,)
+        local = {
+            "sqrt": sp.sqrt,
+            "root": lambda x, n: sp.root(x, n),
+            "pi": sp.pi,
+            "sin": sp.sin,
+            "cos": sp.cos,
+            "tan": sp.tan,
+            "cot": sp.cot,
+            "log": sp.log,
+            "ln": sp.log,
+            "abs": sp.Abs,
+        }
+
+        def _parse(s: str):
+            return parse_expr(s, local_dict=local, transformations=transformations, evaluate=True)
+
+        answer_text = None
+        if "=" in expr_text:
+            left_s, right_s = expr_text.split("=", 1)
+            left_s, right_s = left_s.strip(), right_s.strip()
+            if left_s and right_s:
+                left = _parse(left_s)
+                right = _parse(right_s)
+                symbols = sorted((left.free_symbols | right.free_symbols), key=lambda x: x.name)
+                if symbols:
+                    sol = sp.solve(sp.Eq(left, right), symbols, dict=True)
+                    if sol is not None:
+                        if len(sol) == 0:
+                            answer_text = "Vô nghiệm"
+                        elif len(sol) == 1 and len(symbols) == 1:
+                            sym = symbols[0]
+                            val = sol[0].get(sym)
+                            answer_text = f"{sym.name} = {sp.sstr(val)}" if val is not None else str(sol[0])
+                        else:
+                            parts = []
+                            for item in sol:
+                                part = ", ".join(f"{sp.sstr(k)} = {sp.sstr(v)}" for k, v in item.items())
+                                parts.append(part)
+                            answer_text = "; ".join(parts)
+                else:
+                    # numeric equality check
+                    val = sp.simplify(left - right)
+                    answer_text = "Đúng" if val == 0 else "Sai"
+        else:
+            node = _parse(expr_text)
+            simplified = sp.simplify(node)
+            # keep exact when possible; also show decimal for numeric
+            if simplified.free_symbols:
+                answer_text = sp.sstr(simplified)
+            else:
+                exact = sp.sstr(simplified)
+                try:
+                    approx = sp.N(simplified, 12)
+                    approx_s = sp.sstr(approx)
+                    if approx_s != exact and approx.is_number:
+                        answer_text = exact
+                    else:
+                        answer_text = exact
+                except Exception:
+                    answer_text = exact
+
+        if not answer_text:
+            return None
+        # make a clean final answer
+        final = answer_text.strip()
+        return {
+            "question": raw,
+            "answer": final,
+            "final_answer": final,
+            "provider": "calculator",
+            "model": "sympy",
+            "sources": [],
+            "difficulty": "easy",
+            "verification": {
+                "status": "pass",
+                "method": "sympy",
+                "detail": "Tính toán trực tiếp bằng SymPy",
+                "retried": False,
+                "constraint_results": [],
+            },
+            "explanation": "",
+            "graph_svg": None,
+            "graph_series": [],
+            "graph_kind": None,
+            "graph_points": [],
+            "graph_parameter": None,
+            "graph_explain": "",
+            "graph_url": None,
+            "graph_links": [],
+            "graph_mode": "off",
+            "graph_payload": None,
+            "query_variants": [],
+            "retrieval_scores": [],
+            "timings": {"calculator_ms": 0.0},
+            "cache_hit": False,
+            "retrieval_only": False,
+            "mode": "solve",
+            "used_context_chars": 0,
+            "budget": {},
+            "pipeline": "calculator",
+            "orchestration": {"strategy": "calculator"},
+            "math_tool": {"name": "sympy", "ok": True},
+            "used_math_tool": True,
+            "self_consistency": False,
+            "consistency_runs": 0,
+            "consistency_agreement": 0.0,
+            "consistency_samples": [],
+            "answer_kind": "math",
+            "scope": {"is_math": True, "confidence": 1.0, "reason": "calculator"},
+            "solution": {},
+        }
+    except Exception:
+        return None
+
+
+def _deterministic_geometry_solution(question: str) -> dict | None:
+    """Lời giải tất định cho bài hình học phẳng nhận dạng được.
+
+    Tránh đẩy cả bài chứng minh + tính toán (mà model local hay tính sai) sang
+    LLM khi builder đã có lời giải chính xác bằng SymPy.
+    """
+    try:
+        from geometry_pipeline import is_plane_geometry_problem
+
+        if not is_plane_geometry_problem(question):
+            return None
+        from ai_engine.steps import build_solution
+
+        solution = build_solution(question)
+    except Exception:  # noqa: BLE001 - lỗi builder thì rơi về luồng thường
+        return None
+    if solution and solution.get("source") == "sympy":
+        return solution
+    return None
+
+
+def _deterministic_geometry_payload(question: str, solution: dict, started: float) -> dict:
+    conclusion = str(solution.get("conclusion") or "")
+    elapsed = round(time.perf_counter() - started, 3)
+    timings = {"builder_ms": round(elapsed * 1000, 1), "total_ms": round(elapsed * 1000, 1)}
+    return {
+        "question": question,
+        "answer": conclusion,
+        "final_answer": conclusion,
+        "sources": [],
+        "provider": "deterministic_steps",
+        "model": "sympy_steps",
+        "cached": False,
+        "used_rag": False,
+        "truncated": False,
+        "verification": {
+            "status": "verified",
+            "method": "sympy_steps",
+            "detail": "Lời giải dựng tất định và kiểm tra bằng SymPy.",
+            "retried": False,
+            "constraint_results": [],
+        },
+        "figure": None,
+        "explanation": "",
+        "difficulty": "easy",
+        "latency": elapsed,
+        "top_k": 0,
+        "reasoning_effort": "",
+        "usage": {},
+        "attempts": [],
+        "timings": timings,
+        "constraint_violations": [],
+        "evaluation": {
+            "status": "PASS",
+            "score": 1.0,
+            "reasons": [],
+            "checks": [],
+            "needs_cloud": False,
+        },
+        "model_source": "deterministic",
+        "inference_device": "",
+        "fallback_used": False,
+        "fallback_reason": "",
+        "execution_status": "ok",
+        "question_type": "geometry",
+        "scope": {
+            "is_math": True,
+            "confidence": 1.0,
+            "reason": "geometry_step_builder",
+        },
+        "solution": solution,
+    }
+
+
 def _attach_solution(result: dict, question: str) -> dict:
     """Gắn lời giải từng bước vào payload mà không làm thay đổi ``answer``.
 
@@ -140,6 +556,18 @@ def _attach_solution(result: dict, question: str) -> dict:
     except Exception:  # noqa: BLE001 - step builder lỗi không được làm hỏng request
         solution = None
     result["solution"] = solution or {}
+    # Lời giải dựng tất định bằng SymPy là nguồn đáng tin hơn câu trả lời model
+    # (model local từng tính sai 45° và chèn mã vẽ hình). Ghi đè answer/final_answer
+    # để không còn đáp án sai lọt ra ngoài, kể cả khi frontend không dùng steps.
+    if (
+        solution
+        and solution.get("source") == "sympy"
+        and str(result.get("provider", "")) != "scope_guard"
+    ):
+        conclusion = str(solution.get("conclusion") or "").strip()
+        if conclusion:
+            result["answer"] = conclusion
+            result["final_answer"] = conclusion
     return result
 
 
@@ -174,6 +602,21 @@ def solve_math(
         }
         blocked["solution"] = {}
         return blocked
+
+    calc = _try_calculator_answer(question)
+    if calc is not None:
+        elapsed = time.perf_counter() - started
+        calc["latency"] = round(elapsed, 3)
+        timings = dict(calc.get("timings") or {})
+        timings["total_ms"] = round(elapsed * 1000, 1)
+        calc["timings"] = timings
+        return _attach_solution(calc, question)
+
+    if provider is None and not explain:
+        det_solution = _deterministic_geometry_solution(question)
+        if det_solution is not None:
+            return _deterministic_geometry_payload(question, det_solution, started)
+
     ok, queue_ms = acquire_solve_slot()
     if not ok:
         raise SolverOverloadedError(
@@ -310,6 +753,53 @@ def solve_math_stream(
         }
         return
 
+    if provider is None:
+        started = time.perf_counter()
+        det_solution = _deterministic_geometry_solution(question)
+        if det_solution is not None:
+            payload = _deterministic_geometry_payload(question, det_solution, started)
+            yield {"type": "stage", "stage": "classify"}
+            yield {
+                "type": "sources",
+                "sources": [],
+                "used_rag": False,
+            }
+            yield {
+                "type": "stage",
+                "stage": "generate",
+                "provider": payload["provider"],
+                "model": payload["model"],
+                "model_source": payload["model_source"],
+                "inference_device": "",
+            }
+            yield {"type": "delta", "text": payload["answer"]}
+            yield {
+                "type": "verification",
+                "verification": payload["verification"],
+            }
+            yield {
+                "type": "done",
+                "answer": payload["answer"],
+                "final_answer": payload["final_answer"],
+                "provider": payload["provider"],
+                "model": payload["model"],
+                "latency": payload["latency"],
+                "difficulty": payload["difficulty"],
+                "used_rag": False,
+                "attempts": [],
+                "verification": payload["verification"],
+                "evaluation": payload["evaluation"],
+                "model_source": payload["model_source"],
+                "inference_device": "",
+                "fallback_used": False,
+                "fallback_reason": "",
+                "execution_status": "ok",
+                "cloud_confirmation_required": False,
+                "scope": payload["scope"],
+                "solution": payload["solution"],
+            }
+            return
+
     pipeline = get_pipeline()
     if _v2_enabled() and provider is None:
         from ai_engine.orchestration import get_orchestrator
@@ -382,14 +872,7 @@ def solve_math_stream(
         mode=mode,
     ):
         if isinstance(event, dict) and event.get("type") == "done":
-            try:
-                from ai_engine.steps import build_solution
-
-                event["solution"] = (
-                    build_solution(question, str(event.get("answer", "") or "")) or {}
-                )
-            except Exception:  # noqa: BLE001
-                event["solution"] = {}
+            _attach_solution(event, question)
         yield event
 
 

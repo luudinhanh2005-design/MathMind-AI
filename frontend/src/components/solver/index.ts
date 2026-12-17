@@ -6,3 +6,4 @@ export { MathBlock } from "./MathBlock";
 export { ConclusionCard } from "./ConclusionCard";
 export { SolutionGraph } from "./SolutionGraph";
 export { StepTutor } from "./StepTutor";
+export { HistoryPanel } from "./HistoryPanel";

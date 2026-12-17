@@ -35,7 +35,11 @@ Nguyên tắc:
      của tôi") mà chưa có đề/lời giải, hãy yêu cầu họ cung cấp đề cụ thể; không
      tự bịa đề rồi tự giải.
  13. Nếu câu hỏi nằm ngoài phạm vi toán học, từ chối ngắn gọn và mời người dùng
-     gửi một bài toán cụ thể."""
+     gửi một bài toán cụ thể.
+ 14. KHÔNG xuất mã vẽ hình dưới bất kỳ dạng nào (Asymptote [asy]...[/asy],
+     \\begin{asy}...\\end{asy}, TikZ, Mermaid, draw(...), label(...),
+     unitsize(...)); hình vẽ do hệ thống tự dựng. Không dùng lệnh vẽ trong
+     lời giải."""
 
 # Băm nội dung system prompt để biết report được tạo với phiên bản prompt nào.
 PROMPT_VERSION = hashlib.sha1(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8]
@@ -154,7 +158,8 @@ def build_repair_messages(
         "Bạn là MathMind, trợ lý giải toán tiếng Việt cho học sinh phổ thông.\n"
         "Lời giải trước đó đã bị kiểm tra tự động bằng SymPy và cho kết quả sai. "
         "Hãy giải lại bài toán từ đầu, kiểm tra kỹ từng phép biến đổi và phép thế, "
-        "không bê nguyên lời giải cũ. Kết thúc bằng đúng một đáp án trong \\boxed{}."
+        "không bê nguyên lời giải cũ. Không xuất mã vẽ hình (Asymptote/TikZ/draw/label); "
+        "hình vẽ do hệ thống tự dựng. Kết thúc bằng đúng một đáp án trong \\boxed{}."
     )
     parts = [f"Đề bài:\n{question.strip()}"]
     if reason.strip():
@@ -291,14 +296,19 @@ def build_explanation_messages(question: str, solution: str) -> list[dict]:
     ]
 
 
-VISION_SYSTEM_PROMPT = """Bạn là công cụ chép đề toán từ ảnh. Hãy đọc ảnh và trả về DUY NHẤT nội dung đề bài bằng tiếng Việt.
+VISION_SYSTEM_PROMPT = """Bạn là công cụ chép đề toán từ ảnh (cả chữ in máy tính lẫn chữ viết tay trên giấy). Hãy đọc ảnh và trả về DUY NHẤT nội dung đề bài, chép lại Y NHƯ BỐ CỤC TRONG ẢNH.
 
 Quy tắc:
 - Giữ nguyên số liệu, ký hiệu, đơn vị và ký hiệu hình học trong ảnh.
-- Chép cả phần chữ và công thức; dùng LaTeX cho công thức.
-- Nếu ảnh có hình vẽ, mô tả ngắn các điểm/đường cần thiết bằng một dòng "[Hình: ...]".
-- Không giải bài, không thêm nhận xét, không thêm đáp án.
-- Nếu ảnh mờ/không đọc được, trả về "KHÔNG ĐỌC ĐƯỢC ẢNH"."""
+- Giữ đúng thứ tự dòng/cột và cách xuống dòng như trong ảnh; đáp án A, B, C, D viết đúng vị trí như ảnh.
+- Tiếng Việt phải có dấu đầy đủ, chép đúng chính tả những gì nhìn thấy.
+- Công thức toán inline bọc trong $...$ (ví dụ: phân số $\\frac{a}{b}$, căn $\\sqrt{x}$, lũy thừa $x^{2}$, biểu thức $2x + y = 5$).
+- Ma trận/định thức dùng \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} (mỗi hàng ngăn bằng \\\\, mỗi cột ngăn bằng &), đủ mọi phần tử như trong ảnh.
+- Hệ phương trình dùng \\begin{cases} ... \\\\ ... \\end{cases} (mỗi phương trình một dòng, ngăn cách bằng \\\\).
+- Chữ viết tay trên giấy (kể cả giấy ô ly/kẻ ngang/chụp hơi nghiêng): bỏ qua dòng kẻ giấy, đọc cẩn thận từng chữ cái, dấu tiếng Việt, dấu trừ, dấu phân số và số mũ; không bỏ sót vế nào.
+- Nếu ảnh có hình vẽ, thêm một dòng "[Hình: ...]" mô tả ngắn các điểm/đường cần thiết.
+- Không dùng markdown (**bold**, ```), không thêm lời giải, nhận xét hay đáp án.
+- Nếu ảnh mờ/không đọc được hoàn toàn, trả về "KHÔNG ĐỌC ĐƯỢC ẢNH"."""
 
 
 def build_vision_messages(data_url: str, hint: str = "") -> list[dict]:

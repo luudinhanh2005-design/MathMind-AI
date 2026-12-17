@@ -19,7 +19,9 @@ VECTOR_DB_DIR = DATA_DIR / "vector_db"
 EVAL_DIR = DATA_DIR / "evaluation"
 LOG_DIR = DATA_DIR / "logs"
 CACHE_DIR = DATA_DIR / "cache"
-FIGURE_DIR = DATA_DIR / "figures"
+# Hình vẽ do geometry_pipeline (dùng config.py gốc) ghi vào <project_root>/data/figures.
+# Backend phải mount đúng thư mục đó thì URL /figures/... mới phục vụ được ảnh.
+FIGURE_DIR = BASE_DIR.parent / "data" / "figures"
 
 # ---------------------------------------------------------------------------
 # Database
@@ -157,8 +159,8 @@ ALLOWED_ORIGINS = [
 # Vision / Geometry
 # ---------------------------------------------------------------------------
 VISION_ENABLED = int(os.getenv("VISION_ENABLED", "1"))
-VISION_PROVIDER = os.getenv("VISION_PROVIDER", "ollama")
-VISION_MODEL = os.getenv("VISION_MODEL", "gemma3:4b")
+VISION_PROVIDER = os.getenv("VISION_PROVIDER", "gemini,easyocr,pix2text")
+VISION_MODEL = os.getenv("VISION_MODEL", "gemini-3.5-flash")
 GEOMETRY_ENABLED = int(os.getenv("GEOMETRY_ENABLED", "1"))
 
 # ---------------------------------------------------------------------------

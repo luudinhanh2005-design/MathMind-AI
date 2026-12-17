@@ -161,12 +161,16 @@ def update_ai_settings(
 @router.get("/providers", tags=["ai"])
 def providers():
     from ai_engine.llm import cloud_fallback
+    from ai_engine.settings import get_settings
 
+    settings = get_settings()
+    mode = settings.ai_mode
     return {
+        "mode": mode,
         "cloud": cloud_fallback.provider_status(),
         "local": {
             "provider": "local",
-            "role": "primary",
+            "role": "primary" if not settings.primary_is_cloud else "fallback",
         },
     }
 

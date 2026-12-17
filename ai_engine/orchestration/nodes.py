@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 from typing import Any
@@ -354,6 +355,199 @@ class Nodes:
         return result
 
     # ------------------------------------------------------------------
+    def self_correct(self, state: dict[str, Any]) -> dict[str, Any]:
+        """Tự sửa lời giải khi evaluator đánh NEED_RETRY.
+
+        Gọi ``solve_with_self_correction``: sinh lại lời giải, kiểm tra bằng
+        pipeline ràng buộc, và giữ kết quả tốt nhất (PASS > UNKNOWN > FAIL).
+        Chỉ được kích hoạt sau ``evaluate_local`` trả NEED_RETRY.
+        """
+
+        from math_constraints.self_correction import solve_with_self_correction
+
+        question = str(state.get("question", ""))
+        attempts = int(os.environ.get("MATH_CONSTRAINTS_SELF_CORRECT_ATTEMPTS", "1"))
+        attempts = max(1, min(attempts, 3))
+
+        def generate(prompt: str) -> str:
+            try:
+                result = self.pipeline.answer(
+                    question=prompt,
+                    use_rag=False,
+                    use_cache=False,
+                    providers=["local"],
+                    temperature=state.get("temperature"),
+                    max_tokens=state.get("max_tokens") or 512,
+                    draw=False,
+                    mode=state.get("mode", "solve"),
+                    source="self_correction",
+                )
+            except Exception:  # noqa: BLE001 - self-correction lỗi thì bỏ qua
+                return ""
+            # pipeline.answer trả RAGAnswer (thuộc tính .answer), không phải .text
+            text = getattr(result, "answer", None)
+            if text is None and hasattr(result, "to_dict"):
+                text = result.to_dict().get("answer")
+            if text is None and isinstance(result, dict):
+                text = result.get("answer")
+            return str(text or "")
+
+        try:
+            correction = solve_with_self_correction(
+                question,
+                generate=generate,
+                attempts=attempts,
+            )
+        except Exception as error:  # noqa: BLE001 - không để self-correction làm hỏng request
+            logger.warning("self-correction failed: %s", type(error).__name__)
+            return {
+                **record_error(state, error, stage="self_correct"),
+                "nodes_executed": [*state.get("nodes_executed", []), "self_correct"],
+            }
+
+        best_output = str(correction.get("best_output", "") or "")
+        best_answer = str(correction.get("best_answer", "") or "")
+        best_status = str(correction.get("best_status", "FAIL"))
+        best_report = correction.get("best_report")
+
+        new_payload = dict(state.get("local_payload") or {})
+        new_payload["answer"] = best_output
+        new_payload["final_answer"] = best_answer
+        new_payload["provider"] = "local_self_correction"
+
+        failure_reasons = []
+        if best_report is not None:
+            try:
+                failure_reasons = list(best_report.get_failure_reasons())
+            except Exception:  # noqa: BLE001
+                failure_reasons = []
+
+        return {
+            "local_payload": new_payload,
+            "local_verification": {
+                "status": best_status,
+                "method": "self_correction",
+                "detail": "; ".join(failure_reasons),
+                "retried": True,
+            },
+            "local_correction_result": {
+                "success": bool(correction.get("success", False)),
+                "attempts_used": int(correction.get("attempts_used", 0)),
+                "best_status": best_status,
+                "history": correction.get("history", []),
+            },
+            "retry_count": int(state.get("retry_count", 0)) + int(
+                correction.get("attempts_used", 0)
+            ),
+            "local_error": "",
+            "timings": {
+                **state.get("timings", {}),
+                "self_correct_ms": 0.0,
+            },
+            "nodes_executed": [*state.get("nodes_executed", []), "self_correct"],
+        }
+
+    # ------------------------------------------------------------------
+    def cloud_solve(self, state: dict[str, Any]) -> dict[str, Any]:
+        """Primary cloud solve (AI_MODE=cloud_first): Groq -> Gemini.
+
+        Fallback provider chỉ xảy ra khi lỗi API (router tự xử lý).
+        Nếu cloud trả lời nhưng verify/evaluator đánh giá FAIL, graph sẽ rơi xuống local.
+        """
+        if _is_tool_reference(state.get("tool_result")):
+            return {
+                "cloud_skipped": "tool_reference",
+                "nodes_executed": [*state.get("nodes_executed", []), "cloud_solve"],
+            }
+
+        try:
+            import router as router_module
+
+            chain = [p for p in router_module.provider_order() if p not in {"local", "ollama"}]
+        except Exception:  # noqa: BLE001
+            chain = []
+        if not chain:
+            chain = ["groq", "gemini"]
+
+        base: dict[str, Any] = {
+            "fallback_reason": "cloud_primary",
+            "fallback_decision": {
+                "allowed": True,
+                "reason": "cloud_primary",
+                "detail": "cloud_first: thử provider cloud trước local.",
+                "requires_confirmation": False,
+                "providers": chain,
+                "model": "",
+            },
+            "nodes_executed": [*state.get("nodes_executed", []), "cloud_solve"],
+        }
+
+        started = time.perf_counter()
+        try:
+            result = self.pipeline.answer(
+                question=state["question"],
+                use_rag=bool(state.get("use_rag", True)),
+                use_cache=bool(state.get("use_cache", True)),
+                providers=chain,
+                model=None,  # để từng provider tự chọn model của chính nó
+                temperature=state.get("temperature"),
+                max_tokens=state.get("max_tokens"),
+                draw=False,
+                mode=state.get("mode", "solve"),
+                source="v2_cloud_primary",
+                prefetched_documents=state.get("retrieved_documents"),
+                prefetched_difficulty=state.get("difficulty"),
+                prefetched_tool_result=(
+                    state.get("tool_result")
+                    if _is_tool_reference(state.get("tool_result"))
+                    else None
+                ),
+            )
+            payload = _payload_dict(result)
+            verification = _verification_dict(payload)
+            evaluation = evaluate_cloud(
+                question=state["question"],
+                answer=payload.get("answer", ""),
+                final_answer=payload.get("final_answer", ""),
+                verification=verification,
+                mode=state.get("mode", "solve"),
+                truncated=bool(payload.get("truncated", False)),
+            ).to_dict()
+            return {
+                **base,
+                "cloud_payload": payload,
+                "cloud_verification": verification,
+                "cloud_evaluation": evaluation,
+                "fallback_used": False,
+                "execution_status": (
+                    "cloud_ok" if evaluation.get("status") == PASS else "cloud_failed"
+                ),
+                "timings": {
+                    **state.get("timings", {}),
+                    "cloud_ms": round((time.perf_counter() - started) * 1000, 1),
+                },
+            }
+        except Exception as error:  # noqa: BLE001
+            logger.warning("cloud primary solve failed: %s", type(error).__name__)
+            return {
+                **base,
+                "cloud_payload": None,
+                "cloud_verification": None,
+                "cloud_evaluation": {
+                    "status": FAILED,
+                    "score": 0.0,
+                    "reasons": [str(error)],
+                    "checks": [],
+                    "needs_cloud": False,
+                    "needs_retry": False,
+                    "mode": state.get("mode", "solve"),
+                },
+                "cloud_error": f"{type(error).__name__}: {error}",
+                "fallback_used": True,
+                "execution_status": "cloud_error",
+            }
+
+    # ------------------------------------------------------------------
     def cloud_fallback(self, state: dict[str, Any]) -> dict[str, Any]:
         evaluation = state.get("local_evaluation") or {}
         reason = "low_confidence"
@@ -397,7 +591,7 @@ class Nodes:
                 use_rag=bool(state.get("use_rag", True)),
                 use_cache=False,
                 providers=decision.providers,
-                model=decision.model or None,
+                model=None,  # để từng provider tự chọn model của chính nó
                 temperature=state.get("temperature"),
                 max_tokens=state.get("max_tokens"),
                 draw=False,
@@ -537,8 +731,11 @@ class Nodes:
             try:
                 from verifier import verify_answer
 
+                solution_text = str(
+                    payload.get("answer") or payload.get("solution") or ""
+                )
                 result = verify_answer(
-                    state["question"], str(payload.get("answer", "")), final_answer
+                    state["question"], solution_text, final_answer
                 )
                 verification = {
                     "status": result.status,
@@ -549,35 +746,58 @@ class Nodes:
                 payload["verification"] = verification
             except Exception as error:  # noqa: BLE001
                 logger.warning("verify failed: %s", type(error).__name__)
+        cloud_primary_mode = (
+            state.get("fallback_reason") == "cloud_primary"
+            or "cloud_solve" in (state.get("nodes_executed") or [])
+        )
+        fallback_used = bool(state.get("fallback_used")) if cloud_primary_mode else use_cloud
         return {
             "final_payload": payload or None,
             "final_answer": final_answer,
             "geometry_verification": geo_verif_out,
             "provider_used": str(payload.get("provider", "")) if payload else "",
             "model_used": str(payload.get("model", "")) if payload else "",
-            "fallback_used": use_cloud,
+            "fallback_used": fallback_used,
             "nodes_executed": [*state.get("nodes_executed", []), "verify"],
         }
 
     # ------------------------------------------------------------------
     def format_response(self, state: dict[str, Any]) -> dict[str, Any]:
         payload = state.get("final_payload") or {}
-        fallback_used = bool(state.get("fallback_used") or state.get("cloud_payload"))
         tool = state.get("tool_result") or {}
         provider = state.get("provider_used") or payload.get("provider", "") or "none"
         model = state.get("model_used") or payload.get("model", "") or ""
+        cloud_primary_mode = (
+            state.get("fallback_reason") == "cloud_primary"
+            or "cloud_solve" in (state.get("nodes_executed") or [])
+        )
+        if cloud_primary_mode:
+            cloud_failed = bool(
+                state.get("cloud_error")
+                or (state.get("cloud_evaluation") or {}).get("status") == FAILED
+            )
+            fallback_used = bool(state.get("fallback_used")) or (
+                provider == "local" and cloud_failed
+            )
+        else:
+            fallback_used = bool(state.get("fallback_used") or state.get("cloud_payload"))
         if provider == "local":
             model_source = (
                 "Qwen3-4B Local + Math Tools"
                 if _is_tool_reference(tool)
                 else "Qwen3-4B Local"
             )
-        elif fallback_used:
-            model_source = "Cloud LLM Fallback"
+        elif provider in {"groq", "gemini", "openrouter", "mistral", "cloudflare", "qwen"}:
+            if fallback_used and not cloud_primary_mode:
+                model_source = "Cloud LLM Fallback"
+            else:
+                model_source = "Cloud LLM"
         elif provider == "math_tools":
             model_source = "Math Tools (local, deterministic)"
         elif provider == "retrieval":
             model_source = "Retrieval only"
+        elif fallback_used:
+            model_source = "Cloud LLM Fallback"
         else:
             model_source = provider or "unknown"
 
@@ -599,7 +819,9 @@ class Nodes:
                 )
             else:
                 answer = "Không tạo được lời giải đáng tin cậy."
-        elif execution_status in {"", "local_ok"}:
+        elif execution_status in {"", "local_ok", "cloud_ok"}:
+            execution_status = "ok"
+        elif execution_status in {"cloud_failed", "cloud_error"} and provider == "local" and final_answer:
             execution_status = "ok"
 
         timings = dict(payload.get("timings") or {})

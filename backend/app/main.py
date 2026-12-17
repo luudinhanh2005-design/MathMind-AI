@@ -23,8 +23,6 @@ from app.api import analytics as analytics_api
 from app.api import error_detection as error_detection_api
 from app.api import courses as courses_api
 from app.api import gamification as gamification_api
-from app.api import teacher as teacher_api
-from app.api import parent as parent_api
 from app.api import ai as ai_api
 from app.api import monitoring as monitoring_api
 from app.models.course import Course, Chapter, Lesson, Formula
@@ -70,8 +68,29 @@ def _project_root_config():
     return root_config
 
 
+def _warmup_vision_ocr() -> None:
+    """Nạp trước model OCR trước khi RAG/accelerate chạm vào torch.
+
+    Nếu để EasyOCR khởi tạo song song với warmup RAG, torch có thể tạo tham số
+    trên "meta device" và mọi request đọc ảnh đều lỗi.
+    """
+    try:
+        import sys
+        from pathlib import Path
+
+        project_root = Path(__file__).resolve().parents[2]
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+        import vision as vision_module
+
+        vision_module.warmup()
+    except Exception as error:  # noqa: BLE001 - warmup OCR không được làm chết app
+        logging.getLogger(__name__).warning("Không nạp trước được OCR: %s", error)
+
+
 def _background_startup() -> None:
-    """Warmup RAG xong mới nạp model local (không chạy song song)."""
+    """Warmup OCR/RAG xong mới nạp model local (không chạy song song)."""
+    _warmup_vision_ocr()
     _warmup_pipeline()
     try:
         root_config = _project_root_config()
@@ -184,8 +203,6 @@ app.include_router(analytics_api.router, prefix="/api/analytics", tags=["analyti
 app.include_router(error_detection_api.router, prefix="/api/error-detection", tags=["error_detection"])
 app.include_router(courses_api.router, prefix="/api/courses", tags=["courses"])
 app.include_router(gamification_api.router, prefix="/api/gamification", tags=["gamification"])
-app.include_router(teacher_api.router, prefix="/api/teacher", tags=["teacher"])
-app.include_router(parent_api.router, prefix="/api/parent", tags=["parent"])
 app.include_router(ai_api.router, prefix="/api/ai", tags=["ai"])
 app.include_router(monitoring_api.router, prefix="/api/monitoring", tags=["monitoring"])
 

@@ -32,7 +32,12 @@ def test_ai_routes_registered():
 
 def test_ai_settings_has_no_secret():
     payload = ai_api.ai_settings()
-    assert payload["ai_mode"] in {"local_first", "local_only", "cloud_fallback_disabled"}
+    assert payload["ai_mode"] in {
+        "local_first",
+        "local_only",
+        "cloud_fallback_disabled",
+        "cloud_first",
+    }
     serialized = str(payload).lower()
     for marker in ("api_key", "secret", "bearer", "password"):
         assert marker not in serialized
@@ -46,6 +51,6 @@ def test_hardware_endpoint_reports_device():
 
 def test_providers_endpoint_hides_keys():
     payload = ai_api.providers()
-    assert payload["local"]["role"] == "primary"
+    assert payload["local"]["role"] in {"primary", "fallback"}
     for item in payload["cloud"]:
         assert set(item) == {"provider", "configured", "model"}

@@ -47,6 +47,7 @@ class MathState(TypedDict, total=False):
     cloud_verification: dict[str, Any] | None
     cloud_evaluation: dict[str, Any] | None
     cloud_error: str
+    cloud_skipped: str
 
     # Final
     final_payload: dict[str, Any] | None
