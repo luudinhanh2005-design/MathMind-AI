@@ -533,7 +533,35 @@ def _deterministic_geometry_payload(question: str, solution: dict, started: floa
             "reason": "geometry_step_builder",
         },
         "solution": solution,
+        "visualizations": _build_visualizations(solution, question),
     }
+
+
+def _build_visualizations(solution: dict | None, question: str = "") -> list[dict]:
+    """Build VisualizationSpec v1 from verified solution graph (legacy adapter)."""
+    if not isinstance(solution, dict):
+        return []
+    graph = solution.get("graph")
+    if not isinstance(graph, dict):
+        return []
+    try:
+        from app.services.visualization_engine import spec_from_legacy_graph
+
+        step_ids = [
+            str(item.get("id"))
+            for item in (solution.get("steps") or [])
+            if isinstance(item, dict) and item.get("id")
+        ]
+        spec = spec_from_legacy_graph(
+            graph,
+            title=str(solution.get("title") or "Đồ thị hàm số"),
+            step_ids=step_ids,
+        )
+        if spec is None:
+            return []
+        return [spec.model_dump(mode="json")]
+    except Exception:  # noqa: BLE001 - visualization failure must not break solving
+        return []
 
 
 def _attach_solution(result: dict, question: str) -> dict:
@@ -545,9 +573,14 @@ def _attach_solution(result: dict, question: str) -> dict:
     if not isinstance(result, dict):
         return result
     if result.get("solution"):
+        if "visualizations" not in result:
+            result["visualizations"] = _build_visualizations(
+                result.get("solution"), question
+            )
         return result
     if str(result.get("provider", "")) == "scope_guard":
         result["solution"] = {}
+        result["visualizations"] = []
         return result
     try:
         from ai_engine.steps import build_solution
@@ -556,6 +589,7 @@ def _attach_solution(result: dict, question: str) -> dict:
     except Exception:  # noqa: BLE001 - step builder lỗi không được làm hỏng request
         solution = None
     result["solution"] = solution or {}
+    result["visualizations"] = _build_visualizations(solution, question)
     # Lời giải dựng tất định bằng SymPy là nguồn đáng tin hơn câu trả lời model
     # (model local từng tính sai 45° và chèn mã vẽ hình). Ghi đè answer/final_answer
     # để không còn đáp án sai lọt ra ngoài, kể cả khi frontend không dùng steps.
@@ -601,6 +635,7 @@ def solve_math(
             "total_ms": round(elapsed * 1000, 1),
         }
         blocked["solution"] = {}
+        blocked["visualizations"] = []
         return blocked
 
     calc = _try_calculator_answer(question)
@@ -750,6 +785,7 @@ def solve_math_stream(
             "cloud_confirmation_required": False,
             "scope": blocked.get("scope"),
             "solution": {},
+            "visualizations": [],
         }
         return
 
@@ -797,6 +833,7 @@ def solve_math_stream(
                 "cloud_confirmation_required": False,
                 "scope": payload["scope"],
                 "solution": payload["solution"],
+                "visualizations": payload.get("visualizations", []),
             }
             return
 
@@ -855,6 +892,7 @@ def solve_math_stream(
             "cloud_confirmation_required": result.get("cloud_confirmation_required", False),
             "scope": result.get("scope"),
             "solution": result.get("solution", {}),
+            "visualizations": result.get("visualizations", []),
         }
         return
 

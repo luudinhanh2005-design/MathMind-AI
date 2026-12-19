@@ -25,6 +25,7 @@ from app.api import courses as courses_api
 from app.api import gamification as gamification_api
 from app.api import ai as ai_api
 from app.api import monitoring as monitoring_api
+from app.api import visualizations as visualizations_api
 from app.models.course import Course, Chapter, Lesson, Formula
 from app.models.gamification import Badge
 
@@ -205,6 +206,7 @@ app.include_router(courses_api.router, prefix="/api/courses", tags=["courses"])
 app.include_router(gamification_api.router, prefix="/api/gamification", tags=["gamification"])
 app.include_router(ai_api.router, prefix="/api/ai", tags=["ai"])
 app.include_router(monitoring_api.router, prefix="/api/monitoring", tags=["monitoring"])
+app.include_router(visualizations_api.router, prefix="/api/visualizations", tags=["visualizations"])
 
 
 @app.get("/health", tags=["system"])

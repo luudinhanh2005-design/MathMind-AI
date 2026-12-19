@@ -94,6 +94,8 @@ class SolveResponse(BaseModel):
     scope: dict = {}
     # V2 step-by-step solution (additive; rỗng thì frontend dùng answer)
     solution: dict = {}
+    # Interactive Math Visualization spec v1 (server-built + SymPy verified)
+    visualizations: List[dict] = []
 
     class Config:
         from_attributes = True
