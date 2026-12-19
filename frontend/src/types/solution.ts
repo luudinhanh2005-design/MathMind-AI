@@ -1,5 +1,7 @@
 /** Hợp đồng dữ liệu lời giải từng bước do backend trả về. */
 
+import type { VisualizationSpec } from "./visualization";
+
 export interface SolutionStep {
   id: string;
   order: number;
@@ -37,6 +39,8 @@ export interface SolverSolution {
   steps: SolutionStep[];
   conclusion: string;
   graph?: SolutionGraph | null;
+  /** Visualization spec v1 do backend dựng + SymPy kiểm chứng. */
+  visualizations?: VisualizationSpec[];
   /** Mẹo nhẩm nghiệm nhanh do backend tính bằng SymPy. */
   shortcuts?: string[];
 }

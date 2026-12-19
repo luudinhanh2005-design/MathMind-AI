@@ -37,6 +37,7 @@ import type {
   SolverSolution,
 } from "../types/solution";
 import { PRACTICE_TOPIC_BY_SOLUTION, isValidSolution } from "../types/solution";
+import { isVisualizationSpec, type VisualizationSpec } from "../types/visualization";
 
 const SAMPLE_QUESTIONS = [
   "2x² − 5x + 2 = 0",
@@ -483,10 +484,18 @@ export default function Solver() {
     attachName?: string | null,
     verification?: any,
     constraintViolations?: string[],
-    figureUrlValue?: string
+    figureUrlValue?: string,
+    visualizations?: unknown
   ) => {
+    const parsedVisualizations = Array.isArray(visualizations)
+      ? (visualizations.filter(isVisualizationSpec) as VisualizationSpec[])
+      : [];
     const solved =
-      rawSolution && isValidSolution(rawSolution) ? rawSolution : null;
+      rawSolution && isValidSolution(rawSolution)
+        ? parsedVisualizations.length > 0
+          ? { ...rawSolution, visualizations: parsedVisualizations }
+          : rawSolution
+        : null;
     const vResults = Array.isArray(verification?.constraint_results) ? verification.constraint_results : [];
     const vFails = vResults.filter((item: any) => item?.status === "fail").map((item: any) => `[${item.rule_id}] ${item.message}`);
     const warnings = [...new Set([...(constraintViolations || []), ...vFails].filter(Boolean))];
@@ -735,7 +744,8 @@ export default function Solver() {
               attachName,
               verification,
               constraintViolations,
-              figureUrlValue
+              figureUrlValue,
+              data.visualizations
             );
             handled = true;
           } else if (data.type === "error") {
@@ -775,7 +785,8 @@ export default function Solver() {
           attachName,
           res.data?.verification ?? null,
           res.data?.constraint_violations ?? [],
-          figureUrlValue
+          figureUrlValue,
+          res.data?.visualizations
         );
       } catch {
         const message =
@@ -857,6 +868,12 @@ export default function Solver() {
     if (isMobile) setMobileTab("tutor");
     setSimilarRequest((value) => value + 1);
   };
+
+  const activeSolutionStep =
+    solution?.steps.find((step) => stepKey(step) === activeStepId) ?? solution?.steps[0];
+  const activeStepText = activeSolutionStep
+    ? `${activeSolutionStep.title} ${activeSolutionStep.body} ${activeSolutionStep.concept}`
+    : "";
 
   return (
     <div
@@ -1128,6 +1145,8 @@ export default function Solver() {
                   <ConclusionCard
                     conclusion={solution.conclusion}
                     graph={solution.graph}
+                    visualizations={solution.visualizations}
+                    activeStepText={activeStepText}
                     graphOpen={graphOpen}
                     onToggleGraph={() => setGraphOpen((value) => !value)}
                   />
