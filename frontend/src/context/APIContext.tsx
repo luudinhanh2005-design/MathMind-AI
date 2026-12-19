@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { TOKEN_EVENT, TOKEN_KEY, UNAUTHORIZED_EVENT } from "../services/api";
+import { resolveApiBaseUrl } from "../lib/apiBaseUrl";
 
 interface APIContextType {
   baseUrl: string;
@@ -28,13 +29,10 @@ export function APIProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Trong Docker/nginx: VITE_API_URL=/api (nginx proxy vào backend).
-  // Mặc định local: trỏ thẳng tới backend dev.
-  const isDockerApi =
-    typeof import.meta !== "undefined" &&
-    (import.meta as any)?.env?.VITE_API_URL === "/api";
-  const [baseUrl] = useState<string>(
-    isDockerApi ? "/api" : "http://127.0.0.1:8000"
+  // Mặc định dùng đường dẫn tương đối để chạy được cả PC, điện thoại LAN và Docker:
+  // Vite/nginx proxy `/api` và `/figures` về backend trên cùng origin.
+  const [baseUrl] = useState<string>(() =>
+    resolveApiBaseUrl((import.meta as any)?.env?.VITE_API_URL)
   );
 
   return (

@@ -1,32 +1,42 @@
 import type { FormEvent, RefObject } from "react";
-import { Camera, History, Loader2, Sparkles } from "lucide-react";
+import {
+  Camera,
+  History,
+  Image as ImageIcon,
+  Loader2,
+  Sparkles,
+} from "lucide-react";
 
 interface Props {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  onOpenCamera: () => void;
   onPickImage: () => void;
   onToggleHistory?: () => void;
   historyOpen?: boolean;
   onFileChange: (file: File) => void;
   fileInputRef: RefObject<HTMLInputElement | null>;
+  captureInputRef: RefObject<HTMLInputElement | null>;
   loading: boolean;
   stage?: string;
 }
 
 /**
  * Thanh nhập đề bài phía trên trang Giải toán.
- * Một dòng duy nhất: nút tải ảnh — ô nhập — nút "Giải từng bước".
+ * Một dòng duy nhất: nút chụp ảnh — ô nhập — nút "Giải từng bước".
  */
 export function SolveBar({
   value,
   onChange,
   onSubmit,
+  onOpenCamera,
   onPickImage,
   onToggleHistory,
   historyOpen = false,
   onFileChange,
   fileInputRef,
+  captureInputRef,
   loading,
   stage = "",
 }: Props) {
@@ -41,22 +51,45 @@ export function SolveBar({
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/png,image/jpeg,image/webp"
+          accept="image/*"
           className="hidden"
           onChange={(event) => {
             const file = event.target.files?.[0];
+            event.target.value = "";
             if (file) onFileChange(file);
           }}
-          aria-label="Chọn ảnh đề toán"
+          aria-label="Chọn ảnh đề toán từ thư viện"
         />
+        <input
+          ref={captureInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) onFileChange(file);
+          }}
+          aria-label="Chụp ảnh đề toán bằng camera điện thoại"
+        />
+        <button
+          type="button"
+          onClick={onOpenCamera}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
+          aria-label="Chụp ảnh đề bài"
+          title="Chụp ảnh đề bài"
+        >
+          <Camera className="h-5 w-5" />
+        </button>
         <button
           type="button"
           onClick={onPickImage}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
-          aria-label="Tải ảnh đề bài lên"
-          title="Tải ảnh đề bài lên"
+          aria-label="Chọn ảnh từ thư viện"
+          title="Chọn ảnh từ thư viện"
         >
-          <Camera className="h-5 w-5" />
+          <ImageIcon className="h-5 w-5" />
         </button>
         {onToggleHistory ? (
           <button

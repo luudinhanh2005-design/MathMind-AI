@@ -17,6 +17,8 @@ import {
   type SolverMessage,
 } from "../lib/solverSession";
 import { friendlyOcrError } from "../lib/ocrError";
+import { isLiveCameraSupported } from "../lib/camera";
+import { imageErrorMessage, normalizeImageToJpeg } from "../lib/image";
 import { resolveFigureUrl } from "../lib/figureUrl";
 import { buildSimilarQuadratic } from "../lib/similarProblem";
 import { MathText } from "../components/MathExpr";
@@ -28,6 +30,7 @@ import {
   ConclusionCard,
   HistoryPanel,
 } from "../components/solver";
+import { CameraCaptureModal } from "../components/solver/CameraCaptureModal";
 import type {
   SolutionStep,
   SolverTutorMessage,
@@ -154,6 +157,9 @@ export default function Solver() {
 
   const abortRef = useRef<AbortController | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const captureRef = useRef<HTMLInputElement>(null);
+  const ocrRequestRef = useRef(0);
+  const ocrAbortRef = useRef<AbortController | null>(null);
   const [isMobile, setIsMobile] = useState(
     typeof window === "undefined" ? true : window.innerWidth < 1024
   );
@@ -222,43 +228,79 @@ export default function Solver() {
   }, [location.state]);
 
   // ---------- Đính kèm ảnh đề (OCR) ----------
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [attach, setAttach] = useState<AttachState | null>(null);
   const [extractedText, setExtractedText] = useState("");
   const [extracting, setExtracting] = useState(false);
   const [extractError, setExtractError] = useState("");
+  const [extractWarning, setExtractWarning] = useState("");
   const [editingOcr, setEditingOcr] = useState(false);
 
   const clearAttach = (revoke = true) => {
     if (attach && revoke) URL.revokeObjectURL(attach.preview);
+    ocrRequestRef.current += 1;
+    ocrAbortRef.current?.abort();
+    ocrAbortRef.current = null;
     setAttach(null);
     setExtractedText("");
     setExtractError("");
+    setExtractWarning("");
     setExtracting(false);
     setEditingOcr(false);
     if (fileRef.current) fileRef.current.value = "";
+    if (captureRef.current) captureRef.current.value = "";
   };
 
   const runOcr = (file: File) => {
+    ocrAbortRef.current?.abort();
+    const controller = new AbortController();
+    ocrAbortRef.current = controller;
+    const requestId = ++ocrRequestRef.current;
     setExtracting(true);
     setExtractError("");
+    setExtractWarning("");
     const form = new FormData();
     form.append("file", file);
     fetch(`${baseUrl}/api/vision/extract`, {
       method: "POST",
       ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
       body: form,
+      signal: controller.signal,
     })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Lỗi server (${res.status})`);
+      .then(async (res) => {
+        if (!res.ok) {
+          let detail = "";
+          try {
+            const body = await res.json();
+            if (typeof body?.detail === "string") detail = body.detail;
+          } catch {
+            // bỏ qua body không phải JSON
+          }
+          throw new Error(detail || `Lỗi server (${res.status})`);
+        }
         return res.json();
       })
       .then((data) => {
+        if (requestId !== ocrRequestRef.current) return;
         setExtractedText(data?.text || "");
+        setExtractWarning(
+          typeof data?.warning === "string" ? data.warning : ""
+        );
         setExtracting(false);
+        if (ocrAbortRef.current === controller) ocrAbortRef.current = null;
       })
       .catch((error) => {
-        setExtractError(friendlyOcrError(error));
+        if (
+          error?.name === "AbortError" ||
+          requestId !== ocrRequestRef.current
+        ) {
+          return;
+        }
+        setExtractError(
+          friendlyOcrError(error instanceof Error ? error.message : String(error))
+        );
         setExtracting(false);
+        if (ocrAbortRef.current === controller) ocrAbortRef.current = null;
       });
   };
 
@@ -267,8 +309,31 @@ export default function Solver() {
     setAttach({ file, preview: URL.createObjectURL(file), name: file.name });
     setExtractedText("");
     setExtractError("");
+    setExtractWarning("");
     setEditingOcr(false);
     runOcr(file);
+  };
+
+  /** Ảnh từ camera/thư viện được nén về JPEG < 8MB trước khi OCR. */
+  const prepareImageFile = async (raw: File) => {
+    try {
+      const normalized = await normalizeImageToJpeg(raw);
+      selectImageFile(normalized);
+    } catch (error) {
+      toast(imageErrorMessage(error), "error");
+    }
+  };
+
+  const handleCameraClick = () => {
+    if (isLiveCameraSupported()) {
+      setCameraOpen(true);
+      return;
+    }
+    // Không hỗ trợ camera trực tiếp (vd: HTTP LAN trên điện thoại) -> camera hệ thống.
+    if (captureRef.current) {
+      captureRef.current.value = "";
+      captureRef.current.click();
+    }
   };
 
   const handlePaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
@@ -282,7 +347,7 @@ export default function Solver() {
         : new File([file], `paste-${Date.now()}.png`, {
             type: file.type || "image/png",
           });
-      selectImageFile(named);
+      void prepareImageFile(named);
       event.preventDefault();
       return;
     }
@@ -803,11 +868,18 @@ export default function Solver() {
           value={input}
           onChange={setInput}
           onSubmit={() => void sendQuestion(input, null)}
-          onPickImage={() => fileRef.current?.click()}
+          onOpenCamera={handleCameraClick}
+          onPickImage={() => {
+            if (fileRef.current) {
+              fileRef.current.value = "";
+              fileRef.current.click();
+            }
+          }}
           onToggleHistory={() => setHistoryOpen((value) => !value)}
           historyOpen={historyOpen}
-          onFileChange={selectImageFile}
+          onFileChange={(file) => void prepareImageFile(file)}
           fileInputRef={fileRef}
+          captureInputRef={captureRef}
           loading={loading}
           stage={stage}
         />
@@ -915,6 +987,11 @@ export default function Solver() {
                         )}
                       </div>
                     )}
+                    {extractWarning.trim() && !editingOcr ? (
+                      <p className="mt-1.5 text-[11px] leading-snug text-amber-600 dark:text-amber-400">
+                        {extractWarning}
+                      </p>
+                    ) : null}
                     <div className="mt-2 flex items-center gap-2">
                       <Button
                         size="sm"
@@ -1154,6 +1231,26 @@ export default function Solver() {
           </aside>
         )}
       </div>
+
+      <CameraCaptureModal
+        open={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(file) => void prepareImageFile(file)}
+        onPickFromLibrary={() => {
+          setCameraOpen(false);
+          if (fileRef.current) {
+            fileRef.current.value = "";
+            fileRef.current.click();
+          }
+        }}
+        onUsePhoneCamera={() => {
+          setCameraOpen(false);
+          if (captureRef.current) {
+            captureRef.current.value = "";
+            captureRef.current.click();
+          }
+        }}
+      />
     </div>
   );
 }

@@ -1,9 +1,9 @@
 /**
  * Dựng URL ảnh hình vẽ từ `image_url` backend trả về.
  *
- * - Local dev: `baseUrl = "http://127.0.0.1:8000"` → ghép thẳng vào origin backend.
- * - Docker/nginx: `baseUrl = "/api"` → ảnh nằm ở `/figures/...` (root-relative),
- *   không được ghép thành `/api/figures/...` vì nginx không proxy đường đó.
+ * - Local dev / điện thoại LAN / Docker: `baseUrl = ""` → ảnh nằm ở `/figures/...`
+ *   và được Vite/nginx proxy về backend trên cùng origin.
+ * - Khi trỏ API sang domain khác: `baseUrl = "https://api.example.com"` → ghép origin đó.
  */
 export function resolveFigureUrl(baseUrl: string, url: string): string {
   const raw = String(url || "").trim();
