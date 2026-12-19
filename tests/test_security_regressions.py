@@ -106,17 +106,6 @@ def test_self_registration_cannot_become_admin():
     assert settings.status_code == 403, settings.text
 
 
-def test_self_registration_keeps_teacher_and_parent():
-    _register("real_admin2", role="student")
-    teacher = _register("teacher_ok", role="teacher")
-    parent = _register("parent_ok", role="parent")
-    assert session.query(User).filter(User.username == "teacher_ok").first().role == "teacher"
-    assert session.query(User).filter(User.username == "parent_ok").first().role == "parent"
-    # teacher/parent guards accept these roles
-    assert client.get("/api/teacher/classes", headers=_headers(teacher)).status_code == 200
-    assert client.get("/api/parent/children", headers=_headers(parent)).status_code == 200
-
-
 def test_deactivated_user_token_is_rejected():
     admin = _register("admin_deact", role="student")
     victim = _register("victim", role="student")

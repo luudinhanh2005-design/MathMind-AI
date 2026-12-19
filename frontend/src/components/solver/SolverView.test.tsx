@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import { SolutionHeader } from "./SolutionHeader";
 import { StepCard } from "./StepCard";
 import { ConclusionCard } from "./ConclusionCard";
+import {
+  emptyVisualizationSpec,
+  normalizeVizExpression,
+} from "../../types/visualization";
 import type { SolutionStep, SolverSolution } from "../../types/solution";
 
 const deltaStep: SolutionStep = {
@@ -130,5 +134,39 @@ describe("ConclusionCard", () => {
       <ConclusionCard conclusion={solution.conclusion} graph={null} />
     );
     expect(html).not.toContain("Vẽ đồ thị");
+  });
+
+  it("ưu tiên visualizations (spec v1) hơn graph cũ khi cả hai cùng có", () => {
+    const html = renderToStaticMarkup(
+      <ConclusionCard
+        conclusion={solution.conclusion}
+        graph={solution.graph}
+        visualizations={[
+          {
+            ...emptyVisualizationSpec(),
+            title: "Đồ thị sin",
+            expressions: [
+              normalizeVizExpression({ id: "f1", kind: "explicit", expression: "sin(x)" }),
+            ],
+          },
+        ]}
+        onToggleGraph={() => undefined}
+      />
+    );
+    // Nhãn nút lấy từ biểu thức của visualization (sin → "Vẽ đồ thị"),
+    // không dùng graph parabol cũ.
+    expect(html).toContain(">Vẽ đồ thị<");
+    expect(html).not.toContain("Vẽ đồ thị parabol");
+  });
+
+  it("dựng spec từ graph cũ khi không có visualizations", () => {
+    const html = renderToStaticMarkup(
+      <ConclusionCard
+        conclusion={solution.conclusion}
+        graph={solution.graph}
+        onToggleGraph={() => undefined}
+      />
+    );
+    expect(html).toContain("Vẽ đồ thị parabol");
   });
 });
