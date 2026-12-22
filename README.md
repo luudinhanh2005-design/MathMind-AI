@@ -8,7 +8,8 @@
 ![React](https://img.shields.io/badge/UI-React%2019%20%2B%20Vite-61dafb)
 ![LLM](https://img.shields.io/badge/LLM-Qwen3--4B%20(QLoRA%2C%20GGUF)-7c3aed)
 
-![Trang Giải toán: lời giải từng bước, đồ thị tương tác và Gia sư AI](docs/screenshots/solve.png)
+![Xem trước công thức AI đọc được từ ảnh bài làm (OCR)](docs/screenshots/ocr-preview.png)
+![Trang lời giải từng bước với Gia sư AI](docs/screenshots/solve-steps.png)
 
 MathMind-AI giải bài toán bằng tiếng Việt và trình bày lời giải từng bước: tìm bài đã giải
 tương tự trong kho 7.495 bài (RAG lai), giải tất định bằng công cụ toán khi có thể, sinh lời
