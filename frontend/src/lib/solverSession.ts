@@ -6,7 +6,7 @@
  * (blob URL không còn hợp lệ sau khi tải lại trang) nhưng vẫn giữ tên tệp.
  */
 
-import type { SolverSolution } from "../types/solution";
+import type { SolverSolution, VerificationChecklistGroup } from "../types/solution";
 
 export type SolverRole = "user" | "assistant";
 
@@ -20,6 +20,7 @@ export interface SolverVerification {
   status?: string | null;
   detail?: string | null;
   constraint_results?: SolverConstraintResult[];
+  checklist?: VerificationChecklistGroup[];
 }
 
 export interface SolverAttachment {

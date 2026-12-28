@@ -9,9 +9,21 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:android": "tsc -b && vite build --mode android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "cd android && gradlew assembleDebug",
+    "android:apk:release": "cd android && gradlew assembleRelease"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
     "axios": "^1.21.0",
     "clsx": "^2.1.1",
     "katex": "^0.19.1",
@@ -21,12 +33,14 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
     "autoprefixer": "^10.4.21",
     "oxlint": "^1.90.0",

@@ -16,12 +16,15 @@ from sqlalchemy.orm import Session
 from app.core.security import get_current_user, get_current_user_optional
 from app.db.database import get_db
 from app.models.user import User
-from app.models.visualization import Visualization
+from app.models.visualization import Visualization, VisualizationEvent
 from app.schemas.visualization import (
     EvaluateRequest,
     EvaluateResponse,
     FromExpressionRequest,
+    VisualizationAiRequest,
     VisualizationCreateRequest,
+    VisualizationEventOut,
+    VisualizationEventRequest,
     VisualizationListResponse,
     VisualizationOut,
     VisualizationSpec,
@@ -29,6 +32,7 @@ from app.schemas.visualization import (
     VisualizationValidateRequest,
     VisualizationValidateResponse,
 )
+from app.services.visualization_ai import suggest_visualization_with_ai
 from app.services.visualization_engine import (
     evaluate_spec,
     from_expression,
@@ -143,18 +147,63 @@ def evaluate_endpoint(
     return result
 
 
+@router.post("/ai-suggest", response_model=EvaluateResponse)
+def ai_suggest_endpoint(
+    payload: VisualizationAiRequest,
+    request: Request,
+):
+    """LLM gợi ý caption + tham số; bắt buộc qua SymPy, không hợp lệ thì bỏ."""
+    _enforce_rate_limit(request)
+    result = suggest_visualization_with_ai(payload)
+    if result.errors:
+        raise HTTPException(
+            status_code=422,
+            detail="Không dựng được hình: " + "; ".join(result.errors[:4]),
+        )
+    return result
+
+
+@router.post("/events", response_model=VisualizationEventOut, status_code=201)
+def record_visualization_event(
+    payload: VisualizationEventRequest,
+    request: Request,
+    current_user: Optional[User] = Depends(get_current_user_optional),
+    db: Session = Depends(get_db),
+):
+    """Ghi nhận lượt xem / lưu / kéo tham số để làm thống kê cho học sinh."""
+    _enforce_rate_limit(request, limit=600)
+    event = VisualizationEvent(
+        user_id=current_user.id if current_user else None,
+        visualization_id=payload.visualization_id,
+        event_type=payload.event_type,
+        detail=(payload.detail or "").strip()[:180],
+    )
+    db.add(event)
+    db.commit()
+    db.refresh(event)
+    return VisualizationEventOut(
+        id=event.id,
+        user_id=event.user_id,
+        visualization_id=event.visualization_id,
+        event_type=event.event_type,
+        detail=event.detail or "",
+        created_at=event.created_at,
+    )
+
+
 @router.get("/public", response_model=VisualizationListResponse)
 def list_public_visualizations(
     db: Session = Depends(get_db),
+    q: Optional[str] = Query(default=None, max_length=120),
     limit: int = Query(default=24, ge=1, le=60),
     offset: int = Query(default=0, ge=0),
 ):
     """Gallery công khai — chỉ gồm hình người dùng chủ động đặt ``public``."""
-    query = (
-        db.query(Visualization)
-        .filter(Visualization.visibility == "public")
-        .order_by(Visualization.created_at.desc())
-    )
+    query = db.query(Visualization).filter(Visualization.visibility == "public")
+    keyword = (q or "").strip()
+    if keyword:
+        query = query.filter(Visualization.title.ilike(f"%{keyword}%"))
+    query = query.order_by(Visualization.created_at.desc())
     total = query.count()
     rows = query.offset(offset).limit(limit).all()
     return VisualizationListResponse(items=[_out(row) for row in rows], total=total)

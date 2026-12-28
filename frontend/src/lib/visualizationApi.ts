@@ -41,10 +41,22 @@ export async function fetchFromExpression(
   options: VizRequestOptions,
   payload: {
     expression: string;
-    kind?: "explicit" | "parametric" | "polar" | "inequality" | "implicit";
+    kind?:
+      | "explicit"
+      | "parametric"
+      | "polar"
+      | "inequality"
+      | "implicit"
+      | "parametric_surface";
+    space?: "2d" | "3d";
     x_expression?: string;
     y_expression?: string;
+    z_expression?: string;
     inequality?: string;
+    t_range?: [number, number];
+    u_range?: [number, number];
+    v_range?: [number, number];
+    z_range?: [number, number];
     title?: string;
     parameters?: Record<string, number>;
     viewport?: { x: [number, number]; y: [number, number] };
@@ -63,15 +75,68 @@ export async function fetchFromExpression(
 export async function evaluateVisualizationRemote(
   options: VizRequestOptions,
   spec: VisualizationSpec,
-  parameters: Record<string, number>
+  parameters: Record<string, number>,
+  includeSamples = false
 ): Promise<VisualizationRenderResult> {
   const response = await fetch(`${options.baseUrl}/api/visualizations/evaluate`, {
     method: "POST",
     headers: authHeaders(options.token),
-    body: JSON.stringify({ spec, parameters, include_samples: false }),
+    body: JSON.stringify({ spec, parameters, include_samples: includeSamples }),
     signal: options.signal,
   });
   return parseResponse<VisualizationRenderResult>(response);
+}
+
+export async function suggestVisualizationWithAi(
+  options: VizRequestOptions,
+  payload: {
+    expression: string;
+    kind?:
+      | "explicit"
+      | "parametric"
+      | "polar"
+      | "inequality"
+      | "implicit"
+      | "parametric_surface";
+    space?: "2d" | "3d";
+    x_expression?: string;
+    y_expression?: string;
+    z_expression?: string;
+    t_range?: [number, number];
+    u_range?: [number, number];
+    v_range?: [number, number];
+    title?: string;
+    prompt?: string;
+  }
+): Promise<VisualizationRenderResult> {
+  const response = await fetch(`${options.baseUrl}/api/visualizations/ai-suggest`, {
+    method: "POST",
+    headers: authHeaders(options.token),
+    body: JSON.stringify(payload),
+    signal: options.signal,
+  });
+  return parseResponse<VisualizationRenderResult>(response);
+}
+
+export async function recordVisualizationEvent(
+  options: VizRequestOptions,
+  payload: {
+    event_type: "view" | "save" | "param_change";
+    visualization_id?: number | null;
+    detail?: string;
+  }
+): Promise<void> {
+  try {
+    const response = await fetch(`${options.baseUrl}/api/visualizations/events`, {
+      method: "POST",
+      headers: authHeaders(options.token),
+      body: JSON.stringify(payload),
+      signal: options.signal,
+    });
+    if (!response.ok) return;
+  } catch {
+    // Ghi nhận thống kê không được làm gián đoạn việc xem hình.
+  }
 }
 
 export async function saveVisualization(
@@ -136,10 +201,17 @@ export async function listMyVisualizations(
 
 export async function listPublicVisualizations(
   options: VizRequestOptions,
-  limit = 24
+  limit = 24,
+  offset = 0,
+  q = ""
 ): Promise<{ items: SavedVisualization[]; total: number }> {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  if (q.trim()) params.set("q", q.trim());
   const response = await fetch(
-    `${options.baseUrl}/api/visualizations/public?limit=${limit}`,
+    `${options.baseUrl}/api/visualizations/public?${params.toString()}`,
     {
       method: "GET",
       headers: tokenOnlyHeaders(options.token),

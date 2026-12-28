@@ -6,6 +6,7 @@ Chỉ kiểm tra logic tất định, không gọi LLM, không gọi cloud.
 from __future__ import annotations
 
 from ai_engine.steps import build_solution
+from ai_engine.steps.builder import from_model_answer
 
 
 def _first(solution):
@@ -255,6 +256,57 @@ def test_latex_wrapped_external_tangents_uses_builder():
     assert "AB = R√3" in solution["conclusion"]
     assert "BC = R√3" in solution["conclusion"]
     assert "DC ∥ OA" in solution["conclusion"]
+
+
+def test_model_fallback_parses_bold_markdown_step_headings():
+    answer = (
+        "**Bước 1: Xác định chiều cao của khối chóp**\n\n"
+        "Vì $SA \\perp (ABC)$ nên $SA$ là đường cao của khối chóp. $h = SA = 2a$.\n\n"
+        "**Bước 2: Tính diện tích đáy**\n\n"
+        "Tam giác $ABC$ vuông tại $B$, có $AB = a$, $BC = a\\sqrt{3}$. Diện tích đáy:\n"
+        "\\[\n[ABC] = \\frac{1}{2}\\cdot AB\\cdot BC = \\frac{a^2\\sqrt{3}}{2}.\n\\]\n\n"
+        "**Bước 3: Áp dụng công thức thể tích khối chóp**\n\n"
+        "Thể tích $V$ của khối chóp có đáy $ABC$ và chiều cao $h$ là\n"
+        "\\[\nV = \\frac{1}{3}[ABC]\\cdot h.\n\\]\n"
+        "Thay các giá trị vừa tính được:\n"
+        "\\[\nV = \\frac{1}{3}\\left(\\frac{a^2\\sqrt{3}}{2}\\right)(2a)"
+        " = \\frac{a^3\\sqrt{3}}{3}.\n\\]\n"
+    )
+    solution = from_model_answer(answer)
+    assert solution is not None
+    assert len(solution["steps"]) == 3
+    assert [s["title"] for s in solution["steps"]] == [
+        "Xác định chiều cao của khối chóp",
+        "Tính diện tích đáy",
+        "Áp dụng công thức thể tích khối chóp",
+    ]
+    for item in solution["steps"]:
+        assert item["body"].strip() != "**"
+        assert "**" not in item["body"]
+        assert "**" not in item["title"]
+    assert solution["conclusion"] != "$h$"
+    assert "\\frac{a^3\\sqrt{3}}{3}" in solution["conclusion"]
+
+
+def test_model_fallback_does_not_use_bare_variable_as_conclusion():
+    answer = (
+        "Bước 1: Phân tích đề.\nThể tích phụ thuộc vào $h$.\n"
+        "Bước 2: Trình bày lời giải.\nĐường cao là $h$.\n"
+    )
+    solution = from_model_answer(answer)
+    assert solution is not None
+    assert solution["conclusion"] == ""
+
+
+def test_model_fallback_boxed_outside_math_is_still_conclusion():
+    answer = (
+        "Bước 1: Biến đổi phương trình.\n"
+        "Bước 2: Kết luận.\n"
+        "Vậy \\boxed{\\frac{a^3\\sqrt{3}}{3}}."
+    )
+    solution = from_model_answer(answer)
+    assert solution is not None
+    assert solution["conclusion"] == "$\\frac{a^3\\sqrt{3}}{3}$"
 
 
 def test_repetitive_model_answer_is_cut():

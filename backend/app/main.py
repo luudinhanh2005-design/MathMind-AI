@@ -21,6 +21,7 @@ from app.api import vision as vision_api
 from app.api import admin as admin_api
 from app.api import analytics as analytics_api
 from app.api import error_detection as error_detection_api
+from app.api import exam as exam_api
 from app.api import courses as courses_api
 from app.api import gamification as gamification_api
 from app.api import ai as ai_api
@@ -202,6 +203,7 @@ app.include_router(vision_api.router, prefix="/api/vision", tags=["vision"])
 app.include_router(admin_api.router, prefix="/api/admin", tags=["admin"])
 app.include_router(analytics_api.router, prefix="/api/analytics", tags=["analytics"])
 app.include_router(error_detection_api.router, prefix="/api/error-detection", tags=["error_detection"])
+app.include_router(exam_api.router, prefix="/api/exam", tags=["exam"])
 app.include_router(courses_api.router, prefix="/api/courses", tags=["courses"])
 app.include_router(gamification_api.router, prefix="/api/gamification", tags=["gamification"])
 app.include_router(ai_api.router, prefix="/api/ai", tags=["ai"])

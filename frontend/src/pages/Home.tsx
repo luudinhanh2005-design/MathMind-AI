@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Sigma, ArrowRight, Check, Brain, LineChart, ShieldCheck, Sparkles, Loader2 } from "lucide-react";
+import { Sigma, ArrowRight, Check, Brain, LineChart, ShieldCheck, Sparkles, Loader2, ClipboardCheck, type LucideIcon } from "lucide-react";
 import { useAPI } from "../context/APIContext";
 import { GUEST_FLAG_KEY, TOKEN_KEY } from "../services/api";
 
-const features = [
+const features: { icon: LucideIcon; title: string; desc: string; to?: string }[] = [
   {
     icon: Brain,
     title: "Giải toán",
@@ -19,6 +19,12 @@ const features = [
     icon: ShieldCheck,
     title: "Kiểm chứng SymPy",
     desc: "Mọi đáp án đều được SymPy xác minh tự động trước khi hiển thị.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Chấm bài & Bắt bẫy mất điểm",
+    desc: "Chụp ảnh bài làm, chấm thang 10 và chỉ rõ lỗi mất 0,25đ kèm bằng chứng SymPy.",
+    to: "/error-check",
   },
   {
     icon: Sparkles,
@@ -144,14 +150,25 @@ export default function Home() {
       <section className="py-16 bg-slate-50 dark:bg-slate-800/50">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-12">Mọi thứ bạn cần để giỏi toán</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((f) => (
-              <div key={f.title} className="card p-6">
-                <f.icon className="w-8 h-8 text-primary-600 mb-4" />
-                <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300">{f.desc}</p>
-              </div>
-            ))}
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+            {features.map((f) => {
+              const inner = (
+                <>
+                  <f.icon className="w-8 h-8 text-primary-600 mb-4" />
+                  <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">{f.desc}</p>
+                </>
+              );
+              return f.to ? (
+                <Link key={f.title} to={f.to} className="card p-6 hover:shadow-md transition block">
+                  {inner}
+                </Link>
+              ) : (
+                <div key={f.title} className="card p-6">
+                  {inner}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,0 +1,1052 @@
+﻿id,run_id,level,subject,has_diagram,question,reference,prediction,correct,correct_legacy,evaluator_verdict,evaluator_method,evaluator_detail,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried,geometry_trace
+2960,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có tam giác $\triangle ABC$ trong đó $AB = AC$ và $AD$ là một độ cao. Trong khi đó, $E$ là một điểm trên $AC$ sao cho $AB \parallel DE.$ Nếu $BC = 12$ và diện tích của $\triangle ABC$ là $180,$ thì diện tích của $ABDE$ là bao nhiêu?",135,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+2965,groq_norag_geometry_20261221,Level 5,geometry,True,"Hình vuông $ABCD$ có độ dài cạnh 2. Một nửa hình tròn với đường kính $\overline{AB}$ được xây dựng bên trong hình vuông, và đường tiếp tuyến với nửa hình tròn từ $C$ cắt cạnh $\overline{AD}$ tại $E$. Tìm độ dài của $\overline{CE}$?",\frac{5}{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+2996,groq_norag_geometry_20261221,Level 4,geometry,False,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.",4\sqrt{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4\\sqrt{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",groq,openai/gpt-oss-120b,False,False,76.74,"We need to solve a problem: A circular sheet of paper with radius 6 inches is cut into 3 equal parts, and each part is formed into a cone (without overlapping). Find the height of the cone in inches.
+
+Interpretation: We have a circular sheet of radius R = 6 inches. It is cut into 3 equal parts. Usually, ""cut into 3 equal parts"" could mean three sectors of equal angle (i.e., each sector has central angle 120°). Then each sector is rolled up to form a cone (by joining the two radii edges). The resulting cones have no overlapping (i.e., the lateral surface is formed by the sector). The base of each cone is a circle formed by the arc of the sector. The slant height of each cone equals the radius of the original circle (the distance from the center to the arc). So slant height l = 6 inches.
+
+Given that each sector has central angle 120°, the length of the arc (which becomes the circumference of the base of the cone) is: s = $θ/2π$ * (2πR) = $θ/2π$ * (circumference of original circle) = $θ/2π$ * (2πR) = θ * R. Actually arc length = R * θ (θ in radians). Since θ = 2π/3 $120° = 2π/3 rad$. So s = R * θ = 6 * (2π/3) = 4π inches. This is the circumference of the base of the cone: C = 2πr (where r is the radius of the base of the cone). So 2πr = 4π => r = 2 inches.
+
+Thus we have a cone with slant height l = 6, base radius r = 2. Height h = sqrt(l^2 - r^2) = sqrt(36 - 4) = sqrt(32) = 4√2 ≈ 5.65685 inches.
+
+Thus answer: h = 4√2 inches.
+
+But we need to verify if any other interpretation: Could ""cut into 3 equal parts"" mean three equal area pieces (like three equal area shapes, not necessarily sectors)? Usually, the standard problem: ""A circular sheet of paper of radius R is cut into n equal sectors and each sector is formed into a cone. Find the height of each cone."" The answer is derived as above. So likely that is the intended interpretation.
+
+Thus answer: $\boxed{4\sqrt{2}}$ inches.
+
+But we need to present solution step by step, with LaTeX, reasoning, referencing theorems: geometry of cone, relationship between slant height, radius, height, arc length to circumference, etc.
+
+We also need to check if any other constraints: ""không chồng chéo"" means the cones do not overlap each other (i.e., they are separate). That is fine.
+
+Thus final answer: $\boxed{4\sqrt{2}}$.
+
+But we need to ensure we follow the developer instructions: Provide solution in Vietnamese, with steps, LaTeX formatting, final answer in $\boxed{}$ only once at the end. No extra $\boxed{}$ inside. Use proper LaTeX delimiters: $...$ for inline, $$...$$ for display. Use align environment for equations.
+
+We need to ensure we do not produce any code for drawing. So we will just describe geometry.
+
+We need to check if any missing information: The radius of the original circle is 6 inches. The sectors are equal, so each central angle is 360°/3 = 120° = 2π/3 rad. The slant height of each cone equals the radius of the original circle (the distance from the center to the arc). So l = 6. The arc length of each sector is s = R * θ = 6 * 2π/3 = 4π. This becomes the circumference of the base: 2πr = 4π => r = 2. Then height h = sqrt(l^2 - r^2) = sqrt(36 - 4) = sqrt(32) = 4√2.
+
+Thus answer: $4\sqrt{2}$ inches.
+
+We can also mention that the height is positive.
+
+Thus final answer: $\boxed{4\sqrt{2}}$.
+
+Now we need to produce a thorough solution in Vietnamese, with steps, referencing theorems: ""định lý Pythagoras"" for the right triangle formed by slant height, radius, height; ""định lý về độ dài cung tròn"" for arc length; ""định lý về chu vi vòng tròn"" for circumference.
+
+We need to ensure we use proper LaTeX: $R = 6$, $\theta = \frac{2\pi}{3}$, $l = R$, $s = R\theta$, $2\pi r = s$, $h = \sqrt{l^2 - r^2}$.
+
+We need to check the final answer: $h = 4\sqrt{2}$.
+
+Thus final answer: $\boxed{4\sqrt{2}}$.
+
+Now we need to produce the solution.
+
+We need to ensure we only have one $\boxed{}$ at the end. So we will not put any other $\boxed{}$.
+
+We need to ensure we use proper LaTeX delimiters: $...$ for inline, $$...$$ for display. Use align* environment for multiple equations.
+
+We need to ensure we do not produce any code for drawing.
+
+Thus final answer.
+
+Now we need to produce the solution in Vietnamese.
+
+We need to follow the developer instructions: ""Trình bày lời giải theo từng bước rõ ràng, dùng ký hiệu toán học chuẩn LaTeX. Mỗi bước quan trọng phải nêu lý do: định lý, tính chất hoặc phép biến đổi đã dùng.""
+
+Thus we need to break down steps:
+
+1. Xác định góc của mỗi phần: $\theta = \frac{2\pi}{3}$ rad (vì cắt thành 3 phần bằng nhau).
+2. Xác định độ dài cung của mỗi phần: $s = R\theta = 6 \cdot \frac{2\pi}{3} = 4\pi$ (định lý độ dài cung tròn: $s = R\theta$).
+3. Khi cuộn thành nón, độ dài cung trở thành chu vi đáy nón: $2\pi r = s$ (định nghĩa chu vi vòng tròn).
+4. Từ đó tính bán kính đáy $r = \frac{s}{2\pi} = \frac{4\pi}{2\pi} = 2$.
+5. Độ dài cạnh nghiêng (slant height) của nón bằng bán kính của tấm giấy: $l = R = 6$ (vì khi cuộn, các điểm trên bán kính trở thành các điểm trên đường sinh của nón, và độ dài từ đỉnh tới bất kỳ điểm trên vòng tròn đáy là bán kính ban đầu).
+6. Áp dụng định lý Pythagoras cho tam giác vuông tạo bởi chiều cao $h$, bán kính đáy $r$, và cạnh nghiêng $l$: $l^2 = r^2 + h^2$.
+7. Giải ra $h = \sqrt{l^2 - r^2} = \sqrt{6^2 - 2^2} = \sqrt{36 - 4} = \sqrt{32} = 4\sqrt{2}$.
+
+Thus answer: $\boxed{4\sqrt{2}}$ inches.
+
+We need to check if any unit conversion needed: The answer is in inches.
+
+Thus final answer.
+
+Now we need to produce the final answer in a single $\boxed{}$.
+
+Thus final answer: $\boxed{4\sqrt{2}}$.
+
+Now we need to produce the solution in Vietnamese, with proper LaTeX.
+
+We need to ensure we do not have any stray $\boxed{}$ inside.
+
+Thus final answer.
+
+Now we need to produce the final answer.
+
+We need to ensure we follow the developer instructions: ""Trước khi đưa ra $\boxed{}$, tự kiểm tra lại: thay đáp án vào đề/điều kiện, kiểm tra dấu và đơn vị. Nếu không khớp, sửa lại thay vì giữ đáp án cũ.""
+
+Check: Height $h = 4\sqrt{2} \approx 5.657$ inches. This is less than slant height 6,",,True,hard,2687,,,,,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 0.3}"
+2998,groq_norag_geometry_20261221,Level 5,geometry,False,"Tam giác $\triangle{ABC}$ có góc vuông tại $C$. Điểm $P$ nằm trong $\triangle{ABC}$, sao cho $PA=11$, $PB=7$, và $PC=6$. Các cạnh $\overline{AC}$ và $\overline{BC}$ có độ dài $s=\sqrt{a+b\sqrt{2}}$, nơi $a$ và $b$ là số nguyên dương. Tìm $a+b$?",127,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3000,groq_norag_geometry_20261221,Level 2,geometry,True,"Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu?",-2,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3005,groq_norag_geometry_20261221,Level 2,geometry,False,Hình chữ nhật $ABCD$ có chiều dài gấp bốn lần chiều rộng. Điểm $E$ là trung điểm của $\overline{BC}$. Tỷ lệ phần trăm của hình chữ nhật được tô bóng là bao nhiêu?,75,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3008,groq_norag_geometry_20261221,Level 2,geometry,False,Tính $\cos 120^\circ$.,-\frac{1}{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3013,groq_norag_geometry_20261221,Level 5,geometry,False,"Sự giao nhau của các giải đồ hình học của tất cả ba bất phương trình được liệt kê dưới đây tạo thành một vùng bị đóng trong mặt phẳng tọa độ. Diện tích của vùng này là bao nhiêu? Biểu thị câu trả lời của bạn dưới dạng $\pi$. \[
+\left\{
+\begin{array}{l}
+(x-4)^2+y^2\leq 16 \\
+y \geq x-4 \\
+y\geq -\frac{1}{3}x
+\end{array}
+\right.
+\]",6\pi+2,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3019,groq_norag_geometry_20261221,Level 3,geometry,False,Một bể cá có đế hình chữ nhật với kích thước 100 cm bằng 40 cm và có chiều cao 50 cm. Bể cá được lấp đầy nước đến độ sâu 37 cm. Một hòn đá với thể tích $1000 \text{cm}^3$ sau đó được đặt vào bể cá và hoàn toàn ngập trong nước. Nước tăng lên bao nhiêu xentimét? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến hàng trăm gần nhất.,"0.25\,\text{ cm}",,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3021,groq_norag_geometry_20261221,Level 4,geometry,True,"Hình vuông $ABCD$ và $EFGH$ có diện tích bằng nhau. Các đỉnh $B$, $E$, $C$, và $H$ nằm trên cùng một đường thẳng. Đường chéo $AC$ được kéo dài đến $J$, trung điểm của $GH$. Tỷ lệ phần trăm của hai hình vuông được tô bóng là bao nhiêu?",\frac{5}{16},...,False,False,UNPARSEABLE,unparseable,"{""left"": ""..."", ""right"": ""\\frac{5}{16}"", ""left_meta"": {""raw"": ""..."", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{5}{16}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""unparseable""}",groq,openai/gpt-oss-120b,False,False,157.92,"We need to parse the problem. The user gave a problem statement in Vietnamese: ""Đề bài: Hình vuông $ABCD$ và $EFGH$ có diện tích bằng nhau. Các đỉnh $B$, $E$, $C$, và $H$ nằm trên cùng một đường thẳng. Đường chéo $AC$ được kéo dài đến $J$, trung điểm của $GH$. Tỷ lệ phần trăm của hai hình vuông được tô bóng là bao nhiêu? Phần lời giải đang viết dở (có thể bị cắt): ... Thus perhaps the shading includes a small square formed by connecting the intersection points of the diagonals of the two squares? Let's examine the diagonal of the lower square: The diagonal of square EFGH that goes from E to G (or F to H). Since the square is oriented with side EH horizontal and side EG vertical? Actually square EFGH: vertices E (s/2,0), F (s/2, -s), G (3s/2, -s), H (3s/2,0). So diagonal EG goes from (s/2,0) to (3s/2, -s). Its midpoint is at ((s/2+3s/2)/2, (0 + -s)/2) = (s, -s/2). That's point Q = (s, -s/2). That's the intersection of the diagonal EG with the vertical line ... Viết tiếp thật ngắn, không giải lại từ đầu, kết thúc bằng đúng một $\boxed{...}$.""
+
+Thus the user wants us to continue the solution, presumably finishing the solution to find the percentage of the two squares that are shaded. The problem: Two squares ABCD and EFGH have equal area. Vertices B, E, C, H lie on the same line. Diagonal AC is extended to J, the midpoint of GH. Find the percentage of the two squares that are shaded.
+
+We need to interpret the geometry. The problem likely includes a diagram where some region is shaded (maybe the overlapping region or some region formed by connecting certain points). The user gave a partial solution that seems to be analyzing coordinates: they placed square ABCD with side length s, oriented normally (maybe AB horizontal, BC vertical). Then they placed square EFGH such that B, E, C, H are collinear. They gave coordinates: E (s/2,0), F (s/2, -s), G (3s/2, -s), H (3s/2,0). That suggests that square ABCD is placed with A at (0,0), B at (s,0), C at (s,s), D at (0,s). Then the line through B, E, C, H is horizontal line y=0? Wait B is at (s,0), C is at (s,s). So B and C are not collinear horizontally. Actually B (s,0) and C (s,s) are vertical line x=s. So B, C are vertical line. But they say B, E, C, H are collinear. That would be a line passing through B and C, which is vertical line x=s. So E and H must also lie on x=s. But the coordinates given for E (s/2,0) and H (3s/2,0) are not on x=s. So something is off.
+
+Let's re-evaluate: The user wrote ""Actually square EFGH: vertices E (s/2,0), F (s/2, -s), G (3s/2, -s), H (3s/2,0)."" That suggests that E and H are on y=0 line, not vertical. But B and C are at (s,0) and (s,s). So B is at (s,0) which lies on y=0 line, but C is at (s,s) which is not on y=0. So B, E, C, H cannot be collinear if C is not on that line. So perhaps the coordinate assignment is different: maybe they placed ABCD rotated 45 degrees? Or maybe they placed ABCD with side AB horizontal, B at (0,0), C at (s,0), D at (s,s), A at (0,s). Then B and C are horizontal line y=0. Then B (0,0) and C (s,0). Then E and H also lie on that line y=0. Then the coordinates given for E (s/2,0) and H (3s/2,0) would be on that line. That matches: B at (0,0), C at (s,0). Then E at (s/2,0) is between B and C? Actually B at (0,0), C at (s,0). E at (s/2,0) is midpoint of BC. H at (3s/2,0) is to the right of C. So B, E, C, H are collinear horizontally. That seems plausible.
+
+Thus the orientation: Square ABCD has side length s, with B at origin (0,0), C at (s,0), D at (s,s), A at (0,s). So AB is vertical left side, BC is bottom side, CD is right side, DA is top side. So square ABCD is oriented normally but shifted such that B is at origin.
+
+Now square EFGH also has side length s (equal area). The vertices E, F, G, H are placed such that B, E, C, H are collinear on the same line (the bottom line). So E and H are also on the bottom line y=0. The coordinates given: E (s/2,0), F (s/2, -s), G (3s/2, -s), H (3s/2,0). That defines a square EFGH that is below the line y=0, with side length s, oriented normally (vertical",,True,hard,1705,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,True,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": """", ""target_confidence"": 0.2, ""solver_eligible"": false, ""eligibility_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""target_not_ok"", ""elapsed_ms"": 1502.6}"
+3031,groq_norag_geometry_20261221,Level 4,geometry,False,"Quả bóng golf được đóng gói bằng cách xếp chồng ba quả bóng theo chiều dọc trong một hộp. Cho rằng chiều cao của hộp là 13,5 cm, và quả bóng golf chạm vào nhau và các đầu của hộp, số centimet ở chu vi của mỗi quả bóng golf là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường theo $\pi$.
+
+Lưu ý: Để đo chu vi, lấy vòng tròn lớn nhất trên bề mặt của quả bóng golf.",\frac{9\pi}{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3035,groq_norag_geometry_20261221,Level 3,geometry,False,"Một tam giác vuông có độ dài cạnh là 8 và 15 đơn vị. Tìm độ dài, tính bằng đơn vị, của đường trung tuyến đến cạnh đối diện. Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\frac{17}{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3037,groq_norag_geometry_20261221,Level 1,geometry,True,Góc quay tính bằng độ xung quanh điểm $C$ mà ánh xạ hình tối sang hình ảnh sáng hơn là gì?,180^{\circ},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3038,groq_norag_geometry_20261221,Level 2,geometry,False,Tỷ lệ của hai góc trong của một hình bình hành là $4:5$. Độ đo độ của một trong hai góc tù của hình bình hành là bao nhiêu?,100^\circ,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3046,groq_norag_geometry_20261221,Level 4,geometry,True,"Chú thích hình học dưới đây có bán kính đáy lớn là 8 cm và bán kính đáy nhỏ là 4 cm. Chiều cao của hình nón bị cắt là 6 cm. Thể tích của vật rắn này là $n \pi$ cm khối, với $n$ là một số nguyên. Hãy tìm $n$?",224,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3047,groq_norag_geometry_20261221,Level 2,geometry,False,"Điểm $(0,0)$ được phản chiếu qua đường thẳng đứng $x = 1$. Hình ảnh của nó sau đó được phản chiếu qua đường thẳng $y=2$. Tọa độ của điểm kết quả là gì?","(2,4)",,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3049,groq_norag_geometry_20261221,Level 1,geometry,False,Một hình lăng trụ lục giác có bao nhiêu cạnh?,18,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3053,groq_norag_geometry_20261221,Level 2,geometry,False,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,2\pi,\text{Không đủ thông tin},False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""2\\pi"", ""left_meta"": {""raw"": ""\\text{Không đủ thông tin}"", ""angle"": false, ""unit"": ""khôngđủthôngtin"", ""unit_class"": ""other:khôngđủthôngtin"", ""percent"": false}, ""right_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",groq,openai/gpt-oss-120b,False,False,89.45,"**Bước 1. Đặt các ký hiệu**
+
+- Gọi $\theta$ (đơn vị rad) là góc của phần **được dùng** (phần tô bóng) trong hình tròn bán kính $R=4\,$inch.  
+- Độ dài cung của phần dùng là  
+  $$L_{\text{dùng}}=R\theta=4\theta\quad(\text{inch}).$$  
+- Độ dài cung của toàn bộ phần tư hình tròn là  
+  $$L_{\text{tổng}}=R\cdot\frac{\pi}{2}=4\cdot\frac{\pi}{2}=2\pi\quad(\text{inch}).$$  
+- Độ dài cung **bị loại bỏ** (phần chấm chấm) là  
+  $$L_{\text{bỏ}}=L_{\text{tổng}}-L_{\text{dùng}}=2\pi-4\theta.\tag{1}$$  
+
+**Bước 2. Liên hệ với hình nón**
+
+Khi cuộn phần tô bóng lại thành một hình nón:
+
+- Độ dài cung dùng $L_{\text{dùng}}$ trở thành chu vi đáy nón, nên  
+  $$2\pi r_{\text{đáy}}=L_{\text{dùng}}=4\theta\quad\Longrightarrow\quad r_{\text{đáy}}=\frac{2\theta}{\pi}.\tag{2}$$
+- Độ dài bán kính của phần tư (đường thẳng từ tâm tới các đầu cung) trở thành **độ dài sinh** $l$ của nón, vì vậy  
+  $$l=R=4\ \text{inch}.$$
+- Độ cao $h$ của nón thỏa  
+  $$l^{2}=h^{2}+r_{\text{đáy}}^{2}\quad\Longrightarrow\quad 16=h^{2}+\left(\frac{2\theta}{\pi}\right)^{2}.\tag{3}$$
+
+**Bước 3. Nhận xét về dữ kiện đã cho**
+
+Từ (3) ta thấy để xác định $\theta$ (do đó xác định $L_{\text{bỏ}}$ qua (1)) cần biết **một đại lượng phụ** của nón, chẳng hạn:
+
+- Độ cao $h$,
+- Hoặc bán kính đáy $r_{\text{đáy}}$,
+- Hoặc chu vi đáy $2\pi r_{\text{đáy}}$.
+
+Trong đề bài chỉ cho biết bán kính của phần tư là $4$ inch (tức là $l=4$).  
+Không có thông tin nào về $h$ hay $r_{\text{đáy}}$, nên $\theta$ không thể xác định duy nhất.
+
+**Bước 4. Công thức tổng quát (nếu có dữ kiện phụ)**  
+
+Nếu biết $h$, ta tính  
+\[
+\theta=\frac{\pi}{2}\sqrt{\,16-h^{2}\,},\qquad 
+L_{\text{bỏ}}=2\pi-4\theta.
+\]
+
+Nếu biết $r_{\text{đáy}}$, ta có  
+\[
+\theta=\frac{\pi r_{\text{đáy}}}{2},\qquad 
+L_{\text{bỏ}}=2\pi-2\pi r_{\text{đáy}}=2\pi(1-r_{\text{đáy}}).
+\]
+
+**Kết luận**
+
+Với chỉ dữ kiện “phần tư hình tròn có bán kính $4$ inch” thì **không đủ thông tin** để tính độ dài cung bị loại bỏ. Cần thêm một thông tin về nón (độ cao, bán kính đáy, …) để có thể đưa ra giá trị duy nhất.
+
+\[
+\boxed{\text{Không đủ thông tin}}
+\]",,False,hard,6631,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 2.7}"
+3056,groq_norag_geometry_20261221,Level 2,geometry,False,"Các điểm $A(2,5), B(6,5), C(5,2)$ và $D(1,2)$ là các đỉnh của một hình bình hành. Nếu hình bình hành được dịch xuống 2 đơn vị và sang phải ba đơn vị, tọa độ của hình ảnh cuối cùng của điểm $B$ sẽ là gì?","(9, 3)",,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3058,groq_norag_geometry_20261221,Level 1,geometry,True,"Nếu diện tích của tam giác được hiển thị là 40, thì $r$ là gì?",10,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3059,groq_norag_geometry_20261221,Level 3,geometry,False,Có bao nhiêu tam giác cân có độ dài cạnh là số nguyên có chu vi là 20 đơn vị?,4,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3060,groq_norag_geometry_20261221,Level 5,geometry,False,"Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$. Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng. Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.",8,8,True,True,PASS,exact,"{""left"": ""8"", ""right"": ""8"", ""left_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,208.07,"Ta đặt các điểm trong tam giác \(ABC\) như sau  
+
+* \(D,\;E,\;F\) lần lượt là trung điểm của \(BC,\;CA,\;AB\).  
+* \(G\) là giao điểm của ba trung tuyến, tức là trọng tâm của \(\triangle ABC\).  
+* Đường thẳng qua \(G\) song song \(BC\) cắt \(AB,AC\) tại \(M,N\) tương ứng.
+
+---
+
+### Bước 1.  Tính vị trí của \(G\) và tỉ lệ các đoạn trên các trung tuyến  
+
+Trọng tâm chia mỗi trung tuyến theo tỉ lệ \(2:1\) (từ đỉnh tới đáy).  
+Do đó độ cao của \(G\) so với \(BC\) bằng \(\dfrac13\) độ cao \(h\) của \(\triangle ABC\).
+
+---
+
+### Bước 2.  Xác định tỉ lệ \(AN:NC\)  
+
+Vì \(MN\parallel BC\) và \(G\) nằm trên \(MN\) ở độ cao \(h/3\), nên trong tam giác \(ABC\) đường thẳng song song \(BC\) qua \(G\) cắt các cạnh \(AB,AC\) tại các điểm chia chúng theo cùng tỉ lệ với độ cao.  
+
+\[
+\frac{AN}{AC}= \frac{h-h/3}{h}= \frac{2}{3}\qquad\Longrightarrow\qquad 
+AN:NC = 2:1 .
+\]
+
+---
+
+### Bước 3.  Tính độ dài \(EN\)
+
+\(E\) là trung điểm của \(AC\), nên  
+
+\[
+AE = EC = \frac12\,AC .
+\]
+
+Với \(AN = \dfrac23\,AC\) ta có  
+
+\[
+EN = AN - AE = \frac23\,AC - \frac12\,AC = \frac16\,AC .
+\]
+
+---
+
+### Bước 4.  Diện tích \(\triangle ACG\)
+
+Ba trung tuyến chia \(\triangle ABC\) thành \(6\) tam giác có diện tích bằng nhau.  
+Mỗi tam giác có diện tích  
+
+\[
+\frac{1}{6}\,S_{\triangle ABC}= \frac{1}{6}\times144 = 24 .
+\]
+
+\(\triangle ACG\) gồm \(2\) trong số \(6\) tam giác ấy, nên  
+
+\[
+S_{\triangle ACG}=2\times24 = 48 .
+\]
+
+---
+
+### Bước 5.  Diện tích \(\triangle ENG\)
+
+\(\triangle ACG\) và \(\triangle ENG\) có chung độ cao từ \(G\) tới cạnh \(AC\); do đó tỉ lệ diện tích bằng tỉ lệ độ dài đáy:
+
+\[
+\frac{S_{\triangle ENG}}{S_{\triangle ACG}}=\frac{EN}{AC}
+      =\frac{\frac16\,AC}{AC}= \frac16 .
+\]
+
+Suy ra  
+
+\[
+S_{\triangle ENG}= \frac16 \times 48 = 8 .
+\]
+
+---
+
+\[
+\boxed{8}
+\]",,False,hard,5866,unverified,failed,none+constraints,Không tìm thấy biểu thức để kiểm chứng. | [STEP-03] Bước 13: chia hai vế cho biểu thức chứa ẩn 'AC' mà không có điều kiện khác 0.; [STEP-03] Bước 13: chia hai vế cho biểu thức chứa ẩn 'h' mà không có điều kiện khác 0. (đáp án khớp reference; hạ xuống unverified),True,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""area"", ""target_confidence"": 0.85, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 3.7}"
+3067,groq_norag_geometry_20261221,Level 2,geometry,False,"Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?",b=0,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3071,groq_norag_geometry_20261221,Level 1,geometry,False,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,4,4,True,True,PASS,exact,"{""left"": ""4"", ""right"": ""4"", ""left_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,27.7,"**Bước 1.**  Công thức thể tích của hình trụ tròn thẳng là  
+
+\[
+V=\pi r^{2}h,
+\]
+
+trong đó \(r\) là bán kính đáy và \(h\) là chiều cao.  (Định lý về thể tích hình trụ)
+
+**Bước 2.**  Tính thể tích của hình trụ thứ nhất có bán kính \(r_{1}=2\) in và chiều cao \(h_{1}=1\) in:
+
+\[
+V_{1}= \pi (2)^{2}\cdot 1 = 4\pi \ \text{in}^{3}.
+\]
+
+**Bước 3.**  Gọi chiều cao của hình trụ thứ hai là \(h\) (đơn vị inch).  
+Thể tích của hình trụ thứ hai, với bán kính \(r_{2}=1\) in, là
+
+\[
+V_{2}= \pi (1)^{2}\cdot h = \pi h \ \text{in}^{3}.
+\]
+
+**Bước 4.**  Vì hai hình trụ có cùng thể tích nên  
+
+\[
+V_{1}=V_{2}\quad\Longrightarrow\quad 4\pi = \pi h .
+\]
+
+**Bước 5.**  Giải phương trình trên:
+
+\[
+\begin{aligned}
+4\pi &= \pi h \\
+\Rightarrow\; 4 &= h \qquad (\text{chia cả hai vế cho } \pi\neq0).
+\end{aligned}
+\]
+
+Vậy chiều cao của hình trụ thứ hai bằng \(4\) inch.
+
+\[
+\boxed{4}
+\]",,False,hard,2342,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""height"", ""target_confidence"": 0.65, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 289.2}"
+3072,groq_norag_geometry_20261221,Level 2,geometry,False,"Hình $ABCD$ là một hình vuông có cạnh là 4 inch, và mỗi một trong các hình vuông bên trong được tạo thành bằng cách nối các điểm trung điểm của các cạnh của hình vuông bên ngoài. Diện tích của vùng bóng ở đơn vị inch vuông là bao nhiêu?",4,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3074,groq_norag_geometry_20261221,Level 1,geometry,False,Mỗi cạnh của một khối lập phương có chiều dài 3 inch. Số inch vuông trong diện tích bề mặt tổng thể của khối lập phương là bao nhiêu?,54,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3078,groq_norag_geometry_20261221,Level 2,geometry,True,Một hình vuông 8 inch bằng 8 inch được gấp dọc theo đường chéo tạo thành một vùng hình tam giác. Vùng hình tam giác này sau đó được gấp lại sao cho đỉnh góc phải vừa chạm vào trung điểm của đường гипotenuse. Diện tích của hình chữ nhật kết quả là bao nhiêu inch vuông?,24,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3081,groq_norag_geometry_20261221,Level 2,geometry,False,Bao nhiêu ống hình trụ đồng dạng cao 4 foot với đường kính trong là 2 inch cần thiết để chứa cùng một lượng nước như một ống có cùng chiều cao với đường kính trong là 12 inch?,36,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3082,groq_norag_geometry_20261221,Level 5,geometry,False,Một bát giác đều được tạo thành bằng cách cắt một tam giác vuông cân từ mỗi góc của một hình vuông có cạnh dài 2000. Tìm độ dài của mỗi cạnh của bát giác. Biểu thị câu trả lời của bạn dưới dạng đơn giản nhất có thể dưới dạng căn.,2000 \sqrt{2} - 2000,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3083,groq_norag_geometry_20261221,Level 2,geometry,False,Một kim tự tháp có 6 đỉnh và 6 mặt. Nó có bao nhiêu cạnh?,10\;\text{edges},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3104,groq_norag_geometry_20261221,Level 3,geometry,False,"Đa giác bình hành $ABCD$ có $A(0, 1)$, $B(2, 1)$ và $C(4, 0)$ là ba đỉnh của nó. Tìm tổng của tọa độ điểm $D$.",2,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3111,groq_norag_geometry_20261221,Level 1,geometry,False,"Một hộp lập phương đặc biệt có chiều dài cạnh là hai inch. Nếu hộp không có nắp, diện tích bề mặt ngoài của hộp là bao nhiêu?",20,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3114,groq_norag_geometry_20261221,Level 3,geometry,True,Thể tích của một kim tự tháp có đáy là một mặt của một khối lập phương có độ dài cạnh $2$ và có đỉnh là tâm của khối lập phương là bao nhiêu? Hãy đưa ra câu trả lời của bạn dưới dạng đơn giản nhất.,\frac 43,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3130,groq_norag_geometry_20261221,Level 5,geometry,False,"Một dây cung của một vòng tròn vuông góc với một bán kính tại trung điểm của bán kính. Tỷ lệ diện tích của vùng lớn hơn trong hai vùng mà dây cung chia vòng tròn thành so với vùng nhỏ hơn có thể được biểu thị dưới dạng $\displaystyle {{a\pi+b\sqrt{c}}\over{d\pi-e\sqrt{f}}}$, trong đó $a$, $b$, $c$, $d$, $e$ và $f$ là các số nguyên dương, $a$ và $e$ là tương đối nguyên tố, và không có $c$ hay $f$ nào bị chia hết bởi平方 của một số nguyên tố. Tìm phần còn lại khi sản phẩm $a\cdot b\cdot c\cdot d\cdot e\cdot f$ được chia cho 1000.",592,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3131,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ dưới đây, $WXYZ$ là một hình thang có $\overline{WX}\parallel \overline{ZY}$ và $\overline{WY}\perp\overline{ZY}$. Nếu $YZ = 12$, $\tan Z = 1.5$ và $\tan X = 3$, thì diện tích của $WXYZ$ là bao nhiêu?",162,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3140,groq_norag_geometry_20261221,Level 5,geometry,False,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","(\tfrac{27}{8}, \tfrac{15}{8})","\left$\dfrac{27}{8},\dfrac{15}{8}\right$",True,True,PASS,exact,"{""left"": ""\\left\\dfrac{27}{8},\\dfrac{15}{8}\\right"", ""right"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""left_meta"": {""raw"": ""\\left$\\dfrac{27}{8},\\dfrac{15}{8}\\right$"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,98.46,"**Bước 1. Xác định hình dạng các miền tạo bởi đường thẳng qua \(A\).**  
+
+Đường thẳng cần tìm đi qua \(A(0,0)\) và cắt đoạn \(\overline{CD}\) tại một điểm \(P\).  
+Khi đó tứ giác \(ABCD\) được chia thành  
+
+* miền 1: \(\triangle ADP\) (các đỉnh \(A,D,P\)),  
+* miền 2: tứ giác \(ABCP\) (các đỉnh \(A,B,C,P\)).  
+
+Điều kiện “hai mảnh có diện tích bằng nhau” tương đương  
+
+\[
+S_{\triangle ADP}=S_{ABCP}= \frac12 S_{ABCD}.
+\tag{1}
+\]
+
+Vì \(S_{ABCD}=S_{\triangle ADP}+S_{ABCP}\), (1) suy ra  
+
+\[
+S_{\triangle ADP}= \frac12 S_{ABCD}.
+\tag{2}
+\]
+
+**Bước 2. Tính diện tích toàn phần \(S_{ABCD}\).**  
+
+Áp dụng công thức diện tích đa giác (công thức “Shoelace”):
+
+\[
+\begin{aligned}
+S_{ABCD}
+&=\frac12\Bigl|
+\underbrace{0\cdot2+1\cdot3+3\cdot0+4\cdot0}_{\displaystyle\sum x_i y_{i+1}}
+-
+\underbrace{0\cdot1+2\cdot3+3\cdot4+0\cdot0}_{\displaystyle\sum y_i x_{i+1}}
+\Bigr|  \\
+&=\frac12|3-18|
+=\frac12\cdot15
+=\frac{15}{2}=7.5 .
+\end{aligned}
+\]
+
+Vì vậy  
+
+\[
+\frac12 S_{ABCD}= \frac12\cdot\frac{15}{2}= \frac{15}{4}=3.75 .
+\tag{3}
+\]
+
+**Bước 3. Diện tích \(\triangle ADP\) và tọa độ \(y_P\).**  
+
+Các điểm \(A(0,0)\) và \(D(4,0)\) nằm trên trục \(x\), nên \(\overline{AD}\) là đáy có độ dài  
+
+\[
+|AD|=4 .
+\]
+
+Chiều cao của \(\triangle ADP\) chính là hoành độ \(y\) của \(P\) (khoảng cách từ \(P\) tới trục \(x\)).  
+Do đó  
+
+\[
+S_{\triangle ADP}= \frac12\cdot|AD|\cdot y_P = \frac12\cdot4\cdot y_P = 2y_P .
+\tag{4}
+\]
+
+Kết hợp (2), (3) và (4):
+
+\[
+2y_P = \frac{15}{4}\quad\Longrightarrow\quad
+y_P = \frac{15}{8}=1.875 .
+\tag{5}
+\]
+
+**Bước 4. Tìm hoành độ \(x_P\) trên đoạn \(\overline{CD}\).**  
+
+Phương trình đường thẳng qua \(C(3,3)\) và \(D(4,0)\) là  
+
+\[
+y-3 = \frac{0-3}{4-3}(x-3)\;\Longrightarrow\; y = -3x+12 .
+\tag{6}
+\]
+
+Thay \(y_P=\dfrac{15}{8}\) vào (6):
+
+\[
+\frac{15}{8}= -3x_P+12
+\;\Longrightarrow\;
+-3x_P = \frac{15}{8}-12 = \frac{15-96}{8}= -\frac{81}{8}
+\;\Longrightarrow\;
+x_P = \frac{81}{24}= \frac{27}{8}=3.375 .
+\tag{7}
+\]
+
+**Bước 5. Kết luận.**  
+
+Điểm \(P\) trên \(\overline{CD}\) sao cho đường thẳng \(AP\) chia tứ giác \(ABCD\) thành hai phần có diện tích bằng nhau là  
+
+\[
+P\Bigl(\frac{27}{8},\frac{15}{8}\Bigr).
+\]
+
+\[
+\boxed{\left(\dfrac{27}{8},\dfrac{15}{8}\right)}
+\]",,False,hard,4258,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""coordinate"", ""target_confidence"": 0.85, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 6.4}"
+3142,groq_norag_geometry_20261221,Level 4,geometry,False,"Chiều cao của một hình trụ thẳng là 2,5 lần bán kính của nó. Nếu diện tích bề mặt của hình trụ là $112\pi\text{ cm}^2$, thì bán kính của hình trụ tính bằng xentimét là bao nhiêu?",4,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3145,groq_norag_geometry_20261221,Level 1,geometry,False,"Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.",16\pi,16\pi,True,True,PASS,exact,"{""left"": ""16\\pi"", ""right"": ""16\\pi"", ""left_meta"": {""raw"": ""16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,8.84,"Ta có hai điểm cuối của đường kính là  
+
+\[
+A(2,5),\qquad B(10,5).
+\]
+
+---
+
+**Bước 1: Tính độ dài đường kính**  
+
+Áp dụng công thức khoảng cách giữa hai điểm \((x_1,y_1)\) và \((x_2,y_2)\):
+
+\[
+AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+\]
+
+\[
+\begin{aligned}
+AB &=\sqrt{(10-2)^2+(5-5)^2}  \\
+   &=\sqrt{8^2+0^2}           \\
+   &=\sqrt{64}=8.
+\end{aligned}
+\]
+
+Vì \(AB\) là độ dài của đường kính, nên  
+
+\[
+\text{đường kính}=8.
+\]
+
+---
+
+**Bước 2: Tìm bán kính**  
+
+\[
+r=\frac{\text{đường kính}}{2}= \frac{8}{2}=4.
+\]
+
+---
+
+**Bước 3: Tính diện tích của đường tròn**  
+
+Công thức diện tích: \(S=\pi r^{2}\).
+
+\[
+\begin{aligned}
+S &=\pi\cdot 4^{2} \\
+  &=\pi\cdot 16 \\
+  &=16\pi.
+\end{aligned}
+\]
+
+---
+
+Vậy diện tích của đường tròn là  
+
+\[
+\boxed{16\pi}
+\]",,False,hard,1688,verified,verified,geometry_circle_area,Hình tròn bán kính 4 có diện tích 16*pi.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""area"", ""target_confidence"": 0.65, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 2.8}"
+3148,groq_norag_geometry_20261221,Level 3,geometry,False,"Các độ cao $\overline{AX}$ và $\overline{BY}$ của tam giác nhọn $ABC$ cắt nhau tại $H$. Nếu $\angle AHB = 132^\circ$, thì $\angle ACB$ là gì?",48^\circ,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3153,groq_norag_geometry_20261221,Level 5,geometry,False,"Hai đỉnh không liền kề của một hình chữ nhật là $(4,3)$ và $(-4,-3),$ và hai đỉnh còn lại có tọa độ nguyên. Hãy tìm số hình chữ nhật thỏa mãn các điều kiện này.",5,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3158,groq_norag_geometry_20261221,Level 3,geometry,False,"Trong đa giác hình mũi tên được hiển thị dưới đây, các góc tại đỉnh $A$, $C$, $D$, $E$ và $F$ là góc vuông, $BC = FG = 5$, $CD = FE = 20$, $DE = 10$ và $AB = AG$. Tìm diện tích của đa giác $ABCDEFG$.",300,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3162,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, bốn điểm có tọa độ $A(0,1)$, $B(1,3)$, $C(5,2)$, và $D(4,0)$. Diện tích của tứ giác $ABCD$ là bao nhiêu?",9,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3169,groq_norag_geometry_20261221,Level 2,geometry,True,"Diện tích của hình vuông $ABCD$ là 100 centimét vuông, và $AE = 2$ cm. Diện tích của hình vuông $EFGH$ là bao nhiêu, tính bằng centimét vuông?",68,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3171,groq_norag_geometry_20261221,Level 5,geometry,False,"Các đường tròn có tâm tại $O$ và $P$ có bán kính 2 và 4, tương ứng, và nằm ngoài nhau. Các điểm $A$ và $B$ trên đường tròn có tâm $O$ và các điểm $C$ và $D$ trên đường tròn có tâm $P$ sao cho $\overline{AD}$ và $\overline{BC}$ là các tiếp tuyến bên ngoài chung của các đường tròn. Diện tích của lục giác lõm $AOBCPD$ là bao nhiêu?",24\sqrt{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3172,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong sơ đồ, $PRT$ và $QRS$ là các đường thẳng. Giá trị của $x$ là bao nhiêu?",55,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3175,groq_norag_geometry_20261221,Level 1,geometry,False,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?",40,40\ \text{cm},True,True,PASS,exact,"{""left"": ""40"", ""right"": ""40"", ""left_meta"": {""raw"": ""40\\ \\text{cm}"", ""angle"": false, ""unit"": ""cm"", ""unit_class"": ""length"", ""percent"": false}, ""right_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,69.27,"**Bước 1. Xác định các khả năng của tam giác cân**  
+
+Tam giác cân có hai cạnh bằng nhau.  
+Gọi độ dài của hai cạnh bằng nhau là $L$ và độ dài cạnh đáy là $B$.  
+
+Ta biết trong tam giác có hai cạnh có độ dài $15\ \text{cm}$ và $10\ \text{cm}$.  
+Do $15\neq10$, nên hai cạnh đã cho không thể đồng thời là hai cạnh bằng nhau.  
+Vì vậy có hai khả năng:
+
+1. $L=15\ \text{cm}$, $B=10\ \text{cm}$  (tam giác có hai cạnh bằng $15$ và đáy $10$).  
+2. $L=10\ \text{cm}$, $B=15\ \text{cm}$  (tam giác có hai cạnh bằng $10$ và đáy $15$).
+
+**Bước 2. Kiểm tra điều kiện tam giác**  
+
+Đối với mỗi khả năng, cần thỏa mãn bất đẳng thức tam giác:
+$$
+\begin{cases}
+L+L > B,\\
+L+B > L,\\
+L+B > L.
+\end{cases}
+$$  
+
+- Trường hợp 1: $2\cdot15 > 10$ (30 > 10) – thỏa mãn.  
+- Trường hợp 2: $2\cdot10 > 15$ (20 > 15) – thỏa mãn.  
+
+Do đó cả hai cấu hình đều là tam giác cân hợp lệ.
+
+**Bước 3. Tính chu vi của mỗi trường hợp**  
+
+Chu vi $P$ của tam giác cân được tính:
+$$
+P = 2L + B.
+$$  
+
+- Trường hợp 1: $P_1 = 2\cdot15 + 10 = 40\ \text{cm}$.  
+- Trường hợp 2: $P_2 = 2\cdot10 + 15 = 35\ \text{cm}$.
+
+**Bước 4. Chọn chu vi lớn nhất**  
+
+So sánh $P_1$ và $P_2$:
+$$
+40\ \text{cm} > 35\ \text{cm}.
+$$  
+Vì vậy chu vi lớn nhất có thể đạt được là $40\ \text{cm}$.
+
+\[
+\boxed{40\ \text{cm}}
+\]",,False,hard,3896,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""perimeter"", ""target_confidence"": 0.85, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 2.3}"
+3185,groq_norag_geometry_20261221,Level 3,geometry,False,"Với một vòng tròn nhất định, một góc trung tâm $75^{\circ}$ sẽ cắt một cung có chiều dài $10\pi$ feet. Bán kính của vòng tròn này là gì?",24,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3188,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có một tam giác vuông $\triangle ABC$ trong đó các cạnh $AB$ và $BC$ có độ dài $6$ và $3\sqrt{3},$ tương ứng. Các trung tuyến $AM$ và $CN$ gặp nhau tại điểm $P.$ Độ dài của $CP$ là bao nhiêu?",4,Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).,False,False,UNPARSEABLE,unparseable,"{""left"": ""Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất)."", ""right"": ""4"", ""left_meta"": {""raw"": ""Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất)."", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""unparseable""}",math_constraints,pre_solve,False,False,0.0,Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).,,False,hard,0,,,,,False,"{""pre_solve"": [{""rule_id"": ""GEO-01"", ""status"": ""FAIL"", ""message"": ""Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).""}]}"
+3190,groq_norag_geometry_20261221,Level 5,geometry,False,Diện tích bề mặt bên của hình nón cụt của một hình nón thẳng đứng phải là tích của một nửa chiều cao nghiêng ($L$) và tổng của chu vi của hai mặt tròn. Số bao nhiêu centimét vuông trong diện tích bề mặt tổng của hình nón cụt được hiển thị ở đây? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,256 \pi,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3194,groq_norag_geometry_20261221,Level 3,geometry,True,Các cạnh kề nhau của thập giác thể hiện dưới đây gặp nhau tại các góc vuông. Perimeter của nó là gì?,44,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3199,groq_norag_geometry_20261221,Level 4,geometry,True,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?",80,110,False,False,FAIL,numeric,"{""left"": ""110"", ""right"": ""80"", ""left_meta"": {""raw"": ""110"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""80"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""left_value"": 110.0, ""right_value"": 80.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",groq,openai/gpt-oss-120b,False,False,96.24,"**Bước 1. Xác định vị trí các vòng tròn**  
+
+Gọi các tâm của ba vòng tròn lần lượt là \(A,B,C\).  
+Mỗi vòng tròn có bán kính  
+
+\[
+r=10\text{ cm}.
+\]
+
+Hai vòng tròn có cùng bán kính và tiếp xúc nhau nên khoảng cách giữa hai tâm bằng tổng bán kính:
+
+\[
+AB=BC=CA= r+r = 2r = 20\text{ cm}.
+\]
+
+Do ba cạnh đều bằng nhau, \(\triangle ABC\) là **tam giác đều** có cạnh \(20\) cm và mỗi góc trong là  
+
+\[
+\angle A = \angle B = \angle C = 60^{\circ}.
+\]
+
+---
+
+**Bước 2. Độ dài các đoạn thẳng của dây đai**  
+
+Giữa hai vòng tròn, dây đai tiếp xúc ở hai điểm và tạo thành **đường tiếp xúc chung bên ngoài**.  
+Với hai vòng tròn bằng nhau và tiếp xúc, đường tiếp xúc này song song với đoạn nối tâm và cách mỗi tâm một khoảng \(r\).  
+Do vậy đoạn thẳng của dây đai có độ dài bằng độ dài đoạn nối tâm:
+
+\[
+\text{độ dài mỗi đoạn thẳng}=AB=20\text{ cm}.
+\]
+
+Có ba đoạn thẳng (giữa \((A,B), (B,C), (C,A)\)), nên tổng độ dài các đoạn thẳng là  
+
+\[
+L_{\text{thẳng}} = 3\cdot 20 = 60\text{ cm}.
+\]
+
+---
+
+**Bước 3. Độ dài các cung tròn của dây đai**  
+
+Tại mỗi vòng tròn, dây đai đi dọc quanh phần **bên ngoài** của vòng tròn, tức là phần không nằm trong \(\triangle ABC\).  
+Góc trung tâm của phần nằm trong tam giác là góc trong của tam giác, tức \(60^{\circ}\).  
+Vì vậy góc trung tâm của cung tròn được dùng là  
+
+\[
+\theta = 360^{\circ}-60^{\circ}=300^{\circ}= \frac{5}{6}\cdot360^{\circ}.
+\]
+
+Độ dài một cung tròn có bán kính \(r\) và góc \(\theta\) là  
+
+\[
+L_{\text{cung}} = \frac{\theta}{360^{\circ}}\cdot 2\pi r
+                = \frac{5}{6}\cdot 2\pi r
+                = \frac{5}{3}\pi r.
+\]
+
+Với \(r=10\) cm:
+
+\[
+L_{\text{cung}} = \frac{5}{3}\pi\cdot10 = \frac{50}{3}\pi\text{ cm}.
+\]
+
+Có ba vòng tròn, nên tổng độ dài các cung tròn là  
+
+\[
+L_{\text{cung, tổng}} = 3\cdot\frac{5}{3}\pi r = 5\pi r = 5\pi\cdot10 = 50\pi\text{ cm}.
+\]
+
+---
+
+**Bước 4. Tổng độ dài dây đai**  
+
+\[
+\begin{aligned}
+L &= L_{\text{thẳng}} + L_{\text{cung, tổng}} \\
+  &= 60 + 50\pi\ \text{(cm)}.
+\end{aligned}
+\]
+
+Vì đề yêu cầu viết \(L = a + b\pi\) với \(a,b\) là các số hữu tỷ, ta có  
+
+\[
+a = 60,\qquad b = 50.
+\]
+
+Do đó  
+
+\[
+a+b = 60+50 = 110.
+\]
+
+\[
+\boxed{110}
+\]",,False,hard,6308,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 0.3}"
+3202,groq_norag_geometry_20261221,Level 4,geometry,False,Sally có một khối lập phương có độ dài cạnh $s$ đơn vị sao cho số đơn vị vuông trong diện tích bề mặt của khối lập phương bằng $\frac{1}{6}$ số đơn vị lập phương trong thể tích. Cô cũng muốn tạo một hình vuông mà số đơn vị vuông trong diện tích của hình vuông bằng số đơn vị lập phương trong thể tích của khối lập phương. Độ dài cạnh của hình vuông nên là bao nhiêu?,216,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3210,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. Diện tích của vùng bóng là bao nhiêu?",900\pi,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3211,groq_norag_geometry_20261221,Level 1,geometry,True,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,25\pi,\pi r^{2},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\pi r^{2}"", ""right"": ""25\\pi"", ""left_meta"": {""raw"": ""\\pi r^{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""25\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""unparseable""}",groq,openai/gpt-oss-120b,False,False,24.38,"**Bước 1: Xác định bán kính**  
+Với một hình tròn có tâm $C$, bán kính $r$ được định nghĩa là khoảng cách từ $C$ tới bất kỳ điểm nào trên vòng tròn.
+
+**Bước 2: Áp dụng công thức diện tích của hình tròn**  
+Diện tích $S$ của hình tròn được tính bằng công thức  
+\[
+S = \pi r^{2},
+\]
+trong đó $\pi$ là hằng số tỉ lệ giữa chu vi và đường kính của bất kỳ vòng tròn nào.
+
+**Bước 3: Kết luận**  
+Nếu bán kính $r$ (hoặc đường kính) được cho, ta chỉ cần thay $r$ vào công thức trên để có diện tích cụ thể.  
+Vì đề chỉ yêu cầu biểu thị diện tích dưới dạng hàm của $\pi$, nên đáp án chung là  
+
+\[
+\boxed{\pi r^{2}}.
+\]",,False,hard,2338,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""area"", ""target_confidence"": 0.65, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 2.1}"
+3218,groq_norag_geometry_20261221,Level 4,geometry,False,"Bán kính của đường tròn nội tiếp tam giác $ABC$ là bao nhiêu nếu $AB = 12, AC=14, BC=16$? Hãy biểu thị câu trả lời dưới dạng đơn giản nhất với căn thức.",\sqrt{15},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.32,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3220,groq_norag_geometry_20261221,Level 3,geometry,False,"Bán kính, tính bằng inch, của một hình trụ tròn đúng là bao nhiêu nếu diện tích bề mặt bên là $24\pi$ inch vuông và thể tích là $24\pi$ inch khối?",2,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3233,groq_norag_geometry_20261221,Level 3,geometry,True,Tam giác vuông cân $ABC$ bao quanh một nửa hình tròn có diện tích $2\pi$. Hình tròn có tâm $O$ nằm trên cạnh đối $AB$ và tiếp xúc với các cạnh $\overline{AC}$ và $\overline{BC}$. Diện tích của tam giác $ABC$ là bao nhiêu?,8,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3234,groq_norag_geometry_20261221,Level 2,geometry,False,"Một tam giác có đỉnh $A(-4, -1)$, $B (2, -1)$ và $C(1, 3)$. Diện tích, tính bằng đơn vị vuông, của tam giác $ABC$ là bao nhiêu?",12,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3241,groq_norag_geometry_20261221,Level 1,geometry,False,Tính $\sin 180^\circ$.,0,0,True,True,PASS,exact,"{""left"": ""0"", ""right"": ""0"", ""left_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,12.46,"Ta xét hàm sin trên vòng tròn đơn vị (bán kính $1$) với góc được đo bằng độ.
+
+- Khi góc $\theta =0^\circ$, điểm trên vòng tròn đơn vị có tọa độ $(\cos 0^\circ,\sin 0^\circ)=(1,0)$.
+- Khi góc tăng dần, các điểm di chuyển ngược chiều kim đồng hồ.  
+- Khi góc đạt $\theta =180^\circ$, điểm nằm trên trục $x$ âm, có tọa độ $(-1,0)$.
+
+Theo định nghĩa của hàm sin, $\sin\theta$ bằng hoành độ $y$ của điểm trên vòng tròn đơn vị tương ứng với góc $\theta$.
+
+Với $\theta =180^\circ$, tọa độ điểm là $(-1,0)$, nên  
+
+\[
+\sin 180^\circ = 0.
+\]
+
+\[
+\boxed{0}
+\]",,False,easy,1108,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 0.1}"
+3242,groq_norag_geometry_20261221,Level 3,geometry,False,Vòng tròn $C$ có bán kính 10 cm. Diện tích của tam giác nội tiếp lớn nhất có một cạnh là đường kính của vòng tròn $C$ là bao nhiêu centimet vuông?,100,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3243,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong tam giác đều $ABC$, nếu $BC$ được kéo dài đến một điểm $X$ sao cho $AC = CX$, thì số độ trong đo của góc $AXC$ là bao nhiêu?",15,30^{\circ},False,False,FAIL,numeric,"{""left"": ""30"", ""right"": ""15"", ""left_meta"": {""raw"": ""30^{\\circ}"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""left_value"": 30.0, ""right_value"": 15.0, ""decimals"": [null, null], ""reason"": ""numeric_not_equal""}",groq,openai/gpt-oss-120b,False,False,120.64,"Ta đặt độ dài cạnh của tam giác đều $ABC$ là $a>0$.  
+
+**1. Các dữ kiện đã cho**  
+
+- Vì $ABC$ đều nên  
+\[
+AB=BC=CA=a,\qquad \angle ABC=\angle BCA=\angle CAB=60^{\circ}.
+\]  
+- $BC$ được kéo dài qua $C$ tới $X$ sao cho $CX=AC=a$.  
+  Do $B,\;C,\;X$ thẳng hàng nên  
+\[
+BC=a,\qquad CX=a\;\Longrightarrow\;BX=BC+CX=2a .
+\]
+
+**2. Tính độ dài $AX$**  
+
+Xét tam giác $ABX$. Ta biết $AB=a$, $BX=2a$ và $\angle ABX=60^{\circ}$ (vì $AB$ tạo $60^{\circ}$ với đường thẳng $BC$, đồng thời $BC$ và $BX$ cùng một đường thẳng).  
+
+Áp dụng định lý Cosine cho tam giác $ABX$:
+\[
+\begin{aligned}
+AX^{2}&=AB^{2}+BX^{2}-2\cdot AB\cdot BX\cos 60^{\circ}\\
+      &=a^{2}+(2a)^{2}-2\cdot a\cdot 2a\cdot\frac12\\
+      &=a^{2}+4a^{2}-2a^{2}=3a^{2}.
+\end{aligned}
+\]
+Suy ra  
+\[
+AX=a\sqrt3 .
+\]
+
+**3. Tính góc $\angle AXC$**  
+
+Trong tam giác $AXC$ ta có  
+\[
+AC=a,\qquad CX=a,\qquad AX=a\sqrt3 .
+\]  
+
+Áp dụng lại định lý Cosine tại đỉnh $X$:
+\[
+\begin{aligned}
+\cos\angle AXC
+&=\frac{AX^{2}+CX^{2}-AC^{2}}{2\cdot AX\cdot CX}\\[2mm]
+&=\frac{3a^{2}+a^{2}-a^{2}}{2\cdot a\sqrt3\cdot a}
+   =\frac{3a^{2}}{2a^{2}\sqrt3}
+   =\frac{3}{2\sqrt3}
+   =\frac{\sqrt3}{2}.
+\end{aligned}
+\]
+
+Vì $\cos\theta=\frac{\sqrt3}{2}$ với $\theta$ là góc nhọn, nên  
+\[
+\theta=30^{\circ}.
+\]
+
+**Kết luận**
+
+\[
+\boxed{30^{\circ}}
+\]",,False,hard,3393,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": """", ""target_confidence"": 0.2, ""solver_eligible"": false, ""eligibility_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""target_not_ok"", ""elapsed_ms"": 5.7}"
+3248,groq_norag_geometry_20261221,Level 5,geometry,False,Thể tích của một hình trụ là 60 centimet khối. Số centimet khối trong thể tích của hình cầu nó bao quanh là bao nhiêu?,40,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3249,groq_norag_geometry_20261221,Level 3,geometry,False,"Một công ty sản xuất một thùng chứa nhôm rỗng hình lập phương chữ nhật với kích thước $10^{''}$ by $10^{''}$ by $12^{''}$. Nhôm có giá $\$0.05$ cho mỗi inch vuông. Hãy tính toán chi phí, bằng đô la, của nhôm được sử dụng để sản xuất một thùng chứa.",34,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3251,groq_norag_geometry_20261221,Level 5,geometry,False,"Một khối lập phương có cạnh 3 inch có một khối lập phương có cạnh 1 inch được cắt từ mỗi góc. Sau đó, một khối lập phương có cạnh 2 inch được chèn vào mỗi góc. Số inch vuông trong diện tích bề mặt của khối rắn kết quả là bao nhiêu?",198,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3254,groq_norag_geometry_20261221,Level 1,geometry,False,"Một hồ bơi hình chữ nhật có chiều rộng $6\text{ m}$, chiều dài $12\text{ m}$ và chiều sâu $4\text{ m}$. Nếu hồ bơi chứa nửa nước, thì thể tích nước trong hồ bơi là bao nhiêu?",144 \mbox{ m}^3,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3258,groq_norag_geometry_20261221,Level 5,geometry,False,"Kendra có một nguồn cung cấp dường như vô tận các que không thể gãy với chiều dài 2, 4 và 6 inch. Bằng cách sử dụng những que này, cô ấy có thể tạo ra bao nhiêu tam giác không đồng dạng nếu mỗi cạnh được tạo thành từ một que hoàn chỉnh? Hai que chỉ có thể được nối với nhau tại một đỉnh của tam giác. (Một tam giác với các cạnh có chiều dài 4, 6, 6 là một ví dụ về một tam giác như vậy cần được bao gồm, trong khi một tam giác với các cạnh có chiều dài 2, 2, 4 không nên được bao gồm.)",7,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3259,groq_norag_geometry_20261221,Level 4,geometry,False,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,106^\circ,True,True,PASS,exact,"{""left"": ""106"", ""right"": ""106"", ""left_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,35.8,"**Bước 1. Tính góc \(C\) của tam giác \(ABC\).**  
+
+Vì \(\triangle ABC\) là tam giác nhọn nên  
+
+\[
+\angle C = 180^\circ-(\angle A+\angle B)
+          =180^\circ-(54^\circ+52^\circ)
+          =180^\circ-106^\circ
+          =74^\circ .
+\]
+
+**Bước 2. Liên hệ giữa \(\angle AHB\) và \(\angle C\).**  
+
+- Độ cao \(AD\) xuất phát từ \(A\) nên \(AD\perp BC\)  \(\Rightarrow\)  \(\angle (AH,BC)=90^\circ\).  
+- Độ cao \(BE\) xuất phát từ \(B\) nên \(BE\perp AC\)  \(\Rightarrow\)  \(\angle (BH,AC)=90^\circ\).
+
+Do đó khi quay mỗi đường thẳng \(AH\) và \(BH\) một góc \(90^\circ\) cùng chiều, ta được các đường thẳng \(BC\) và \(AC\).  
+Góc giữa hai đường thẳng không thay đổi khi quay đồng thời, nên
+
+\[
+\angle AHB + \angle C = 180^\circ .
+\]
+
+(Nghĩa là góc tạo bởi \(AH\) và \(BH\) cộng với góc tạo bởi \(BC\) và \(AC\) bằng một góc thẳng.)
+
+Suy ra
+
+\[
+\angle AHB = 180^\circ-\angle C .
+\]
+
+**Bước 3. Thay \(\angle C\) vào công thức.**  
+
+\[
+\angle AHB = 180^\circ-74^\circ = 106^\circ .
+\]
+
+\[
+\boxed{106^\circ}
+\]",,False,hard,5296,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 1275.2}"
+3264,groq_norag_geometry_20261221,Level 2,geometry,False,"Trong tam giác vuông $JKL$ với $\angle JLK = 90^\circ$, chúng ta có $KL = 8$ và $\tan K = \frac{15}{8}$. Tìm $JL$.",15,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3266,groq_norag_geometry_20261221,Level 4,geometry,False,Tam giác vuông $ABC$ với các cạnh $AB=3$ cm và $CB=4$ cm được quay quanh một trong các cạnh của nó. Số cubic centimeters lớn nhất có thể trong thể tích của khối rắn kết quả là gì? Hãy biểu thị câu trả lời của bạn đến số nguyên gần nhất.,50,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3268,groq_norag_geometry_20261221,Level 3,geometry,True,"Trong sơ đồ, hai tam giác được hiển thị có đế song song. Tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\dfrac{4}{25},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\dfrac{4}{25}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\dfrac{4}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",groq,openai/gpt-oss-120b,False,False,150.51,"**Giải thích chung**
+
+Khi hai tam giác có các đáy (hoặc các cạnh tương ứng) song song, chúng tạo thành một cặp tam giác **tương đồng**.  
+Điều này xuất phát từ tính chất:  
+
+> Nếu hai đường thẳng cắt nhau bởi một cặp đường thẳng song song, thì các góc tạo thành ở các điểm giao nhau là góc tương đương, nên các tam giác có các góc bằng nhau → tam giác đồng dạng.
+
+Giả sử:
+
+* Đáy (hoặc cạnh tương ứng) của tam giác lớn là $b_{\text{lớn}}$, chiều cao tương ứng là $h_{\text{lớn}}$.
+* Đáy (hoặc cạnh tương ứng) của tam giác nhỏ là $b_{\text{nhỏ}}$, chiều cao tương ứng là $h_{\text{nhỏ}}$.
+
+Vì các đáy song song, tỉ số các cạnh tương ứng (và cũng là tỉ số các chiều cao) là một hằng số $k$:
+
+\[
+k=\frac{b_{\text{nhỏ}}}{b_{\text{lớn}}}
+   =\frac{h_{\text{nhỏ}}}{h_{\text{lớn}}}\qquad (0<k<1).
+\]
+
+Diện tích của mỗi tam giác được tính bằng
+
+\[
+S_{\text{lớn}}=\frac12\,b_{\text{lớn}}\,h_{\text{lớn}},\qquad
+S_{\text{nhỏ}}=\frac12\,b_{\text{nhỏ}}\,h_{\text{nhỏ}}.
+\]
+
+Thay $b_{\text{nhỏ}}=k\,b_{\text{lớn}}$ và $h_{\text{nhỏ}}=k\,h_{\text{lớn}}$ vào công thức trên, ta được
+
+\[
+\frac{S_{\text{nhỏ}}}{S_{\text{lớn}}}
+   =\frac{\frac12(k\,b_{\text{lớn}})(k\,h_{\text{lớn}})}
+          {\frac12\,b_{\text{lớn}}\,h_{\text{lớn}}}
+   =k^{2}.
+\]
+
+Vì vậy **tỷ lệ diện tích của tam giác nhỏ so với tam giác lớn bằng bình phương của tỉ số các cạnh (hoặc các đáy) tương ứng**.
+
+---
+
+**Yêu cầu thông tin bổ sung**
+
+Để đưa ra một giá trị số cụ thể (dưới dạng phân số thường), cần biết ít nhất một trong các tỉ số sau:
+
+* $\displaystyle \frac{b_{\text{nhỏ}}}{b_{\text{lớn}}}$ (tỉ số độ dài các đáy), hoặc  
+* $\displaystyle \frac{h_{\text{nhỏ}}}{h_{\text{lớn}}}$ (tỉ số độ cao), hoặc  
+* bất kỳ cặp cạnh nào tương ứng được đo trong hình.
+
+Nếu bạn cung cấp một trong các tỉ số trên (hoặc các độ dài cụ thể), ta có thể tính $k$ và sau đó tính $k^{2}$ để đưa ra đáp án dạng phân số. 
+
+Vui lòng cho biết các độ dài hoặc tỉ số cần thiết để hoàn thành bài toán.",,False,hard,2540,,,,,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""area"", ""target_confidence"": 0.65, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 1.7}"
+3275,groq_norag_geometry_20261221,Level 5,geometry,False,"Tam giác ABC có đỉnh $A(0, 0)$, $B(0, 3)$ và $C(5, 0)$. Một điểm $P$ bên trong tam giác cách điểm $A$ là $\sqrt{10}$ đơn vị và cách điểm $B$ là $\sqrt{13}$ đơn vị. Điểm $P$ cách điểm $C$ bao nhiêu đơn vị? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất của biểu thức chứa căn.",\sqrt{5},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3276,groq_norag_geometry_20261221,Level 1,geometry,False,"Tổng của các biện độ, tính bằng độ, của các góc trong hình lục giác lồi được cho là bao nhiêu?",720,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3277,groq_norag_geometry_20261221,Level 3,geometry,True,"Trong sơ đồ, bốn vòng tròn có bán kính 1 với tâm $P$, $Q$, $R$, và $S$ tiếp xúc với nhau và với các cạnh của $\triangle ABC$, như hình dưới. 
+
+Độ đo bằng độ của góc nhỏ nhất trong tam giác $PQS$ là bao nhiêu?",30^\circ,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3278,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong tam giác, $\angle A=\angle B$. Giá trị của $x$ là bao nhiêu?",3,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3282,groq_norag_geometry_20261221,Level 3,geometry,False,"Nếu thể tích của một hình cầu được inscribed trong một hình lập phương là $\frac{\pi}{6}$ cubic inches, thì số cubic inches trong thể tích của hình lập phương là gì?",1,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3307,groq_norag_geometry_20261221,Level 2,geometry,False,Một chiếc bình hình trụ cao 8 cm và có bán kính 3 cm. Cần bao nhiêu chiếc bình như vậy chứa nước để lấp đầy một bồn chứa hình cầu có bán kính 6 cm?,4,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3313,groq_norag_geometry_20261221,Level 3,geometry,True,"Một vòng tròn đơn vị có tâm tại $(5,0)$ và một vòng tròn thứ hai với bán kính $2$ đơn vị có tâm tại $(11,0)$ như hình dưới. Một tiếp tuyến nội chung của các vòng tròn cắt trục $x$ tại $Q(a,0)$. Giá trị của $a$ là bao nhiêu?",7,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3323,groq_norag_geometry_20261221,Level 2,geometry,True,"Mỗi một trong những vòng tròn nhỏ trong hình có bán kính một. Vòng tròn bên trong cùng tiếp xúc với sáu vòng tròn bao quanh nó, và mỗi một trong số những vòng tròn đó tiếp xúc với vòng tròn lớn và với các vòng tròn nhỏ lân cận. Tìm diện tích của vùng bóng.",2\pi,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3327,groq_norag_geometry_20261221,Level 5,geometry,False,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.",22^\circ,22^\circ,True,True,PASS,exact,"{""left"": ""22"", ""right"": ""22"", ""left_meta"": {""raw"": ""22^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""22^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,91.86,"**Giải:**  
+
+Cho tam giác nhọn $ABC$ với $\angle A=68^\circ$ và $O$ là tâm đường tròn ngoại tiếp của $ABC$.
+
+1. **Định lý góc ở tâm:**  
+   Trong một tam giác, góc ở tâm đường tròn ngoại tiếp được tạo bởi hai đỉnh bằng hai lần góc ở đỉnh còn lại, tức là  
+   $$\angle BOC = 2\angle A.$$  
+   Vì $\angle A =68^\circ$, suy ra  
+   $$\angle BOC = 2\cdot68^\circ = 136^\circ.$$
+
+2. **Tam giác $OBC$ cân:**  
+   Vì $O$ là tâm đường tròn ngoại tiếp, nên $OA=OB=OC=R$ (bán kính). Do đó $OB=OC$, nên tam giác $OBC$ cân tại $O$ và  
+   $$\angle OBC = \angle OCB.$$
+
+3. **Tổng góc trong tam giác $OBC$:**  
+   $$\angle OBC + \angle OCB + \angle BOC = 180^\circ.$$  
+   Thay $\angle OBC = \angle OCB$ và $\angle BOC =136^\circ$ ta được  
+   $$2\angle OBC + 136^\circ = 180^\circ \quad\Longrightarrow\quad \angle OBC = \frac{180^\circ-136^\circ}{2}=22^\circ.$$
+
+\[
+\boxed{22^\circ}
+\]",,False,hard,2427,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""angle"", ""target_confidence"": 0.75, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 5.3}"
+3330,groq_norag_geometry_20261221,Level 5,geometry,False,"Trong tam giác $ABC$, $\angle BAC = 72^\circ$. Vòng tròn nội tiếp của tam giác $ABC$ tiếp xúc với các cạnh $BC$, $AC$, và $AB$ tại $D$, $E$, và $F$ tương ứng. Tìm $\angle EDF$ theo độ.",54^\circ,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3336,groq_norag_geometry_20261221,Level 1,geometry,False,"Tam giác $AXY$ tương tự với tam giác $ZBC$. Nếu $AX = 6$ cm, $ZB = 18$ cm và $ZC = 63$ cm, thì độ dài của đoạn $AY$ là bao nhiêu centimet?",21,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3337,groq_norag_geometry_20261221,Level 3,geometry,False,"Trong $\triangle{RST}$, như hình, $\sin{R}=\frac{2}{5}$. Vậy $\sin{T}$ là gì?",\frac{\sqrt{21}}{5},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3345,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong $\triangle ABC$, giá trị của $x + y$ là bao nhiêu?",90,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3352,groq_norag_geometry_20261221,Level 1,geometry,False,"Các biện pháp của các phía của một tam giác là 7, 24 và 25. Diện tích của tam giác là gì?",84,84,True,True,PASS,exact,"{""left"": ""84"", ""right"": ""84"", ""left_meta"": {""raw"": ""84"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""84"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,40.0,"Ta có tam giác với các cạnh  
+
+\[
+a=7,\qquad b=24,\qquad c=25 .
+\]
+
+---
+
+**Bước 1: Kiểm tra tính vuông góc**  
+
+Áp dụng Định lý Pythagore cho ba cạnh:
+
+\[
+a^{2}+b^{2}=7^{2}+24^{2}=49+576=625=25^{2}=c^{2}.
+\]
+
+Vì $a^{2}+b^{2}=c^{2}$, nên tam giác là tam giác vuông tại góc đối diện cạnh $c$ (cạnh huyền).
+
+---
+
+**Bước 2: Tính diện tích bằng công thức tam giác vuông**  
+
+Trong tam giác vuông, hai cạnh góc vuông là $a$ và $b$, nên diện tích $S$ được tính bởi
+
+\[
+S=\frac{1}{2}\,a\,b
+   =\frac{1}{2}\times 7 \times 24
+   =84.
+\]
+
+---
+
+**Bước 3 (kiểm tra lại bằng công thức Heron)**  
+
+Nửa chu vi  
+
+\[
+s=\frac{a+b+c}{2}= \frac{7+24+25}{2}=28.
+\]
+
+Công thức Heron cho diện tích:
+
+\[
+\begin{aligned}
+S &=\sqrt{s(s-a)(s-b)(s-c)}\\
+  &=\sqrt{28\,(28-7)\,(28-24)\,(28-25)}\\
+  &=\sqrt{28\cdot21\cdot4\cdot3}\\
+  &=\sqrt{7056}=84.
+\end{aligned}
+\]
+
+Hai cách tính đều cho cùng một kết quả, xác nhận tính đúng.
+
+\[
+\boxed{84}
+\]",,False,hard,2219,verified,verified,geometry_triangle_area_heron,"Tam giác có ba cạnh 7, 24, 25 có diện tích 84.",False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""area"", ""target_confidence"": 0.65, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 0.9}"
+3355,groq_norag_geometry_20261221,Level 1,geometry,False,"Tam giác $ABC$ tương tự như tam giác $XYZ$ với cạnh $AB$ có độ dài 4 đơn vị, cạnh $BC$ có độ dài 6 đơn vị và cạnh $XY$ có độ dài 14 đơn vị. Độ dài của cạnh $YZ$ là bao nhiêu?",21,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3362,groq_norag_geometry_20261221,Level 5,geometry,False,Tam giác $ABC$ có $AB=BC=5$ và $AC=6$. Hãy để $E$ là chân của độ cao từ $B$ đến $\overline{AC}$ và để $D$ là chân của độ cao từ $A$ đến $\overline{BC}$. Tính diện tích của tam giác $DEC$.,\frac{108}{25},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3366,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có một tam giác $\triangle ABC$ sao cho $AB = 6,$ $BC = 8,$ và $CA = 10.$ Nếu $AD$ là một phân giác góc sao cho $D$ nằm trên $BC,$ thì tìm giá trị của $AD^2.$",45,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3367,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong sơ đồ, tâm của đường tròn là $O.$ Diện tích của vùng bóng là $20\%$ của diện tích của đường tròn. Giá trị của $x$ là bao nhiêu?",72,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3372,groq_norag_geometry_20261221,Level 5,geometry,False,Có bao nhiêu giá trị của $x$ với $0^\circ \le x < 990^\circ$ thỏa mãn $\sin x = -0.31$?,5,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3375,groq_norag_geometry_20261221,Level 5,geometry,False,"Bát giác $ABCDEFGH$ là đều góc. Biết rằng $AB=1$, $BC=2$, $CD=3$, $DE=4$, và $EF=FG=2$, tính chu vi của bát giác.",20+\sqrt{2},,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3381,groq_norag_geometry_20261221,Level 2,geometry,False,Hai vòng tròn tiếp xúc ngoài nhau mỗi vòng tròn có bán kính 1 đơn vị. Mỗi vòng tròn tiếp xúc với ba cạnh của hình chữ nhật. Tìm diện tích của vùng bóng. Biểu thị câu trả lời của bạn dưới dạng $\pi$.,8-2\pi,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3387,groq_norag_geometry_20261221,Level 3,geometry,False,Tính $\tan 240^\circ$.,\sqrt{3},\tan 240^{\circ}= \sqrt{3},False,False,UNPARSEABLE,unparseable,"{""left"": ""\\tan 240= \\sqrt{3}"", ""right"": ""\\sqrt{3}"", ""left_meta"": {""raw"": ""\\tan 240^{\\circ}= \\sqrt{3}"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""unparseable""}",groq,openai/gpt-oss-120b,False,False,9.03,"Ta cần tính \(\tan 240^{\circ}\).
+
+**Bước 1: Xác định góc phụ (reference angle).**  
+\(240^{\circ}=180^{\circ}+60^{\circ}\).  
+Do đó góc phụ của \(240^{\circ}\) so với trục \(x\) dương là \(60^{\circ}\).
+
+**Bước 2: Xác định vị trí trên mặt tròn đơn vị.**  
+\(240^{\circ}\) nằm trong góc thứ ba (khoảng \((180^{\circ},270^{\circ})\)).  
+Ở góc thứ ba, cả \(\sin\) và \(\cos\) đều âm, nên \(\tan=\dfrac{\sin}{\cos}\) là dương.
+
+**Bước 3: Dùng giá trị của góc phụ.**  
+\[
+\sin 60^{\circ}= \frac{\sqrt{3}}{2},\qquad 
+\cos 60^{\circ}= \frac{1}{2}.
+\]
+
+Vì \(\sin 240^{\circ}=-\sin 60^{\circ}\) và \(\cos 240^{\circ}=-\cos 60^{\circ}\) (định lý về dấu trong các góc thứ ba), ta có  
+
+\[
+\tan 240^{\circ}= \frac{\sin 240^{\circ}}{\cos 240^{\circ}}
+               = \frac{-\sin 60^{\circ}}{-\cos 60^{\circ}}
+               = \frac{\sin 60^{\circ}}{\cos 60^{\circ}}
+               = \tan 60^{\circ}.
+\]
+
+**Bước 4: Thay giá trị \(\tan 60^{\circ}\).**  
+\[
+\tan 60^{\circ}= \frac{\sin 60^{\circ}}{\cos 60^{\circ}}
+               = \frac{\frac{\sqrt{3}}{2}}{\frac{1}{2}}
+               = \sqrt{3}.
+\]
+
+Vì \(\tan 240^{\circ}\) có dấu dương (cùng dấu với \(\tan 60^{\circ}\)), nên  
+
+\[
+\boxed{\tan 240^{\circ}= \sqrt{3}}.
+\]",,False,easy,1458,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 2.1}"
+3397,groq_norag_geometry_20261221,Level 4,geometry,True,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?",\sqrt{34},\sqrt{34},True,True,PASS,exact,"{""left"": ""\\sqrt{34}"", ""right"": ""\\sqrt{34}"", ""left_meta"": {""raw"": ""\\sqrt{34}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{34}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,172.16,"**Bước 1. Đặt hệ tọa độ thích hợp**  
+
+Ta đặt đoạn thẳng \(AB\) làm trục \(x\) và chọn các mặt phẳng sao cho  
+
+* mặt phẳng của hình vuông \(ABCD\) là mặt phẳng \(xy\) (gọi là \(\alpha\));  
+* mặt phẳng của tam giác \(PAB\) là mặt phẳng \(xz\) (gọi là \(\beta\)).  
+
+Hai mặt phẳng \(\alpha\) và \(\beta\) vuông góc và giao nhau trên trục \(x\) (đúng với giả thiết “\(AB\) chung cho hai mặt phẳng và hai mặt phẳng vuông góc”).
+
+Ta đặt các điểm:
+\[
+A(0,0,0),\qquad B(5,0,0)\quad (\text{vì }AB=5).
+\]
+
+Vì \(ABCD\) là hình vuông nằm trong \(\alpha\), nên
+\[
+D(0,5,0),\qquad C(5,5,0).
+\]
+
+Tam giác \(PAB\) nằm trong \(\beta\), do đó \(P\) có tọa độ dạng \((x,0,z)\) (tức là \(y=0\)).  
+Gọi \(P(x,0,z)\).
+
+---
+
+**Bước 2. Dùng công thức khoảng cách để xác định \(x\) và \(z\)**  
+
+Khoảng cách trong không gian ba chiều:
+\[
+|PQ|=\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2+(z_Q-z_P)^2}.
+\]
+
+Ta có
+\[
+PA=3\Longrightarrow x^{2}+z^{2}=3^{2}=9, \tag{1}
+\]
+\[
+PB=4\Longrightarrow (x-5)^{2}+z^{2}=4^{2}=16. \tag{2}
+\]
+
+Trừ (2) – (1):
+\[
+(x-5)^{2}-x^{2}=16-9\;\Longrightarrow\; -10x+25=7\;\Longrightarrow\; x=\frac{18}{10}=\frac{9}{5}.
+\]
+
+Thế \(x=\dfrac{9}{5}\) vào (1) để tìm \(z\):
+\[
+\left(\frac{9}{5}\right)^{2}+z^{2}=9
+\Longrightarrow z^{2}=9-\frac{81}{25}
+=\frac{225-81}{25}
+=\frac{144}{25}
+\Longrightarrow z=\pm\frac{12}{5}.
+\]
+
+Vì chỉ cần độ dài, nên lấy \(|z|=\dfrac{12}{5}\).  
+Vậy
+\[
+P\Bigl(\frac{9}{5},\,0,\,\frac{12}{5}\Bigr).
+\]
+
+---
+
+**Bước 3. Tính độ dài \(PD\)**  
+
+\[
+PD^{2}= \bigl(x-0\bigr)^{2}+\bigl(0-5\bigr)^{2}+\bigl(z-0\bigr)^{2}
+= x^{2}+5^{2}+z^{2}.
+\]
+
+Ta đã biết \(x^{2}+z^{2}=9\) (từ (1)), do đó
+\[
+PD^{2}=9+25=34\quad\Longrightarrow\quad PD=\sqrt{34}.
+\]
+
+---
+
+\[
+\boxed{\sqrt{34}}
+\]",,False,hard,3426,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": ""length"", ""target_confidence"": 0.75, ""solver_eligible"": true, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Chua co solver phu hop cho requested target nay."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""solver_unsupported"", ""elapsed_ms"": 4.3}"
+3407,groq_norag_geometry_20261221,Level 4,geometry,True,"Hình thoi $ABCD$ tương tự với hình thoi $BFDE$. Diện tích của hình thoi $ABCD$ là 24, và $\angle BAD=60^\circ$. Diện tích của hình thoi $BFDE$ là bao nhiêu?",8,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3416,groq_norag_geometry_20261221,Level 3,geometry,False,Một ngũ giác đều được quay ngược chiều kim đồng hồ quanh tâm của nó. Số độ tối thiểu nó phải được quay cho đến khi nó trùng với vị trí ban đầu của nó là bao nhiêu?,72,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3418,groq_norag_geometry_20261221,Level 5,geometry,False,"Các cạnh của một tam giác có diện tích dương có độ dài 4, 6 và $x$. Các cạnh của một tam giác thứ hai có diện tích dương có độ dài 4, 6 và $y$. Số dương nhỏ nhất nào là $\textbf{không}$ phải là một giá trị có thể của $|x-y|$?",8,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3419,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. 
+
+ 
+
+Diện tích của nửa hình tròn có tâm $K$ là bao nhiêu?",1250\pi,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3422,groq_norag_geometry_20261221,Level 2,geometry,True,"Ba tam giác cân đồng dạng $DAO,$ $AOB,$ và $OBC$ có $AD=AO=OB=BC=10$ và $AB=DO=OC=12.$ Những tam giác này được sắp xếp để tạo thành hình thang $ABCD,$ như được hiển thị. Điểm $P$ nằm trên cạnh $AB$ sao cho $OP$ vuông góc với $AB.$ Độ dài của $OP$ là bao nhiêu?",8,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.01,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3425,groq_norag_geometry_20261221,Level 2,geometry,False,Mean của các biện pháp của ba góc ngoài của một tam giác là gì nếu hai trong số các góc trong có các biện pháp của 63 và 78 độ?,120^\circ,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}
+3434,groq_norag_geometry_20261221,Level 4,geometry,False,"Nếu độ đo弧 của một đường tròn tăng lên $20\%$ và bán kính của đường tròn tăng lên $25\%$, thì độ dài của弧 tăng lên bao nhiêu phần trăm?",50,,False,False,UNPARSEABLE,runtime_error,,,,False,False,0.0,,Tất cả provider đều thất bại. groq: hết quota ngày (client-side),False,,0,,,,,False,{}

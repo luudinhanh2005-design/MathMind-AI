@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MathMind AI</string>
+    <string name="title_activity_main">MathMind AI</string>
+    <string name="package_name">com.mathmind.ai</string>
+    <string name="custom_url_scheme">com.mathmind.ai</string>
+</resources>

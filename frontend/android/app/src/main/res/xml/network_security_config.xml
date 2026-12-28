@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CHỈ dùng cho giai đoạn backend chạy trên máy tính trong LAN (http://<IP-PC>:8000).
+  Khi backend đã có HTTPS, xoá file này và bỏ android:usesCleartextTraffic /
+  android:networkSecurityConfig trong AndroidManifest.xml.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

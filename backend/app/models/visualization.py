@@ -26,3 +26,18 @@ class Visualization(Base):
     updated_at: Mapped[datetime | None] = mapped_column(
         DateTime, default=None, onupdate=datetime.utcnow
     )
+
+
+class VisualizationEvent(Base):
+    """Lượt tương tác của học sinh với hình (view/save/param_change)."""
+
+    __tablename__ = "visualization_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), index=True, nullable=True
+    )
+    visualization_id: Mapped[int | None] = mapped_column(Integer, index=True, nullable=True)
+    event_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    detail: Mapped[str] = mapped_column(String(200), default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

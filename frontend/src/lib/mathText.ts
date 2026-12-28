@@ -24,7 +24,7 @@ const INLINE_SPLIT = /(\$[^$\n]*\$|\\\([\s\S]*?\\\))/g;
 
 /** Lệnh LaTeX đứng lẻ ngoài $...$ (do OCR/VLM trả về) vẫn được render bằng KaTeX. */
 const BARE_INLINE_LATEX =
-  /(\\frac\s*\{[^{}]*\}\s*\{[^{}]*\}|\\sqrt\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}|[A-Za-z0-9)]\s*\^\s*\{[^{}]+\})/g;
+  /(\\frac\s*\{[^{}]*\}\s*\{[^{}]*\}|\\dfrac\s*\{[^{}]*\}\s*\{[^{}]*\}|\\sqrt\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}|\\boxed\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[A-Za-z0-9)]+\s*\^\s*(?:\{[^{}]+\}|[0-9A-Za-z]+))/g;
 
 const ENV_BEGIN = /\\begin\{[a-zA-Z0-9*]+\}/g;
 const ENV_END = /\\end\{[a-zA-Z0-9*]+\}/g;

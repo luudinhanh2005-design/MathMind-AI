@@ -193,9 +193,10 @@ export function LessonReader({ lesson, onCompleted }: Props) {
                   <div className="mt-2 text-sm text-slate-600 dark:text-slate-300 space-y-1">
                     <MathText text={example.solution} />
                     {example.answer && (
-                      <p className="font-medium text-slate-800 dark:text-slate-100">
-                        Đáp án: {example.answer}
-                      </p>
+                      <div className="flex flex-wrap items-baseline gap-1 font-medium text-slate-800 dark:text-slate-100">
+                        <span>Đáp án:</span>
+                        <MathText text={example.answer} />
+                      </div>
                     )}
                   </div>
                 </details>

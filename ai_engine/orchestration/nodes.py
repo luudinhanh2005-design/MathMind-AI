@@ -54,6 +54,31 @@ def _verification_dict(payload: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def _boxed_answer_latex(answer: str) -> str:
+    """Chuyển đáp án math tool (kiểu SymPy ``sqrt(5)/2 + 7/2``) sang LaTeX.
+
+    Nếu không parse được (đáp án chữ, khoảng, hệ phương trình...) thì giữ
+    nguyên đáp án gốc để KaTeX vẫn hiển thị được.
+    """
+
+    text = str(answer or "").strip()
+    if not text:
+        return ""
+    try:
+        import sympy as sp
+
+        from math_constraints.parser import parse_expression
+
+        expr = parse_expression(text)
+        if expr is not None and not getattr(expr, "free_symbols", set()):
+            latex = sp.latex(expr)
+            if latex:
+                return latex
+    except Exception:  # noqa: BLE001 - lỗi parse thì dùng đáp án gốc
+        pass
+    return text
+
+
 def _total_latency_ms(timings: dict[str, Any]) -> float:
     """Ưu tiên total_ms; tránh cộng dồn các stage chồng lấn."""
     total = timings.get("total_ms")
@@ -658,10 +683,11 @@ class Nodes:
             tool = state.get("tool_result") or {}
             steps = tool.get("steps") or []
             answer_text = "\n".join(str(step) for step in steps)
+            boxed = _boxed_answer_latex(str(tool.get("answer", "")))
             if answer_text:
-                answer_text += f"\n\nĐáp án: \\boxed{{{tool.get('answer')}}}"
+                answer_text += f"\n\nĐáp án: \\boxed{{{boxed}}}"
             else:
-                answer_text = f"Đáp án: \\boxed{{{tool.get('answer')}}}"
+                answer_text = f"Đáp án: \\boxed{{{boxed}}}"
             payload = {
                 "answer": answer_text,
                 "final_answer": str(tool.get("answer", "")),
@@ -737,12 +763,7 @@ class Nodes:
                 result = verify_answer(
                     state["question"], solution_text, final_answer
                 )
-                verification = {
-                    "status": result.status,
-                    "method": result.method,
-                    "detail": result.detail,
-                    "retried": result.retried,
-                }
+                verification = result.to_dict()
                 payload["verification"] = verification
             except Exception as error:  # noqa: BLE001
                 logger.warning("verify failed: %s", type(error).__name__)

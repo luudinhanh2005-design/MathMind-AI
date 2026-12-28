@@ -23,6 +23,7 @@ import type {
 } from "../types/visualization";
 import { markerColorFor } from "../types/visualization";
 import {
+  activeMilestones,
   normalizeMathjsExpression,
   parameterScope,
   type ParameterValues,
@@ -43,12 +44,15 @@ function roundCoord(value: number, digits = 5): number {
   return Math.round(value * factor) / factor;
 }
 
+type NormalizedFunction = (value: number) => number | null;
+
 function sampleExplicitLocal(
   expression: VizExpression,
   scope: ParameterValues,
-  viewport: VisualizationSpec["viewport"]
+  viewport: VisualizationSpec["viewport"],
+  providedFn?: NormalizedFunction | null
 ): VizSegments {
-  const fn = makeNormalizedFunction(expression.expression, scope, "x");
+  const fn = providedFn ?? makeNormalizedFunction(expression.expression, scope, "x");
   if (!fn) return [];
   let [xmin, xmax] = viewport.x;
   if (expression.domain) {
@@ -61,7 +65,7 @@ function sampleExplicitLocal(
   const segments: [number, number][][] = [];
   let current: [number, number][] = [];
   let previous: [number, number] | null = null;
-  const count = 240;
+  const count = 160;
   for (let index = 0; index <= count; index += 1) {
     const x = xmin + ((xmax - xmin) * index) / count;
     const y = fn(x);
@@ -101,7 +105,7 @@ function sampleParametricLocal(
   const segments: [number, number][][] = [];
   let current: [number, number][] = [];
   let previous: [number, number] | null = null;
-  const count = 240;
+  const count = 160;
   for (let index = 0; index <= count; index += 1) {
     const t = tMin + ((tMax - tMin) * index) / count;
     const x = fx(t);
@@ -248,14 +252,15 @@ function implicitSegmentsLocal(
 export function sampleExpressionLocal(
   expression: VizExpression,
   scope: ParameterValues,
-  viewport: VisualizationSpec["viewport"]
+  viewport: VisualizationSpec["viewport"],
+  providedFn?: NormalizedFunction | null
 ): VizSegments {
   if (!expression.visible) return [];
   try {
     switch (expression.kind) {
       case "explicit":
       case "inequality":
-        return sampleExplicitLocal(expression, scope, viewport);
+        return sampleExplicitLocal(expression, scope, viewport, providedFn);
       case "parametric": {
         const fx = makeNormalizedFunction(expression.x_expression || expression.expression, scope, "t");
         const fy = makeNormalizedFunction(expression.y_expression, scope, "t");
@@ -299,14 +304,15 @@ function isQuadraticLike(expression: string): boolean {
 export function analyzeExplicitLocal(
   expression: VizExpression,
   scope: ParameterValues,
-  viewport: VisualizationSpec["viewport"]
+  viewport: VisualizationSpec["viewport"],
+  providedFn?: NormalizedFunction | null
 ): VizMarker[] {
-  const fn = makeNormalizedFunction(expression.expression, scope, "x");
+  const fn = providedFn ?? makeNormalizedFunction(expression.expression, scope, "x");
   if (!fn) return [];
   const [xmin, xmax] = viewport.x;
   const markers: VizMarker[] = [];
 
-  for (const root of findRoots(fn, xmin, xmax, 600)) {
+  for (const root of findRoots(fn, xmin, xmax, 160)) {
     const x = roundCoord(root);
     markers.push({
       x,
@@ -317,7 +323,7 @@ export function analyzeExplicitLocal(
     });
   }
 
-  const extrema = findExtrema(fn, xmin, xmax, 380);
+  const extrema = findExtrema(fn, xmin, xmax, 100);
   const quadratic = isQuadraticLike(expression.expression);
   const seenExtrema: number[] = [];
   for (const item of extrema) {
@@ -382,9 +388,24 @@ export function evaluateVisualizationLocally(
   const scope = parameterScope(spec, overrides);
   const samples: Record<string, VizSegments> = {};
   const expressions = (spec.expressions ?? []).filter((expr) => expr.visible);
+  // Biên dịch mỗi biểu thức explicit đúng một lần cho cả vẽ mẫu, marker và giao điểm.
+  const compiledExplicit = new Map<string, NormalizedFunction | null>();
+  for (const expression of expressions) {
+    if (expression.kind === "explicit" || expression.kind === "inequality") {
+      compiledExplicit.set(
+        expression.id,
+        makeNormalizedFunction(expression.expression, scope, "x")
+      );
+    }
+  }
   if (includeSamples) {
     for (const expression of expressions) {
-      samples[expression.id] = sampleExpressionLocal(expression, scope, spec.viewport);
+      samples[expression.id] = sampleExpressionLocal(
+        expression,
+        scope,
+        spec.viewport,
+        compiledExplicit.get(expression.id)
+      );
     }
   }
 
@@ -393,21 +414,32 @@ export function evaluateVisualizationLocally(
     (expr) => expr.kind === "explicit" || expr.kind === "inequality"
   );
   if (explicitVisible.length > 0) {
-    computed.push(...analyzeExplicitLocal(explicitVisible[0], scope, spec.viewport));
+    computed.push(
+      ...analyzeExplicitLocal(
+        explicitVisible[0],
+        scope,
+        spec.viewport,
+        compiledExplicit.get(explicitVisible[0].id)
+      )
+    );
   }
   // Giao điểm giữa hàm explicit đầu tiên và các hàm explicit còn lại.
   if (explicitVisible.length > 1) {
-    const first = makeNormalizedFunction(explicitVisible[0].expression, scope, "x");
+    const first =
+      compiledExplicit.get(explicitVisible[0].id) ??
+      makeNormalizedFunction(explicitVisible[0].expression, scope, "x");
     if (first) {
       for (const other of explicitVisible.slice(1)) {
-        const second = makeNormalizedFunction(other.expression, scope, "x");
+        const second =
+          compiledExplicit.get(other.id) ??
+          makeNormalizedFunction(other.expression, scope, "x");
         if (!second) continue;
         const roots = findIntersections(
           first,
           second,
           spec.viewport.x[0],
           spec.viewport.x[1],
-          500
+          160
         );
         for (const root of roots) {
           const y = first(root);
@@ -424,10 +456,39 @@ export function evaluateVisualizationLocally(
       }
     }
   }
+  // Marker phát sáng của mốc tham số đang hoạt động (Δ = 0, tiếp xúc...).
+  const milestoneMarkers: VizMarker[] = [];
+  for (const milestone of activeMilestones(spec, scope)) {
+    if (
+      typeof milestone.x !== "number" ||
+      typeof milestone.y !== "number" ||
+      !Number.isFinite(milestone.x) ||
+      !Number.isFinite(milestone.y)
+    ) {
+      continue;
+    }
+    milestoneMarkers.push({
+      x: milestone.x,
+      y: milestone.y,
+      label: milestone.label || `${milestone.name} = ${milestone.value}`,
+      kind: "milestone",
+      color: milestone.color || "#f59e0b",
+      step_id: "param-milestone",
+      highlight: true,
+      note: milestone.note,
+    });
+  }
   // Giữ marker tùy chỉnh từ spec (ví dụ marker đã gắn step_id).
   const keepFromSpec = (spec.markers ?? []).filter(
-    (marker) => marker.step_id || (!["root", "vertex", "intercept", "intersection", "max", "min"].includes(marker.kind))
+    (marker) =>
+      marker.step_id ||
+      marker.highlight ||
+      marker.kind === "milestone" ||
+      (!["root", "vertex", "intercept", "intersection", "max", "min"].includes(marker.kind))
   );
-  return { samples, markers: dedupeMarkers([...computed, ...keepFromSpec]) };
+  return {
+    samples,
+    markers: dedupeMarkers([...computed, ...milestoneMarkers, ...keepFromSpec]),
+  };
 }
 

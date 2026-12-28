@@ -109,6 +109,12 @@ from .pre_solve import check_pre_solve
 from .roots import check_roots, check_roots_report
 from .completeness import check_missing_roots, is_cmp_enabled
 from .pipeline import evaluate_answer, is_pipeline_enabled
+from .checklist import (
+    build_checklist,
+    ensure_verification_checklist,
+    extract_roots_from_answer,
+    parameter_boundary_items,
+)
 from .answer_extractor import (
     extract_boxed_contents,
     needs_extraction,
@@ -274,6 +280,10 @@ __all__ = [
     "is_cmp_enabled",
     "evaluate_answer",
     "is_pipeline_enabled",
+    "build_checklist",
+    "ensure_verification_checklist",
+    "extract_roots_from_answer",
+    "parameter_boundary_items",
     # Step-by-step verifier + LLM output extractor + self-correction.
     "check_solution_steps",
     "split_solution_steps",

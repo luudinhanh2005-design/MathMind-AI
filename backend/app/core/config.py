@@ -133,6 +133,19 @@ MAX_CONTEXT_CHARS_HARD = int(os.getenv("MAX_CONTEXT_CHARS_HARD", "900"))
 # Security
 # ---------------------------------------------------------------------------
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development").strip().lower()
+
+# --- Gửi email (quên mật khẩu) qua SMTP ---
+# Ví dụ Gmail: SMTP_HOST=smtp.gmail.com, SMTP_PORT=587, SMTP_USER=<email>,
+# SMTP_PASSWORD=<mật khẩu ứng dụng 16 ký tự>, SMTP_FROM=<email>.
+SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "").strip()
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM = os.getenv("SMTP_FROM", "").strip()
+SMTP_USE_TLS = os.getenv("SMTP_USE_TLS", "1").strip().lower() not in {"0", "false", "no"}
+SMTP_USE_SSL = os.getenv("SMTP_USE_SSL", "0").strip().lower() in {"1", "true", "yes"}
+# URL trang frontend để tạo liên kết đặt lại mật khẩu trong email.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").strip().rstrip("/")
 SECRET_KEY = os.getenv("SECRET_KEY", "mathmind-dev-secret-key-change-in-production")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))

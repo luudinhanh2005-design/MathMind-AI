@@ -1,0 +1,366 @@
+{
+  "version": 2,
+  "max_score": 10,
+  "default_points": 0.25,
+  "grades": {
+    "lop10": "Vào 10",
+    "thpt": "Tốt nghiệp THPT"
+  },
+  "source": {
+    "title": "QUY ĐỊNH TRỪ ĐIỂM CHUYÊN MÔN & TRÌNH BÀY BÀI TỰ LUẬN MÔN TOÁN",
+    "basis": "Tổng hợp chuẩn hóa từ Hướng dẫn chấm thi Học kỳ và Tuyển sinh vào lớp 10 của Sở GD&ĐT TP.HCM, Hà Nội theo Chương trình GDPT 2018",
+    "provided_by": "Người dùng cung cấp ngày 22/12/2026",
+    "note": "Văn bản do người dùng cung cấp, chưa đối chiếu số hiệu văn bản gốc; giáo viên Toán cần duyệt trước khi dùng chính thức."
+  },
+  "scoring_note": "Mỗi lỗi máy tự kiểm tra được trừ 0,25 điểm trên tổng điểm 10, làm tròn tổng điểm đến 0,25; phần chưa tự kiểm tra được ghi vào manual_rules để giáo viên xem, không tự trừ điểm. Khi có lỗi biến đổi ở bước trên, hệ thống không trừ thêm lỗi kết luận/kết quả phía dưới (quy tắc 'sai trên, dưới bỏ'). Hệ thống chưa chấm theo barem điểm từng ý của đề.",
+  "rules": [
+    {
+      "code": "thieu_dieu_kien_xac_dinh",
+      "label": "Không đặt hoặc đặt thiếu điều kiện xác định",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Căn thức & rút gọn biểu thức; Phương trình & bất phương trình",
+      "source_ref": "Phần 2 – mục 1 và mục 2 (ĐKXĐ)",
+      "rule_ids": ["DOM-01", "DOM-02", "DOM-03", "DOM-04"],
+      "auto": true,
+      "fix": "Ghi điều kiện xác định đầy đủ trước khi biến đổi: biểu thức dưới căn bậc chẵn phải ≥ 0, mẫu thức phải ≠ 0, biểu thức trong lôgarit phải > 0, tan/cot phải có nghĩa."
+    },
+    {
+      "code": "nghiem_ngoai_lai",
+      "label": "Quên đối chiếu điều kiện xác định để nhận/loại nghiệm",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Căn thức & rút gọn biểu thức; Phương trình & bất phương trình",
+      "source_ref": "Phần 2 – mục 1 (câu phụ tìm x) và mục 2 (phương trình, bất phương trình)",
+      "rule_ids": ["EXO-01", "EXO-03", "DOM-01", "DOM-02"],
+      "auto": true,
+      "fix": "Thay từng giá trị tìm được vào điều kiện xác định và phương trình gốc; loại nghiệm không thỏa rồi mới kết luận."
+    },
+    {
+      "code": "quen_truong_hop_a_bang_0",
+      "label": "Quên xét trường hợp hệ số a = 0 ở phương trình bậc hai có tham số",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình bậc hai & Hệ thức Vi-ét",
+      "source_ref": "Phần 2 – mục 3 (phương trình bậc hai có tham số)",
+      "rule_ids": ["ALG-01"],
+      "auto": true,
+      "fix": "Khi hệ số bậc hai chứa tham số m, xét riêng trường hợp a = 0 (phương trình trở thành bậc nhất hoặc vô nghiệm/đúng mọi x) trước khi dùng công thức nghiệm và Δ."
+    },
+    {
+      "code": "ket_luan_thieu_nghiem",
+      "label": "Kết luận thiếu nghiệm",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình & bất phương trình",
+      "source_ref": "Phần 2 – mục 2 (chia hai vế làm mất nghiệm); đối chiếu đáp án chuẩn SymPy",
+      "rule_ids": ["CMP-01"],
+      "auto": true,
+      "fix": "Kiểm tra lại số nghiệm: phương trình bậc hai có Δ > 0 cho đủ hai nghiệm; không bỏ nghiệm khi chia hai vế cho biểu thức chứa ẩn."
+    },
+    {
+      "code": "ket_qua_sai",
+      "label": "Kết quả cuối chưa đúng",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình & bất phương trình",
+      "source_ref": "Bổ sung của hệ thống: đối chiếu kết quả với đáp án SymPy",
+      "rule_ids": ["EXO-01"],
+      "auto": true,
+      "fix": "Thay ngược kết quả vào phương trình gốc để kiểm tra; đối chiếu với đáp án do SymPy giải và sửa lại phép tính sai dấu."
+    },
+    {
+      "code": "buoc_bien_doi_sai",
+      "label": "Biến đổi giữa các bước không tương đương",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "nguyen_tac_chung",
+      "topic": "Sai trên, dưới bỏ; biến đổi phương trình",
+      "source_ref": "Phần 1 – quy tắc 1 (Sai trên, dưới bỏ)",
+      "rule_ids": ["STEP-01", "STEP-02", "STEP-03", "STEP-04"],
+      "auto": true,
+      "fix": "Xem lại phép biến đổi giữa hai bước: có thể sai dấu, chia cho biểu thức có thể bằng 0 hoặc bình phương hai vế làm xuất hiện nghiệm ngoại lai. Sửa từ bước sai trước."
+    },
+    {
+      "code": "ket_qua_khong_hop_le",
+      "label": "Kết quả không hợp lệ theo điều kiện đề bài",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "dai_so_giai_tich",
+      "topic": "Giải bài toán bằng cách lập phương trình; Toán thực tế; Hình học",
+      "source_ref": "Phần 2 – mục 5 (đối chiếu điều kiện của ẩn); Phần 3 – mục 3 (đơn vị, điều kiện thực tế)",
+      "rule_ids": ["DOM-05", "DOM-06", "DOM-07", "DOM-08", "DOM-09", "DOM-10", "DOM-11", "EXO-02"],
+      "auto": true,
+      "fix": "Đọc lại điều kiện đề bài (khoảng giá trị, đơn vị, đại lượng dương, số nguyên...) rồi kiểm tra kết quả cuối có thỏa các điều kiện đó không."
+    }
+  ],
+  "manual_rules": [
+    {
+      "code": "sai_tren_duoi_bo",
+      "group": "nguyen_tac_chung",
+      "topic": "Nguyên tắc chung",
+      "label": "Sai trên, dưới bỏ",
+      "penalty": "Gạch ngang từ chỗ sai; không chấm toàn bộ phần lập luận và đáp số phía dưới (kể cả khi kết quả cuối trùng khớp)",
+      "source_ref": "Phần 1 – quy tắc 1",
+      "auto_mode": "may_mot_phan",
+      "fix": "Sửa bước sai bản chất ở trên trước; các bước dưới chỉ được chấm lại sau khi bước trên đúng.",
+      "note": "Máy đã bỏ trừ thêm lỗi kết luận/kết quả phía dưới khi phát hiện lỗi biến đổi bước trên; việc cho 0 điểm phần sau theo barem cần giáo viên xem."
+    },
+    {
+      "code": "chia_nho_thang_diem",
+      "group": "nguyen_tac_chung",
+      "topic": "Nguyên tắc chung",
+      "label": "Chia nhỏ thang điểm đến đơn vị 0,25 điểm",
+      "penalty": "Thiếu ý nào trừ trực tiếp 0,25 điểm của ý đó; không làm tròn điểm thành phần, chỉ làm tròn tổng điểm toàn bài theo quy chế từng kỳ thi",
+      "source_ref": "Phần 1 – quy tắc 2",
+      "auto_mode": "may_mot_phan",
+      "fix": "Chấm đủ từng ý trong barem, mỗi ý 0,25 điểm.",
+      "note": "Máy trừ 0,25 điểm cho mỗi lỗi phát hiện được trên tổng điểm 10; chưa chấm theo barem từng ý/câu của đề."
+    },
+    {
+      "code": "kien_thuc_ngoai_sgk",
+      "group": "nguyen_tac_chung",
+      "topic": "Nguyên tắc chung",
+      "label": "Sử dụng kiến thức, định lý, bổ đề ngoài SGK",
+      "penalty": "Bắt buộc chứng minh lại bổ đề mới được tính điểm tối đa; áp dụng thẳng thì không tính điểm bước đó",
+      "source_ref": "Phần 1 – quy tắc 3",
+      "auto_mode": "giao_vien",
+      "fix": "Chứng minh lại bổ đề/định lý ngoài chương trình trước khi dùng, hoặc dùng cách giải trong SGK.",
+      "note": "Ví dụ: định lý Menelaus, Ceva, bất đẳng thức Cauchy/Bunyakovsky dạng mở rộng."
+    },
+    {
+      "code": "viet_tat_ky_hieu",
+      "group": "nguyen_tac_chung",
+      "topic": "Nguyên tắc chung",
+      "label": "Viết tắt hoặc dùng ký hiệu không chuẩn SGK",
+      "penalty": "Tùy mức độ thống nhất của hội đồng chấm, thường trừ 0,25 điểm toàn bài nếu lạm dụng gây tối nghĩa",
+      "source_ref": "Phần 1 – quy tắc 4",
+      "auto_mode": "giao_vien",
+      "fix": "Viết đủ hoặc quy ước trước các chữ viết tắt như PT, HPT, ĐKXĐ, CM, GT, KL...",
+      "note": "Máy không tự chấm lỗi trình bày này."
+    },
+    {
+      "code": "khai_phuong_thieu_gia_tri_tuyet_doi",
+      "group": "dai_so_giai_tich",
+      "topic": "Căn thức & rút gọn biểu thức",
+      "label": "Khai phương/đưa thừa số ra ngoài căn quên dấu giá trị tuyệt đối",
+      "penalty": "Trừ 0,25 điểm cho bước biến đổi đó; nếu làm sai kết quả cuối cùng thì mất điểm phần sau",
+      "source_ref": "Phần 2 – mục 1",
+      "auto_mode": "giao_vien",
+      "fix": "Viết √(A²) = |A| rồi mới xét dấu A để bỏ dấu giá trị tuyệt đối.",
+      "note": "Ví dụ lỗi: viết thẳng √(A²) = A khi chưa xét dấu A."
+    },
+    {
+      "code": "khu_mau_khong_dkxd",
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình & bất phương trình",
+      "label": "Quy đồng khử mẫu phương trình chứa ẩn ở mẫu mà không đặt ĐKXĐ và không dùng dấu suy ra",
+      "penalty": "0 điểm phần giải phương trình từ bước khử mẫu trở đi",
+      "source_ref": "Phần 2 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Đặt ĐKXĐ của mẫu thức trước khi quy đồng; dùng dấu ⇒ khi biến đổi hệ quả.",
+      "note": "Máy có bắt lỗi thiếu ĐKXĐ (trừ 0,25 điểm) nhưng chưa tự cho 0 điểm từ bước khử mẫu."
+    },
+    {
+      "code": "chia_hai_ve_bieu_thuc_chua_an",
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình & bất phương trình",
+      "label": "Chia hai vế cho biểu thức chứa ẩn mà chưa xét dấu hoặc trường hợp bằng 0",
+      "penalty": "0 điểm từ bước chia trở đi (do làm mất nghiệm hoặc sai chiều bất đẳng thức)",
+      "source_ref": "Phần 2 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Xét riêng trường hợp biểu thức bằng 0 và chứng minh biểu thức luôn dương/âm trước khi chia.",
+      "note": "Máy có thể bắt thiếu nghiệm hoặc sai chiều ở kết quả nhưng chưa tự cho 0 điểm từ bước chia."
+    },
+    {
+      "code": "thieu_ket_luan_bat_phuong_trinh",
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình & bất phương trình",
+      "label": "Giải bất phương trình xong thiếu kết luận tập nghiệm hoặc kết luận sai ký hiệu khoảng/đoạn",
+      "penalty": "Trừ 0,25 điểm bước kết luận",
+      "source_ref": "Phần 2 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Kết luận tập nghiệm bằng ký hiệu khoảng/đoạn đúng và ghi rõ tập nghiệm S.",
+      "note": "Máy chưa tự chấm lỗi thiếu hoặc sai ký hiệu tập nghiệm."
+    },
+    {
+      "code": "vieta_thieu_dieu_kien_co_nghiem",
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình bậc hai & Hệ thức Vi-ét",
+      "label": "Áp dụng Vi-ét khi chưa tìm điều kiện để phương trình có nghiệm",
+      "penalty": "Trừ 0,25 điểm (hoặc không chấm phần Vi-ét nếu đề yêu cầu tìm tham số m có điều kiện nghiệm)",
+      "source_ref": "Phần 2 – mục 3",
+      "auto_mode": "giao_vien",
+      "fix": "Tìm điều kiện Δ ≥ 0 hoặc Δ' ≥ 0 trước khi dùng x₁ + x₂ = −b/a và x₁x₂ = c/a.",
+      "note": "Máy chưa tự chấm điều kiện có nghiệm trước khi dùng Vi-ét."
+    },
+    {
+      "code": "khong_doi_chieu_dieu_kien_m",
+      "group": "dai_so_giai_tich",
+      "topic": "Phương trình bậc hai & Hệ thức Vi-ét",
+      "label": "Tìm được tham số m nhưng không đối chiếu lại với điều kiện Δ ≥ 0 và điều kiện phụ",
+      "penalty": "Trừ 0,25 điểm bước đối chiếu và kết luận",
+      "source_ref": "Phần 2 – mục 3",
+      "auto_mode": "giao_vien",
+      "fix": "Sau khi tìm m, đối chiếu lại Δ ≥ 0 và điều kiện phụ của đề (ví dụ x₁, x₂ ≠ 0) rồi mới kết luận.",
+      "note": "Ví dụ lỗi: tìm được m nhưng không kiểm tra lại x₁, x₂ ≠ 0."
+    },
+    {
+      "code": "bang_gia_tri_parabol",
+      "group": "dai_so_giai_tich",
+      "topic": "Hàm số & đồ thị (P): y = ax² và (d): y = ax + b",
+      "label": "Bảng giá trị Parabol thiếu đỉnh (0; 0) hoặc ít hơn 5 điểm đặc trưng đối xứng qua trục tung",
+      "penalty": "Trừ 0,25 điểm phần bảng giá trị",
+      "source_ref": "Phần 2 – mục 4",
+      "auto_mode": "giao_vien",
+      "fix": "Lập bảng giá trị có đỉnh (0; 0) và ít nhất 5 điểm đặc trưng đối xứng qua Oy."
+    },
+    {
+      "code": "ve_do_thi_parabol_sai",
+      "group": "dai_so_giai_tich",
+      "topic": "Hàm số & đồ thị (P): y = ax² và (d): y = ax + b",
+      "label": "Vẽ đồ thị Parabol bị nhọn đáy, nối bằng thước thẳng, không đối xứng hoặc thiếu tên trục/gốc tọa độ",
+      "penalty": "Thiếu tên trục/gốc tọa độ: trừ 0,25 điểm; vẽ sai dạng đường cong Parabol: 0 điểm phần vẽ",
+      "source_ref": "Phần 2 – mục 4",
+      "auto_mode": "giao_vien",
+      "fix": "Vẽ đường cong trơn đối xứng qua Oy, ghi tên trục Ox, Oy và gốc tọa độ O."
+    },
+    {
+      "code": "giao_diem_thieu_tung_do",
+      "group": "dai_so_giai_tich",
+      "topic": "Hàm số & đồ thị (P): y = ax² và (d): y = ax + b",
+      "label": "Tìm tọa độ giao điểm chỉ tìm hoành độ, quên tìm tung độ và thiếu kết luận (x; y)",
+      "penalty": "Trừ 0,25 điểm bước kết luận giao điểm",
+      "source_ref": "Phần 2 – mục 4",
+      "auto_mode": "giao_vien",
+      "fix": "Sau khi tìm x, thay ngược vào (P) hoặc (d) để tìm y rồi kết luận tọa độ giao điểm (x; y)."
+    },
+    {
+      "code": "goi_an_thieu_dieu_kien",
+      "group": "dai_so_giai_tich",
+      "topic": "Giải bài toán bằng cách lập phương trình/hệ phương trình & Toán thực tế",
+      "label": "Gọi ẩn thiếu đơn vị tính hoặc thiếu điều kiện của ẩn",
+      "penalty": "Trừ 0,25 điểm ngay tại bước gọi ẩn",
+      "source_ref": "Phần 2 – mục 5",
+      "auto_mode": "giao_vien",
+      "fix": "Ghi rõ đơn vị và điều kiện của ẩn: số người, số xe thuộc ℕ*; vận tốc, thời gian > 0; chữ số thuộc {0, 1, ..., 9}.",
+      "note": "Máy có thể bắt kết quả không hợp lệ theo đại lượng (ket_qua_khong_hop_le) nhưng chưa chấm bước gọi ẩn."
+    },
+    {
+      "code": "thieu_don_vi_hoac_lam_tron_sai",
+      "group": "dai_so_giai_tich",
+      "topic": "Giải bài toán bằng cách lập phương trình/hệ phương trình & Toán thực tế",
+      "label": "Quên đổi đơn vị theo câu hỏi, thiếu đơn vị ở đáp số hoặc làm tròn sai quy tắc",
+      "penalty": "Trừ 0,25 điểm ở bước kết luận cuối cùng",
+      "source_ref": "Phần 2 – mục 5",
+      "auto_mode": "giao_vien",
+      "fix": "Đổi đúng đơn vị đề hỏi, ghi đơn vị ở đáp số và làm tròn đúng số chữ số thập phân đề yêu cầu."
+    },
+    {
+      "code": "xac_suat_thieu_khong_gian_mau",
+      "group": "dai_so_giai_tich",
+      "topic": "Thống kê & Xác suất",
+      "label": "Tính xác suất nhưng không mô tả không gian mẫu Ω, chưa nêu tính đồng khả năng hoặc liệt kê thiếu biến cố A",
+      "penalty": "Trừ 0,25 điểm phần lập luận xác suất",
+      "source_ref": "Phần 2 – mục 6",
+      "auto_mode": "giao_vien",
+      "fix": "Mô tả không gian mẫu Ω, nêu các kết quả đồng khả năng, liệt kê đủ phần tử của biến cố A rồi mới tính P(A) = n(A)/n(Ω)."
+    },
+    {
+      "code": "ve_hinh_sai_de",
+      "group": "hinh_hoc",
+      "topic": "Vẽ hình (Hình học phẳng)",
+      "label": "Vẽ hình sai đề bài (sai thứ tự điểm, sai quan hệ độ dài, cát tuyến thành tiếp tuyến hoặc ngược lại)",
+      "penalty": "0 điểm toàn bộ bài hình (không chấm phần chứng minh bên dưới)",
+      "source_ref": "Phần 3 – mục 1",
+      "auto_mode": "giao_vien",
+      "fix": "Vẽ lại hình đúng đề, đúng thứ tự điểm và quan hệ độ dài đã cho."
+    },
+    {
+      "code": "khong_ve_hinh",
+      "group": "hinh_hoc",
+      "topic": "Vẽ hình (Hình học phẳng)",
+      "label": "Không vẽ hình nhưng vẫn viết bài chứng minh",
+      "penalty": "0 điểm toàn bộ bài hình",
+      "source_ref": "Phần 3 – mục 1",
+      "auto_mode": "giao_vien",
+      "fix": "Vẽ hình đầy đủ trước khi chứng minh."
+    },
+    {
+      "code": "ve_hinh_khong_ro",
+      "group": "hinh_hoc",
+      "topic": "Vẽ hình (Hình học phẳng)",
+      "label": "Vẽ hình quá mờ, thiếu tên điểm hoặc tiếp tuyến không rõ vuông góc với bán kính",
+      "penalty": "Trừ 0,25 điểm hoặc nhắc nhở tùy biên bản chấm",
+      "source_ref": "Phần 3 – mục 1",
+      "auto_mode": "giao_vien",
+      "fix": "Vẽ nét rõ, ghi tên điểm đầy đủ, thể hiện rõ tiếp tuyến vuông góc với bán kính."
+    },
+    {
+      "code": "chung_minh_thieu_can_cu",
+      "group": "hinh_hoc",
+      "topic": "Chứng minh Hình học",
+      "label": "Chứng minh thiếu căn cứ: không nêu trường hợp c.g.c/g.g..., không nêu định lý/tính chất đi kèm",
+      "penalty": "Trừ 0,25 điểm/ý cho mỗi bước nhảy cóc, thiếu căn cứ giải thích",
+      "source_ref": "Phần 3 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Nêu rõ trường hợp bằng nhau/đồng dạng và tên định lý, tính chất cho từng bước suy luận.",
+      "note": "Ví dụ: góc nội tiếp cùng chắn cung, tính chất hai tiếp tuyến cắt nhau."
+    },
+    {
+      "code": "ngo_nhan_hinh_ve",
+      "group": "hinh_hoc",
+      "topic": "Chứng minh Hình học",
+      "label": "Ngộ nhận hình vẽ: dùng tính chất chưa chứng minh (3 điểm thẳng hàng, 4 điểm cùng thuộc đường tròn, đường thẳng qua tâm...)",
+      "penalty": "0 điểm toàn bộ phần chứng minh phía sau bước ngộ nhận",
+      "source_ref": "Phần 3 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Chứng minh tính chất trước khi sử dụng; không suy luận chỉ dựa vào hình vẽ."
+    },
+    {
+      "code": "sai_thu_tu_dinh_tam_giac",
+      "group": "hinh_hoc",
+      "topic": "Chứng minh Hình học",
+      "label": "Viết sai thứ tự đỉnh của hai tam giác bằng nhau hoặc đồng dạng",
+      "penalty": "Trừ 0,25 điểm (hoặc không tính điểm hệ thức tỉ số suy ra từ cặp tam giác đó)",
+      "source_ref": "Phần 3 – mục 2",
+      "auto_mode": "giao_vien",
+      "fix": "Viết đúng thứ tự đỉnh tương ứng khi kết luận hai tam giác bằng nhau hoặc đồng dạng."
+    },
+    {
+      "code": "lam_tron_pi_som",
+      "group": "hinh_hoc",
+      "topic": "Hình học trực quan / Không gian (Trụ, Nón, Cầu)",
+      "label": "Làm tròn π ≈ 3,14 quá sớm ở các bước trung gian",
+      "penalty": "Trừ 0,25 điểm ở bước tính kết quả cuối cùng",
+      "source_ref": "Phần 3 – mục 3",
+      "auto_mode": "giao_vien",
+      "fix": "Giữ ký hiệu π đến bước cuối rồi mới làm tròn theo yêu cầu đề."
+    },
+    {
+      "code": "sai_cong_thuc_hinh_khong_gian",
+      "group": "hinh_hoc",
+      "topic": "Hình học trực quan / Không gian (Trụ, Nón, Cầu)",
+      "label": "Viết sai công thức diện tích xung quanh, diện tích toàn phần hoặc thể tích",
+      "penalty": "0 điểm ý đó",
+      "source_ref": "Phần 3 – mục 3",
+      "auto_mode": "giao_vien",
+      "fix": "Ghi đúng công thức Sxq, Stp, V của hình trụ, hình nón, hình cầu trước khi thay số."
+    },
+    {
+      "code": "thieu_don_vi_hinh_khong_gian",
+      "group": "hinh_hoc",
+      "topic": "Hình học trực quan / Không gian (Trụ, Nón, Cầu)",
+      "label": "Thiếu đơn vị đo diện tích (cm², m²) hoặc thể tích (cm³, m³)",
+      "penalty": "Trừ 0,25 điểm",
+      "source_ref": "Phần 3 – mục 3",
+      "auto_mode": "giao_vien",
+      "fix": "Ghi đúng đơn vị cm², m² cho diện tích và cm³, m³ cho thể tích ở kết quả."
+    }
+  ]
+}

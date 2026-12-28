@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T14:32:20+0700",
+  "duration_seconds": 5.59,
+  "git_commit": "ccbce4b0a8028a42d2ab45be4d53bd759a89b20b",
+  "git_dirty": true,
+  "dataset": {
+    "path": "data/evaluation/benchmark/canonical_v1.csv",
+    "sha256": "e063b630937194f0dc8caf8c5bb45e3632fe3f18e66760f79157908a6256c381",
+    "rows": 342
+  },
+  "modules": [
+    {
+      "module": "solver_first",
+      "total": 342,
+      "handled": 2,
+      "abstained": 340,
+      "errors": 0,
+      "correct": 2,
+      "accuracy_all": 0.0058,
+      "accuracy_handled": 1.0,
+      "coverage": 0.0058,
+      "latency_p50_ms": 0.14,
+      "latency_p95_ms": 0.84,
+      "latency_mean_ms": 5.24,
+      "per_source": {
+        "rag_eval_100": {
+          "total": 100,
+          "handled": 2,
+          "correct": 2
+        },
+        "rag_eval_geometry": {
+          "total": 100,
+          "handled": 0,
+          "correct": 0
+        },
+        "baseline_hard": {
+          "total": 142,
+          "handled": 0,
+          "correct": 0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "module": "math_tools",
+      "total": 342,
+      "handled": 1,
+      "abstained": 341,
+      "errors": 0,
+      "correct": 1,
+      "accuracy_all": 0.0029,
+      "accuracy_handled": 1.0,
+      "coverage": 0.0029,
+      "latency_p50_ms": 0.34,
+      "latency_p95_ms": 1.11,
+      "latency_mean_ms": 5.11,
+      "per_source": {
+        "rag_eval_100": {
+          "total": 100,
+          "handled": 1,
+          "correct": 1
+        },
+        "rag_eval_geometry": {
+          "total": 100,
+          "handled": 0,
+          "correct": 0
+        },
+        "baseline_hard": {
+          "total": 142,
+          "handled": 0,
+          "correct": 0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "module": "steps",
+      "total": 342,
+      "handled": 3,
+      "abstained": 339,
+      "errors": 0,
+      "correct": 3,
+      "accuracy_all": 0.0088,
+      "accuracy_handled": 1.0,
+      "coverage": 0.0088,
+      "latency_p50_ms": 0.69,
+      "latency_p95_ms": 19.65,
+      "latency_mean_ms": 3.85,
+      "per_source": {
+        "rag_eval_100": {
+          "total": 100,
+          "handled": 3,
+          "correct": 3
+        },
+        "rag_eval_geometry": {
+          "total": 100,
+          "handled": 0,
+          "correct": 0
+        },
+        "baseline_hard": {
+          "total": 142,
+          "handled": 0,
+          "correct": 0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "module": "geometry",
+      "total": 100,
+      "handled": 6,
+      "abstained": 94,
+      "errors": 0,
+      "correct": 6,
+      "accuracy_all": 0.06,
+      "accuracy_handled": 1.0,
+      "coverage": 0.06,
+      "latency_p50_ms": 1.39,
+      "latency_p95_ms": 11.43,
+      "latency_mean_ms": 3.43,
+      "per_source": {
+        "rag_eval_geometry": {
+          "total": 100,
+          "handled": 6,
+          "correct": 6
+        }
+      },
+      "wrong_examples": []
+    }
+  ],
+  "notes": [
+    "Chỉ đo đường tất định, không gọi LLM, không dùng RAG.",
+    "geometry chỉ chạy trên nguồn rag_eval_geometry.",
+    "Bỏ qua (abstain) không phải là sai: module không đủ chắc chắn thì nhường LLM."
+  ]
+}

@@ -255,6 +255,7 @@ def make_solution(
     source: str = "sympy",
     graph: dict | None = None,
     shortcuts: list[str] | None = None,
+    visualizations: list[dict] | None = None,
 ) -> dict:
     """Đóng gói lời giải theo hợp đồng thống nhất với frontend."""
     return {
@@ -266,6 +267,7 @@ def make_solution(
         "conclusion": conclusion,
         "graph": graph,
         "shortcuts": list(shortcuts or []),
+        "visualizations": list(visualizations or []),
     }
 
 

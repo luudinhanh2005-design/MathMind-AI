@@ -10,7 +10,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.config import ENVIRONMENT
+from app.core.config import ENVIRONMENT, FRONTEND_URL
 from app.core.security import (
     authenticate_user,
     create_access_token,
@@ -30,6 +30,8 @@ from app.schemas.user import (
     UserCreate,
     UserLogin,
 )
+
+from app.services.email import send_password_reset_email, smtp_configured
 
 router = APIRouter()
 
@@ -159,14 +161,14 @@ def _validate_new_password(password: str) -> None:
 
 @router.post("/forgot-password", tags=["auth"])
 def forgot_password(payload: ForgotPasswordIn, db: Session = Depends(get_db)):
-    """Tạo token đặt lại mật khẩu.
+    """Tạo token đặt lại mật khẩu và gửi liên kết qua email (nếu đã cấu hình SMTP).
 
-    Chưa cấu hình dịch vụ email nên ở môi trường development token được trả
-    trực tiếp trong response để có thể test. Ở production response luôn giống
-    nhau để tránh dò email tồn tại.
+    Khi chưa cấu hình SMTP, ở môi trường development token được trả trực tiếp
+    trong response để có thể test. Response luôn giống nhau với email không tồn
+    tại để tránh dò email.
     """
     response: dict = {
-        "message": "Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được tạo.",
+        "message": "Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được gửi tới email của bạn.",
     }
     user = get_user_by_email(db, payload.email)
     if not user or not user.is_active:
@@ -188,7 +190,13 @@ def forgot_password(payload: ForgotPasswordIn, db: Session = Depends(get_db)):
     )
     db.commit()
 
-    if ENVIRONMENT != "production":
+    # Tài khoản khách có email giả (@guest.local) -> không gửi email.
+    email_sent = False
+    if not _is_guest(user) and smtp_configured():
+        reset_url = f"{FRONTEND_URL}/reset-password?token={token}"
+        email_sent = send_password_reset_email(user.email, reset_url, RESET_TOKEN_TTL_MINUTES)
+
+    if ENVIRONMENT != "production" and (not email_sent or not smtp_configured()):
         response["reset_token"] = token
         response["expires_in_minutes"] = RESET_TOKEN_TTL_MINUTES
     return response

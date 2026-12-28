@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Sparkles, XCircle } from "lucide-react";
 import { MathText } from "../MathExpr";
+import { VisualizationCard } from "../visualization/VisualizationCard";
 import { Badge, Button, Card } from "../ui";
 import { withMath } from "./math";
 import type { GeneratedQuestion, GradeResult } from "../../types/practice";
@@ -82,6 +83,22 @@ export function ResultPanel({ question, result, isLast, onNext }: Props) {
       ) : (
         <p className="text-xs text-slate-400">Chưa có lời giải chi tiết cho câu này.</p>
       )}
+
+      {result.visualizations && result.visualizations.length > 0 ? (
+        <div className="mt-4 space-y-3" data-testid="practice-visualizations">
+          {result.visualizations.map((spec, index) => (
+            <VisualizationCard
+              key={`${spec.title || "practice-viz"}-${index}`}
+              spec={spec}
+              title={spec.title || "Đồ thị minh hoạ"}
+              source="practice"
+              hideSave
+              compact
+              height={260}
+            />
+          ))}
+        </div>
+      ) : null}
 
       <Button onClick={onNext} className="w-full mt-4">
         {isLast ? "Xem tổng kết" : "Câu tiếp theo"} <ArrowRight className="w-4 h-4" />

@@ -13,6 +13,28 @@ export default function VisualizationView() {
   const [item, setItem] = useState<SavedVisualization | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [viewer, setViewer] = useState<{ id: number; is_superuser?: boolean } | null>(null);
+
+  // Chủ hình (hoặc admin) mở trang chia sẻ vẫn được đổi quyền ngay tại đây.
+  useEffect(() => {
+    if (!token) {
+      setViewer(null);
+      return;
+    }
+    const controller = new AbortController();
+    fetch(`${baseUrl}/api/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!controller.signal.aborted && data && typeof data.id === "number") {
+          setViewer({ id: data.id, is_superuser: Boolean(data.is_superuser) });
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [baseUrl, token]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -100,7 +122,7 @@ export default function VisualizationView() {
             savedVisibility={item.visibility}
             problemHash={item.problem_hash ?? null}
             source={item.source}
-            hideSave
+            hideSave={!(viewer && (item.owner_id === viewer.id || viewer.is_superuser))}
             height={380}
           />
         </div>

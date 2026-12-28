@@ -27,6 +27,7 @@ export interface GradeResult {
   xp_awarded: number;
   total_xp: number;
   level: number;
+  visualizations?: import("./visualization").VisualizationSpec[];
 }
 
 export interface PracticeConfig {
@@ -104,6 +105,26 @@ export interface TopicMeta {
   difficulties: string[];
   types: { id: QuestionType; label: string }[];
   bank_size: number;
+}
+
+export interface TodayLesson {
+  lesson_id: number;
+  slug: string;
+  title: string;
+  course_slug: string | null;
+  course_title: string;
+  grade: number | null;
+  estimated_minutes: number | null;
+  is_completed: boolean;
+}
+
+export interface PracticeToday {
+  weakest_topic: GroupStat | null;
+  focus_topic: string;
+  reason: string;
+  suggested_difficulty: string;
+  questions: GeneratedQuestion[];
+  lessons: TodayLesson[];
 }
 
 export const DEFAULT_CONFIG: PracticeConfig = {

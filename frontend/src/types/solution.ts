@@ -45,6 +45,22 @@ export interface SolverSolution {
   shortcuts?: string[];
 }
 
+export interface VerificationCheckItem {
+  rule_id: string;
+  status: string;
+  message: string;
+  source?: string;
+}
+
+export interface VerificationChecklistGroup {
+  key: string;
+  name: string;
+  label: string;
+  status: "pass" | "fail" | "unknown" | "na" | string;
+  detail: string;
+  items: VerificationCheckItem[];
+}
+
 export interface SolverTutorMessage {
   stepId: string;
   role: "user" | "assistant";

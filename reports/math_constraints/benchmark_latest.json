@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T11:33:03.907501+00:00",
-  "git_commit": "e870e8c",
+  "generated_at": "2026-12-20T06:41:18.348407+00:00",
+  "git_commit": "ccbce4b",
   "trap": {
     "file": "E:\\MathMind-AI\\data\\evaluation\\constraints\\trap_cases.csv",
     "total": 176,
@@ -13,10 +13,10 @@
     "valid_total": 0,
     "false_rejects": 0,
     "false_reject_rate": null,
-    "latency_p50_ms": 1.24,
-    "latency_p95_ms": 8.44,
-    "latency_max_ms": 14.19,
-    "warmup_ms": 727.08,
+    "latency_p50_ms": 1.38,
+    "latency_p95_ms": 8.83,
+    "latency_max_ms": 17.03,
+    "warmup_ms": 865.99,
     "tokens_added": 0,
     "confusion": {
       "FAIL": 176
@@ -503,10 +503,10 @@
     "valid_total": 168,
     "false_rejects": 0,
     "false_reject_rate": 0.0,
-    "latency_p50_ms": 1.1,
-    "latency_p95_ms": 10.04,
-    "latency_max_ms": 17.31,
-    "warmup_ms": 638.71,
+    "latency_p50_ms": 1.21,
+    "latency_p95_ms": 9.99,
+    "latency_max_ms": 54.98,
+    "warmup_ms": 699.62,
     "tokens_added": 0,
     "confusion": {
       "UNKNOWN": 25,
@@ -1167,7 +1167,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.43
+      "latency_ms": 6.02
     },
     {
       "id": "T02",
@@ -1196,7 +1196,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.06
+      "latency_ms": 6.02
     },
     {
       "id": "T03",
@@ -1225,7 +1225,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.14
+      "latency_ms": 6.19
     },
     {
       "id": "T04",
@@ -1249,7 +1249,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.16
+      "latency_ms": 4.33
     },
     {
       "id": "T05",
@@ -1273,7 +1273,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.22
+      "latency_ms": 4.13
     },
     {
       "id": "T06",
@@ -1297,7 +1297,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.22
+      "latency_ms": 4.85
     },
     {
       "id": "T07",
@@ -1326,7 +1326,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.3
+      "latency_ms": 6.27
     },
     {
       "id": "T08",
@@ -1355,7 +1355,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.66
+      "latency_ms": 5.2
     },
     {
       "id": "T09",
@@ -1379,7 +1379,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.53
+      "latency_ms": 7.53
     },
     {
       "id": "T10",
@@ -1408,7 +1408,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.5
+      "latency_ms": 5.24
     },
     {
       "id": "T11",
@@ -1437,7 +1437,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.62
+      "latency_ms": 7.68
     },
     {
       "id": "T12",
@@ -1466,7 +1466,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.5
+      "latency_ms": 8.12
     },
     {
       "id": "T13",
@@ -1490,7 +1490,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.34
+      "latency_ms": 5.86
     },
     {
       "id": "T14",
@@ -1514,7 +1514,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.37
+      "latency_ms": 8.77
     },
     {
       "id": "T15",
@@ -1543,7 +1543,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.15
+      "latency_ms": 5.31
     },
     {
       "id": "G01",
@@ -1591,7 +1591,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.44
+      "latency_ms": 0.45
     },
     {
       "id": "G03",
@@ -1615,7 +1615,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.25
+      "latency_ms": 0.24
     },
     {
       "id": "G04",
@@ -1639,7 +1639,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.33
+      "latency_ms": 0.34
     },
     {
       "id": "G05",
@@ -1663,7 +1663,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.52
+      "latency_ms": 0.53
     },
     {
       "id": "G06",
@@ -1687,7 +1687,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.5
+      "latency_ms": 0.49
     },
     {
       "id": "G07",
@@ -1711,7 +1711,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.67
+      "latency_ms": 0.64
     },
     {
       "id": "G08",
@@ -1735,7 +1735,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.68
+      "latency_ms": 0.63
     },
     {
       "id": "G09",
@@ -1759,7 +1759,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.61
+      "latency_ms": 0.51
     },
     {
       "id": "G10",
@@ -1783,7 +1783,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.48
     },
     {
       "id": "G11",
@@ -1812,7 +1812,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.42
+      "latency_ms": 0.41
     },
     {
       "id": "G12",
@@ -1836,7 +1836,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.37
+      "latency_ms": 0.5
     },
     {
       "id": "G13",
@@ -1860,7 +1860,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.27
+      "latency_ms": 0.26
     },
     {
       "id": "G14",
@@ -1884,7 +1884,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.32
+      "latency_ms": 0.56
     },
     {
       "id": "G15",
@@ -1908,7 +1908,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.37
+      "latency_ms": 0.49
     },
     {
       "id": "D01",
@@ -1937,7 +1937,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.42
+      "latency_ms": 1.35
     },
     {
       "id": "D02",
@@ -1966,7 +1966,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.23
+      "latency_ms": 0.95
     },
     {
       "id": "D03",
@@ -1995,7 +1995,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.34
+      "latency_ms": 1.0
     },
     {
       "id": "D04",
@@ -2024,7 +2024,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.4
+      "latency_ms": 1.03
     },
     {
       "id": "D05",
@@ -2053,7 +2053,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.65
+      "latency_ms": 1.0
     },
     {
       "id": "D06",
@@ -2082,7 +2082,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.19
+      "latency_ms": 1.08
     },
     {
       "id": "D07",
@@ -2111,7 +2111,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.4
+      "latency_ms": 1.29
     },
     {
       "id": "D08",
@@ -2140,7 +2140,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.49
+      "latency_ms": 1.31
     },
     {
       "id": "D09",
@@ -2169,7 +2169,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.39
+      "latency_ms": 1.2
     },
     {
       "id": "D10",
@@ -2198,7 +2198,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.56
+      "latency_ms": 1.2
     },
     {
       "id": "S01",
@@ -2222,7 +2222,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.41
+      "latency_ms": 0.3
     },
     {
       "id": "S02",
@@ -2251,7 +2251,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.27
+      "latency_ms": 0.43
     },
     {
       "id": "S03",
@@ -2275,7 +2275,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.39
+      "latency_ms": 0.64
     },
     {
       "id": "S04",
@@ -2299,7 +2299,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.37
+      "latency_ms": 0.53
     },
     {
       "id": "S05",
@@ -2323,7 +2323,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.37
+      "latency_ms": 0.81
     },
     {
       "id": "S06",
@@ -2347,7 +2347,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.54
     },
     {
       "id": "S07",
@@ -2371,7 +2371,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.65
     },
     {
       "id": "S08",
@@ -2400,7 +2400,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.27
+      "latency_ms": 0.55
     },
     {
       "id": "S09",
@@ -2424,7 +2424,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.33
+      "latency_ms": 0.66
     },
     {
       "id": "S10",
@@ -2448,7 +2448,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.31
+      "latency_ms": 0.64
     },
     {
       "id": "C01",
@@ -2477,7 +2477,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.94
+      "latency_ms": 1.88
     },
     {
       "id": "C02",
@@ -2506,7 +2506,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.92
+      "latency_ms": 1.32
     },
     {
       "id": "C03",
@@ -2535,7 +2535,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.95
+      "latency_ms": 1.24
     },
     {
       "id": "C04",
@@ -2564,7 +2564,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 1.12
     },
     {
       "id": "C05",
@@ -2593,7 +2593,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 0.94
     },
     {
       "id": "C06",
@@ -2622,7 +2622,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.92
+      "latency_ms": 0.96
     },
     {
       "id": "C07",
@@ -2651,7 +2651,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.95
+      "latency_ms": 0.99
     },
     {
       "id": "C08",
@@ -2680,7 +2680,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 0.97
     },
     {
       "id": "C09",
@@ -2709,7 +2709,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.91
+      "latency_ms": 1.32
     },
     {
       "id": "C10",
@@ -2738,7 +2738,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.91
+      "latency_ms": 1.08
     },
     {
       "id": "T61",
@@ -2762,7 +2762,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.25
+      "latency_ms": 6.06
     },
     {
       "id": "T62",
@@ -2791,7 +2791,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.39
+      "latency_ms": 3.92
     },
     {
       "id": "T63",
@@ -2820,7 +2820,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.36
+      "latency_ms": 4.75
     },
     {
       "id": "T64",
@@ -2849,7 +2849,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.42
+      "latency_ms": 5.89
     },
     {
       "id": "T65",
@@ -2878,7 +2878,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.98
+      "latency_ms": 1.35
     },
     {
       "id": "T66",
@@ -2907,7 +2907,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.21
+      "latency_ms": 1.02
     },
     {
       "id": "T67",
@@ -2936,7 +2936,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.24
+      "latency_ms": 1.73
     },
     {
       "id": "T68",
@@ -2970,7 +2970,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.46
+      "latency_ms": 2.11
     },
     {
       "id": "T69",
@@ -2994,7 +2994,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.52
+      "latency_ms": 0.72
     },
     {
       "id": "T70",
@@ -3018,7 +3018,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.3
+      "latency_ms": 0.37
     },
     {
       "id": "T71",
@@ -3047,7 +3047,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.35
+      "latency_ms": 0.36
     },
     {
       "id": "T72",
@@ -3071,7 +3071,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.29
+      "latency_ms": 6.11
     },
     {
       "id": "T73",
@@ -3095,7 +3095,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.42
+      "latency_ms": 3.06
     },
     {
       "id": "T74",
@@ -3119,7 +3119,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.4
     },
     {
       "id": "T75",
@@ -3143,7 +3143,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.45
+      "latency_ms": 0.35
     },
     {
       "id": "T76",
@@ -3167,7 +3167,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.41
+      "latency_ms": 0.51
     },
     {
       "id": "T77",
@@ -3191,7 +3191,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.54
+      "latency_ms": 0.99
     },
     {
       "id": "T78",
@@ -3220,7 +3220,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.45
+      "latency_ms": 0.76
     },
     {
       "id": "T79",
@@ -3249,7 +3249,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.44
+      "latency_ms": 0.75
     },
     {
       "id": "T80",
@@ -3273,7 +3273,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.62
+      "latency_ms": 0.94
     },
     {
       "id": "T81",
@@ -3297,7 +3297,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.95
+      "latency_ms": 1.16
     },
     {
       "id": "T82",
@@ -3321,7 +3321,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.85
+      "latency_ms": 1.22
     },
     {
       "id": "T83",
@@ -3345,7 +3345,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.89
+      "latency_ms": 1.22
     },
     {
       "id": "T84",
@@ -3369,7 +3369,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.27
+      "latency_ms": 9.48
     },
     {
       "id": "T85",
@@ -3393,7 +3393,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 9.69
+      "latency_ms": 8.83
     },
     {
       "id": "T86",
@@ -3417,7 +3417,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 10.21
+      "latency_ms": 10.05
     },
     {
       "id": "T87",
@@ -3441,7 +3441,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.93
+      "latency_ms": 7.54
     },
     {
       "id": "T88",
@@ -3465,7 +3465,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.21
+      "latency_ms": 1.64
     },
     {
       "id": "T89",
@@ -3489,7 +3489,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.24
+      "latency_ms": 1.87
     },
     {
       "id": "T90",
@@ -3513,7 +3513,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 11.69
+      "latency_ms": 10.3
     },
     {
       "id": "T91",
@@ -3537,7 +3537,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.04
+      "latency_ms": 1.67
     },
     {
       "id": "T92",
@@ -3561,7 +3561,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.17
+      "latency_ms": 0.13
     },
     {
       "id": "T93",
@@ -3585,7 +3585,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.13
+      "latency_ms": 0.11
     },
     {
       "id": "T94",
@@ -3614,7 +3614,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.06
+      "latency_ms": 1.61
     },
     {
       "id": "T95",
@@ -3638,7 +3638,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.72
+      "latency_ms": 5.18
     },
     {
       "id": "T96",
@@ -3667,7 +3667,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.24
+      "latency_ms": 4.8
     },
     {
       "id": "T97",
@@ -3696,7 +3696,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.26
+      "latency_ms": 6.19
     },
     {
       "id": "T98",
@@ -3725,7 +3725,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.57
+      "latency_ms": 7.04
     },
     {
       "id": "T99",
@@ -3749,7 +3749,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.89
+      "latency_ms": 7.22
     },
     {
       "id": "T100",
@@ -3773,7 +3773,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.41
+      "latency_ms": 4.63
     },
     {
       "id": "T101",
@@ -3802,7 +3802,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.8
+      "latency_ms": 3.56
     },
     {
       "id": "T102",
@@ -3831,7 +3831,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.32
+      "latency_ms": 5.08
     },
     {
       "id": "T103",
@@ -3860,7 +3860,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.51
+      "latency_ms": 3.86
     },
     {
       "id": "T104",
@@ -3884,7 +3884,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.46
+      "latency_ms": 0.33
     },
     {
       "id": "T105",
@@ -3908,7 +3908,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.41
+      "latency_ms": 0.33
     },
     {
       "id": "T106",
@@ -3932,7 +3932,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.56
+      "latency_ms": 0.4
     },
     {
       "id": "T107",
@@ -3956,7 +3956,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.4
+      "latency_ms": 0.28
     },
     {
       "id": "T108",
@@ -3980,7 +3980,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.5
+      "latency_ms": 0.38
     },
     {
       "id": "T109",
@@ -4004,7 +4004,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.82
+      "latency_ms": 0.59
     },
     {
       "id": "T110",
@@ -4028,7 +4028,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.76
+      "latency_ms": 0.49
     },
     {
       "id": "T111",
@@ -4052,7 +4052,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.08
+      "latency_ms": 0.75
     },
     {
       "id": "T112",
@@ -4076,7 +4076,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.06
+      "latency_ms": 0.59
     },
     {
       "id": "T113",
@@ -4100,7 +4100,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.77
+      "latency_ms": 0.5
     },
     {
       "id": "T114",
@@ -4124,7 +4124,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.75
+      "latency_ms": 0.48
     },
     {
       "id": "T115",
@@ -4153,7 +4153,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.53
+      "latency_ms": 0.38
     },
     {
       "id": "T116",
@@ -4177,7 +4177,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.55
+      "latency_ms": 0.4
     },
     {
       "id": "T117",
@@ -4206,7 +4206,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.53
+      "latency_ms": 0.44
     },
     {
       "id": "T118",
@@ -4230,7 +4230,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.74
+      "latency_ms": 0.53
     },
     {
       "id": "T119",
@@ -4259,7 +4259,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.53
+      "latency_ms": 0.6
     },
     {
       "id": "T120",
@@ -4288,7 +4288,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.55
+      "latency_ms": 0.56
     },
     {
       "id": "T121",
@@ -4312,7 +4312,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.5
+      "latency_ms": 0.66
     },
     {
       "id": "T122",
@@ -4336,7 +4336,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.54
+      "latency_ms": 0.4
     },
     {
       "id": "T123",
@@ -4365,7 +4365,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.76
+      "latency_ms": 1.79
     },
     {
       "id": "T124",
@@ -4394,7 +4394,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.33
+      "latency_ms": 1.69
     },
     {
       "id": "T125",
@@ -4423,7 +4423,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.23
+      "latency_ms": 1.38
     },
     {
       "id": "T126",
@@ -4452,7 +4452,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.09
+      "latency_ms": 1.13
     },
     {
       "id": "T127",
@@ -4481,7 +4481,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.1
+      "latency_ms": 1.14
     },
     {
       "id": "T128",
@@ -4510,7 +4510,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.18
+      "latency_ms": 1.5
     },
     {
       "id": "T129",
@@ -4539,7 +4539,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.13
+      "latency_ms": 1.82
     },
     {
       "id": "T130",
@@ -4568,7 +4568,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.13
+      "latency_ms": 1.79
     },
     {
       "id": "T131",
@@ -4597,7 +4597,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.82
     },
     {
       "id": "T132",
@@ -4626,7 +4626,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.78
     },
     {
       "id": "T133",
@@ -4650,7 +4650,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 10.47
+      "latency_ms": 13.65
     },
     {
       "id": "T134",
@@ -4674,7 +4674,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.86
+      "latency_ms": 8.21
     },
     {
       "id": "T135",
@@ -4698,7 +4698,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.22
+      "latency_ms": 8.01
     },
     {
       "id": "T136",
@@ -4722,7 +4722,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.88
+      "latency_ms": 7.73
     },
     {
       "id": "T137",
@@ -4746,7 +4746,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 14.19
+      "latency_ms": 17.03
     },
     {
       "id": "T138",
@@ -4770,7 +4770,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.44
+      "latency_ms": 8.34
     },
     {
       "id": "T139",
@@ -4794,7 +4794,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.79
+      "latency_ms": 7.93
     },
     {
       "id": "T140",
@@ -4818,7 +4818,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 12.65
+      "latency_ms": 12.83
     },
     {
       "id": "T141",
@@ -4842,7 +4842,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.27
+      "latency_ms": 2.32
     },
     {
       "id": "T142",
@@ -4866,7 +4866,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.98
+      "latency_ms": 2.72
     },
     {
       "id": "T143",
@@ -4890,7 +4890,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.94
+      "latency_ms": 2.67
     },
     {
       "id": "T144",
@@ -4914,7 +4914,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.92
+      "latency_ms": 1.74
     },
     {
       "id": "T145",
@@ -4938,7 +4938,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 9.93
+      "latency_ms": 9.76
     },
     {
       "id": "T146",
@@ -4962,7 +4962,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 11.19
+      "latency_ms": 11.79
     },
     {
       "id": "T147",
@@ -4986,7 +4986,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 7.81
+      "latency_ms": 8.56
     },
     {
       "id": "T148",
@@ -5010,7 +5010,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.17
+      "latency_ms": 8.26
     },
     {
       "id": "T149",
@@ -5034,7 +5034,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 9.39
+      "latency_ms": 14.11
     },
     {
       "id": "T150",
@@ -5058,7 +5058,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.44
+      "latency_ms": 2.5
     },
     {
       "id": "T151",
@@ -5082,7 +5082,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.19
+      "latency_ms": 2.23
     },
     {
       "id": "T152",
@@ -5106,7 +5106,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.36
+      "latency_ms": 2.19
     },
     {
       "id": "T153",
@@ -5130,7 +5130,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.4
+      "latency_ms": 2.18
     },
     {
       "id": "T154",
@@ -5159,7 +5159,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.52
+      "latency_ms": 2.27
     },
     {
       "id": "T155",
@@ -5188,7 +5188,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.4
+      "latency_ms": 2.12
     },
     {
       "id": "T156",
@@ -5217,7 +5217,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.25
+      "latency_ms": 1.65
     },
     {
       "id": "T157",
@@ -5246,7 +5246,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.93
+      "latency_ms": 1.37
     },
     {
       "id": "T158",
@@ -5275,7 +5275,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.07
+      "latency_ms": 0.94
     },
     {
       "id": "T159",
@@ -5299,7 +5299,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.16
+      "latency_ms": 5.9
     },
     {
       "id": "T160",
@@ -5323,7 +5323,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.18
+      "latency_ms": 4.45
     },
     {
       "id": "T161",
@@ -5347,7 +5347,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.84
+      "latency_ms": 4.49
     },
     {
       "id": "T162",
@@ -5371,7 +5371,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.18
+      "latency_ms": 8.16
     },
     {
       "id": "T163",
@@ -5395,7 +5395,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.43
+      "latency_ms": 8.0
     },
     {
       "id": "T164",
@@ -5419,7 +5419,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.84
+      "latency_ms": 5.7
     },
     {
       "id": "T165",
@@ -5443,7 +5443,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.69
+      "latency_ms": 3.75
     },
     {
       "id": "T166",
@@ -5467,7 +5467,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.49
+      "latency_ms": 4.66
     },
     {
       "id": "T167",
@@ -5491,7 +5491,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.15
+      "latency_ms": 6.24
     },
     {
       "id": "T168",
@@ -5520,7 +5520,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.84
+      "latency_ms": 4.74
     },
     {
       "id": "T169",
@@ -5549,7 +5549,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.7
+      "latency_ms": 4.12
     },
     {
       "id": "T170",
@@ -5578,7 +5578,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.65
+      "latency_ms": 4.76
     },
     {
       "id": "T171",
@@ -5607,7 +5607,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.3
+      "latency_ms": 3.58
     },
     {
       "id": "T172",
@@ -5636,7 +5636,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.96
+      "latency_ms": 0.98
     },
     {
       "id": "T173",
@@ -5665,7 +5665,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.88
+      "latency_ms": 1.36
     },
     {
       "id": "T174",
@@ -5694,7 +5694,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.99
+      "latency_ms": 1.3
     },
     {
       "id": "T175",
@@ -5728,7 +5728,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.13
+      "latency_ms": 1.2
     },
     {
       "id": "T176",
@@ -5762,7 +5762,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.68
+      "latency_ms": 1.38
     }
   ],
   "valid_cases": [
@@ -5778,7 +5778,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.84
+      "latency_ms": 2.4
     },
     {
       "id": "V02",
@@ -5792,7 +5792,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.67
+      "latency_ms": 1.8
     },
     {
       "id": "V03",
@@ -5806,7 +5806,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 2.02
+      "latency_ms": 2.94
     },
     {
       "id": "V04",
@@ -5820,7 +5820,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 2.13
+      "latency_ms": 2.79
     },
     {
       "id": "V05",
@@ -5834,7 +5834,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.76
+      "latency_ms": 1.84
     },
     {
       "id": "V06",
@@ -5854,7 +5854,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.21
+      "latency_ms": 2.35
     },
     {
       "id": "V07",
@@ -5874,7 +5874,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.18
+      "latency_ms": 2.37
     },
     {
       "id": "V08",
@@ -5888,7 +5888,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.71
+      "latency_ms": 2.24
     },
     {
       "id": "V09",
@@ -5902,7 +5902,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 2.04
+      "latency_ms": 2.59
     },
     {
       "id": "V10",
@@ -5916,7 +5916,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 2.01
+      "latency_ms": 2.55
     },
     {
       "id": "G16",
@@ -5945,7 +5945,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.3
+      "latency_ms": 0.39
     },
     {
       "id": "G17",
@@ -5969,7 +5969,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.34
+      "latency_ms": 0.45
     },
     {
       "id": "G18",
@@ -5993,7 +5993,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.26
+      "latency_ms": 0.34
     },
     {
       "id": "G19",
@@ -6017,7 +6017,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.39
+      "latency_ms": 0.53
     },
     {
       "id": "G20",
@@ -6041,7 +6041,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.51
     },
     {
       "id": "G21",
@@ -6065,7 +6065,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.46
+      "latency_ms": 0.65
     },
     {
       "id": "G22",
@@ -6089,7 +6089,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.47
+      "latency_ms": 0.66
     },
     {
       "id": "G23",
@@ -6113,7 +6113,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.37
+      "latency_ms": 0.54
     },
     {
       "id": "G24",
@@ -6137,7 +6137,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.49
     },
     {
       "id": "G25",
@@ -6161,7 +6161,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.21
+      "latency_ms": 0.29
     },
     {
       "id": "C01",
@@ -6186,7 +6186,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.04
+      "latency_ms": 1.71
     },
     {
       "id": "C02",
@@ -6206,7 +6206,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.78
+      "latency_ms": 0.89
     },
     {
       "id": "C03",
@@ -6226,7 +6226,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.87
+      "latency_ms": 1.27
     },
     {
       "id": "C04",
@@ -6251,7 +6251,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.16
+      "latency_ms": 1.27
     },
     {
       "id": "C05",
@@ -6276,7 +6276,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.01
+      "latency_ms": 1.19
     },
     {
       "id": "C06",
@@ -6296,7 +6296,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.78
+      "latency_ms": 1.13
     },
     {
       "id": "C07",
@@ -6316,7 +6316,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 1.16
     },
     {
       "id": "C08",
@@ -6341,7 +6341,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.16
     },
     {
       "id": "C09",
@@ -6366,7 +6366,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.09
+      "latency_ms": 0.95
     },
     {
       "id": "C10",
@@ -6386,7 +6386,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.03
+      "latency_ms": 0.87
     },
     {
       "id": "V11",
@@ -6406,7 +6406,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.41
+      "latency_ms": 0.39
     },
     {
       "id": "V12",
@@ -6426,7 +6426,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.42
+      "latency_ms": 0.41
     },
     {
       "id": "V13",
@@ -6446,7 +6446,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.27
+      "latency_ms": 0.23
     },
     {
       "id": "V14",
@@ -6460,7 +6460,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.35
+      "latency_ms": 0.26
     },
     {
       "id": "V15",
@@ -6474,7 +6474,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.48
+      "latency_ms": 0.34
     },
     {
       "id": "V16",
@@ -6488,7 +6488,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.48
+      "latency_ms": 0.34
     },
     {
       "id": "V17",
@@ -6502,7 +6502,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.3
     },
     {
       "id": "V18",
@@ -6516,7 +6516,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.38
+      "latency_ms": 0.3
     },
     {
       "id": "V19",
@@ -6530,7 +6530,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.38
+      "latency_ms": 0.29
     },
     {
       "id": "V20",
@@ -6544,7 +6544,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.32
+      "latency_ms": 0.25
     },
     {
       "id": "V21",
@@ -6558,7 +6558,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.33
+      "latency_ms": 0.29
     },
     {
       "id": "V22",
@@ -6572,7 +6572,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 0.31
+      "latency_ms": 0.24
     },
     {
       "id": "V23",
@@ -6597,7 +6597,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.25
+      "latency_ms": 1.22
     },
     {
       "id": "V24",
@@ -6622,7 +6622,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.1
+      "latency_ms": 0.93
     },
     {
       "id": "V25",
@@ -6647,7 +6647,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.19
+      "latency_ms": 0.99
     },
     {
       "id": "V26",
@@ -6672,7 +6672,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.24
+      "latency_ms": 1.02
     },
     {
       "id": "V27",
@@ -6697,7 +6697,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.59
+      "latency_ms": 1.15
     },
     {
       "id": "V28",
@@ -6722,7 +6722,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.22
     },
     {
       "id": "V29",
@@ -6747,7 +6747,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 1.17
     },
     {
       "id": "V30",
@@ -6772,7 +6772,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.86
+      "latency_ms": 1.1
     },
     {
       "id": "V31",
@@ -6792,7 +6792,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.92
+      "latency_ms": 1.22
     },
     {
       "id": "V32",
@@ -6812,7 +6812,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.8
+      "latency_ms": 1.03
     },
     {
       "id": "V33",
@@ -6837,7 +6837,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.87
+      "latency_ms": 1.16
     },
     {
       "id": "V34",
@@ -6862,7 +6862,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.89
+      "latency_ms": 1.17
     },
     {
       "id": "V35",
@@ -6887,7 +6887,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.89
+      "latency_ms": 1.08
     },
     {
       "id": "V36",
@@ -6907,7 +6907,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.87
+      "latency_ms": 1.19
     },
     {
       "id": "V37",
@@ -6927,7 +6927,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.86
+      "latency_ms": 1.21
     },
     {
       "id": "V38",
@@ -6951,7 +6951,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.52
     },
     {
       "id": "V39",
@@ -6975,7 +6975,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.33
+      "latency_ms": 0.36
     },
     {
       "id": "V40",
@@ -6999,7 +6999,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.52
     },
     {
       "id": "V61",
@@ -7024,7 +7024,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.82
+      "latency_ms": 6.78
     },
     {
       "id": "V62",
@@ -7054,7 +7054,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.64
+      "latency_ms": 4.67
     },
     {
       "id": "V63",
@@ -7079,7 +7079,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.97
+      "latency_ms": 4.53
     },
     {
       "id": "V64",
@@ -7104,7 +7104,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.7
+      "latency_ms": 4.84
     },
     {
       "id": "V65",
@@ -7129,7 +7129,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.94
+      "latency_ms": 1.02
     },
     {
       "id": "V66",
@@ -7154,7 +7154,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 0.95
     },
     {
       "id": "V67",
@@ -7179,7 +7179,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.91
+      "latency_ms": 0.96
     },
     {
       "id": "V68",
@@ -7204,7 +7204,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.21
     },
     {
       "id": "V69",
@@ -7228,7 +7228,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.4
+      "latency_ms": 0.41
     },
     {
       "id": "V70",
@@ -7281,7 +7281,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.27
+      "latency_ms": 0.28
     },
     {
       "id": "V72",
@@ -7301,7 +7301,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.42
+      "latency_ms": 5.2
     },
     {
       "id": "V73",
@@ -7321,7 +7321,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.27
+      "latency_ms": 5.39
     },
     {
       "id": "V74",
@@ -7345,7 +7345,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.63
     },
     {
       "id": "V75",
@@ -7393,7 +7393,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.4
+      "latency_ms": 0.33
     },
     {
       "id": "V77",
@@ -7417,7 +7417,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.54
+      "latency_ms": 0.96
     },
     {
       "id": "V78",
@@ -7446,7 +7446,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.44
+      "latency_ms": 0.75
     },
     {
       "id": "V79",
@@ -7470,7 +7470,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.48
+      "latency_ms": 0.83
     },
     {
       "id": "V80",
@@ -7494,7 +7494,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.68
+      "latency_ms": 1.13
     },
     {
       "id": "V81",
@@ -7518,7 +7518,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.75
+      "latency_ms": 1.24
     },
     {
       "id": "V82",
@@ -7542,7 +7542,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.77
+      "latency_ms": 1.24
     },
     {
       "id": "V83",
@@ -7556,7 +7556,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.0
+      "latency_ms": 1.12
     },
     {
       "id": "V84",
@@ -7576,7 +7576,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 10.12
+      "latency_ms": 14.45
     },
     {
       "id": "V85",
@@ -7590,7 +7590,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 6.94
+      "latency_ms": 9.99
     },
     {
       "id": "V86",
@@ -7610,7 +7610,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.7
+      "latency_ms": 10.46
     },
     {
       "id": "V87",
@@ -7630,7 +7630,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.5
+      "latency_ms": 1.6
     },
     {
       "id": "V88",
@@ -7644,7 +7644,7 @@
       "results": [],
       "ok": true,
       "error": "",
-      "latency_ms": 1.24
+      "latency_ms": 1.35
     },
     {
       "id": "V89",
@@ -7664,7 +7664,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 10.41
+      "latency_ms": 10.85
     },
     {
       "id": "V90",
@@ -7684,7 +7684,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.55
+      "latency_ms": 7.92
     },
     {
       "id": "V91",
@@ -7704,7 +7704,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.4
+      "latency_ms": 1.37
     },
     {
       "id": "V92",
@@ -7724,7 +7724,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.42
+      "latency_ms": 1.22
     },
     {
       "id": "V93",
@@ -7744,7 +7744,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 9.29
+      "latency_ms": 9.17
     },
     {
       "id": "V94",
@@ -7769,7 +7769,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.42
+      "latency_ms": 1.24
     },
     {
       "id": "V95",
@@ -7794,7 +7794,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.5
+      "latency_ms": 1.19
     },
     {
       "id": "V96",
@@ -7814,7 +7814,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.74
+      "latency_ms": 4.62
     },
     {
       "id": "V97",
@@ -7844,7 +7844,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.28
+      "latency_ms": 4.42
     },
     {
       "id": "V98",
@@ -7869,7 +7869,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.34
+      "latency_ms": 3.91
     },
     {
       "id": "V99",
@@ -7894,7 +7894,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.51
+      "latency_ms": 6.43
     },
     {
       "id": "V100",
@@ -7914,7 +7914,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.25
+      "latency_ms": 0.26
     },
     {
       "id": "V101",
@@ -7934,7 +7934,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.36
+      "latency_ms": 0.35
     },
     {
       "id": "V102",
@@ -7974,7 +7974,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.54
+      "latency_ms": 0.39
     },
     {
       "id": "V104",
@@ -7994,7 +7994,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.53
+      "latency_ms": 0.62
     },
     {
       "id": "V105",
@@ -8014,7 +8014,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.64
+      "latency_ms": 0.96
     },
     {
       "id": "V106",
@@ -8034,7 +8034,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.52
+      "latency_ms": 0.77
     },
     {
       "id": "V107",
@@ -8054,7 +8054,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.69
     },
     {
       "id": "V108",
@@ -8079,7 +8079,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.39
+      "latency_ms": 0.55
     },
     {
       "id": "V109",
@@ -8104,7 +8104,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.39
+      "latency_ms": 0.53
     },
     {
       "id": "V110",
@@ -8124,7 +8124,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.49
+      "latency_ms": 0.74
     },
     {
       "id": "V111",
@@ -8144,7 +8144,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.47
+      "latency_ms": 0.68
     },
     {
       "id": "V112",
@@ -8164,7 +8164,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.4
+      "latency_ms": 0.65
     },
     {
       "id": "V113",
@@ -8184,7 +8184,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.47
+      "latency_ms": 0.83
     },
     {
       "id": "V114",
@@ -8209,7 +8209,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 0.67
     },
     {
       "id": "V115",
@@ -8234,7 +8234,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.5
+      "latency_ms": 2.15
     },
     {
       "id": "V116",
@@ -8259,7 +8259,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.3
+      "latency_ms": 1.86
     },
     {
       "id": "V117",
@@ -8284,7 +8284,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.25
+      "latency_ms": 1.81
     },
     {
       "id": "V118",
@@ -8309,7 +8309,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.21
+      "latency_ms": 1.76
     },
     {
       "id": "V119",
@@ -8334,7 +8334,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.31
+      "latency_ms": 1.74
     },
     {
       "id": "V120",
@@ -8359,7 +8359,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.2
+      "latency_ms": 1.28
     },
     {
       "id": "V121",
@@ -8379,7 +8379,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.1
+      "latency_ms": 1.09
     },
     {
       "id": "V122",
@@ -8404,7 +8404,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.93
+      "latency_ms": 1.16
     },
     {
       "id": "V123",
@@ -8429,7 +8429,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.16
     },
     {
       "id": "V124",
@@ -8449,7 +8449,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.55
+      "latency_ms": 1.07
     },
     {
       "id": "V125",
@@ -8474,7 +8474,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.76
+      "latency_ms": 1.45
     },
     {
       "id": "V126",
@@ -8499,7 +8499,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.16
+      "latency_ms": 1.44
     },
     {
       "id": "V127",
@@ -8519,7 +8519,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 11.83
+      "latency_ms": 11.74
     },
     {
       "id": "V128",
@@ -8539,7 +8539,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.67
+      "latency_ms": 9.36
     },
     {
       "id": "V129",
@@ -8559,7 +8559,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 15.89
+      "latency_ms": 8.72
     },
     {
       "id": "V130",
@@ -8579,7 +8579,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 13.94
+      "latency_ms": 9.94
     },
     {
       "id": "V131",
@@ -8599,7 +8599,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 17.31
+      "latency_ms": 18.05
     },
     {
       "id": "V132",
@@ -8619,7 +8619,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 12.18
+      "latency_ms": 54.98
     },
     {
       "id": "V133",
@@ -8639,7 +8639,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 9.16
+      "latency_ms": 10.08
     },
     {
       "id": "V134",
@@ -8659,7 +8659,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 11.92
+      "latency_ms": 11.27
     },
     {
       "id": "V135",
@@ -8679,7 +8679,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.99
+      "latency_ms": 2.05
     },
     {
       "id": "V136",
@@ -8699,7 +8699,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.32
+      "latency_ms": 2.19
     },
     {
       "id": "V137",
@@ -8719,7 +8719,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.33
+      "latency_ms": 2.32
     },
     {
       "id": "V138",
@@ -8739,7 +8739,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 8.58
+      "latency_ms": 9.83
     },
     {
       "id": "V139",
@@ -8759,7 +8759,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.5
+      "latency_ms": 6.55
     },
     {
       "id": "V140",
@@ -8779,7 +8779,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 10.04
+      "latency_ms": 7.94
     },
     {
       "id": "V141",
@@ -8799,7 +8799,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.15
+      "latency_ms": 1.35
     },
     {
       "id": "V142",
@@ -8819,7 +8819,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.1
+      "latency_ms": 1.16
     },
     {
       "id": "V143",
@@ -8839,7 +8839,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.01
+      "latency_ms": 1.71
     },
     {
       "id": "V144",
@@ -8859,7 +8859,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 2.05
+      "latency_ms": 1.87
     },
     {
       "id": "V145",
@@ -8879,7 +8879,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 13.96
+      "latency_ms": 14.98
     },
     {
       "id": "V146",
@@ -8904,7 +8904,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 1.2
     },
     {
       "id": "V147",
@@ -8929,7 +8929,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.05
+      "latency_ms": 1.49
     },
     {
       "id": "V148",
@@ -8954,7 +8954,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.94
+      "latency_ms": 1.54
     },
     {
       "id": "V149",
@@ -8979,7 +8979,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.87
+      "latency_ms": 0.97
     },
     {
       "id": "V150",
@@ -9004,7 +9004,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.87
+      "latency_ms": 1.13
     },
     {
       "id": "V151",
@@ -9024,7 +9024,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.83
+      "latency_ms": 5.26
     },
     {
       "id": "V152",
@@ -9044,7 +9044,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.88
+      "latency_ms": 0.6
     },
     {
       "id": "V153",
@@ -9064,7 +9064,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 6.28
+      "latency_ms": 4.55
     },
     {
       "id": "V154",
@@ -9084,7 +9084,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.04
+      "latency_ms": 6.5
     },
     {
       "id": "V155",
@@ -9104,7 +9104,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.96
+      "latency_ms": 6.74
     },
     {
       "id": "V156",
@@ -9124,7 +9124,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.53
+      "latency_ms": 3.58
     },
     {
       "id": "V157",
@@ -9164,7 +9164,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.47
+      "latency_ms": 3.25
     },
     {
       "id": "V159",
@@ -9189,7 +9189,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 5.84
+      "latency_ms": 4.57
     },
     {
       "id": "V160",
@@ -9219,7 +9219,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.0
+      "latency_ms": 3.3
     },
     {
       "id": "V161",
@@ -9249,7 +9249,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.0
+      "latency_ms": 5.82
     },
     {
       "id": "V162",
@@ -9274,7 +9274,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 4.09
+      "latency_ms": 6.65
     },
     {
       "id": "V163",
@@ -9299,7 +9299,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 3.73
+      "latency_ms": 7.19
     },
     {
       "id": "V164",
@@ -9324,7 +9324,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.94
+      "latency_ms": 1.84
     },
     {
       "id": "V165",
@@ -9349,7 +9349,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.92
+      "latency_ms": 1.78
     },
     {
       "id": "V166",
@@ -9374,7 +9374,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.9
+      "latency_ms": 1.71
     },
     {
       "id": "V167",
@@ -9399,7 +9399,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 0.92
+      "latency_ms": 1.72
     },
     {
       "id": "V168",
@@ -9424,7 +9424,7 @@
       ],
       "ok": true,
       "error": "",
-      "latency_ms": 1.14
+      "latency_ms": 2.12
     }
   ]
 }

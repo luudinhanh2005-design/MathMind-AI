@@ -12,15 +12,21 @@ from ai_engine.steps import (
     calculus,
     geometry,
     number_theory,
+    parameter,
     precalculus_graph,
     probability,
     quadratic,
 )
+
+_THIN_ONLY_BUILDERS = frozenset(
+    {probability.build, precalculus_graph.build, quadratic.build}
+)
 from ai_engine.steps.normalize import make_solution, normalize_text, step
 from ai_engine.steps.verify import annotate_step_warnings
-from math_utils import strip_diagram_code
+from math_utils import extract_boxed, strip_diagram_code
 
 _BUILDERS = (
+    parameter.build,
     number_theory.build,
     calculus.build,
     probability.build,
@@ -31,16 +37,24 @@ _BUILDERS = (
     arithmetic.build,
 )
 
-_STEP_MARKER_RE = re.compile(
-    r"^\s*(?:bước|step)\s*(\d+)\s*[:.)\-–]?\s*(.*)$", re.IGNORECASE
+# Ba builder này chọn dạng bài theo từ khoá, nên dễ giải một mảnh của bài word
+# problem dài. Chúng chỉ được nhận bài khi đề ngắn và gần như thuần công thức.
+_THIN_ONLY_BUILDERS = frozenset(
+    {probability.build, precalculus_graph.build, quadratic.build}
 )
-_NUMBERED_RE = re.compile(r"^\s*(\d+)\s*[.)]\s+(.*)$")
-_MATH_BLOCK_RE = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$", re.DOTALL)
+
+_STEP_MARKER_RE = re.compile(
+    r"^(?:bước|step)\s*(\d+)\s*[:.)\-–]?\s*(.*)$", re.IGNORECASE
+)
+_NUMBERED_RE = re.compile(r"^(\d+)\s*[.)]\s+(.*)$")
+_MATH_BLOCK_RE = re.compile(
+    r"\$\$(.+?)\$\$|\\\[(.+?)\\\]|\\\((.+?)\\\)|\$(.+?)\$", re.DOTALL
+)
 
 # Vietnamese/English uppercase letters (with common diacritics) for sentence boundary detection.
 _SENTENCE_START_RE = re.compile(r"[A-Z\u00C0-\u00DE\u0100-\u012F\u0130\u0132\u013A\u014C\u016A\u017D\u017F\u01A0\u01AF\u01B3]")
-_MATH_INLINE_RE = re.compile(r"\$[^$\n]*\$")
-_MATH_DISPLAY_RE = re.compile(r"\$\$[\s\S]*?\$\$")
+_MATH_INLINE_RE = re.compile(r"\$[^$\n]*\$|\\\([\s\S]*?\\\)")
+_MATH_DISPLAY_RE = re.compile(r"\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]")
 
 
 def _protect_math(text: str) -> tuple[str, dict[str, str]]:
@@ -79,50 +93,92 @@ def _split_into_sentences(text: str) -> list[str]:
     return sentences
 
 
-def _extract_boxed_content(expr: str, start: int) -> str | None:
-    """Lay noi dung trong \boxed{...} bat dau tai vi tri start, ho tro ngoac nhon."""
-    depth = 0
-    i = start
-    while i < len(expr):
-        ch = expr[i]
-        if ch == '{':
-            depth += 1
-        elif ch == '}':
-            depth -= 1
-            if depth == 0:
-                return expr[start + 1 : i].strip()
-        i += 1
-    return None
+def _match_step_marker(line: str) -> tuple[int, str, bool] | None:
+    """Nhận dạng dòng mở đầu bước, kể cả heading markdown in đậm.
 
-
-def _extract_boxed_answer(math_exprs: list[str]) -> str | None:
-    """Trich xuat cau tra loi cuoi cung tu cac bieu thuc toan (tu \boxed{...}, ho tro ngoac nhon)."""
-    last_boxed: str | None = None
-    for expr in math_exprs:
-        idx = 0
-        while True:
-            idx = expr.find("\boxed{", idx)
-            if idx < 0:
-                break
-            content = _extract_boxed_content(expr, idx + 7)  # skip "\boxed{"
-            if content is not None:
-                last_boxed = content
-            idx += 1
-    if last_boxed:
-        return last_boxed
-    # Fallback: tra ve bieu thuc toan cuoi cung neu khong co boxed
-    if math_exprs:
-        return math_exprs[-1].strip()
-    return None
+    Trả ``(số_bước, phần_còn_lại, có_định_dạng_đậm?)``. Hỗ trợ các dạng model
+    hay sinh: ``Bước 1: ...``, ``**Bước 1: ...**``, ``**Bước 1:** ...``,
+    ``Bước 1: **...**``, ``## Bước 1: ...`` và danh sách ``1. ...``.
+    """
+    raw = line.strip()
+    if not raw:
+        return None
+    candidate = re.sub(r"^#{1,6}\s*", "", raw).strip()
+    bold = False
+    if candidate.startswith("**"):
+        bold = True
+        candidate = candidate[2:].lstrip()
+    match = _STEP_MARKER_RE.match(candidate)
+    if match is None:
+        match = _NUMBERED_RE.match(candidate)
+    if match is None:
+        return None
+    rest = match.group(2).strip()
+    if rest.startswith("**"):
+        bold = True
+        rest = rest[2:].lstrip()
+    if rest.endswith("**"):
+        bold = True
+        rest = rest[:-2].rstrip()
+    return int(match.group(1)), rest, bold
 
 
 def _extract_math(body: str) -> list[str]:
     items: list[str] = []
     for match in _MATH_BLOCK_RE.finditer(body):
-        value = (match.group(1) or match.group(2) or "").strip()
-        if value:
-            items.append(value)
+        for group in match.groups():
+            if group is None:
+                continue
+            value = group.strip()
+            if value:
+                items.append(value)
+            break
     return items
+
+
+def _strip_math_delimiters(expr: str) -> str:
+    value = str(expr or "").strip()
+    for left, right in (("$$", "$$"), (r"\[", r"\]"), (r"\(", r"\)"), ("$", "$")):
+        if value.startswith(left) and value.endswith(right) and len(value) >= len(left) + len(right):
+            return value[len(left) : -len(right)].strip()
+    return value
+
+
+def _is_meaningful_answer_expr(expr: str) -> bool:
+    """Loại các token toán rời rạc như ``h``, ``V``, ``ABC`` khỏi ứng viên kết luận."""
+    value = _strip_math_delimiters(expr).strip()
+    if not value:
+        return False
+    compact = re.sub(
+        r"\\(?:left|right|,|;|!|quad|qquad|displaystyle)\b|\\(?:left|right)[()\[\]]|\\text\{[^{}]*\}",
+        "",
+        value,
+    )
+    compact = re.sub(r"\s+", "", compact).rstrip(".,;:")
+    if not compact:
+        return False
+    if compact in {r"\pi", r"\infty"}:
+        return True
+    # Một biến/ký hiệu đơn thuần không phải là kết quả cuối cùng.
+    if re.fullmatch(r"[A-Za-z]+(?:_\{?[A-Za-z0-9]+\}?)?", compact):
+        return False
+    return bool(
+        re.search(r"[0-9=<>+\-*/^]", compact)
+        or any(token in compact for token in (r"\frac", r"\sqrt", r"\pi", r"\infty"))
+    )
+
+
+def _body_fallback_conclusion(steps: list[dict]) -> str:
+    if not steps:
+        return ""
+    body = str(steps[-1].get("body") or "").strip()
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if not lines:
+        return ""
+    last = lines[-1]
+    if last.endswith((":", ",", ";")):
+        return ""
+    return last if len(last) <= 300 else ""
 
 
 _MAX_NGRAM_REPEAT = 8
@@ -177,67 +233,77 @@ def from_model_answer(answer: str) -> dict | None:
         return None
 
     lines = [line.rstrip() for line in text.splitlines()]
-    chunks: list[tuple[int, str]] = []
+    chunks: list[tuple[int, str, bool]] = []
     current_index: int | None = None
+    current_bold = False
     current_lines: list[str] = []
 
     def flush() -> None:
-        nonlocal current_index, current_lines
+        nonlocal current_index, current_bold, current_lines
         if current_index is not None:
             body = "\n".join(current_lines).strip()
             if body:
-                chunks.append((current_index, body))
+                chunks.append((current_index, body, current_bold))
         current_index = None
+        current_bold = False
         current_lines = []
 
     for line in lines:
-        marker = _STEP_MARKER_RE.match(line)
-        if marker is None:
-            marker = _NUMBERED_RE.match(line)
+        marker = _match_step_marker(line)
         if marker is not None:
             flush()
-            current_index = int(marker.group(1))
-            current_lines = [marker.group(2).strip()]
+            current_index, rest, current_bold = marker
+            current_lines = [rest] if rest else []
         elif current_index is not None:
             current_lines.append(line)
     flush()
 
     # Có thể model viết tất cả trên một dòng: "Bước 1: ... Bước 2: ..."
     if len(chunks) < 2:
-        inline = re.split(r"(?=(?:Bước|Step)\s*\d+\s*[:.)])", text, flags=re.IGNORECASE)
-        inline = [part.strip() for part in inline if part.strip()]
-        if len(inline) >= 2:
-            chunks = []
-            for index, part in enumerate(inline, start=1):
-                body = re.sub(
-                    r"^(?:Bước|Step)\s*\d+\s*[:.)\-–]?\s*",
-                    "",
-                    part,
-                    flags=re.IGNORECASE,
-                ).strip()
-                if body:
-                    chunks.append((index, body))
+        inline = re.split(
+            r"(?=(?:\*\*\s*)?(?:Bước|Step)\s*\d+\s*[:.)])",
+            text,
+            flags=re.IGNORECASE,
+        )
+        inline_chunks: list[tuple[int, str, bool]] = []
+        for part in inline:
+            part = part.strip()
+            if not part:
+                continue
+            part_lines = part.splitlines()
+            marker = _match_step_marker(part_lines[0])
+            if marker is None:
+                continue
+            index, rest, bold = marker
+            body_lines = ([rest] if rest else []) + part_lines[1:]
+            body = "\n".join(body_lines).strip()
+            if body:
+                inline_chunks.append((index, body, bold))
+        if len(inline_chunks) >= 2:
+            chunks = inline_chunks
 
     # Fallback: split model answer by sentence boundaries when no step markers exist
     if len(chunks) < 2:
         sentence_steps = _split_into_sentences(text)
         if len(sentence_steps) >= 2:
-            chunks = [(i + 1, body) for i, body in enumerate(sentence_steps)]
+            chunks = [(i + 1, body, False) for i, body in enumerate(sentence_steps)]
         else:
             return None
 
     steps: list[dict] = []
-    for order, (_, body) in enumerate(chunks, start=1):
+    for order, (_, body, bold_heading) in enumerate(chunks, start=1):
         math = _extract_math(body)
         clean_body = _MATH_BLOCK_RE.sub("", body).strip()
         clean_body, degenerated = _cut_repetition(clean_body)
-        if not clean_body and math:
-            clean_body = "Thực hiện phép biến đổi."
         title = ""
-        first_line = clean_body.splitlines()[0].strip()
-        if 0 < len(first_line) <= 60 and first_line.endswith(":"):
-            title = first_line.rstrip(":").strip()
-            clean_body = "\n".join(clean_body.splitlines()[1:]).strip()
+        if clean_body:
+            body_lines = clean_body.splitlines()
+            first_line = body_lines[0].strip()
+            if 0 < len(first_line) <= 80 and (bold_heading or first_line.endswith(":")):
+                title = first_line.rstrip(":").strip()
+                clean_body = "\n".join(body_lines[1:]).strip()
+        if not clean_body and math and not title:
+            clean_body = "Thực hiện phép biến đổi."
         new_step = step(
             order=order,
             title=title,
@@ -254,17 +320,22 @@ def from_model_answer(answer: str) -> dict | None:
             )
         steps.append(new_step)
 
-    # Lay dap an cuoi cung tu bieu thuc toan (boxed hoac bieu thuc cuoi cung)
-    all_math: list[str] = []
-    for st in steps:
-        all_math.extend(st.get("math", []))
-    boxed_answer = _extract_boxed_answer(all_math)
+    # Kết luận: ưu tiên \boxed{...}; nếu không có, chọn biểu thức có ý nghĩa
+    # (tránh token rời như "h", "V", "ABC" bị lấy nhầm làm đáp án cuối).
+    boxed_answer = extract_boxed(text)
     if boxed_answer:
         conclusion = "$" + boxed_answer + "$"
-    elif steps:
-        conclusion = steps[-1]["body"]
     else:
-        conclusion = ""
+        all_math: list[str] = []
+        for st in steps:
+            all_math.extend(st.get("math", []))
+        meaningful = [expr for expr in all_math if _is_meaningful_answer_expr(expr)]
+        if meaningful:
+            conclusion = "$" + _strip_math_delimiters(meaningful[-1]) + "$"
+        elif all_math:
+            conclusion = ""
+        else:
+            conclusion = _body_fallback_conclusion(steps)
     return annotate_step_warnings(
         make_solution(
             topic="general",
@@ -286,7 +357,15 @@ def build_solution(
     """Trả lời giải từng bước hoặc ``None`` nếu không đủ chắc chắn."""
     text = normalize_text(question)
     if text:
+        from verifier import asks_derived_quantity, is_thin_question
+
+        if asks_derived_quantity(question):
+            return from_model_answer(answer) if allow_model_fallback else None
+
+        thin = is_thin_question(question)
         for builder in _BUILDERS:
+            if not thin and builder in _THIN_ONLY_BUILDERS:
+                continue
             try:
                 solution = builder(text)
             except Exception:  # noqa: BLE001 - builder lỗi không được làm hỏng request

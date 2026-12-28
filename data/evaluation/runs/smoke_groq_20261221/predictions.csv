@@ -1,0 +1,10 @@
+﻿id,run_id,level,subject,has_diagram,question,reference,prediction,correct,correct_legacy,evaluator_verdict,evaluator_method,evaluator_detail,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried,geometry_trace
+3259,smoke_groq_20261221,Level 4,geometry,False,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,106^\circ,True,True,PASS,exact,"{""left"": ""106"", ""right"": ""106"", ""left_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,18.06,"Vì $AD\perp BC$ và $BE\perp AC$, nên góc tạo bởi $AD$ và $BE$ tại $H$ bằng góc $C$ của tam giác, tức $\angle(AD,BE)=\angle C=74^\circ$. Hai góc đối nhau tại $H$ là góc phụ nhau, vì vậy  
+
+\[
+\angle AHB = 180^\circ - 74^\circ = 106^\circ .
+\]
+
+\[
+\boxed{106^\circ}
+\]",,False,hard,982,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,True,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 1755.3}"

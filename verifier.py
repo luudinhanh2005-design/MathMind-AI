@@ -219,6 +219,7 @@ class VerificationResult:
     detail: str = ""
     retried: bool = False
     constraint_results: list[dict] = field(default_factory=list)
+    checklist: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         payload = {
@@ -229,6 +230,8 @@ class VerificationResult:
         }
         if self.constraint_results:
             payload["constraint_results"] = list(self.constraint_results)
+        if self.checklist:
+            payload["checklist"] = list(self.checklist)
         return payload
 
 
@@ -801,6 +804,85 @@ def _leftover_words(question: str) -> list[str]:
 def _is_derived_quantity(question: str) -> bool:
     text = question.lower()
     return any(re.search(pattern, text) for pattern in _DERIVED_PATTERNS)
+
+
+# Cụm cho thấy đáp án là **đại lượng suy ra** (tổng/hiệu/khoảng cách…),
+# không phải giá trị của ẩn. Danh sách này hẹp và chỉ dùng để quyết định
+# *bỏ qua*, khác `_DERIVED_PATTERNS` (dùng khi chấm điểm, nên rất rộng).
+_DERIVED_ANSWER_PATTERNS = (
+    r"\bsố\s+nghiệm\b",
+    r"\bbao\s+nhiêu\s+nghiệm\b",
+    r"\bđếm\b",
+    r"\btổng\b(?!\s*quát)",
+    # "diện tích", "thể tích", "phân tích" không phải phép nhân lấy tích.
+    r"(?<!diện\s)(?<!thể\s)(?<!phân\s)\btích\b(?!\s+phân)",
+    # "ký hiệu" trong đề hình học không phải phép trừ.
+    r"(?<!ký\s)\bhiệu\b",
+    r"\bkhác\s+biệt\b",
+    r"khoảng\s+cách",
+    r"chênh\s+lệch",
+    r"cách\s+(?:điểm|đường\s+thẳng|gốc\s+toạ\s+độ|gốc\s+tọa\s+độ|nhau)",
+    r"bao\s+nhiêu\s+đơn\s+vị",
+    r"\bbao\s+nhiêu\s+số\b",
+)
+
+_ASKED_EXPRESSION_RE = re.compile(
+    r"(?:giá\s+trị\s+của\s+\$?\s*(?P<first>[^$?]{1,40}?)\s*\$?\s+là"
+    r"|\$\s*(?P<second>[^$]{1,40}?)\s*\$\s+là)\s+(?:bao\s+nhiêu|gì)\b"
+    r"|tìm\s+giá\s+trị\s+của\s+\$?(?P<third>[^$?,]{1,40}?)\$?(?=[\s,?.]|$)",
+    flags=re.IGNORECASE,
+)
+
+_MATH_OPERATOR_RE = re.compile(r"[+\-*/·×^]|\b(?:cộng|trừ|nhân|chia)\b")
+
+
+# Số từ nội dung tối đa của một đề "thuần" phương trình/bất phương trình.
+_THIN_QUESTION_MAX_WORDS = 12
+_DISPLAY_MATH_RE = re.compile(r"\\\[|\$\$")
+
+
+def is_thin_question(question: str, max_words: int = _THIN_QUESTION_MAX_WORDS) -> bool:
+    """Đề có phải một bài ngắn, gần như chỉ có công thức?
+
+    Đếm từ nội dung còn lại sau khi bỏ mệnh đề lệnh và khối công thức
+    (`_leftover_words`). Đề có khối công thức lớn (`\\[ … \\]` hoặc `$$ … $$`)
+    luôn bị coi là bài ghép, vì thường chứa nhiều ý trong một câu.
+
+    Dùng để builder theo từ khoá (bậc hai, hàm số, xác suất) **bỏ qua** bài
+    word problem dài, thay vì giải một mảnh nhỏ của bài.
+    """
+    text = str(question or "")
+    if not text:
+        return False
+    if _DISPLAY_MATH_RE.search(text):
+        return False
+    return len(_leftover_words(question)) <= max_words
+
+
+def asks_derived_quantity(question: str) -> bool:
+    """Đề có hỏi đại lượng suy ra (tổng, hiệu, khoảng cách, biểu thức theo nghiệm)?
+
+    Dùng để solver tất định **bỏ qua**, thay vì trả nghiệm hoặc giá trị trung
+    gian cho một câu hỏi khác. Chỉ trả ``True`` khi dấu hiệu rõ ràng:
+    "giá trị của $x$ là gì" không tính, vì đó là câu hỏi tìm ẩn bình thường.
+    """
+    text = str(question or "").lower()
+    if not text:
+        return False
+    if any(re.search(pattern, text) for pattern in _DERIVED_ANSWER_PATTERNS):
+        return True
+    for match in _ASKED_EXPRESSION_RE.finditer(text):
+        expression = (
+            match.group("first")
+            or match.group("second")
+            or match.group("third")
+            or ""
+        ).strip()
+        if not expression or "=" in expression:
+            continue
+        if _MATH_OPERATOR_RE.search(expression) and re.search(r"[a-z]", expression):
+            return True
+    return False
 
 
 _INEQUALITY_MARKERS = (">", "<", "≥", "≤", "\\ge", "\\le", "\\gt", "\\lt")
@@ -1695,8 +1777,7 @@ def _apply_constraint_checks(
     chắc chắn đều giữ nguyên kết quả verifier cũ.
     """
 
-    if result.status == STATUS_FAILED:
-        return result
+    already_failed = result.status == STATUS_FAILED
     try:
         from math_constraints import check_answer
         from math_constraints.status import Status
@@ -1710,7 +1791,7 @@ def _apply_constraint_checks(
     try:
         from math_constraints.pipeline import evaluate_answer, is_pipeline_enabled
 
-        if is_pipeline_enabled():
+        if is_pipeline_enabled() and not already_failed:
             pipeline_report = evaluate_answer(
                 question,
                 final_answer,
@@ -1734,6 +1815,7 @@ def _apply_constraint_checks(
                     else "constraints"
                 )
                 result.detail = f"{result.detail} | {detail}".strip(" |")
+            _attach_checklist(result, question, final_answer, str(solution) if has_solution else "")
             return result
     except Exception:  # noqa: BLE001 - lỗi pipeline thì rơi về check_answer cũ
         pass
@@ -1825,7 +1907,14 @@ def _apply_constraint_checks(
         except Exception:  # noqa: BLE001 - lỗi consistency không làm hỏng request
             pass
 
-    if failures:
+    _attach_checklist(result, question, final_answer, str(solution) if has_solution else "")
+    # Gom lại từ kết quả cuối để tính cả bằng chứng checklist vừa bổ sung (DOM/EXO).
+    failures = [
+        f"[{item.get('rule_id', '')}] {item.get('message', '')}"
+        for item in result.constraint_results
+        if str(item.get("status", "")).lower() == "fail"
+    ]
+    if failures and not already_failed:
         detail = "; ".join(failures)
         result.status = STATUS_FAILED
         result.method = (
@@ -1833,6 +1922,34 @@ def _apply_constraint_checks(
         )
         result.detail = f"{result.detail} | {detail}".strip(" |")
     return result
+
+
+def _attach_checklist(
+    result: VerificationResult,
+    question: str,
+    final_answer: str,
+    solution_text: str,
+) -> None:
+    """Gắn checklist 4 nhóm vào kết quả kiểm chứng (kể cả khi đã FAIL sẵn)."""
+
+    try:
+        from math_constraints.checklist import ensure_verification_checklist
+
+        payload = {"constraint_results": list(result.constraint_results)}
+        ensure_verification_checklist(
+            payload,
+            question=question,
+            answer=final_answer,
+            solution=solution_text,
+        )
+        merged = payload.get("constraint_results")
+        if isinstance(merged, list):
+            result.constraint_results = merged
+        checklist = payload.get("checklist")
+        if isinstance(checklist, list):
+            result.checklist = checklist
+    except Exception:  # noqa: BLE001 - checklist lỗi không được làm hỏng kiểm chứng
+        pass
 
 
 def verify_answer(

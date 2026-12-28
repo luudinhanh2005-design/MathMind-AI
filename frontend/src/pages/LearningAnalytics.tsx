@@ -10,19 +10,22 @@ export default function LearningAnalytics() {
   const [overview, setOverview] = useState<any>(null);
   const [topics, setTopics] = useState<any[]>([]);
   const [timeline, setTimeline] = useState<any[]>([]);
+  const [vizStats, setVizStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const load = async () => {
       try {
-        const [ov, tp, tl] = await Promise.all([
+        const [ov, tp, tl, vz] = await Promise.all([
           api.get("/api/analytics/overview"),
           api.get("/api/analytics/topics"),
           api.get("/api/analytics/timeline"),
+          api.get("/api/analytics/visualizations").catch(() => null),
         ]);
         setOverview(ov.data);
         setTopics(tp.data || []);
         setTimeline(tl.data || []);
+        setVizStats(vz ? vz.data : null);
       } catch {} finally { setLoading(false); }
     };
     load();
@@ -111,6 +114,48 @@ export default function LearningAnalytics() {
           )}
         </Card>
       </div>
+
+      {/* Tương tác với hình toán học */}
+      <Card className="p-6 mt-6">
+        <h3 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">
+          Hoạt động hình toán tương tác
+        </h3>
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          {[
+            { label: "Lượt xem hình", value: vizStats?.views ?? 0 },
+            { label: "Hình đã lưu", value: vizStats?.saves ?? 0 },
+            { label: "Lần kéo tham số", value: vizStats?.param_changes ?? 0 },
+          ].map((item) => (
+            <div key={item.label} className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 text-center">
+              <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{item.label}</p>
+            </div>
+          ))}
+        </div>
+        {!vizStats || (vizStats.recent?.length ?? 0) === 0 ? (
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Chưa có hoạt động. Hãy mở một đồ thị trong Giải toán hoặc Math Studio để bắt đầu.
+          </p>
+        ) : (
+          <ul className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            {vizStats.recent.slice(0, 8).map((event: any) => (
+              <li key={event.id} className="flex items-center justify-between gap-3 py-2">
+                <span className="min-w-0 truncate text-slate-700 dark:text-slate-200">
+                  {event.event_type === "view"
+                    ? "Xem hình"
+                    : event.event_type === "save"
+                      ? "Lưu hình"
+                      : "Kéo tham số"}
+                  {event.title ? ` — ${event.title}` : event.detail ? ` — ${event.detail}` : ""}
+                </span>
+                <span className="shrink-0 text-xs text-slate-400">
+                  {event.created_at ? String(event.created_at).slice(0, 16).replace("T", " ") : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
     </div>
   );
 }

@@ -541,6 +541,25 @@ def _build_visualizations(solution: dict | None, question: str = "") -> list[dic
     """Build VisualizationSpec v1 from verified solution graph (legacy adapter)."""
     if not isinstance(solution, dict):
         return []
+    specs = solution.get("visualizations")
+    if isinstance(specs, list) and specs:
+        try:
+            from app.schemas.visualization import VisualizationSpec
+            from app.services.visualization_engine import validate_spec
+
+            validated: list[dict] = []
+            for raw_spec in specs:
+                try:
+                    spec = VisualizationSpec.model_validate(raw_spec)
+                except Exception:  # noqa: BLE001
+                    continue
+                if validate_spec(spec):
+                    continue
+                validated.append(spec.model_dump(mode="json"))
+            if validated:
+                return validated
+        except Exception:  # noqa: BLE001 - visualization failure must not break solving
+            pass
     graph = solution.get("graph")
     if not isinstance(graph, dict):
         return []
@@ -564,6 +583,31 @@ def _build_visualizations(solution: dict | None, question: str = "") -> list[dic
         return []
 
 
+def _attach_verification_checklist(result: dict, question: str) -> dict:
+    """Gắn checklist kiểm chứng 4 nhóm vào ``result["verification"]``.
+
+    Chạy cho mọi đường trả kết quả (math tools, orchestrator, pipeline) để
+    giao diện luôn có bằng chứng kiểm chứng cạnh lời giải.
+    """
+    if not isinstance(result, dict):
+        return result
+    verification = result.get("verification")
+    if not isinstance(verification, dict):
+        return result
+    try:
+        from math_constraints.checklist import ensure_verification_checklist
+
+        ensure_verification_checklist(
+            verification,
+            question=question,
+            answer=str(result.get("final_answer") or result.get("answer") or ""),
+            solution=result.get("solution") or "",
+        )
+    except Exception:  # noqa: BLE001 - checklist lỗi không được làm hỏng việc giải
+        pass
+    return result
+
+
 def _attach_solution(result: dict, question: str) -> dict:
     """Gắn lời giải từng bước vào payload mà không làm thay đổi ``answer``.
 
@@ -577,7 +621,7 @@ def _attach_solution(result: dict, question: str) -> dict:
             result["visualizations"] = _build_visualizations(
                 result.get("solution"), question
             )
-        return result
+        return _attach_verification_checklist(result, question)
     if str(result.get("provider", "")) == "scope_guard":
         result["solution"] = {}
         result["visualizations"] = []
@@ -602,7 +646,7 @@ def _attach_solution(result: dict, question: str) -> dict:
         if conclusion:
             result["answer"] = conclusion
             result["final_answer"] = conclusion
-    return result
+    return _attach_verification_checklist(result, question)
 
 
 def solve_math(
@@ -650,7 +694,10 @@ def solve_math(
     if provider is None and not explain:
         det_solution = _deterministic_geometry_solution(question)
         if det_solution is not None:
-            return _deterministic_geometry_payload(question, det_solution, started)
+            return _attach_verification_checklist(
+                _deterministic_geometry_payload(question, det_solution, started),
+                question,
+            )
 
     ok, queue_ms = acquire_solve_slot()
     if not ok:
@@ -793,7 +840,10 @@ def solve_math_stream(
         started = time.perf_counter()
         det_solution = _deterministic_geometry_solution(question)
         if det_solution is not None:
-            payload = _deterministic_geometry_payload(question, det_solution, started)
+            payload = _attach_verification_checklist(
+                _deterministic_geometry_payload(question, det_solution, started),
+                question,
+            )
             yield {"type": "stage", "stage": "classify"}
             yield {
                 "type": "sources",
@@ -1095,6 +1145,8 @@ def verify_math_answer(*, question: str, final_answer: str) -> dict:
         "method": result.method,
         "detail": result.detail,
         "retried": result.retried,
+        "constraint_results": list(result.constraint_results),
+        "checklist": list(result.checklist),
     }
 
 

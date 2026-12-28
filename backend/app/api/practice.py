@@ -12,8 +12,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.engine import quick_text
-from app.core.security import get_current_user, get_db
-from app.models.course import Lesson
+from app.core.security import get_current_user, get_current_user_optional, get_db
+from app.models.course import Chapter, Course, Lesson, LessonProgress
 from app.models.gamification import UserStats
 from app.models.practice import PracticeAttempt
 from app.models.user import User
@@ -24,6 +24,8 @@ from app.schemas.practice import (
     PracticeGradeIn,
     PracticeGradeOut,
     PracticeStatsOut,
+    PracticeTodayOut,
+    TodayLesson,
 )
 from app.schemas.user import PracticeAttemptCreate, PracticeAttemptOut
 from app.services.basic_math import generate_basic_question
@@ -45,6 +47,7 @@ from app.services.question_token import (
     decode_question,
     encode_question,
 )
+from app.services.visualization_engine import visualizations_from_question
 from app.services.xp import award_xp as _award_xp
 
 router = APIRouter()
@@ -525,6 +528,7 @@ def grade_practice(
         xp_awarded=xp_awarded,
         total_xp=stats.xp,
         level=stats.level,
+        visualizations=visualizations_from_question(question),
     )
 
 
@@ -579,6 +583,192 @@ def list_attempts(
         .offset(max(0, offset))
         .limit(max(1, min(limit, 100)))
         .all()
+    )
+
+
+def _today_bank_question(
+    topic: str,
+    difficulty: str,
+    qtype: str,
+    exclude: set[str],
+    rng: random.Random,
+) -> Optional[PracticeGenerateOut]:
+    """Lấy một câu từ ngân hàng cho khối Gợi ý hôm nay."""
+    bank_question = sample_question(topic, difficulty, exclude, rng)
+    if bank_question is None:
+        return None
+    options: list[dict[str, str]] = []
+    if qtype == "trac_nghiem":
+        made = make_options(bank_question, rng)
+        if made is None:
+            return None
+        options, answer = made
+        question_text = bank_question.question
+    elif qtype == "dung_sai":
+        question_text, answer = make_true_false(bank_question, rng)
+    else:
+        question_text = bank_question.question
+        answer = bank_question.answer
+    return _issue_question(
+        question=question_text,
+        answer=answer,
+        solution=bank_question.solution,
+        topic=bank_question.topic,
+        difficulty=bank_question.difficulty,
+        question_type=qtype,
+        options=options,
+        verified=True,
+        source="bank",
+        question_hash=bank_question.hash,
+        session_id=None,
+    )
+
+
+@router.get("/today", response_model=PracticeTodayOut, tags=["practice"])
+def practice_today(
+    current_user: Optional[User] = Depends(get_current_user_optional),
+    db: Session = Depends(get_db),
+):
+    """Gợi ý hôm nay: chủ đề yếu nhất, vài câu luyện đề xuất và bài học liên quan."""
+    attempts = []
+    if current_user is not None:
+        attempts = (
+            db.query(PracticeAttempt)
+            .filter(PracticeAttempt.user_id == current_user.id)
+            .all()
+        )
+
+    buckets: dict[str, list[int]] = {}
+    for row in attempts:
+        label = row.topic or "Khác"
+        entry = buckets.setdefault(label, [0, 0])
+        entry[0] += 1
+        entry[1] += 1 if row.is_correct else 0
+    by_topic = [
+        GroupStat(
+            label=label,
+            total=counts[0],
+            correct=counts[1],
+            accuracy=round(counts[1] / counts[0] * 100, 2) if counts[0] else 0.0,
+        )
+        for label, counts in buckets.items()
+    ]
+    by_topic.sort(key=lambda item: item.total, reverse=True)
+
+    weakest: Optional[GroupStat] = None
+    if by_topic:
+        weakest = min(by_topic, key=lambda item: (item.accuracy, -item.total))
+
+    all_topics = topic_names()
+    if weakest is not None:
+        focus_topic = weakest.label
+        reason = (
+            f"Bạn đúng {weakest.accuracy:g}% ở {weakest.label} "
+            f"({weakest.correct}/{weakest.total} câu). Ôn lại chủ đề này để tiến bộ nhanh hơn."
+        )
+        if weakest.accuracy < 50:
+            suggested_difficulty = "Dễ"
+        elif weakest.accuracy < 75:
+            suggested_difficulty = "Trung bình"
+        else:
+            suggested_difficulty = "Khó"
+    else:
+        focus_topic = all_topics[0] if all_topics else "Đại số"
+        reason = (
+            "Bạn chưa có dữ liệu làm bài. Hãy thử vài câu ở chủ đề này "
+            "để hệ thống gợi ý chính xác hơn."
+        )
+        suggested_difficulty = "Trung bình"
+
+    recent_hashes: set[str] = set()
+    if current_user is not None:
+        recent_hashes = {
+            row[0]
+            for row in db.query(PracticeAttempt.question_hash)
+            .filter(
+                PracticeAttempt.user_id == current_user.id,
+                PracticeAttempt.question_hash.isnot(None),
+            )
+            .order_by(PracticeAttempt.created_at.desc())
+            .limit(300)
+            .all()
+            if row[0]
+        }
+
+    rng = random.Random()
+    used = set(recent_hashes)
+    questions: list[PracticeGenerateOut] = []
+    for qtype in ("tu_luan", "trac_nghiem", "dung_sai"):
+        issued = _today_bank_question(focus_topic, suggested_difficulty, qtype, used, rng)
+        if issued is None and qtype != "tu_luan":
+            issued = _today_bank_question(focus_topic, suggested_difficulty, "tu_luan", used, rng)
+        if issued is None:
+            continue
+        # Câu vừa lấy phải bị loại ở lượt sau để 3 câu không trùng nhau.
+        question_payload = decode_question(issued.question_id)
+        used.add(str(question_payload.get("h", "")))
+        questions.append(issued)
+
+    completed_ids: set[int] = set()
+    if current_user is not None:
+        completed_ids = {
+            row[0]
+            for row in db.query(LessonProgress.lesson_id)
+            .filter(
+                LessonProgress.user_id == current_user.id,
+                LessonProgress.status == "completed",
+            )
+            .all()
+        }
+
+    focus_key = normalize_topic(focus_topic).lower()
+    lesson_rows = (
+        db.query(Lesson)
+        .join(Chapter, Lesson.chapter_id == Chapter.id)
+        .join(Course, Chapter.course_id == Course.id)
+        .filter(Course.is_published == True)  # noqa: E712 - SQLAlchemy
+        .order_by(Course.grade, Lesson.order_index, Lesson.id)
+        .all()
+    )
+    matching: list[Lesson] = []
+    for lesson in lesson_rows:
+        practice_cfg = safe_json(lesson.practice_json, {})
+        if not isinstance(practice_cfg, dict):
+            continue
+        raw_topic = practice_cfg.get("topic")
+        if not raw_topic or normalize_topic(str(raw_topic)).lower() != focus_key:
+            continue
+        matching.append(lesson)
+    matching.sort(key=lambda lesson: lesson.id in completed_ids)
+
+    lessons: list[TodayLesson] = []
+    for lesson in matching:
+        chapter = lesson.chapter
+        course = chapter.course if chapter is not None else None
+        if course is None or not lesson.slug or not course.slug:
+            continue
+        lessons.append(
+            TodayLesson(
+                lesson_id=lesson.id,
+                slug=lesson.slug,
+                title=lesson.title,
+                course_slug=course.slug,
+                course_title=course.title,
+                grade=course.grade,
+                estimated_minutes=lesson.estimated_minutes,
+                is_completed=lesson.id in completed_ids,
+            )
+        )
+        if len(lessons) >= 3:
+            break
+
+    return PracticeTodayOut(
+        weakest_topic=weakest,
+        focus_topic=focus_topic,
+        reason=reason,
+        suggested_difficulty=suggested_difficulty,
+        questions=questions,
+        lessons=lessons,
     )
 
 

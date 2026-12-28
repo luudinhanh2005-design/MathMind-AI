@@ -15,7 +15,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.security import get_current_user, get_db  # noqa: E402
+from app.core.security import get_current_user, get_current_user_optional, get_db  # noqa: E402
 from app.db.database import Base  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models.user import User  # noqa: E402
@@ -53,6 +53,7 @@ def _current_user_override():
 
 app.dependency_overrides[get_db] = _get_db_override
 app.dependency_overrides[get_current_user] = _current_user_override
+app.dependency_overrides[get_current_user_optional] = _current_user_override
 
 client = TestClient(app)
 
@@ -208,6 +209,48 @@ def test_stats_and_history():
     assert len(history.json()) == 3
 
 
+def test_today_suggestions_pick_weakest_topic():
+    from app.models.practice import PracticeAttempt
+
+    session.add_all(
+        [
+            PracticeAttempt(
+                user_id=1,
+                topic="Đại số",
+                difficulty="Trung bình",
+                question="1+1",
+                user_answer="2",
+                correct_answer="2",
+                is_correct=True,
+            ),
+            PracticeAttempt(
+                user_id=1,
+                topic="Hình học",
+                difficulty="Trung bình",
+                question="2+2",
+                user_answer="5",
+                correct_answer="4",
+                is_correct=False,
+            ),
+        ]
+    )
+    session.commit()
+
+    response = client.get("/api/practice/today")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["weakest_topic"]["label"] == "Hình học"
+    assert body["weakest_topic"]["accuracy"] == 0.0
+    assert body["focus_topic"] == "Hình học"
+    assert body["suggested_difficulty"] == "Dễ"
+    assert len(body["questions"]) == 3
+    assert len({item["question_id"] for item in body["questions"]}) == 3
+    for item in body["questions"]:
+        assert item["question"]
+        assert "answer" not in item
+    assert body["reason"]
+
+
 def test_no_duplicate_question_in_a_row():
     seen = set()
     for _ in range(5):
@@ -303,3 +346,53 @@ def test_generate_prompt_falls_back_to_bank_when_llm_fails(monkeypatch):
     assert body["source"] == "bank"
     assert body["verified"] is True
     assert body["question"]
+
+
+def test_grade_returns_visualization_only_after_answering():
+    from app.services.question_token import encode_question
+
+    token = encode_question(
+        {
+            "q": "Cho hàm số y = x^2 - 3x + 2. Tìm giá trị nhỏ nhất của hàm số.",
+            "a": "-1/4",
+            "s": "Đỉnh parabol có tung độ -1/4.",
+            "t": "Đại số",
+            "d": "Trung bình",
+            "y": "tu_luan",
+            "v": True,
+            "h": "practice-viz-question",
+        }
+    )
+    response = client.post(
+        "/api/practice/grade",
+        json={"question_id": token, "answer": "-1/4"},
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["is_correct"] is True
+    assert len(body["visualizations"]) == 1
+    spec = body["visualizations"][0]
+    assert spec["kind"] == "graph2d"
+    assert "x^2 - 3x + 2" in spec["expressions"][0]["expression"]
+    # Marker nghiệm/đỉnh đi kèm response sau khi đã chấm (không lộ trước khi trả lời).
+    assert any(marker["kind"] == "vertex" for marker in spec["markers"])
+
+    # Đề không có biểu thức hàm số -> không trả hình.
+    plain = encode_question(
+        {
+            "q": "Tính 2 + 3",
+            "a": "5",
+            "s": "2 + 3 = 5",
+            "t": "Số học",
+            "d": "Dễ",
+            "y": "tu_luan",
+            "v": True,
+            "h": "practice-no-viz",
+        }
+    )
+    plain_res = client.post(
+        "/api/practice/grade",
+        json={"question_id": plain, "answer": "5"},
+    )
+    assert plain_res.status_code == 200
+    assert plain_res.json()["visualizations"] == []

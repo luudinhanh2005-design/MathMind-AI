@@ -1,0 +1,175 @@
+{
+  "question": "Giải phương trình x^2 - 5x + 6 = 0",
+  "answer": "Ta cần giải phương trình bậc hai  \n\n\\[\nx^{2}-5x+6=0 .\n\\]\n\n---\n\n### Bước 1: Kiểm tra khả năng phân tích thành nhân tử  \nTa tìm hai số \\(p,q\\) sao cho  \n\n\\[\np+q = 5,\\qquad pq = 6 .\n\\]\n\nCác cặp số nguyên thỏa mãn là \\(p=2,\\;q=3\\) (hoặc ngược lại).  \n\nDo đó  \n\n\\[\nx^{2}-5x+6 = (x-2)(x-3).\n\\]\n\n---\n\n### Bước 2: Áp dụng định lý không‑số (Zero‑Product Property)  \nNếu tích hai thừa số bằng \\(0\\) thì ít nhất một thừa số phải bằng \\(0\\):\n\n\\[\n(x-2)(x-3)=0 \\Longrightarrow \n\\begin{cases}\nx-2 = 0 \\\\[2mm]\n\\text{hoặc } x-3 = 0\n\\end{cases}\n\\]\n\nSuy ra  \n\n\\[\nx = 2 \\quad \\text{hoặc} \\quad x = 3 .\n\\]\n\n---\n\n### Kiểm tra lại  \nThay \\(x=2\\) vào phương trình: \\(2^{2}-5\\cdot2+6 = 4-10+6 =0\\).  \nThay \\(x=3\\) vào phương trình: \\(3^{2}-5\\cdot3+6 = 9-15+6 =0\\).  \nHai giá trị đều thỏa mãn, không có nghiệm nào khác.\n\n---\n\n\\[\n\\boxed{2, 3}\n\\]",
+  "final_answer": "2, 3",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": false,
+  "used_rag": true,
+  "truncated": false,
+  "sources": [
+    {
+      "id": 3803,
+      "problem": "Hãy cho $r$, $s$, và $t$ là các nghiệm của phương trình $x^3-5x^2+6x=9$.\n\nTính $\\frac{rs}t + \\frac{rt}s + \\frac{st}r$.",
+      "solution_excerpt": "Phương trình lập phương có thể được viết lại dưới dạng $x^3-5x^2+6x-9=0$. Đầu tiên, chúng ta liệt kê các mối quan hệ mà các công thức của Vieta đưa ra:\n\\begin{align*}\n-(r+s+t) &= -5,\\quad(\\clubsuit) \\\\\nrs+rt+st &= 6,\\phantom{-}\\quad(\\textcolor{red}{\\diamondsuit}) \\\\\n-rst &= -9.\\,\\quad(\\textcolor{red",
+      "score": 0.8916,
+      "cosine_score": 0.6018,
+      "labels": [
+        "quadratic",
+        "equation",
+        "expression"
+      ],
+      "subject": "intermediate_algebra",
+      "type": "Intermediate Algebra",
+      "level": "Level 3",
+      "has_diagram": false
+    },
+    {
+      "id": 3286,
+      "problem": "Tìm số lượng giải thực của phương trình \n\\[\\frac{4x}{x^2 + x + 3} + \\frac{5x}{x^2 - 5x + 3} = -\\frac{3}{2}.\\]",
+      "solution_excerpt": "Hãy để $y = x^2 + x + 3.$  Sau đó chúng ta có thể viết phương trình đã cho dưới dạng\n\\[\\frac{4x}{y} + \\frac{5x}{y - 6x} + \\frac{3}{2} = 0.\\]Nhân mọi thứ với $2y(y - 6x),$ chúng ta có\n\\[8x(y - 6x) + 10xy + 3y(y - 6x) = 0.\\]Mở rộng, chúng ta có $3y^2 - 48x^2 = 0,$ vì vậy $y^2 - 16x^2 = (y - 4x)(y + 4x",
+      "score": 0.8733,
+      "cosine_score": 0.5719,
+      "labels": [
+        "quadratic",
+        "equation"
+      ],
+      "subject": "intermediate_algebra",
+      "type": "Intermediate Algebra",
+      "level": "Level 2",
+      "has_diagram": false
+    },
+    {
+      "id": 1025,
+      "problem": "Tổng của các根 của phương trình $4x^3 + 5x^2 - 8x = 0$ là gì? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân với độ chính xác đến hàng trăm.",
+      "solution_excerpt": "Trước tiên chúng ta có thể tách ra một $x$. Điều đó cho chúng ta phương trình $x(4x^2 + 5x - 8) = 0$. Tích này bằng không khi $x = 0$ hoặc khi $(4x^2 + 5x - 8) = 0$. Nghiệm gốc của zero không đóng góp gì vào tổng của các nghiệm. Bây giờ chúng ta không thực sự cần phải tách $4x^2 + 5x - 8 = 0$ thành",
+      "score": 0.866,
+      "cosine_score": 0.5712,
+      "labels": [
+        "quadratic",
+        "equation"
+      ],
+      "subject": "algebra",
+      "type": "Algebra",
+      "level": "Level 4",
+      "has_diagram": false
+    },
+    {
+      "id": 3216,
+      "problem": "Có hai giá trị của $a$ mà tại đó phương trình $4x^2 + ax + 8x + 9 = 0$ chỉ có một nghiệm cho $x$. Tìm tổng của các giá trị $a$ này.",
+      "solution_excerpt": "Chúng ta có thể viết phương trình bậc hai dưới dạng\n\\[4x^2 + (a + 8)x + 9 = 0.\\]Nếu phương trình bậc hai này có một nghiệm, thì định thức của nó phải bằng không:\n\\[(a + 8)^2 - 4 \\cdot 4 \\cdot 9 = 0.\\]Khai triển, chúng ta có $a^2 + 16a - 80 = 0.$  Theo công thức Vieta, tổng của các nghiệm là $\\boxed{",
+      "score": 0.8646,
+      "cosine_score": 0.6204,
+      "labels": [
+        "quadratic",
+        "equation"
+      ],
+      "subject": "intermediate_algebra",
+      "type": "Intermediate Algebra",
+      "level": "Level 1",
+      "has_diagram": false
+    },
+    {
+      "id": 901,
+      "problem": "Không có nghiệm thực nào cho $x$ trong phương trình sau: $$(x - 5x + 12)^2 + 1 = -|x|$$",
+      "solution_excerpt": "Chúng ta có thể thấy rằng $(x - 5x + 12)^2$ phải không âm. Do đó $(x - 5x + 12)^2 + 1 > 0$. Nhưng rõ ràng, $-|x|$ là không dương. Vì vậy có $\\boxed{0}$ nghiệm cho phương trình đã cho.",
+      "score": 0.8334,
+      "cosine_score": 0.5555,
+      "labels": [
+        "equation"
+      ],
+      "subject": "algebra",
+      "type": "Algebra",
+      "level": "Level 5",
+      "has_diagram": false
+    },
+    {
+      "id": 1087,
+      "problem": "Có bao nhiêu giải pháp không âm cho phương trình $x^2 = -4x$?",
+      "solution_excerpt": "Chúng ta có thể sắp xếp lại phương trình dưới dạng $x^2 + 4x = 0$.  Phân tích thành nhân tử cho $x(x+4)=0$, điều này có các nghiệm $x=0$ và $x=-4$.  Chỉ có $\\boxed{1}$ trong số các nghiệm này là không âm.",
+      "score": 0.825,
+      "cosine_score": 0.6009,
+      "labels": [
+        "quadratic",
+        "equation"
+      ],
+      "subject": "algebra",
+      "type": "Algebra",
+      "level": "Level 2",
+      "has_diagram": false
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "sympy_solve",
+    "detail": "Đáp án được SymPy giải trực tiếp từ đề bài.",
+    "retried": false
+  },
+  "figure": null,
+  "explanation": "",
+  "difficulty": "easy",
+  "latency": 14.05,
+  "top_k": 8,
+  "reasoning_effort": "",
+  "usage": {
+    "prompt_tokens": 2335,
+    "completion_tokens": 437,
+    "total_tokens": 2772
+  },
+  "attempts": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok",
+      "latency_ms": 6722.6,
+      "max_tokens": 1800
+    }
+  ],
+  "timings": {
+    "classify_ms": 3.9,
+    "retrieve_ms": 7109.7,
+    "context_docs_retrieved": 8,
+    "context_docs_used": 6,
+    "context_chars": 3451,
+    "context_trimmed": 2,
+    "solver_first_ms": 127.0,
+    "linter_ms": 1.1,
+    "verify_ms": 6.8,
+    "geometry_ms": 0.0,
+    "total_ms": 14048.5,
+    "llm_ms": 6720.0
+  },
+  "geometry_trace": {
+    "geometry_detected": false,
+    "question_type": "",
+    "parser_status": "NOT_RUN",
+    "target_relation": "",
+    "target_confidence": null,
+    "solver_eligible": null,
+    "eligibility_reason": "",
+    "selected_solver": "",
+    "solver_executed": false,
+    "solver_status": "NOT_RUN",
+    "solver_result": "",
+    "verifier_status": "NOT_RUN",
+    "verifier_reason": "",
+    "solver_promoted": false,
+    "final_source": "LOCAL_LLM",
+    "fallback_reason": "",
+    "elapsed_ms": 127.1
+  },
+  "constraint_violations": [],
+  "_test": {
+    "question": "Giải phương trình x^2 - 5x + 6 = 0",
+    "expected": [
+      "2",
+      "3"
+    ],
+    "found": [
+      "2",
+      "3"
+    ],
+    "correct": true,
+    "wall_s": 30.24
+  }
+}

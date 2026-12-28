@@ -560,6 +560,12 @@ def _inequality_solution(question: str) -> dict | None:
 def build(question: str) -> dict | None:
     text = normalize_text(question)
 
+    # Không xử lý giá trị tuyệt đối安全地: builder có thể trả nghiệm của điều
+    # kiện phụ thay cho ẩn cần tìm. Guard này nhỏ, riêng cho builder này,
+    # khác ask_derived_quantity (xử lý tất cả mọi builder).
+    if "|" in text:
+        return None
+
     system = _system_solution(text)
     if system is not None:
         return system

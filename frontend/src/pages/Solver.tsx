@@ -15,6 +15,7 @@ import {
   saveSolverState,
   type SolverHistoryItem,
   type SolverMessage,
+  type SolverVerification,
 } from "../lib/solverSession";
 import { friendlyOcrError } from "../lib/ocrError";
 import { isLiveCameraSupported } from "../lib/camera";
@@ -29,6 +30,7 @@ import {
   StepTutor,
   ConclusionCard,
   HistoryPanel,
+  VerificationChecklist,
 } from "../components/solver";
 import { CameraCaptureModal } from "../components/solver/CameraCaptureModal";
 import type {
@@ -38,6 +40,10 @@ import type {
 } from "../types/solution";
 import { PRACTICE_TOPIC_BY_SOLUTION, isValidSolution } from "../types/solution";
 import { isVisualizationSpec, type VisualizationSpec } from "../types/visualization";
+import {
+  hasParameterMilestones,
+  isQuadraticSpecs,
+} from "../lib/visualizationCore";
 
 const SAMPLE_QUESTIONS = [
   "2x² − 5x + 2 = 0",
@@ -57,6 +63,7 @@ interface RestoredTurn {
   question: string;
   answer: string;
   figureUrl: string;
+  verification: SolverVerification | null;
 }
 
 function stepKey(step: SolutionStep): string {
@@ -77,6 +84,7 @@ function lastTurn(messages: SolverMessage[]): RestoredTurn {
         question: message.question || "",
         answer: "",
         figureUrl: message.figureUrl || "",
+        verification: message.verification ?? null,
       };
     }
     return {
@@ -84,9 +92,16 @@ function lastTurn(messages: SolverMessage[]): RestoredTurn {
       question: message.question || "",
       answer: message.content || "",
       figureUrl: message.figureUrl || "",
+      verification: message.verification ?? null,
     };
   }
-  return { solution: null, question: "", answer: "", figureUrl: "" };
+  return {
+    solution: null,
+    question: "",
+    answer: "",
+    figureUrl: "",
+    verification: null,
+  };
 }
 
 function stageLabel(stage?: string) {
@@ -133,6 +148,9 @@ export default function Solver() {
   const [question, setQuestion] = useState(initialTurn.question);
   const [fallbackAnswer, setFallbackAnswer] = useState(initialTurn.answer);
   const [constraintWarnings, setConstraintWarnings] = useState<string[]>([]);
+  const [verification, setVerification] = useState<SolverVerification | null>(
+    initialTurn.verification
+  );
   const [activeStepId, setActiveStepId] = useState<string | null>(() =>
     initialTurn.solution?.steps[0]
       ? stepKey(initialTurn.solution.steps[0])
@@ -177,6 +195,8 @@ export default function Solver() {
     setSolution(turn.solution);
     setQuestion(turn.question);
     setFallbackAnswer(turn.answer);
+    setVerification(turn.verification);
+    setConstraintWarnings([]);
     setActiveStepId(
       turn.solution?.steps[0] ? stepKey(turn.solution.steps[0]) : null
     );
@@ -500,6 +520,7 @@ export default function Solver() {
     const vFails = vResults.filter((item: any) => item?.status === "fail").map((item: any) => `[${item.rule_id}] ${item.message}`);
     const warnings = [...new Set([...(constraintViolations || []), ...vFails].filter(Boolean))];
     setConstraintWarnings(warnings);
+    setVerification((verification as SolverVerification | null) ?? null);
     setInput("");
     if (solved) {
       setSolution(solved);
@@ -517,7 +538,11 @@ export default function Solver() {
       setFallbackAnswer("");
       setTutorMessages([]);
       setUnderstood(new Set());
-      setGraphOpen(false);
+      // Bài parabol (có x²) hoặc có mốc tham số tự mở đồ thị; dạng khác giữ nút bật/tắt.
+      setGraphOpen(
+        isQuadraticSpecs(parsedVisualizations) ||
+          hasParameterMilestones(parsedVisualizations)
+      );
       setMobileTab("solution");
     } else {
       setSolution(null);
@@ -541,6 +566,7 @@ export default function Solver() {
     setSolution(null);
     setFallbackAnswer("");
     setConstraintWarnings([]);
+    setVerification(null);
     setQuestion(text);
     setActiveStepId(null);
     setTutorMessages([]);
@@ -565,6 +591,7 @@ export default function Solver() {
     setQuestion("");
     setFallbackAnswer("");
     setConstraintWarnings([]);
+    setVerification(null);
     setActiveStepId(null);
     setTutorMessages([]);
     setTutorLoading(false);
@@ -589,6 +616,7 @@ export default function Solver() {
     setSolution(item.solution);
     setFallbackAnswer("");
     setConstraintWarnings([]);
+    setVerification(null);
     setActiveStepId(
       item.solution.steps[0] ? stepKey(item.solution.steps[0]) : null
     );
@@ -1131,6 +1159,7 @@ export default function Solver() {
                     onSimilar={openSimilar}
                     onNew={startNewSolve}
                   />
+                  <VerificationChecklist verification={verification} />
                   <StepList
                     steps={solution.steps}
                     activeStepId={
@@ -1191,6 +1220,10 @@ export default function Solver() {
                       Bài mới
                     </button>
                   </div>
+                  <VerificationChecklist
+                    verification={verification}
+                    className="mt-3"
+                  />
                   <div className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                     <ErrorBoundary fallbackTitle="Không hiển thị được câu trả lời">
                       <MathText text={fallbackAnswer} />

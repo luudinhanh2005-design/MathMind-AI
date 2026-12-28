@@ -7,6 +7,8 @@ import { toast } from "../Toast";
 import { Badge, Button, Card, EmptyState, Skeleton } from "../ui";
 import { QuestionCard } from "../practice/QuestionCard";
 import { ResultPanel } from "../practice/ResultPanel";
+import { MathText } from "../MathExpr";
+import { withMath } from "../practice/math";
 import type { PracticePhase } from "../../hooks/usePracticeSession";
 import type { GeneratedQuestion, GradeResult, QuestionType } from "../../types/practice";
 import type { LessonDetail } from "../../types/course";
@@ -251,7 +253,7 @@ export function LessonPractice({ lesson, onComplete, completing = false }: Props
                   .map((item, index) => (
                     <li key={index}>
                       <span className="font-medium">Câu {answered.indexOf(item) + 1}:</span>{" "}
-                      đáp án đúng <b>{item.result.correct_answer || "—"}</b>
+                      đáp án đúng <b>{item.result.correct_answer ? <MathText text={withMath(item.result.correct_answer)} className="inline-block align-middle" /> : "—"}</b>
                     </li>
                   ))}
               </ul>

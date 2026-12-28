@@ -83,3 +83,13 @@ datasets/
 
 # Local logs/reports temp artifacts
 logs/
+
+# Android / Capacitor
+frontend/.env.android
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/keystore.properties
+*.jks
+*.keystore

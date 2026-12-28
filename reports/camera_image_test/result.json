@@ -1,0 +1,717 @@
+{
+  "problem_question": "Giải phương trình: x^4 - 5x^2 + 6 = 0",
+  "grade_question": "Giải phương trình: √(2x + 3) = x",
+  "health_before": {
+    "status": "ok",
+    "service": "mathmind-ai",
+    "pipeline_ready": true
+  },
+  "ocr_problem": {
+    "text": "ĐỀ KIỂM TRA CHƯƠNG IV — TOÁN 10\n\nThời gian: 45 phút (không kể thời gian phát đề)\n\nCâu 1 (2,0 điểm). Giải phương trình sau:\n\n$x^4 - 5x^2 + 6 = 0$\n\nHình vẽ minh họa đồ thị hàm số $y = x^4 - 5x^2 + 6$:\n\n[Hình: Đồ thị $(C): y = x^4 - 5x^2 + 6$ trên hệ trục tọa độ]\n\n--- Hết ---",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "warning": ""
+  },
+  "solve": {
+    "question": "ĐỀ KIỂM TRA CHƯƠNG IV — TOÁN 10\n\nThời gian: 45 phút (không kể thời gian phát đề)\n\nCâu 1 (2,0 điểm). Giải phương trình sau:\n\n$x^4 - 5x^2 + 6 = 0$\n\nHình vẽ minh họa đồ thị hàm số $y = x^4 - 5x^2 + 6$:\n\n[Hình: Đồ thị $(C): y = x^4 - 5x^2 + 6$ trên hệ trục tọa độ]\n\n--- Hết ---",
+    "answer": "Ta giải phương trình bậc bốn  \n\n\\[\nx^{4}-5x^{2}+6=0 .\n\\]\n\n---\n\n### Bước 1: Nhận dạng dạng phương trình bậc hai theo \\(x^{2}\\)\n\nĐặt  \n\n\\[\nt=x^{2}\\qquad (t\\ge 0).\n\\]\n\nKhi đó phương trình trở thành một phương trình bậc hai trong \\(t\\):\n\n\\[\nt^{2}-5t+6=0 .\n\\]\n\n---\n\n### Bước 2: Giải phương trình bậc hai \\(t^{2}-5t+6=0\\)\n\nTa có thể khai triển hoặc dùng công thức nghiệm:\n\n\\[\nt^{2}-5t+6=(t-2)(t-3)=0 .\n\\]\n\nSuy ra  \n\n\\[\nt=2\\quad\\text{hoặc}\\quad t=3 .\n\\]\n\n---\n\n### Bước 3: Trở lại biến \\(x\\)\n\nVì \\(t=x^{2}\\), nên\n\n\\[\n\\begin{cases}\nx^{2}=2 &\\Longrightarrow\\; x=\\pm\\sqrt{2},\\\\[4pt]\nx^{2}=3 &\\Longrightarrow\\; x=\\pm\\sqrt{3}.\n\\end{cases}\n\\]\n\n---\n\n### Bước 4: Kiểm tra\n\nThay các giá trị trên vào phương trình gốc:\n\n\\[\n(\\pm\\sqrt{2})^{4}-5(\\pm\\sqrt{2})^{2}+6\n=4-10+6=0,\n\\]\n\\[\n(\\pm\\sqrt{3})^{4}-5(\\pm\\sqrt{3})^{2}+6\n=9-15+6=0.\n\\]\n\nCác nghiệm đều thỏa mãn, nên không còn nghiệm nào khác.\n\n---\n\n\\[\n\\boxed{\\{-\\sqrt{3},\\;-\\sqrt{2},\\;\\sqrt{2},\\;\\sqrt{3}\\}}\n\\]",
+    "final_answer": "\\{-\\sqrt{3},\\;-\\sqrt{2},\\;\\sqrt{2},\\;\\sqrt{3}\\}",
+    "sources": [
+      {
+        "id": 447,
+        "problem": "Tìm $a+b+c$ nếu đồ thị của phương trình $y=ax^2+bx+c$ là một parabol với đỉnh $(5,3)$, trục đối xứng đứng và chứa điểm $(2,0)$.",
+        "solution_excerpt": "Vì trục đối xứng là thẳng đứng và đỉnh là $(5,3)$, parabol cũng có thể được viết dưới dạng \\[y=a(x-5)^2+3\\] với một giá trị nào đó của $a$.  Thay điểm $(2,0)$ vào phương trình này cho \\[0=a(2-5)^2+3=9a+3.\\]Điều này cho chúng ta biết $a=-\\frac13$.\n\nPhương trình của chúng tôi là \\[y=-\\frac13(x-5)^2+3.",
+        "score": 0.7201,
+        "cosine_score": 0.5322,
+        "labels": [
+          "quadratic",
+          "geometry"
+        ],
+        "subject": "algebra",
+        "type": "Algebra",
+        "level": "Level 5",
+        "has_diagram": false
+      },
+      {
+        "id": 3922,
+        "problem": "Đồ thị của \\[\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\]có tiêu điểm của nó tại $(0,\\pm 4),$ trong khi đồ thị của \\[\\frac{x^2}{a^2}-\\frac{y^2}{b^2} = 1\\]có tiêu điểm của nó tại $(\\pm 6,0).$ Tính giá trị của $|ab|.$",
+        "solution_excerpt": "Đồ thị của $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ là một ellipse có tâm tại gốc tọa độ, với bán trục có độ dài $a$ và $b.$ Vì các tiêu điểm của ellipse nằm dọc theo trục $y-$, trục chính của ellipse phải là trục dọc. Khoảng cách giữa mỗi tiêu điểm của ellipse và tâm là $4,$ nên chúng ta có \\[b^2 -",
+        "score": 0.7021,
+        "cosine_score": 0.5249,
+        "labels": [
+          "expression"
+        ],
+        "subject": "intermediate_algebra",
+        "type": "Intermediate Algebra",
+        "level": "Level 4",
+        "has_diagram": false
+      },
+      {
+        "id": 3286,
+        "problem": "Tìm số lượng giải thực của phương trình \n\\[\\frac{4x}{x^2 + x + 3} + \\frac{5x}{x^2 - 5x + 3} = -\\frac{3}{2}.\\]",
+        "solution_excerpt": "Hãy để $y = x^2 + x + 3.$  Sau đó chúng ta có thể viết phương trình đã cho dưới dạng\n\\[\\frac{4x}{y} + \\frac{5x}{y - 6x} + \\frac{3}{2} = 0.\\]Nhân mọi thứ với $2y(y - 6x),$ chúng ta có\n\\[8x(y - 6x) + 10xy + 3y(y - 6x) = 0.\\]Mở rộng, chúng ta có $3y^2 - 48x^2 = 0,$ vì vậy $y^2 - 16x^2 = (y - 4x)(y + 4x",
+        "score": 0.6999,
+        "cosine_score": 0.5327,
+        "labels": [
+          "quadratic",
+          "equation"
+        ],
+        "subject": "intermediate_algebra",
+        "type": "Intermediate Algebra",
+        "level": "Level 2",
+        "has_diagram": false
+      },
+      {
+        "id": 1429,
+        "problem": "Khi giải hệ phương trình $y = 7$ và $x^2+ y^2= 100,$ tổng của các giải pháp cho $x$ là gì!",
+        "solution_excerpt": "$y = 7$ biểu diễn một đường thẳng ngang cắt một vòng tròn bán kính $10$ quanh gốc tọa độ. Đối xứng của vòng tròn đảm bảo rằng các điểm cắt nhau có tổng bằng $0.$\n\nAlternatively, chúng ta có thể đơn giản thay thế $7$ vào phương trình thứ hai cho $y,$ để được $x^2 = 51.$ Sau đó, hai giá trị khả dĩ cho",
+        "score": 0.6801,
+        "cosine_score": 0.5401,
+        "labels": [
+          "linear_system",
+          "quadratic",
+          "equation"
+        ],
+        "subject": "algebra",
+        "type": "Algebra",
+        "level": "Level 3",
+        "has_diagram": false
+      },
+      {
+        "id": 3441,
+        "problem": "Giải $\\log_4 x + \\log_2 x^2 = 10$.",
+        "solution_excerpt": "Áp dụng các định tính lôgarit $\\log_a b^c=c\\log_a b$ và $\\log_{a^c} b=(1/c) \\log_a b$, chúng ta tìm thấy \\begin{align*}\n10 &= \\log_4 x + \\log_2 x^2 \\\\\n&= \\log_4 x + 2 \\log_2 x \\\\\n&= \\log_{2^2} x + 2 \\log_2 x \\\\\n&= \\frac{1}{2} \\log_2 x + 2 \\log_2 x \\\\\n&= \\frac{5}{2} \\log_2 x.\n\\end{align*}Do đó, $\\log",
+        "score": 0.6725,
+        "cosine_score": 0.5554,
+        "labels": [
+          "equation"
+        ],
+        "subject": "intermediate_algebra",
+        "type": "Intermediate Algebra",
+        "level": "Level 2",
+        "has_diagram": false
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cached": false,
+    "used_rag": true,
+    "truncated": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "detail": "Không tìm thấy biểu thức để kiểm chứng.",
+      "retried": false,
+      "constraint_results": [
+        {
+          "rule_id": "EXO-02",
+          "status": "pass",
+          "message": "Đáp án là số thực."
+        },
+        {
+          "rule_id": "STEP-00",
+          "status": "unknown",
+          "message": "Chưa kết luận được toàn bộ chuỗi bước (thiếu dòng parse được)."
+        },
+        {
+          "rule_id": "CONS-01",
+          "status": "pass",
+          "message": "Kết luận lời giải khớp với đáp án cuối cùng.",
+          "source": "consistency"
+        },
+        {
+          "rule_id": "SYS-00",
+          "status": "unknown",
+          "message": "Hệ/bất phương trình: bỏ qua kiểm tra nghiệm ngoại lai tự động (chưa hỗ trợ chắc chắn)."
+        }
+      ],
+      "checklist": [
+        {
+          "key": "dieu_kien_xac_dinh",
+          "name": "Điều kiện xác định",
+          "label": "Đã kiểm tra điều kiện xác định",
+          "status": "na",
+          "detail": "Không áp dụng: đề không có căn, phân thức, lôgarit hay tan/cot.",
+          "items": []
+        },
+        {
+          "key": "nghiem_ngoai_lai",
+          "name": "Nghiệm ngoại lai",
+          "label": "Đã thử lại nghiệm gốc (loại bỏ nghiệm ngoại lai)",
+          "status": "unknown",
+          "detail": "Hệ/bất phương trình: bỏ qua kiểm tra nghiệm ngoại lai tự động (chưa hỗ trợ chắc chắn).",
+          "items": [
+            {
+              "rule_id": "SYS-00",
+              "status": "unknown",
+              "message": "Hệ/bất phương trình: bỏ qua kiểm tra nghiệm ngoại lai tự động (chưa hỗ trợ chắc chắn)."
+            }
+          ]
+        },
+        {
+          "key": "bien_tham_so",
+          "name": "Biên tham số (a = 0)",
+          "label": "Đã kiểm tra biên tham số (a = 0)",
+          "status": "na",
+          "detail": "Không áp dụng: hệ số bậc hai không chứa tham số (hoặc đề không phải phương trình bậc hai).",
+          "items": []
+        },
+        {
+          "key": "buoc_bien_doi",
+          "name": "Tương đương từng bước",
+          "label": "Đã kiểm tra tương đương từng bước",
+          "status": "pass",
+          "detail": "Kết luận lời giải khớp với đáp án cuối cùng.",
+          "items": [
+            {
+              "rule_id": "STEP-00",
+              "status": "unknown",
+              "message": "Chưa kết luận được toàn bộ chuỗi bước (thiếu dòng parse được)."
+            },
+            {
+              "rule_id": "CONS-01",
+              "status": "pass",
+              "message": "Kết luận lời giải khớp với đáp án cuối cùng.",
+              "source": "consistency"
+            }
+          ]
+        }
+      ]
+    },
+    "figure": null,
+    "explanation": "",
+    "difficulty": "hard",
+    "latency": 3.57,
+    "top_k": 16,
+    "reasoning_effort": "high",
+    "usage": {
+      "prompt_tokens": 2516,
+      "completion_tokens": 946,
+      "total_tokens": 3462
+    },
+    "attempts": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "status": "ok",
+        "latency_ms": 3435.3,
+        "max_tokens": 1800
+      }
+    ],
+    "timings": {
+      "classify_ms": 0.0,
+      "retrieve_ms": 0.0,
+      "context_docs_retrieved": 16,
+      "context_docs_used": 5,
+      "context_chars": 3563,
+      "context_trimmed": 11,
+      "solver_first_ms": 0.8,
+      "linter_ms": 0.1,
+      "verify_ms": 126.6,
+      "geometry_ms": 0.0,
+      "total_ms": 3569.5,
+      "llm_ms": 3440.0,
+      "cloud_ms": 3570.7,
+      "queue_ms": 0.0
+    },
+    "evaluation": {},
+    "orchestration": {
+      "framework": "langgraph",
+      "ai_mode": "cloud_first",
+      "nodes_executed": [
+        "prepare",
+        "rag_retrieval",
+        "math_tools",
+        "cloud_solve",
+        "verify"
+      ],
+      "local_attempts": 0,
+      "retry_count": 0,
+      "retrieval": {
+        "used": true,
+        "backend": "hybrid",
+        "top_k": 16,
+        "bm25_enabled": true,
+        "dense_candidates": 40,
+        "bm25_candidates": 120,
+        "fused_candidates": 157,
+        "rrf_k": 60,
+        "reranker": "disabled",
+        "num_documents": 16
+      },
+      "tool": null,
+      "geometry": null,
+      "fallback": {
+        "allowed": true,
+        "reason": "cloud_primary",
+        "detail": "cloud_first: thử provider cloud trước local.",
+        "requires_confirmation": false,
+        "providers": [
+          "groq",
+          "gemini"
+        ],
+        "model": ""
+      }
+    },
+    "model_source": "Cloud LLM",
+    "inference_device": "gpu",
+    "hardware": {
+      "device": "gpu",
+      "gpu_name": "NVIDIA GeForce GTX 1660 Ti",
+      "gpu_layers": -1,
+      "vram_free_mb": 1004,
+      "source": "process",
+      "cpu_threads": 10
+    },
+    "fallback_used": false,
+    "fallback_reason": "cloud_primary",
+    "cloud_confirmation_required": false,
+    "execution_status": "ok",
+    "error": "",
+    "question_type": "graph",
+    "solution": {
+      "topic": "general",
+      "topic_label": "Lời giải",
+      "title": "Lời giải từng bước",
+      "source": "model",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": "",
+          "body": "Ta giải phương trình bậc bốn  \n\n\\[\nx^{4}-5x^{2}+6=0 .\n\\]\n\n---\n\n###",
+          "math": [],
+          "kind": "model",
+          "concept": "",
+          "hints": [],
+          "emphasis": []
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": "",
+          "body": "Nhận dạng dạng phương trình bậc hai theo \\(x^{2}\\)\n\nĐặt  \n\n\\[\nt=x^{2}\\qquad (t\\ge 0).\n\\]\n\nKhi đó phương trình trở thành một phương trình bậc hai trong \\(t\\):\n\n\\[\nt^{2}-5t+6=0 .\n\\]\n\n---\n\n###",
+          "math": [],
+          "kind": "model",
+          "concept": "",
+          "hints": [],
+          "emphasis": []
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": "",
+          "body": "Giải phương trình bậc hai \\(t^{2}-5t+6=0\\)\n\nTa có thể khai triển hoặc dùng công thức nghiệm:\n\n\\[\nt^{2}-5t+6=(t-2)(t-3)=0 .\n\\]\n\nSuy ra  \n\n\\[\nt=2\\quad\\text{hoặc}\\quad t=3 .\n\\]\n\n---\n\n###",
+          "math": [],
+          "kind": "model",
+          "concept": "",
+          "hints": [],
+          "emphasis": []
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": "",
+          "body": "Trở lại biến \\(x\\)\n\nVì \\(t=x^{2}\\), nên\n\n\\[\n\\begin{cases}\nx^{2}=2 &\\Longrightarrow\\; x=\\pm\\sqrt{2},\\\\[4pt]\nx^{2}=3 &\\Longrightarrow\\; x=\\pm\\sqrt{3}.\n\\end{cases}\n\\]\n\n---\n\n###",
+          "math": [],
+          "kind": "model",
+          "concept": "",
+          "hints": [],
+          "emphasis": []
+        },
+        {
+          "id": "s5",
+          "order": 5,
+          "title": "",
+          "body": "Kiểm tra\n\nThay các giá trị trên vào phương trình gốc:\n\n\\[\n(\\pm\\sqrt{2})^{4}-5(\\pm\\sqrt{2})^{2}+6\n=4-10+6=0,\n\\]\n\\[\n(\\pm\\sqrt{3})^{4}-5(\\pm\\sqrt{3})^{2}+6\n=9-15+6=0.\n\\]\n\nCác nghiệm đều thỏa mãn, nên không còn nghiệm nào khác.\n\n---\n\n\\[\n\\boxed{\\{-\\sqrt{3},\\;-\\sqrt{2},\\;\\sqrt{2},\\;\\sqrt{3}\\}}\n\\]",
+          "math": [],
+          "kind": "model",
+          "concept": "",
+          "hints": [],
+          "emphasis": []
+        }
+      ],
+      "conclusion": "Kiểm tra\n\nThay các giá trị trên vào phương trình gốc:\n\n\\[\n(\\pm\\sqrt{2})^{4}-5(\\pm\\sqrt{2})^{2}+6\n=4-10+6=0,\n\\]\n\\[\n(\\pm\\sqrt{3})^{4}-5(\\pm\\sqrt{3})^{2}+6\n=9-15+6=0.\n\\]\n\nCác nghiệm đều thỏa mãn, nên không còn nghiệm nào khác.\n\n---\n\n\\[\n\\boxed{\\{-\\sqrt{3},\\;-\\sqrt{2},\\;\\sqrt{2},\\;\\sqrt{3}\\}}\n\\]",
+      "graph": null,
+      "shortcuts": [],
+      "visualizations": []
+    },
+    "visualizations": []
+  },
+  "ocr_solution": {
+    "text": "Bài làm\nGiải phương trình: $\\sqrt{(2x + 3)} =$\nBình phương hai vế:\n$2x + 3 = x^{2}$\n$x^{2} - 2x - 3 = 0$\n$(x - 3)(x + 1) = 0$\n$x = 3$ hoặc $x = -1$\nVậy phương trình có nghiệm $x$ :",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "warning": ""
+  },
+  "student_solution_used": "Bài làm\nGiải phương trình: $\\sqrt{(2x + 3)} =$\nBình phương hai vế:\n$2x + 3 = x^{2}$\n$x^{2} - 2x - 3 = 0$\n$(x - 3)(x + 1) = 0$\n$x = 3$ hoặc $x = -1$\nVậy phương trình có nghiệm $x$ :",
+  "student_solution_source": "ocr",
+  "grade": {
+    "score": 9.5,
+    "max_score": 10.0,
+    "total_deduction": 0.5,
+    "deductions": [
+      {
+        "code": "ket_luan_thieu_nghiem",
+        "label": "Kết luận thiếu nghiệm",
+        "points": 0.25,
+        "evidence": "SymPy giải phương trình ra -3; bài làm thiếu nghiệm: -3.",
+        "rule_id": "CMP-01",
+        "rule_ids": [
+          "CMP-01"
+        ],
+        "step_index": 8,
+        "step_excerpt": "Vậy phương trình có nghiệm $x$ :",
+        "fix": "Kiểm tra lại số nghiệm: phương trình bậc hai có Δ > 0 cho đủ hai nghiệm; không bỏ nghiệm khi chia hai vế cho biểu thức chứa ẩn.",
+        "source": "sympy"
+      },
+      {
+        "code": "ket_qua_sai",
+        "label": "Kết quả cuối chưa đúng",
+        "points": 0.25,
+        "evidence": "Nghiệm -1 không thỏa mãn phương trình ban đầu. SymPy giải phương trình ra -3.",
+        "rule_id": "EXO-01",
+        "rule_ids": [
+          "EXO-01"
+        ],
+        "step_index": 7,
+        "step_excerpt": "$x = 3$ hoặc $x = -1$",
+        "fix": "Thay ngược kết quả vào phương trình gốc để kiểm tra; đối chiếu với đáp án do SymPy giải và sửa lại phép tính sai dấu.",
+        "source": "sympy"
+      }
+    ],
+    "step_status": [
+      {
+        "index": 1,
+        "excerpt": "Bài làm",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 2,
+        "excerpt": "Giải phương trình: $\\sqrt{(2x + 3)} =$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 3,
+        "excerpt": "Bình phương hai vế:",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 4,
+        "excerpt": "$2x + 3 = x^{2}$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 5,
+        "excerpt": "$x^{2} - 2x - 3 = 0$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 6,
+        "excerpt": "$(x - 3)(x + 1) = 0$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 7,
+        "excerpt": "$x = 3$ hoặc $x = -1$",
+        "verdict": "warning",
+        "note": "Kết quả cuối chưa đúng"
+      },
+      {
+        "index": 8,
+        "excerpt": "Vậy phương trình có nghiệm $x$ :",
+        "verdict": "warning",
+        "note": "Kết luận thiếu nghiệm"
+      }
+    ],
+    "summary": "Có 2 lỗi bị trừ 0.5 điểm.",
+    "confidence": "high",
+    "needs_review": [],
+    "machine_checks": 3,
+    "evidence_count": 2,
+    "grade": "lop10",
+    "subject": null,
+    "ai_used": false,
+    "ai_note": "Lớp AI trình bày đang tắt (EXAM_GRADER_AI_ENABLED=0).",
+    "ai_provider": null,
+    "ai_model": null,
+    "rubric_version": 2,
+    "question": "Giải phương trình: √(2x + 3) = x",
+    "student_solution": "Bài làm\nGiải phương trình: $\\sqrt{(2x + 3)} =$\nBình phương hai vế:\n$2x + 3 = x^{2}$\n$x^{2} - 2x - 3 = 0$\n$(x - 3)(x + 1) = 0$\n$x = 3$ hoặc $x = -1$\nVậy phương trình có nghiệm $x$ :",
+    "ocr_text": "",
+    "ocr_provider": null,
+    "ocr_model": null,
+    "ocr_warning": "",
+    "saved": false,
+    "id": null
+  },
+  "grade_fixed_text": {
+    "score": 9.5,
+    "max_score": 10.0,
+    "total_deduction": 0.5,
+    "deductions": [
+      {
+        "code": "ket_luan_thieu_nghiem",
+        "label": "Kết luận thiếu nghiệm",
+        "points": 0.25,
+        "evidence": "SymPy giải phương trình ra -3; bài làm thiếu nghiệm: -3.",
+        "rule_id": "CMP-01",
+        "rule_ids": [
+          "CMP-01"
+        ],
+        "step_index": 7,
+        "step_excerpt": "Vậy phương trình có nghiệm x = 3, x = -1.",
+        "fix": "Kiểm tra lại số nghiệm: phương trình bậc hai có Δ > 0 cho đủ hai nghiệm; không bỏ nghiệm khi chia hai vế cho biểu thức chứa ẩn.",
+        "source": "sympy"
+      },
+      {
+        "code": "ket_qua_sai",
+        "label": "Kết quả cuối chưa đúng",
+        "points": 0.25,
+        "evidence": "Nghiệm -1 không thỏa mãn phương trình ban đầu. SymPy giải phương trình ra -3.",
+        "rule_id": "EXO-01",
+        "rule_ids": [
+          "EXO-01"
+        ],
+        "step_index": 6,
+        "step_excerpt": "x = 3 hoặc x = -1",
+        "fix": "Thay ngược kết quả vào phương trình gốc để kiểm tra; đối chiếu với đáp án do SymPy giải và sửa lại phép tính sai dấu.",
+        "source": "sympy"
+      }
+    ],
+    "step_status": [
+      {
+        "index": 1,
+        "excerpt": "Giải phương trình: √(2x + 3) = x",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 2,
+        "excerpt": "Bình phương hai vế:",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 3,
+        "excerpt": "2x + 3 = x^2",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 4,
+        "excerpt": "x^2 - 2x - 3 = 0",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 5,
+        "excerpt": "(x - 3)(x + 1) = 0",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 6,
+        "excerpt": "x = 3 hoặc x = -1",
+        "verdict": "warning",
+        "note": "Kết quả cuối chưa đúng"
+      },
+      {
+        "index": 7,
+        "excerpt": "Vậy phương trình có nghiệm x = 3, x = -1.",
+        "verdict": "warning",
+        "note": "Kết luận thiếu nghiệm"
+      }
+    ],
+    "summary": "Có 2 lỗi bị trừ 0.5 điểm.",
+    "confidence": "high",
+    "needs_review": [],
+    "machine_checks": 3,
+    "evidence_count": 2,
+    "grade": "lop10",
+    "subject": null,
+    "ai_used": false,
+    "ai_note": "Lớp AI trình bày đang tắt (EXAM_GRADER_AI_ENABLED=0).",
+    "ai_provider": null,
+    "ai_model": null,
+    "rubric_version": 2,
+    "question": "Giải phương trình: √(2x + 3) = x",
+    "student_solution": "Giải phương trình: √(2x + 3) = x\nBình phương hai vế:\n2x + 3 = x^2\nx^2 - 2x - 3 = 0\n(x - 3)(x + 1) = 0\nx = 3 hoặc x = -1\nVậy phương trình có nghiệm x = 3, x = -1.",
+    "ocr_text": "",
+    "ocr_provider": null,
+    "ocr_model": null,
+    "ocr_warning": "",
+    "saved": false,
+    "id": null
+  },
+  "grade_fixed_latex": {
+    "score": 9.25,
+    "max_score": 10.0,
+    "total_deduction": 0.75,
+    "deductions": [
+      {
+        "code": "thieu_dieu_kien_xac_dinh",
+        "label": "Không đặt hoặc đặt thiếu điều kiện xác định",
+        "points": 0.25,
+        "evidence": "Đề có căn thức nên phải ghi điều kiện xác định trước khi biến đổi, nhưng bài làm không ghi điều kiện.",
+        "rule_id": "DOM-02",
+        "rule_ids": [
+          "DOM-01",
+          "DOM-02",
+          "DOM-03",
+          "DOM-04"
+        ],
+        "step_index": 7,
+        "step_excerpt": "Vậy phương trình có nghiệm $x = 3, x = -1$.",
+        "fix": "Ghi điều kiện xác định đầy đủ trước khi biến đổi: biểu thức dưới căn bậc chẵn phải ≥ 0, mẫu thức phải ≠ 0, biểu thức trong lôgarit phải > 0, tan/cot phải có nghĩa.",
+        "source": "sympy"
+      },
+      {
+        "code": "nghiem_ngoai_lai",
+        "label": "Quên đối chiếu điều kiện xác định để nhận/loại nghiệm",
+        "points": 0.25,
+        "evidence": "Nghiệm -1 không thỏa mãn phương trình ban đầu (nghiệm ngoại lai).",
+        "rule_id": "EXO-01",
+        "rule_ids": [
+          "EXO-01",
+          "EXO-03",
+          "DOM-01",
+          "DOM-02"
+        ],
+        "step_index": 6,
+        "step_excerpt": "$x = 3$ hoặc $x = -1$",
+        "fix": "Thay từng giá trị tìm được vào điều kiện xác định và phương trình gốc; loại nghiệm không thỏa rồi mới kết luận.",
+        "source": "sympy"
+      },
+      {
+        "code": "ket_luan_thieu_nghiem",
+        "label": "Kết luận thiếu nghiệm",
+        "points": 0.25,
+        "evidence": "SymPy giải phương trình ra 3; bài làm thiếu nghiệm: 3.",
+        "rule_id": "CMP-01",
+        "rule_ids": [
+          "CMP-01"
+        ],
+        "step_index": 7,
+        "step_excerpt": "Vậy phương trình có nghiệm $x = 3, x = -1$.",
+        "fix": "Kiểm tra lại số nghiệm: phương trình bậc hai có Δ > 0 cho đủ hai nghiệm; không bỏ nghiệm khi chia hai vế cho biểu thức chứa ẩn.",
+        "source": "sympy"
+      }
+    ],
+    "step_status": [
+      {
+        "index": 1,
+        "excerpt": "Giải phương trình: $\\sqrt{2x + 3} = x$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 2,
+        "excerpt": "Bình phương hai vế:",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 3,
+        "excerpt": "$2x + 3 = x^2$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 4,
+        "excerpt": "$x^2 - 2x - 3 = 0$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 5,
+        "excerpt": "$(x - 3)(x + 1) = 0$",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "index": 6,
+        "excerpt": "$x = 3$ hoặc $x = -1$",
+        "verdict": "warning",
+        "note": "Quên đối chiếu điều kiện xác định để nhận/loại nghiệm"
+      },
+      {
+        "index": 7,
+        "excerpt": "Vậy phương trình có nghiệm $x = 3, x = -1$.",
+        "verdict": "warning",
+        "note": "Không đặt hoặc đặt thiếu điều kiện xác định; Kết luận thiếu nghiệm"
+      }
+    ],
+    "summary": "Có 3 lỗi bị trừ 0.75 điểm.",
+    "confidence": "high",
+    "needs_review": [],
+    "machine_checks": 4,
+    "evidence_count": 3,
+    "grade": "lop10",
+    "subject": null,
+    "ai_used": false,
+    "ai_note": "Lớp AI trình bày đang tắt (EXAM_GRADER_AI_ENABLED=0).",
+    "ai_provider": null,
+    "ai_model": null,
+    "rubric_version": 2,
+    "question": "Giải phương trình: $\\sqrt{2x + 3} = x$",
+    "student_solution": "Giải phương trình: $\\sqrt{2x + 3} = x$\nBình phương hai vế:\n$2x + 3 = x^2$\n$x^2 - 2x - 3 = 0$\n$(x - 3)(x + 1) = 0$\n$x = 3$ hoặc $x = -1$\nVậy phương trình có nghiệm $x = 3, x = -1$.",
+    "ocr_text": "",
+    "ocr_provider": null,
+    "ocr_model": null,
+    "ocr_warning": "",
+    "saved": false,
+    "id": null
+  },
+  "checks": {
+    "found_roots": [
+      "-sqrt(2)",
+      "-sqrt(3)",
+      "sqrt(2)",
+      "sqrt(3)"
+    ],
+    "expected_roots": [
+      "-sqrt(2)",
+      "-sqrt(3)",
+      "sqrt(2)",
+      "sqrt(3)"
+    ],
+    "answer_correct": true,
+    "grade_codes": [
+      "ket_luan_thieu_nghiem",
+      "ket_qua_sai"
+    ],
+    "fixed_grade_codes": [
+      "ket_luan_thieu_nghiem",
+      "ket_qua_sai"
+    ],
+    "latex_grade_codes": [
+      "ket_luan_thieu_nghiem",
+      "nghiem_ngoai_lai",
+      "thieu_dieu_kien_xac_dinh"
+    ],
+    "expected_grade_codes": [
+      "nghiem_ngoai_lai",
+      "thieu_dieu_kien_xac_dinh"
+    ],
+    "expected_score": 9.5,
+    "grade_ocr_correct": false,
+    "grade_fixed_correct": false,
+    "grade_latex_correct": false
+  },
+  "timings": {
+    "ocr_problem_s": 18.532,
+    "solve_s": 4.661,
+    "ocr_solution_s": 40.391,
+    "grade_s": 0.128,
+    "grade_fixed_s": 0.01,
+    "solve_total_s": 23.193,
+    "grade_total_s": 40.519
+  }
+}

@@ -51,6 +51,7 @@ class VerificationSchema(BaseModel):
     detail: Optional[str] = None
     retried: bool = False
     constraint_results: List[dict] = []
+    checklist: List[dict] = []
 
     class Config:
         from_attributes = True

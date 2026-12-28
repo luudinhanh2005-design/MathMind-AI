@@ -14,6 +14,7 @@ from app.core.security import get_current_user, get_db
 from app.models.user import User
 from app.models.practice import PracticeAttempt
 from app.models.chat import ChatSession
+from app.models.visualization import Visualization, VisualizationEvent
 
 router = APIRouter()
 
@@ -121,3 +122,45 @@ def analytics_timeline(
         }
         for row in rows
     ]
+
+
+@router.get("/visualizations", tags=["analytics"])
+def analytics_visualizations(
+    current_user: User = Depends(get_current_user),
+    db=Depends(get_db),
+):
+    """Thống kê tương tác với hình toán học của học sinh hiện tại."""
+    rows = (
+        db.query(VisualizationEvent)
+        .filter(VisualizationEvent.user_id == current_user.id)
+        .order_by(VisualizationEvent.created_at.desc())
+        .limit(200)
+        .all()
+    )
+    counts = {"view": 0, "save": 0, "param_change": 0}
+    for row in rows:
+        if row.event_type in counts:
+            counts[row.event_type] += 1
+    titles = {}
+    viz_ids = {row.visualization_id for row in rows if row.visualization_id}
+    if viz_ids:
+        for viz in db.query(Visualization).filter(Visualization.id.in_(viz_ids)).all():
+            titles[viz.id] = viz.title
+    recent = [
+        {
+            "id": row.id,
+            "event_type": row.event_type,
+            "visualization_id": row.visualization_id,
+            "title": titles.get(row.visualization_id, ""),
+            "detail": row.detail or "",
+            "created_at": row.created_at.isoformat() if row.created_at else "",
+        }
+        for row in rows[:20]
+    ]
+    return {
+        "views": counts["view"],
+        "saves": counts["save"],
+        "param_changes": counts["param_change"],
+        "total": len(rows),
+        "recent": recent,
+    }

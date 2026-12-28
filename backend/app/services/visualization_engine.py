@@ -37,13 +37,19 @@ from app.schemas.visualization import (
 MAX_SAMPLE_POINTS = 240
 MAX_IMPLICIT_GRID = 64
 MAX_IMPLICIT_SEGMENTS = 480
+MAX_SURFACE_GRID = 40
+MAX_SURFACE_PARAM_GRID = 24
+MAX_IMPLICIT3D_GRID = 18
+MAX_IMPLICIT3D_TRIANGLES = 12000
 MAX_EXPRESSION_LENGTH = 220
+MAX_GEOMETRY3D_POINTS = 200
+MAX_GEOMETRY3D_ELEMENTS = 100
 
 # Cho phép cả ký hiệu toán phổ thông; chặn mọi ký tự có thể dẫn tới code execution.
 _ALLOWED_CHARS_RE = re.compile(r"^[0-9A-Za-z_+\-*/^().,\s]+$")
 _IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _RESERVED_NAMES = {
-    "x", "y", "t", "theta", "r", "pi", "e", "E",
+    "x", "y", "z", "u", "v", "t", "theta", "r", "pi", "e", "E",
     "sin", "cos", "tan", "cot", "sec", "csc",
     "asin", "acos", "atan", "sinh", "cosh", "tanh",
     "sqrt", "exp", "log", "ln", "abs", "Abs",
@@ -157,6 +163,9 @@ def _parse_expr(
     local: Dict[str, Any] = {
         "x": sp.Symbol("x", real=True),
         "y": sp.Symbol("y", real=True),
+        "z": sp.Symbol("z", real=True),
+        "u": sp.Symbol("u", real=True),
+        "v": sp.Symbol("v", real=True),
         "t": sp.Symbol("t", real=True),
         "theta": sp.Symbol("theta", real=True),
         "r": sp.Symbol("r", real=True),
@@ -213,14 +222,26 @@ def _parse_expr(
     return expr
 
 
-def _parse_equation(raw: str, params: Iterable[str]) -> sp.Expr:
+def _surface_expression(raw: str) -> str:
+    """Bỏ tiền tố ``z =`` hoặc ``f(x, y) =`` của biểu thức mặt 3D."""
+    text = str(raw or "").strip()
+    text = re.sub(
+        r"^\s*(?:z|f\s*\(\s*x\s*,\s*y\s*\))\s*=\s*", "", text, flags=re.IGNORECASE
+    )
+    return text
+
+
+def _parse_equation(
+    raw: str, params: Iterable[str], variables: Sequence[str] = ("x", "y")
+) -> sp.Expr:
     text = _clean_text(raw)
+    symbols = set(variables)
     if text.count("=") == 1:
         left, right = text.split("=", 1)
-        return _parse_expr(left, {"x", "y"}, params) - _parse_expr(
-            right, {"x", "y"}, params
+        return _parse_expr(left, symbols, params) - _parse_expr(
+            right, symbols, params
         )
-    return _parse_expr(text, {"x", "y"}, params)
+    return _parse_expr(text, symbols, params)
 
 
 def _param_values(
@@ -462,6 +483,261 @@ def _implicit_contours(
                 add(crossings[0], crossings[1])
                 add(crossings[2], crossings[3])
     return segments
+
+
+def _sample_surface(
+    expression: VisualizationExpression,
+    params: Dict[str, float],
+    viewport: Viewport,
+) -> List[List[List[float]]]:
+    """Lưới mặt z = f(x, y): tối đa (MAX_SURFACE_GRID+1) x (MAX_SURFACE_GRID+1) điểm."""
+    try:
+        text = _surface_expression(expression.expression)
+        expr = _parse_expr(text, {"x", "y"}, params.keys())
+        expr = _substitute(expr, params)
+        fn = _compile(expr, [sp.Symbol("x", real=True), sp.Symbol("y", real=True)])
+        if fn is None:
+            return []
+        x0, x1 = viewport.x
+        y0, y1 = viewport.y
+        grid = MAX_SURFACE_GRID
+        rows: List[List[List[float]]] = []
+        for j in range(grid + 1):
+            y = y0 + (y1 - y0) * j / grid
+            row: List[List[float]] = []
+            for i in range(grid + 1):
+                x = x0 + (x1 - x0) * i / grid
+                z = _call(fn, (x, y), limit=1e5)
+                if z is None or not math.isfinite(z):
+                    z = 0.0
+                row.append([round(x, 5), round(y, 5), round(z, 5)])
+            rows.append(row)
+        return rows
+    except VisualizationError:
+        return []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _sample_parametric_surface(
+    expression: VisualizationExpression,
+    params: Dict[str, float],
+    viewport: Viewport,
+) -> List[List[List[float]]]:
+    """Lưới mặt tham số (x(u, v), y(u, v), z(u, v))."""
+    try:
+        expr_x = _parse_expr(expression.x_expression, {"u", "v"}, params.keys())
+        expr_y = _parse_expr(expression.y_expression, {"u", "v"}, params.keys())
+        expr_z = _parse_expr(expression.z_expression, {"u", "v"}, params.keys())
+        fx = _compile(_substitute(expr_x, params), [sp.Symbol("u", real=True), sp.Symbol("v", real=True)])
+        fy = _compile(_substitute(expr_y, params), [sp.Symbol("u", real=True), sp.Symbol("v", real=True)])
+        fz = _compile(_substitute(expr_z, params), [sp.Symbol("u", real=True), sp.Symbol("v", real=True)])
+        if fx is None or fy is None or fz is None:
+            return []
+        u0, u1 = expression.u_range or (0.0, 2 * math.pi)
+        v0, v1 = expression.v_range or (0.0, 2 * math.pi)
+        if not (u1 > u0) or not (v1 > v0):
+            return []
+        grid = MAX_SURFACE_PARAM_GRID
+        rows: List[List[List[float]]] = []
+        for j in range(grid + 1):
+            v = v0 + (v1 - v0) * j / grid
+            row: List[List[float]] = []
+            for i in range(grid + 1):
+                u = u0 + (u1 - u0) * i / grid
+                x = _call(fx, (u, v), limit=1e5)
+                y = _call(fy, (u, v), limit=1e5)
+                z = _call(fz, (u, v), limit=1e5)
+                if x is None or y is None or z is None:
+                    x = x if x is not None else 0.0
+                    y = y if y is not None else 0.0
+                    z = z if z is not None else 0.0
+                row.append([round(x, 5), round(y, 5), round(z, 5)])
+            rows.append(row)
+        return rows
+    except VisualizationError:
+        return []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _sample_curve3d(
+    expression: VisualizationExpression,
+    params: Dict[str, float],
+) -> List[List[List[float]]]:
+    """Đường cong 3D (x(t), y(t), z(t)); trả về các đoạn liền mạch."""
+    try:
+        t_sym = sp.Symbol("t", real=True)
+        exprs = []
+        for raw in (expression.x_expression, expression.y_expression, expression.z_expression):
+            exprs.append(_substitute(_parse_expr(raw, {"t"}, params.keys()), params))
+        fns = [_compile(item, [t_sym]) for item in exprs]
+        if any(fn is None for fn in fns):
+            return []
+        t0, t1 = expression.t_range or (0.0, 2 * math.pi)
+        if not (t1 > t0):
+            return []
+        points_count = MAX_SAMPLE_POINTS
+        segments: List[List[List[float]]] = []
+        current: List[List[float]] = []
+        previous: Optional[Tuple[float, float, float]] = None
+        max_jump = 100.0
+        for index in range(points_count + 1):
+            t = t0 + (t1 - t0) * index / points_count
+            x = _call(fns[0], (t,), limit=1e5)
+            y = _call(fns[1], (t,), limit=1e5)
+            z = _call(fns[2], (t,), limit=1e5)
+            if x is None or y is None or z is None:
+                if len(current) > 1:
+                    segments.append(current)
+                current = []
+                previous = None
+                continue
+            point = (x, y, z)
+            if previous is not None and max(
+                abs(point[0] - previous[0]),
+                abs(point[1] - previous[1]),
+                abs(point[2] - previous[2]),
+            ) > max_jump:
+                if len(current) > 1:
+                    segments.append(current)
+                current = []
+            current.append([round(x, 5), round(y, 5), round(z, 5)])
+            previous = point
+        if len(current) > 1:
+            segments.append(current)
+        return segments
+    except VisualizationError:
+        return []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _sample_implicit_surface(
+    expression: VisualizationExpression,
+    params: Dict[str, float],
+    viewport: Viewport,
+) -> List[List[List[float]]]:
+    """Mặt ẩn f(x, y, z) = 0 bằng marching tetrahedra.
+
+    Trả về danh sách tam giác, mỗi tam giác là 3 điểm [x, y, z].
+    """
+    try:
+        expr = _parse_equation(expression.expression, params.keys(), ("x", "y", "z"))
+        expr = _substitute(expr, params)
+        syms = [
+            sp.Symbol("x", real=True),
+            sp.Symbol("y", real=True),
+            sp.Symbol("z", real=True),
+        ]
+        fn = _compile(expr, syms)
+        if fn is None:
+            return []
+        x0, x1 = viewport.x
+        y0, y1 = viewport.y
+        z0, z1 = expression.domain or (-4.0, 4.0)
+        if not (x1 > x0 and y1 > y0 and z1 > z0):
+            return []
+        grid = MAX_IMPLICIT3D_GRID
+        xs = [x0 + (x1 - x0) * i / grid for i in range(grid + 1)]
+        ys = [y0 + (y1 - y0) * j / grid for j in range(grid + 1)]
+        zs = [z0 + (z1 - z0) * k / grid for k in range(grid + 1)]
+        values: List[List[List[Optional[float]]]] = []
+        for k in range(grid + 1):
+            plane: List[List[Optional[float]]] = []
+            for j in range(grid + 1):
+                row: List[Optional[float]] = []
+                for i in range(grid + 1):
+                    row.append(_call(fn, (xs[i], ys[j], zs[k]), limit=1e12))
+                plane.append(row)
+            values.append(plane)
+
+        # 6 tứ diện trong một ô lập phương, chỉ số góc = i + 2*j + 4*k.
+        tetrahedra = (
+            (0, 1, 3, 7),
+            (0, 1, 5, 7),
+            (0, 2, 3, 7),
+            (0, 2, 6, 7),
+            (0, 4, 5, 7),
+            (0, 4, 6, 7),
+        )
+        triangles: List[List[List[float]]] = []
+
+        def interp(
+            pa: Tuple[float, float, float], va: float,
+            pb: Tuple[float, float, float], vb: float,
+        ) -> List[float]:
+            denom = va - vb
+            t = 0.5 if abs(denom) < 1e-15 else va / denom
+            t = max(0.0, min(1.0, t))
+            return [
+                round(pa[0] + t * (pb[0] - pa[0]), 4),
+                round(pa[1] + t * (pb[1] - pa[1]), 4),
+                round(pa[2] + t * (pb[2] - pa[2]), 4),
+            ]
+
+        for k in range(grid):
+            for j in range(grid):
+                for i in range(grid):
+                    if len(triangles) >= MAX_IMPLICIT3D_TRIANGLES:
+                        return triangles
+                    corner_xyz: List[Tuple[float, float, float]] = []
+                    corner_val: List[float] = []
+                    ok = True
+                    for c in range(8):
+                        ci = c & 1
+                        cj = (c >> 1) & 1
+                        ck = (c >> 2) & 1
+                        value = values[k + ck][j + cj][i + ci]
+                        if value is None:
+                            ok = False
+                            break
+                        corner_xyz.append((xs[i + ci], ys[j + cj], zs[k + ck]))
+                        corner_val.append(value)
+                    if not ok:
+                        continue
+                    for tet in tetrahedra:
+                        pts = [corner_xyz[c] for c in tet]
+                        vals = [corner_val[c] for c in tet]
+                        inside = [v < 0 for v in vals]
+                        count = sum(1 for flag in inside if flag)
+                        if count == 0 or count == 4:
+                            continue
+                        edges: List[Tuple[int, int]] = []
+                        if count == 1:
+                            a = inside.index(True)
+                            for b in range(4):
+                                if b != a:
+                                    edges.extend([(a, b)])
+                            cut = [interp(pts[a], vals[a], pts[b], vals[b]) for a, b in edges]
+                            if len(cut) == 3:
+                                triangles.append(cut)
+                        elif count == 3:
+                            a = inside.index(False)
+                            for b in range(4):
+                                if b != a:
+                                    edges.extend([(a, b)])
+                            cut = [interp(pts[a], vals[a], pts[b], vals[b]) for a, b in edges]
+                            if len(cut) == 3:
+                                triangles.append(cut)
+                        else:
+                            ins = [idx for idx in range(4) if inside[idx]]
+                            outs = [idx for idx in range(4) if not inside[idx]]
+                            a, b = ins[0], ins[1]
+                            c, d = outs[0], outs[1]
+                            ac = interp(pts[a], vals[a], pts[c], vals[c])
+                            ad = interp(pts[a], vals[a], pts[d], vals[d])
+                            bc = interp(pts[b], vals[b], pts[c], vals[c])
+                            bd = interp(pts[b], vals[b], pts[d], vals[d])
+                            triangles.append([ac, ad, bd])
+                            triangles.append([ac, bd, bc])
+                        if len(triangles) >= MAX_IMPLICIT3D_TRIANGLES:
+                            return triangles
+        return triangles
+    except VisualizationError:
+        return []
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def _samples_for_expression(
@@ -893,6 +1169,236 @@ def _dedupe_markers(markers: Sequence[VisualizationMarker]) -> List[Visualizatio
     return result[:48]
 
 
+def _surface_markers(
+    spec: VisualizationSpec, params: Dict[str, float]
+) -> List[VisualizationMarker]:
+    """Gắn cao độ z cho marker 3D tối giản: z = f(x, y) của biểu thức đầu tiên."""
+    if not spec.markers or not spec.expressions:
+        return []
+    try:
+        text = _surface_expression(spec.expressions[0].expression)
+        expr = _substitute(_parse_expr(text, {"x", "y"}, params.keys()), params)
+        fn = _compile(expr, [sp.Symbol("x", real=True), sp.Symbol("y", real=True)])
+    except VisualizationError:
+        fn = None
+    markers: List[VisualizationMarker] = []
+    for marker in spec.markers:
+        z = marker.z
+        if z is None and fn is not None:
+            z = _call(fn, (marker.x, marker.y), limit=1e5)
+        if not math.isfinite(marker.x) or not math.isfinite(marker.y):
+            continue
+        if z is not None and not math.isfinite(z):
+            z = None
+        markers.append(marker.model_copy(update={"z": round(z, 5) if z is not None else None}))
+    return markers
+
+
+# ---------------------------------------------------------------------------
+# Hình khối 3D (geometry3d)
+# ---------------------------------------------------------------------------
+
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+_GEOMETRY3D_POINT_ELEMENTS = {"segment", "line", "ray", "vector"}
+_GEOMETRY3D_SHAPES = {"sphere", "cylinder", "cone", "box"}
+_GEOMETRY3D_TYPES = (
+    _GEOMETRY3D_POINT_ELEMENTS
+    | _GEOMETRY3D_SHAPES
+    | {"polygon", "polyhedron", "label"}
+)
+
+
+def _is_finite_number(value: Any) -> bool:
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError):
+        return False
+
+
+def _vec3(value: Any) -> Optional[Tuple[float, float, float]]:
+    if (
+        isinstance(value, (list, tuple))
+        and len(value) == 3
+        and all(_is_finite_number(item) for item in value)
+    ):
+        return (float(value[0]), float(value[1]), float(value[2]))
+    return None
+
+
+def _validate_geometry3d(geometry: Any) -> List[str]:
+    errors: List[str] = []
+    if not isinstance(geometry, dict):
+        return ["Hình khối 3D thiếu dữ liệu geometry."]
+
+    points = geometry.get("points", [])
+    if not isinstance(points, list):
+        return ["Danh sách điểm của hình khối 3D không hợp lệ."]
+    raw_elements = geometry.get("elements", [])
+    if not isinstance(raw_elements, list):
+        return ["Danh sách phần tử của hình khối 3D không hợp lệ."]
+    if not points and not raw_elements:
+        return ["Hình khối 3D cần ít nhất một điểm hoặc một phần tử."]
+    if len(points) > MAX_GEOMETRY3D_POINTS:
+        errors.append(f"Hình khối 3D tối đa {MAX_GEOMETRY3D_POINTS} điểm.")
+
+    point_map: Dict[str, Dict[str, Any]] = {}
+    for index, point in enumerate(points[:MAX_GEOMETRY3D_POINTS]):
+        if not isinstance(point, dict):
+            errors.append(f"Điểm thứ {index + 1} của hình khối 3D không hợp lệ.")
+            continue
+        valid = True
+        for key in ("x", "y", "z"):
+            if not _is_finite_number(point.get(key)):
+                errors.append(f"Điểm thứ {index + 1} thiếu toạ độ {key} hợp lệ.")
+                valid = False
+                break
+        if not valid:
+            continue
+        for key in ("x", "y", "z"):
+            if abs(float(point[key])) > 1000:
+                errors.append(f"Toạ độ điểm thứ {index + 1} vượt quá giới hạn cho phép.")
+                valid = False
+                break
+        if not valid:
+            continue
+        color = point.get("color")
+        if color is not None and not (
+            isinstance(color, str) and _HEX_COLOR_RE.match(color)
+        ):
+            errors.append(f"Màu điểm thứ {index + 1} không hợp lệ.")
+        point_id = str(point.get("id") or index)
+        if point_id in point_map:
+            errors.append(f"Mã điểm bị trùng trong hình khối 3D: {point_id}.")
+            continue
+        point_map[point_id] = point
+        if not point.get("id"):
+            point_map[str(index)] = point
+
+    elements = geometry.get("elements", [])
+    if not isinstance(elements, list):
+        return errors + ["Danh sách phần tử của hình khối 3D không hợp lệ."]
+    if len(elements) > MAX_GEOMETRY3D_ELEMENTS:
+        errors.append(f"Hình khối 3D tối đa {MAX_GEOMETRY3D_ELEMENTS} phần tử.")
+
+    def resolve_point(ref: Any) -> Optional[Dict[str, Any]]:
+        if isinstance(ref, bool):
+            return None
+        if isinstance(ref, (str, int)):
+            return point_map.get(str(ref))
+        return None
+
+    def resolve_center(element: Dict[str, Any]) -> Optional[Tuple[float, float, float]]:
+        center = element.get("center")
+        if isinstance(center, (str, int)) and not isinstance(center, bool):
+            point = point_map.get(str(center))
+            if point is None:
+                return None
+            return (float(point["x"]), float(point["y"]), float(point["z"]))
+        return _vec3(center)
+
+    for index, element in enumerate(elements[:MAX_GEOMETRY3D_ELEMENTS]):
+        label = f"Phần tử thứ {index + 1}"
+        if not isinstance(element, dict):
+            errors.append(f"{label} của hình khối 3D không hợp lệ.")
+            continue
+        etype = str(element.get("type") or "")
+        if etype not in _GEOMETRY3D_TYPES:
+            errors.append(f"{label}: loại hình 3D không hỗ trợ ({etype or 'trống'}).")
+            continue
+        color = element.get("color")
+        if color is not None and not (
+            isinstance(color, str) and _HEX_COLOR_RE.match(color)
+        ):
+            errors.append(f"{label}: màu không hợp lệ.")
+
+        if etype in _GEOMETRY3D_POINT_ELEMENTS or etype == "polygon":
+            ids = element.get("pointIds")
+            if not isinstance(ids, list) or any(isinstance(item, bool) for item in ids):
+                errors.append(f"{label}: thiếu danh sách pointIds.")
+                continue
+            if etype == "polygon" and len(ids) < 3:
+                errors.append(f"{label}: đa giác cần ít nhất 3 điểm.")
+                continue
+            if etype != "polygon" and len(ids) != 2:
+                errors.append(f"{label}: {etype} cần đúng 2 điểm.")
+                continue
+            missing = [str(item) for item in ids if resolve_point(item) is None]
+            if missing:
+                errors.append(f"{label}: không tìm thấy điểm {', '.join(missing)}.")
+        elif etype == "polyhedron":
+            faces = element.get("faces")
+            if not isinstance(faces, list) or not faces or len(faces) > 64:
+                errors.append(f"{label}: khối đa diện cần danh sách mặt hợp lệ.")
+                continue
+            for face_index, face in enumerate(faces):
+                if not isinstance(face, list) or len(face) < 3:
+                    errors.append(f"{label}: mặt thứ {face_index + 1} cần ít nhất 3 điểm.")
+                    continue
+                missing = [str(item) for item in face if resolve_point(item) is None]
+                if missing:
+                    errors.append(
+                        f"{label}: mặt thứ {face_index + 1} không tìm thấy điểm {', '.join(missing)}."
+                    )
+        elif etype in {"sphere", "cylinder", "cone"}:
+            if resolve_center(element) is None:
+                errors.append(f"{label}: thiếu tâm hợp lệ cho {etype}.")
+            radius = element.get("radius")
+            if not _is_finite_number(radius) or not (0 < float(radius) <= 100):
+                errors.append(f"{label}: bán kính phải nằm trong khoảng (0; 100].")
+            if etype in {"cylinder", "cone"}:
+                height = element.get("height")
+                if not _is_finite_number(height) or not (0 < float(height) <= 100):
+                    errors.append(f"{label}: chiều cao phải nằm trong khoảng (0; 100].")
+        elif etype == "box":
+            if resolve_center(element) is None:
+                errors.append(f"{label}: thiếu tâm hợp lệ cho hình hộp.")
+            size = _vec3(element.get("size"))
+            if size is None or any(not (0 < item <= 100) for item in size):
+                errors.append(f"{label}: kích thước hình hộp không hợp lệ.")
+        elif etype == "label":
+            text = element.get("text")
+            if not isinstance(text, str) or not text.strip() or len(text) > 80:
+                errors.append(f"{label}: nhãn phải có nội dung (tối đa 80 ký tự).")
+            position = _vec3(element.get("position"))
+            point_ref = element.get("pointId")
+            if position is None and resolve_point(point_ref) is None:
+                errors.append(f"{label}: nhãn cần position hoặc pointId hợp lệ.")
+    return errors
+
+
+def _geometry3d_analysis(spec: VisualizationSpec) -> Dict[str, Any]:
+    geometry = spec.geometry if isinstance(spec.geometry, dict) else {}
+    points = geometry.get("points") or []
+    elements = geometry.get("elements") or []
+    xs: List[float] = []
+    ys: List[float] = []
+    zs: List[float] = []
+    valid_points = 0
+    for point in points:
+        if not isinstance(point, dict):
+            continue
+        if not all(_is_finite_number(point.get(key)) for key in ("x", "y", "z")):
+            continue
+        valid_points += 1
+        xs.append(float(point["x"]))
+        ys.append(float(point["y"]))
+        zs.append(float(point["z"]))
+    bounds: Dict[str, Any] = {}
+    if xs:
+        bounds = {
+            "x": [round(min(xs), 4), round(max(xs), 4)],
+            "y": [round(min(ys), 4), round(max(ys), 4)],
+            "z": [round(min(zs), 4), round(max(zs), 4)],
+        }
+    return {
+        "verified_by": "geometry3d",
+        "dimension": 3,
+        "point_count": valid_points,
+        "element_count": len(elements) if isinstance(elements, list) else 0,
+        "bounds": bounds,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Validate / evaluate
 # ---------------------------------------------------------------------------
@@ -900,8 +1406,8 @@ def _dedupe_markers(markers: Sequence[VisualizationMarker]) -> List[Visualizatio
 
 def validate_spec(spec: VisualizationSpec) -> List[str]:
     errors: List[str] = []
-    if not spec.expressions and spec.kind == "graph2d":
-        errors.append("Cần ít nhất một biểu thức cho hình 2D.")
+    if not spec.expressions and spec.kind in ("graph2d", "graph3d"):
+        errors.append("Cần ít nhất một biểu thức cho hình.")
     if len(spec.expressions) > 8:
         errors.append("Tối đa 8 biểu thức mỗi hình.")
     ids = [expression.id for expression in spec.expressions]
@@ -918,8 +1424,76 @@ def validate_spec(spec: VisualizationSpec) -> List[str]:
         if parameter.value < parameter.min - 1e-9 or parameter.value > parameter.max + 1e-9:
             errors.append(f"Giá trị tham số {parameter.name} nằm ngoài khoảng cho phép.")
     params = set(param_names)
+    params_by_name = {parameter.name: parameter for parameter in spec.parameters}
+    for milestone in spec.parameter_milestones:
+        parameter = params_by_name.get(milestone.name)
+        if parameter is None:
+            errors.append(f"Mốc tham số dùng tên không tồn tại: {milestone.name}")
+            continue
+        if (
+            milestone.value < parameter.min - 1e-9
+            or milestone.value > parameter.max + 1e-9
+        ):
+            errors.append(
+                f"Mốc {milestone.label or milestone.value} nằm ngoài khoảng của tham số {milestone.name}."
+            )
     for expression in spec.expressions:
         try:
+            if spec.kind == "geometry3d":
+                continue
+            if spec.kind == "graph3d":
+                if expression.kind == "explicit":
+                    _parse_expr(_surface_expression(expression.expression), {"x", "y"}, params)
+                elif expression.kind == "parametric":
+                    if not (
+                        expression.x_expression.strip()
+                        and expression.y_expression.strip()
+                        and expression.z_expression.strip()
+                    ):
+                        errors.append(
+                            f"Đường cong 3D {expression.id} cần đủ x(t), y(t), z(t)."
+                        )
+                        continue
+                    for raw in (
+                        expression.x_expression,
+                        expression.y_expression,
+                        expression.z_expression,
+                    ):
+                        _parse_expr(raw, {"t"}, params)
+                    t_range = expression.t_range
+                    if t_range and not (t_range[0] < t_range[1]):
+                        errors.append(f"Khoảng t của {expression.id} không hợp lệ.")
+                elif expression.kind == "parametric_surface":
+                    if not (
+                        expression.x_expression.strip()
+                        and expression.y_expression.strip()
+                        and expression.z_expression.strip()
+                    ):
+                        errors.append(
+                            f"Mặt tham số {expression.id} cần đủ x(u, v), y(u, v), z(u, v)."
+                        )
+                        continue
+                    for raw in (
+                        expression.x_expression,
+                        expression.y_expression,
+                        expression.z_expression,
+                    ):
+                        _parse_expr(raw, {"u", "v"}, params)
+                    for range_name, value in (
+                        ("u", expression.u_range),
+                        ("v", expression.v_range),
+                    ):
+                        if value and not (value[0] < value[1]):
+                            errors.append(
+                                f"Khoảng {range_name} của {expression.id} không hợp lệ."
+                            )
+                elif expression.kind == "implicit":
+                    _parse_equation(expression.expression, params, ("x", "y", "z"))
+                else:
+                    errors.append(
+                        f"Hình 3D chưa hỗ trợ dạng {expression.kind}: {expression.id}."
+                    )
+                continue
             if expression.kind in ("explicit", "inequality"):
                 _parse_expr(expression.expression, {"x"}, params)
             elif expression.kind == "parametric":
@@ -938,8 +1512,14 @@ def validate_spec(spec: VisualizationSpec) -> List[str]:
                     errors.append(f"Khoảng theta của {expression.id} không hợp lệ.")
             elif expression.kind == "implicit":
                 _parse_equation(expression.expression, params)
+            elif expression.kind == "parametric_surface":
+                errors.append(
+                    f"Mặt tham số chỉ hỗ trợ trong không gian 3D: {expression.id}."
+                )
         except VisualizationError as exc:
             errors.append(f"{expression.id}: {exc}")
+    if spec.kind == "geometry3d":
+        errors.extend(_validate_geometry3d(spec.geometry))
     if spec.viewport.x[1] - spec.viewport.x[0] <= 0 or spec.viewport.y[1] - spec.viewport.y[0] <= 0:
         errors.append("Viewport không hợp lệ.")
     return errors
@@ -962,20 +1542,88 @@ def evaluate_spec(request: EvaluateRequest) -> EvaluateResponse:
         if parameter.name in params:
             parameter.value = params[parameter.name]
     samples: Dict[str, List[List[List[float]]]] = {}
-    if spec.kind == "graph2d" and request.include_samples:
+    if spec.kind in ("graph2d", "graph3d") and request.include_samples:
         for expression in spec.expressions:
             if not expression.visible:
                 continue
-            samples[expression.id] = _samples_for_expression(
-                expression, params, spec.viewport
-            )
+            if spec.kind == "graph3d":
+                if expression.kind == "parametric":
+                    samples[expression.id] = _sample_curve3d(expression, params)
+                elif expression.kind == "parametric_surface":
+                    samples[expression.id] = _sample_parametric_surface(
+                        expression, params, spec.viewport
+                    )
+                elif expression.kind == "implicit":
+                    samples[expression.id] = _sample_implicit_surface(
+                        expression, params, spec.viewport
+                    )
+                else:
+                    samples[expression.id] = _sample_surface(
+                        expression, params, spec.viewport
+                    )
+            else:
+                samples[expression.id] = _samples_for_expression(
+                    expression, params, spec.viewport
+                )
     computed_markers: List[VisualizationMarker] = []
     analysis: Dict[str, Any] = {}
     if spec.kind == "graph2d":
         computed_markers, analysis = _analyze_graph(spec, params)
         preserved_markers = [m for m in spec.markers if not _is_auto_marker(m)]
+    elif spec.kind == "graph3d":
+        zs = [
+            point[2]
+            for rows in samples.values()
+            for row in rows
+            for point in row
+            if len(point) >= 3 and math.isfinite(point[2])
+        ]
+        kinds = {expression.kind for expression in spec.expressions}
+        analysis = {
+            "verified_by": "sympy",
+            "variable": (
+                "x, y, z"
+                if kinds & {"parametric", "parametric_surface", "implicit"}
+                else "x, y"
+            ),
+            "is_surface": bool(kinds & {"explicit", "parametric_surface", "implicit"}),
+            "is_curve3d": "parametric" in kinds,
+            "z_min": round(min(zs), 5) if zs else None,
+            "z_max": round(max(zs), 5) if zs else None,
+        }
+        computed_markers = (
+            _surface_markers(spec, params) if "explicit" in kinds else []
+        )
+        preserved_markers = [m for m in spec.markers if m.z is not None]
+    elif spec.kind == "geometry3d":
+        analysis = _geometry3d_analysis(spec)
+        computed_markers = []
+        preserved_markers = list(spec.markers)
     else:
         preserved_markers = list(spec.markers)
+    # Mốc tham số đang hoạt động: marker phát sáng kèm chú thích khi giá trị
+    # tham số trùng mốc (sai số 1e-6).
+    active_milestones: List[Dict[str, Any]] = []
+    for milestone in spec.parameter_milestones:
+        current = params.get(milestone.name)
+        if current is None or abs(current - milestone.value) > 1e-6:
+            continue
+        active_milestones.append(milestone.model_dump(mode="json"))
+        if milestone.x is not None and milestone.y is not None:
+            computed_markers.append(
+                VisualizationMarker(
+                    x=milestone.x,
+                    y=milestone.y,
+                    label=milestone.label or f"{milestone.name} = {milestone.value}",
+                    kind="milestone",
+                    color=milestone.color,
+                    step_id="param-milestone",
+                    highlight=True,
+                    note=milestone.note,
+                )
+            )
+    if spec.parameter_milestones:
+        analysis["active_milestones"] = active_milestones
     markers = _dedupe_markers(list(computed_markers) + preserved_markers)
     # Đánh dấu marker của bước: giữ step_id đã có; marker mới không gắn.
     spec.markers = markers
@@ -1013,7 +1661,14 @@ def _auto_parameters(
 ) -> List[VisualizationParameter]:
     texts: List[str] = []
     for expression in expressions:
-        texts.extend([expression.expression, expression.x_expression, expression.y_expression])
+        texts.extend(
+            [
+                expression.expression,
+                expression.x_expression,
+                expression.y_expression,
+                expression.z_expression,
+            ]
+        )
     names: List[str] = []
     for name in _identifier_candidates(" ".join(texts)):
         if not re.match(r"^[a-zA-Z][a-zA-Z0-9_]{0,15}$", name):
@@ -1081,33 +1736,78 @@ def _fit_viewport(
 
 def from_expression(request: FromExpressionRequest) -> EvaluateResponse:
     kind = request.kind
+    is_3d = request.space == "3d"
+    expression_text = (
+        _surface_expression(request.expression)
+        if is_3d and kind == "explicit"
+        else request.expression
+    )
     expression = VisualizationExpression(
         id="f1",
         kind=kind,
-        expression=request.expression,
+        expression=expression_text,
         x_expression=request.x_expression,
         y_expression=request.y_expression,
+        z_expression=request.z_expression,
         inequality=request.inequality,
-        color="#4f46e5",
+        color=(
+            {
+                "parametric": "#38bdf8",
+                "implicit": "#22d3ee",
+                "parametric_surface": "#a78bfa",
+            }.get(kind, "#4f46e5")
+            if is_3d
+            else "#4f46e5"
+        ),
     )
     if kind == "parametric":
-        expression.t_range = (0.0, 2 * math.pi)
+        expression.t_range = request.t_range or (0.0, 2 * math.pi)
     elif kind == "polar":
         expression.theta_range = (0.0, 2 * math.pi)
+    elif kind == "parametric_surface":
+        expression.u_range = request.u_range or (0.0, 2 * math.pi)
+        expression.v_range = request.v_range or (0.0, 2 * math.pi)
+    elif is_3d and kind == "implicit":
+        expression.domain = request.z_range
 
     params = _auto_parameters([expression], request.parameters)
-    default_title = (
-        f"y = {request.expression}"
-        if kind in ("explicit", "inequality")
-        else (request.title or "Đồ thị tương tác")
+    if is_3d:
+        if kind == "explicit":
+            default_title = f"z = {expression_text}"
+        elif kind == "parametric":
+            default_title = "Đường cong 3D"
+        elif kind == "parametric_surface":
+            default_title = "Mặt tham số 3D"
+        elif kind == "implicit":
+            default_title = f"Mặt ẩn: {request.expression}"
+        else:
+            default_title = "Hình 3D"
+        viewport = request.viewport or Viewport(x=(-4.0, 4.0), y=(-4.0, 4.0))
+    else:
+        default_title = (
+            f"y = {request.expression}"
+            if kind in ("explicit", "inequality")
+            else (request.title or "Đồ thị tương tác")
+        )
+        viewport = request.viewport or _fit_viewport(
+            expression, {p.name: p.value for p in params}
+        )
+    template = (
+        "surface3d"
+        if is_3d and kind == "explicit"
+        else (
+            f"{kind}_3d"
+            if is_3d
+            else f"{kind}_graph"
+        )
     )
     spec = VisualizationSpec(
-        template=f"{kind}_graph",
+        template=template,
         title=request.title or default_title,
-        kind="graph2d",
+        kind="graph3d" if is_3d else "graph2d",
         expressions=[expression],
         parameters=params,
-        viewport=request.viewport or _fit_viewport(expression, {p.name: p.value for p in params}),
+        viewport=viewport,
         step_ids=list(request.step_ids),
         source="from_expression",
     )
@@ -1117,6 +1817,8 @@ def from_expression(request: FromExpressionRequest) -> EvaluateResponse:
     result = evaluate_spec(
         EvaluateRequest(spec=spec, include_samples=request.include_samples)
     )
+    if is_3d:
+        return result
     # Nghiệm/đỉnh nằm ngoài viewport tự động: mở rộng viewport quanh marker.
     if kind in ("explicit", "inequality") and request.viewport is None:
         markers = [m for m in result.markers if m.kind in ("root", "vertex")]
@@ -1208,6 +1910,40 @@ def spec_from_legacy_graph(
         source="solution",
     )
     return spec
+
+
+def visualizations_from_question(question: str) -> List[Dict[str, Any]]:
+    """Dựng VisualizationSpec từ biểu thức hàm số có trong đề bài (nếu có).
+
+    Chỉ nhận dạng biểu thức dạng ``y = ...`` hoặc ``f(x) = ...``; lỗi hoặc
+    không có biểu thức thì trả danh sách rỗng, không làm hỏng việc chấm bài.
+    """
+    text = _clean_text(question)
+    match = re.search(
+        r"(?:\by\b|\bf\s*\(\s*x\s*\))\s*=\s*"
+        r"([0-9A-Za-z_+\-*/^().\s]{1,160}?)"
+        r"(?=(?:[\n,;:]|\.(?!\d)|\bvà\b|\bcó\b|\btại\b|\bvới\b|\bcho\b|$))",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        return []
+    expression = re.sub(r"\s+", " ", match.group(1)).strip().rstrip(".,;:")
+    if not expression:
+        return []
+    try:
+        result = from_expression(
+            FromExpressionRequest(
+                expression=expression,
+                kind="explicit",
+                include_samples=False,
+            )
+        )
+        if result.errors:
+            return []
+        return [result.spec.model_dump(mode="json")]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def evaluate_legacy_graph(graph: Dict[str, Any]) -> Dict[str, Any]:

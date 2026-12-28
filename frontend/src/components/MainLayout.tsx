@@ -17,6 +17,8 @@ import {
   Menu,
   X,
   Loader2,
+  Images,
+  ClipboardCheck,
 } from "lucide-react";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { GUEST_FLAG_KEY, TOKEN_KEY, UNAUTHORIZED_EVENT } from "../services/api";
@@ -35,8 +37,9 @@ const navGroups = [
     title: "Công cụ",
     items: [
       { to: "/studio", label: "Math Studio", icon: LineChart },
+      { to: "/gallery", label: "Thư viện hình", icon: Images },
       { to: "/vision", label: "Máy tính", icon: Sigma },
-      { to: "/error-check", label: "Sửa lỗi", icon: FlaskConical },
+      { to: "/error-check", label: "Chấm bài", icon: ClipboardCheck },
     ],
   },
   {

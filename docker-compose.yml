@@ -25,6 +25,14 @@ services:
       LOCAL_MAX_CONTEXT: ${LOCAL_MAX_CONTEXT:-8192}
       AUTO_PROVIDER_ORDER: ${AUTO_PROVIDER_ORDER:-groq,gemini,openrouter,mistral,cloudflare,qwen,ollama}
       RETRIEVAL_ONLY: ${RETRIEVAL_ONLY:-fallback}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-1}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-0}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
     volumes:
       # Cung cấp FAISS index + tài liệu RAG và DB SQLite (nếu có)
       - ./data:/app/data

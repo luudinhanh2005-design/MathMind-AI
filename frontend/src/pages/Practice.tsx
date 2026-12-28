@@ -9,6 +9,7 @@ import { ResultPanel } from "../components/practice/ResultPanel";
 import { SessionSummary } from "../components/practice/SessionSummary";
 import { StatsStrip } from "../components/practice/StatsStrip";
 import { HistoryList } from "../components/practice/HistoryList";
+import { TodaySuggestions } from "../components/practice/TodaySuggestions";
 import {
   DIFFICULTY_ORDER,
   GOAL_OPTIONS,
@@ -16,6 +17,7 @@ import {
   type PracticeAttempt,
   type PracticeConfig,
   type PracticeStats,
+  type PracticeToday,
 } from "../types/practice";
 
 export default function Practice() {
@@ -28,6 +30,8 @@ export default function Practice() {
   const [history, setHistory] = useState<PracticeAttempt[]>([]);
   const [historyLimit, setHistoryLimit] = useState(10);
   const [historyLoading, setHistoryLoading] = useState(false);
+  const [today, setToday] = useState<PracticeToday | null>(null);
+  const [todayLoading, setTodayLoading] = useState(true);
 
   const loadStats = useCallback(async () => {
     try {
@@ -59,10 +63,22 @@ export default function Practice() {
     [api]
   );
 
+  const loadToday = useCallback(async () => {
+    try {
+      const response = await api.get<PracticeToday>("/api/practice/today");
+      setToday(response.data);
+    } catch {
+      // Khối gợi ý chỉ là phần phụ, không chặn luyện tập.
+    } finally {
+      setTodayLoading(false);
+    }
+  }, [api]);
+
   const handleChanged = useCallback(() => {
     void loadStats();
     void loadHistory(historyLimit);
-  }, [historyLimit, loadHistory, loadStats]);
+    void loadToday();
+  }, [historyLimit, loadHistory, loadStats, loadToday]);
 
   const {
     config,
@@ -76,6 +92,8 @@ export default function Practice() {
     answered,
     goal,
     start,
+    startTopic,
+    startQuestion,
     submit,
     next,
     retry,
@@ -88,6 +106,10 @@ export default function Practice() {
     void loadStats();
     void loadHistory(historyLimit);
   }, [loadHistory, loadStats, historyLimit]);
+
+  useEffect(() => {
+    void loadToday();
+  }, [loadToday]);
 
   const active = session !== null && phase !== "summary";
   const topics = topicMeta?.topics ?? ["Đại số", "Hình học", "Số học", "Tổ hợp & Xác suất", "Lượng giác & Giải tích"];
@@ -120,6 +142,15 @@ export default function Practice() {
       />
 
       <StatsStrip stats={stats} loading={statsLoading} xp={me?.xp} level={me?.level} />
+
+      {!active && (
+        <TodaySuggestions
+          today={today}
+          loading={todayLoading}
+          onPracticeTopic={startTopic}
+          onPracticeQuestion={startQuestion}
+        />
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="p-5 h-fit lg:sticky lg:top-4">

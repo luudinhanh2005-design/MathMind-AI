@@ -52,6 +52,32 @@ _DIVISION_PATTERNS = (
     re.compile(r"/\s*\(?\s*([A-Za-z][A-Za-z0-9_]*)\s*\)?"),
     re.compile(r"\\div\s*\(?\s*([A-Za-z][A-Za-z0-9_]*)\s*\)?"),
 )
+# Ký hiệu đạo hàm có ``d``/``dx`` ở mẫu số (ví dụ \frac{d}{dx}, dy/dx,
+# \frac{\mathrm{d}}{\mathrm{d}x}). Đây là toán tử vi phân, không phải phép
+# chia hai vế cho biểu thức chứa ẩn.
+_DERIVATIVE_NOTATION_PATTERNS = (
+    re.compile(
+        r"\\(?:[dtc]?frac)\s*"
+        r"\{\s*(?:(?:\\(?:mathrm|text|operatorname)\s*\{\s*d\s*\})|d|\\partial|∂)"
+        r"(?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?"
+        r"(?:\s*[A-Za-z]|\s*\([^{}]*\))?\s*\}\s*"
+        r"\{\s*(?:(?:\\(?:mathrm|text|operatorname)\s*\{\s*d\s*\})|d|\\partial|∂)"
+        r"(?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?"
+        r"\s*[A-Za-z]"
+        r"(?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?\s*\}",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?<![A-Za-z])"
+        r"(?:(?:\\(?:mathrm|text|operatorname)\s*\{\s*d\s*\})|d|\\partial|∂)"
+        r"(?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?"
+        r"(?:\s*[A-Za-z]|\s*\([^{}]*\))?\s*/\s*"
+        r"(?:(?:\\(?:mathrm|text|operatorname)\s*\{\s*d\s*\})|d|\\partial|∂)"
+        r"(?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?"
+        r"\s*[A-Za-z](?:\s*\^\s*(?:\{[^{}]*\}|[A-Za-z0-9]+))?",
+        re.IGNORECASE,
+    ),
+)
 _CONDITION_PAIR_RE = re.compile(
     r"([A-Za-z])\s*(?:\\ne|\\neq|≠|!=|kh[aá]c)\s*([+-]?\d+(?:[.,]\d+)?)",
     re.IGNORECASE,
@@ -578,14 +604,24 @@ def _clean_operand(text: str) -> str:
     return value.strip()
 
 
+def _strip_derivative_notation(text: str) -> str:
+    """Bỏ toán tử vi phân để ``dx`` không bị hiểu là mẫu số cần chia."""
+
+    value = text or ""
+    for pattern in _DERIVATIVE_NOTATION_PATTERNS:
+        value = pattern.sub(" ", value)
+    return value
+
+
 def _line_divisors(line: str) -> set[str]:
     """Biểu thức mẫu số/chia xuất hiện trong một dòng."""
 
+    value = _strip_derivative_notation(line or "")
     divisors: set[str] = set()
     for pattern in _DIVISION_PATTERNS:
-        for match in pattern.finditer(line or ""):
+        for match in pattern.finditer(value):
             divisors.add(_clean_operand(match.group(1)))
-    for match in _DIVIDE_HINT_RE.finditer(line or ""):
+    for match in _DIVIDE_HINT_RE.finditer(value):
         divisors.add(_clean_operand(match.group(1)))
     return {item for item in divisors if item}
 

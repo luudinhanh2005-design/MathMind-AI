@@ -62,17 +62,30 @@ export function safeEvaluate(
   }
 }
 
+const compiledFunctionCache = new Map<string, CompiledExpression | null>();
+
+function compileCached(expression: string): CompiledExpression | null {
+  if (compiledFunctionCache.has(expression)) {
+    return compiledFunctionCache.get(expression) ?? null;
+  }
+  if (compiledFunctionCache.size > 200) compiledFunctionCache.clear();
+  try {
+    const compiled = compile(expression);
+    compiledFunctionCache.set(expression, compiled);
+    return compiled;
+  } catch {
+    compiledFunctionCache.set(expression, null);
+    return null;
+  }
+}
+
 export function makeFunction(
   expression: string,
   parameters: Scope,
   variable: string
 ): ((value: number) => number | null) | null {
-  let compiled: CompiledExpression;
-  try {
-    compiled = compile(expression);
-  } catch {
-    return null;
-  }
+  const compiled = compileCached(expression);
+  if (!compiled) return null;
   return (value: number) => safeEvaluate(compiled, { ...parameters, [variable]: value });
 }
 
@@ -278,6 +291,31 @@ export interface Extremum {
 }
 
 /** Tìm cực trị bằng cách quét dấu đạo hàm. */
+/** Tìm điểm đạo hàm đổi dấu chính xác hơn bằng chia đôi trong khoảng kề nhau. */
+function refineExtremum(
+  fn: (x: number) => number | null,
+  lo: number,
+  hi: number,
+  dlo: number
+): number {
+  let left = lo;
+  let right = hi;
+  let leftDerivative = dlo;
+  for (let i = 0; i < 24; i += 1) {
+    const mid = (left + right) / 2;
+    const derivative = numericalDerivative(fn, mid);
+    if (derivative === null) break;
+    if (Math.abs(derivative) < 1e-12) return mid;
+    if ((leftDerivative < 0 && derivative < 0) || (leftDerivative > 0 && derivative > 0)) {
+      left = mid;
+      leftDerivative = derivative;
+    } else {
+      right = mid;
+    }
+  }
+  return (left + right) / 2;
+}
+
 export function findExtrema(
   fn: (x: number) => number | null,
   min: number,
@@ -287,21 +325,29 @@ export function findExtrema(
   if (!(max > min)) return [];
   const extrema: Extremum[] = [];
   const step = (max - min) / samples;
+  let prevX = min;
   let prevDerivative = numericalDerivative(fn, min);
 
   for (let i = 1; i <= samples; i += 1) {
     const x = min + i * step;
     const derivative = numericalDerivative(fn, x);
     if (derivative !== null && prevDerivative !== null) {
-      if (prevDerivative < 0 && derivative >= 0) {
-        const y = fn(x);
-        if (y !== null) extrema.push({ x, y, type: "min" });
-      } else if (prevDerivative > 0 && derivative <= 0) {
-        const y = fn(x);
-        if (y !== null) extrema.push({ x, y, type: "max" });
+      let type: "min" | "max" | null = null;
+      if (prevDerivative < 0 && derivative >= 0) type = "min";
+      else if (prevDerivative > 0 && derivative <= 0) type = "max";
+      if (type) {
+        const criticalX =
+          Math.abs(derivative) < 1e-12
+            ? x
+            : refineExtremum(fn, prevX, x, prevDerivative);
+        const y = fn(criticalX);
+        if (y !== null) extrema.push({ x: criticalX, y, type });
       }
     }
-    if (derivative !== null) prevDerivative = derivative;
+    if (derivative !== null) {
+      prevX = x;
+      prevDerivative = derivative;
+    }
   }
   return extrema;
 }

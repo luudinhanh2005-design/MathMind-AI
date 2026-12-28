@@ -65,6 +65,54 @@ def test_forbidden_division_without_nonzero_condition():
     assert any("chia" in message for message in result["forbidden_violations"])
 
 
+def test_derivative_notation_is_not_division():
+    result = verify_solution_steps(
+        [
+            r"f(x) = 3x^2 + \cos x",
+            r"\int (3x^2+\cos x)\,dx = \int 3x^2\,dx + \int \cos x\,dx",
+            r"= x^3 + \sin x + C",
+            r"\frac{d}{dx}(x^3+\sin x+C) = 3x^2+\cos x",
+        ]
+    )
+    assert result["forbidden_violations"] == []
+    assert not any(
+        item["rule_id"] == "STEP-03" and item["status"] == "FAIL"
+        for item in result["violations"]
+    )
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        r"\frac{d}{dx}(x^3) = 3x^2",
+        r"\dfrac{d}{dx}(x^3) = 3x^2",
+        r"\frac{dy}{dx} = 3x^2",
+        r"\frac{d^2 y}{dx^2} = 6x",
+        r"\frac{\mathrm{d}}{\mathrm{d}x}(x^3) = 3x^2",
+        r"d/dx(x^3) = 3x^2",
+        r"\mathrm{d}/\mathrm{d}x(x^3) = 3x^2",
+    ],
+)
+def test_derivative_operator_variants_are_not_division(line):
+    result = verify_solution_steps(["x = 1", line])
+    assert result["forbidden_violations"] == []
+
+
+@pytest.mark.parametrize(
+    "next_line, divisor",
+    [
+        (r"\frac{x^2}{x} = \frac{4x}{x}", "x"),
+        (r"\frac{x^2}{x+1} = \frac{4x}{x+1}", "x+1"),
+    ],
+)
+def test_actual_division_by_variable_is_still_flagged(next_line, divisor):
+    result = verify_solution_steps(["x^2 = 4x", next_line])
+    assert any(
+        f"'{divisor}'" in message
+        for message in result["forbidden_violations"]
+    )
+
+
 def test_forbidden_division_with_condition_is_allowed():
     result = verify_solution_steps(["x^2 = 4x", "x khac 0", "x = 4"])
     assert result["forbidden_violations"] == []

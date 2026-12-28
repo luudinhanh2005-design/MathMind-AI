@@ -6,6 +6,7 @@ export { StepList } from "./StepList";
 export { StepCard } from "./StepCard";
 export { MathBlock } from "./MathBlock";
 export { ConclusionCard } from "./ConclusionCard";
+export { VerificationChecklist } from "./VerificationChecklist";
 /** Giữ tương thích ngược nhưng lazy-load mafs/mathjs (không nằm trong bundle chính). */
 export const SolutionGraph = lazy(async () => {
   const module = await import("./SolutionGraph");

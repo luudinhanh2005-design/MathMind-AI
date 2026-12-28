@@ -285,10 +285,22 @@ def solve_graph(question: str) -> MathToolResult | None:
     )
 
 
+_GEOMETRY_QUESTION_RE = re.compile(
+    r"\b(?:điểm|toạ\s+độ|tọa\s+độ|tam\s+giác|đường\s+thẳng|trục|parabol|đồ\s+thị|hình|đỉnh)\b",
+    flags=re.IGNORECASE,
+)
+
+
 def solve_combinatorics(question: str) -> MathToolResult | None:
     lowered = question.lower()
     # Standard C(n, k) / A(n, k): first argument is n, second is k.
-    match = re.search(r"([ca])\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)", lowered)
+    # Bỏ qua khi đề nói về điểm/toạ độ: "A(3, 3)" là tên điểm, không phải
+    # chỉnh hợp, và "C(5, 0)" là đỉnh tam giác, không phải tổ hợp.
+    match = (
+        None
+        if _GEOMETRY_QUESTION_RE.search(question)
+        else re.search(r"([ca])\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)", lowered)
+    )
     if match:
         letter = match.group(1)
         n, k = int(match.group(2)), int(match.group(3))
@@ -520,6 +532,10 @@ def solve_algebra(question: str) -> MathToolResult | None:
 
 def solve(question: str) -> MathToolResult | None:
     """Chạy các tool theo thứ tự ưu tiên; trả None nếu không chắc chắn."""
+    from verifier import asks_derived_quantity
+
+    if asks_derived_quantity(question):
+        return None
     for tool in (
         solve_combinatorics,
         solve_number_theory,

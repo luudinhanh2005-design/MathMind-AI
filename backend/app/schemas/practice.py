@@ -41,6 +41,8 @@ class PracticeGradeOut(BaseModel):
     xp_awarded: int
     total_xp: int
     level: int
+    # VisualizationSpec v1 dựng từ biểu thức trong câu hỏi (chỉ trả sau khi đã chấm).
+    visualizations: list[dict] = []
 
 
 class GroupStat(BaseModel):
@@ -64,3 +66,23 @@ class PracticeStatsOut(BaseModel):
     by_topic: list[GroupStat] = []
     by_type: list[GroupStat] = []
     last7: list[DayStat] = []
+
+
+class TodayLesson(BaseModel):
+    lesson_id: int
+    slug: str
+    title: str
+    course_slug: Optional[str] = None
+    course_title: str = ""
+    grade: Optional[int] = None
+    estimated_minutes: Optional[int] = None
+    is_completed: bool = False
+
+
+class PracticeTodayOut(BaseModel):
+    weakest_topic: Optional[GroupStat] = None
+    focus_topic: str
+    reason: str
+    suggested_difficulty: str
+    questions: list[PracticeGenerateOut] = []
+    lessons: list[TodayLesson] = []

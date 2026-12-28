@@ -1,0 +1,529 @@
+﻿id,run_id,level,subject,has_diagram,question,reference,prediction,correct,correct_legacy,evaluator_verdict,evaluator_method,evaluator_detail,provider,model,cached,used_rag,latency,answer,error,truncated,difficulty,total_tokens,verification_status,verification_raw_status,verification_method,verification_detail,verification_retried,geometry_trace
+2960,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có tam giác $\triangle ABC$ trong đó $AB = AC$ và $AD$ là một độ cao. Trong khi đó, $E$ là một điểm trên $AC$ sao cho $AB \parallel DE.$ Nếu $BC = 12$ và diện tích của $\triangle ABC$ là $180,$ thì diện tích của $ABDE$ là bao nhiêu?",135,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""135"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""135"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.23,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+2965,groq_norag_geometry_20261221,Level 5,geometry,True,"Hình vuông $ABCD$ có độ dài cạnh 2. Một nửa hình tròn với đường kính $\overline{AB}$ được xây dựng bên trong hình vuông, và đường tiếp tuyến với nửa hình tròn từ $C$ cắt cạnh $\overline{AD}$ tại $E$. Tìm độ dài của $\overline{CE}$?",\frac{5}{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{5}{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{5}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.51,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+2996,groq_norag_geometry_20261221,Level 4,geometry,False,"Một tấm giấy hình tròn với bán kính 6 inch được cắt thành 3 phần bằng nhau, và mỗi phần được tạo thành một hình nón mà không chồng chéo. Hãy tính chiều cao của hình nón tính bằng inch.",4\sqrt{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4\\sqrt{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.74,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+2998,groq_norag_geometry_20261221,Level 5,geometry,False,"Tam giác $\triangle{ABC}$ có góc vuông tại $C$. Điểm $P$ nằm trong $\triangle{ABC}$, sao cho $PA=11$, $PB=7$, và $PC=6$. Các cạnh $\overline{AC}$ và $\overline{BC}$ có độ dài $s=\sqrt{a+b\sqrt{2}}$, nơi $a$ và $b$ là số nguyên dương. Tìm $a+b$?",127,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""127"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""127"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",groq,openai/gpt-oss-120b,False,False,10.29,"We need to solve a geometry problem: Right triangle ABC with right angle at C. P is interior point with distances to vertices given: PA=11, PB=7, PC=6. The legs AC and BC have equal length s = sqrt(a + b sqrt(2)), where a and b are positive integers. Find a+b.
+
+Thus AC = BC = s? Wait: The problem says ""Các cạnh \overline{AC} và \overline{BC} có độ dài $s=\sqrt{a+b\sqrt{2}}$"". It says the sides AC and BC have length s = sqrt(a + b sqrt(2)). So AC = BC = s. So triangle is isosceles right triangle (right angle at C, legs equal). So triangle ABC is a right isosceles triangle with legs length s, hypotenuse AB = s sqrt(2). So we have a right triangle with legs s, s.
+
+Given interior point P distances to vertices: PA=11, PB=7, PC=6. Need to find s expressed as sqrt(a + b sqrt(2)). Then compute a+b.
+
+Thus we need to find s such that there exists a point P inside a right isosceles triangle with legs s, s and distances to vertices as given.
+
+We can set coordinate system: Let C = (0,0), A = (s,0), B = (0,s). Then AB is line from (s,0) to (0,s). P = (x,y) with x>0, y>0, x+y < s (since interior). Distances:
+
+PA^2 = (x - s)^2 + y^2 = 11^2 = 121.
+PB^2 = x^2 + (y - s)^2 = 7^2 = 49.
+PC^2 = x^2 + y^2 = 6^2 = 36.
+
+Thus we have three equations:
+
+(1) (x - s)^2 + y^2 = 121.
+(2) x^2 + (y - s)^2 = 49.
+(3) x^2 + y^2 = 36.
+
+We need to solve for x, y, s.
+
+We can subtract (3) from (1) and (2) to eliminate x^2 + y^2.
+
+(1) - (3): (x - s)^2 + y^2 - (x^2 + y^2) = 121 - 36 = 85.
+Simplify: (x - s)^2 - x^2 = 85.
+Expand: (x^2 - 2sx + s^2) - x^2 = -2sx + s^2 = 85.
+Thus: s^2 - 2 s x = 85. (Equation A)
+
+Similarly, (2) - (3): x^2 + (y - s)^2 - (x^2 + y^2) = 49 - 36 = 13.
+Simplify: (y - s)^2 - y^2 = 13.
+Expand: (y^2 - 2 s y + s^2) - y^2 = -2 s y + s^2 = 13.
+Thus: s^2 - 2 s y = 13. (Equation B)
+
+Thus we have:
+
+s^2 - 2 s x = 85,
+s^2 - 2 s y = 13.
+
+Subtract B from A: (s^2 - 2 s x) - (s^2 - 2 s y) = 85 - 13 => -2 s x + 2 s y = 72 => 2 s (y - x) = 72 => s (y - x) = 36 => y - x = 36 / s. (Equation C)
+
+Also we have x^2 + y^2 = 36 (Equation 3). And we have s^2 - 2 s x = 85 => 2 s x = s^2 - 85 => x = (s^2 - 85) / (2 s). Similarly y = (s^2 - 13) / (2 s). Let's verify: from B: s^2 - 2 s y = 13 => 2 s y = s^2 - 13 => y = (s^2 - 13) / (2 s). Good.
+
+Now we can plug these into x^2 + y^2 = 36.
+
+Compute x^2 + y^2 = ((s^2 - 85)^2 + (s^2 - 13)^2) / (4 s^2) = 36.
+
+Thus:
+
+(s^2 - 85)^2 + (s^2 - 13)^2 = 144 s^2.
+
+Let t = s^2. Then t > 0. Then we have:
+
+(t - 85)^2 + (t - 13)^2 = 144 t.
+
+Expand:
+
+(t^2 - 170 t + 85^2) + (t^2 - 26 t + 13^2) = 144 t.
+
+Compute 85^2 = 7225. 13^2 = 169.
+
+Sum: 2 t^2 - (170 + 26) t + (7225 + 169) = 144 t.
+
+Simplify: 2 t^2 - 196 t + 7394 = 144 t.
+
+Bring all to one side: 2 t^2 - 196 t - 144 t + 7394 = 0 => 2 t^2 - 340 t + 7394 = 0.
+
+Divide by 2: t^2 - 170 t + 3697 = 0.
+
+Thus we need to solve quadratic: t^2 - 170 t + 3697 = 0.
+
+Compute discriminant: D = 170^2 - 4 * 3697 = 28900 - 14788 = 14112.
+
+Simplify D: 14112 = 16 * 882 = 16 * (2 * 441) = 32 * 441 = 32 * 21^2 = (sqrt?) Actually 441 = 21^2. So D = 32 * 21^2 = (21 sqrt{32})^2? Let's compute sqrt(D) = sqrt(14112) = sqrt(32 * 441) = sqrt(32) * sqrt(441) = sqrt(32) * 21 = 21 * sqrt(32) = 21 * 4 * sqrt(2) = 84 sqrt(2). Because sqrt(32) = 4 sqrt(2). So sqrt(D) = 84 sqrt(2). Indeed 84^2 * 2 = 7056 * 2 = 14112. Yes.
+
+Thus t = [170 ± 84 sqrt(2)] / 2? Wait formula: t = (170 ± sqrt(D)) / 2? Actually quadratic: t^2 - 170 t + 3697 = 0 => t = [170 ± sqrt(D)] / 2 = [170 ± 84 sqrt(2)] / 2 = 85 ± 42 sqrt(2).
+
+Thus t = s^2 = 85 + 42 sqrt(2) or 85 - 42 sqrt(2). Since s^2 must be positive and s > 0. Both are positive? Let's check 85 - 42 sqrt(2). sqrt(2) ≈ 1.4142, 42 * 1.4142 ≈ 59.4. So 85 - 59.4 ≈ 25.6 > 0. So both possible. But we need s = sqrt(t) = sqrt(85 ± 42 sqrt(2)). The problem says s = sqrt(a + b sqrt(2)), where a and b are positive integers. So s^2 = a + b sqrt(2). So we need to match t = a + b sqrt(2). So t must be of the form a + b sqrt(2). Both 85 + 42 sqrt(2) and 85 - 42 sqrt(2) are of that form with a=85, b=±42. But b must be positive integer. So we need b > 0. So t = 85 + 42 sqrt(2). However, we also need s = sqrt(t) = sqrt(a + b sqrt(2)). Wait the",,True,hard,2733,,,,,False,"{""geometry_detected"": true, ""question_type"": ""geometry"", ""parser_status"": ""parsed"", ""target_relation"": """", ""target_confidence"": 0.2, ""solver_eligible"": false, ""eligibility_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""selected_solver"": """", ""solver_executed"": true, ""solver_status"": ""UNSUPPORTED"", ""solver_result"": """", ""verifier_status"": ""UNSUPPORTED"", ""verifier_reason"": ""Mệnh đề hỏi không cho phép xác định rõ loại đại lượng hình học."", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": ""target_not_ok"", ""elapsed_ms"": 2.1}"
+3000,groq_norag_geometry_20261221,Level 2,geometry,True,"Điểm $A(3,3)$ được phản chiếu qua trục $x$ đến $A^{'}$. Sau đó $A^{'}$ được dịch hai đơn vị sang trái đến $A^{''}$. Tọa độ của $A^{''}$ là $(x,y)$. Giá trị của $x+y$ là bao nhiêu?",-2,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""-2"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""-2"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.42,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3005,groq_norag_geometry_20261221,Level 2,geometry,False,Hình chữ nhật $ABCD$ có chiều dài gấp bốn lần chiều rộng. Điểm $E$ là trung điểm của $\overline{BC}$. Tỷ lệ phần trăm của hình chữ nhật được tô bóng là bao nhiêu?,75,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""75"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""75"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.75,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3008,groq_norag_geometry_20261221,Level 2,geometry,False,Tính $\cos 120^\circ$.,-\frac{1}{2},-\dfrac12,True,True,PASS,exact,"{""left"": ""-\\dfrac12"", ""right"": ""-\\frac{1}{2}"", ""left_meta"": {""raw"": ""-\\dfrac12"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""-\\frac{1}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,23.68,"Ta cần tính \(\cos 120^{\circ}\).
+
+---
+
+### 1. Viết góc dưới dạng hiệu của một góc thẳng và một góc quen thuộc  
+
+\(120^{\circ}=180^{\circ}-60^{\circ}\).
+
+### 2. Dùng công thức hiệu của cos  
+
+\[
+\cos (A-B)=\cos A\cos B+\sin A\sin B .
+\]
+
+Thay \(A=180^{\circ},\;B=60^{\circ}\):
+
+\[
+\cos(180^{\circ}-60^{\circ})=\cos180^{\circ}\cos60^{\circ}+\sin180^{\circ}\sin60^{\circ}.
+\]
+
+### 3. Thay các giá trị lượng giác của các góc đặc biệt  
+
+\[
+\cos180^{\circ}=-1,\qquad \sin180^{\circ}=0,
+\]
+\[
+\cos60^{\circ}= \frac12,\qquad \sin60^{\circ}= \frac{\sqrt3}{2}.
+\]
+
+Do đó  
+
+\[
+\cos120^{\circ}=(-1)\cdot\frac12+0\cdot\frac{\sqrt3}{2}
+               =-\frac12.
+\]
+
+---
+
+\[
+\boxed{-\dfrac12}
+\]",,False,easy,942,unverified,failed,none+constraints,Không tìm thấy biểu thức để kiểm chứng. | [DOM-07] Giá trị sin/cos phải nằm trong đoạn [-1; 1]. (đáp án khớp reference; hạ xuống unverified),True,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 0.1}"
+3013,groq_norag_geometry_20261221,Level 5,geometry,False,"Sự giao nhau của các giải đồ hình học của tất cả ba bất phương trình được liệt kê dưới đây tạo thành một vùng bị đóng trong mặt phẳng tọa độ. Diện tích của vùng này là bao nhiêu? Biểu thị câu trả lời của bạn dưới dạng $\pi$. \[
+\left\{
+\begin{array}{l}
+(x-4)^2+y^2\leq 16 \\
+y \geq x-4 \\
+y\geq -\frac{1}{3}x
+\end{array}
+\right.
+\]",6\pi+2,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""6\\pi+2"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""6\\pi+2"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.61,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3019,groq_norag_geometry_20261221,Level 3,geometry,False,Một bể cá có đế hình chữ nhật với kích thước 100 cm bằng 40 cm và có chiều cao 50 cm. Bể cá được lấp đầy nước đến độ sâu 37 cm. Một hòn đá với thể tích $1000 \text{cm}^3$ sau đó được đặt vào bể cá và hoàn toàn ngập trong nước. Nước tăng lên bao nhiêu xentimét? Hãy biểu thị câu trả lời của bạn dưới dạng thập phân đến hàng trăm gần nhất.,"0.25\,\text{ cm}",,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""0.25\\,"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""0.25\\,\\text{ cm}"", ""angle"": false, ""unit"": ""cm"", ""unit_class"": ""length"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.59,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3021,groq_norag_geometry_20261221,Level 4,geometry,True,"Hình vuông $ABCD$ và $EFGH$ có diện tích bằng nhau. Các đỉnh $B$, $E$, $C$, và $H$ nằm trên cùng một đường thẳng. Đường chéo $AC$ được kéo dài đến $J$, trung điểm của $GH$. Tỷ lệ phần trăm của hai hình vuông được tô bóng là bao nhiêu?",\frac{5}{16},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{5}{16}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{5}{16}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3031,groq_norag_geometry_20261221,Level 4,geometry,False,"Quả bóng golf được đóng gói bằng cách xếp chồng ba quả bóng theo chiều dọc trong một hộp. Cho rằng chiều cao của hộp là 13,5 cm, và quả bóng golf chạm vào nhau và các đầu của hộp, số centimet ở chu vi của mỗi quả bóng golf là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thường theo $\pi$.
+
+Lưu ý: Để đo chu vi, lấy vòng tròn lớn nhất trên bề mặt của quả bóng golf.",\frac{9\pi}{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{9\\pi}{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{9\\pi}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.73,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3035,groq_norag_geometry_20261221,Level 3,geometry,False,"Một tam giác vuông có độ dài cạnh là 8 và 15 đơn vị. Tìm độ dài, tính bằng đơn vị, của đường trung tuyến đến cạnh đối diện. Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\frac{17}{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{17}{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{17}{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.97,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3037,groq_norag_geometry_20261221,Level 1,geometry,True,Góc quay tính bằng độ xung quanh điểm $C$ mà ánh xạ hình tối sang hình ảnh sáng hơn là gì?,180^{\circ},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""180"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""180^{\\circ}"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.5,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3038,groq_norag_geometry_20261221,Level 2,geometry,False,Tỷ lệ của hai góc trong của một hình bình hành là $4:5$. Độ đo độ của một trong hai góc tù của hình bình hành là bao nhiêu?,100^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""100"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""100^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.59,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3046,groq_norag_geometry_20261221,Level 4,geometry,True,"Chú thích hình học dưới đây có bán kính đáy lớn là 8 cm và bán kính đáy nhỏ là 4 cm. Chiều cao của hình nón bị cắt là 6 cm. Thể tích của vật rắn này là $n \pi$ cm khối, với $n$ là một số nguyên. Hãy tìm $n$?",224,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""224"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""224"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.6,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3047,groq_norag_geometry_20261221,Level 2,geometry,False,"Điểm $(0,0)$ được phản chiếu qua đường thẳng đứng $x = 1$. Hình ảnh của nó sau đó được phản chiếu qua đường thẳng $y=2$. Tọa độ của điểm kết quả là gì?","(2,4)",,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""(2,4)"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""(2,4)"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.41,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3049,groq_norag_geometry_20261221,Level 1,geometry,False,Một hình lăng trụ lục giác có bao nhiêu cạnh?,18,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""18"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""18"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.6,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3053,groq_norag_geometry_20261221,Level 2,geometry,False,Một hình nón giấy sẽ được tạo từ một phần tư hình tròn có bán kính 4 inch (phần tô bóng). Chiều dài của cung trên phần tư hình tròn bị loại bỏ (phần chấm chấm) là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,2\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""2\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.79,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3056,groq_norag_geometry_20261221,Level 2,geometry,False,"Các điểm $A(2,5), B(6,5), C(5,2)$ và $D(1,2)$ là các đỉnh của một hình bình hành. Nếu hình bình hành được dịch xuống 2 đơn vị và sang phải ba đơn vị, tọa độ của hình ảnh cuối cùng của điểm $B$ sẽ là gì?","(9, 3)",,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""(9, 3)"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""(9, 3)"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.15,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3058,groq_norag_geometry_20261221,Level 1,geometry,True,"Nếu diện tích của tam giác được hiển thị là 40, thì $r$ là gì?",10,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""10"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""10"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.23,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3059,groq_norag_geometry_20261221,Level 3,geometry,False,Có bao nhiêu tam giác cân có độ dài cạnh là số nguyên có chu vi là 20 đơn vị?,4,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.22,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3060,groq_norag_geometry_20261221,Level 5,geometry,False,"Các đường trung tuyến $AD$, $BE$, và $CF$ của tam giác $ABC$ cắt nhau tại trọng tâm $G$. Đường thẳng đi qua $G$ song song với $BC$ cắt $AB$ và $AC$ tại $M$ và $N$ tương ứng. Nếu diện tích của tam giác $ABC$ là 144, thì tìm diện tích của tam giác $ENG$.",8,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.09,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3067,groq_norag_geometry_20261221,Level 2,geometry,False,"Điểm tại $(a, b)$ trên một mặt phẳng Descartes được phản chiếu qua trục $y$ đến điểm tại $(j, k)$. Nếu $a + j = 0$ và $b + k = 0$, giá trị của $b$ là gì?",b=0,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""b=0"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""b=0"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.4,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3071,groq_norag_geometry_20261221,Level 1,geometry,False,Một hình trụ tròn thẳng với bán kính 2 inch và chiều cao 1 inch có cùng thể tích với một hình trụ tròn thẳng thứ hai. Bán kính của hình trụ thứ hai là 1 inch. Số inch trong chiều cao của hình trụ thứ hai là bao nhiêu?,4,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.49,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3072,groq_norag_geometry_20261221,Level 2,geometry,False,"Hình $ABCD$ là một hình vuông có cạnh là 4 inch, và mỗi một trong các hình vuông bên trong được tạo thành bằng cách nối các điểm trung điểm của các cạnh của hình vuông bên ngoài. Diện tích của vùng bóng ở đơn vị inch vuông là bao nhiêu?",4,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.19,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3074,groq_norag_geometry_20261221,Level 1,geometry,False,Mỗi cạnh của một khối lập phương có chiều dài 3 inch. Số inch vuông trong diện tích bề mặt tổng thể của khối lập phương là bao nhiêu?,54,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""54"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""54"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.52,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3078,groq_norag_geometry_20261221,Level 2,geometry,True,Một hình vuông 8 inch bằng 8 inch được gấp dọc theo đường chéo tạo thành một vùng hình tam giác. Vùng hình tam giác này sau đó được gấp lại sao cho đỉnh góc phải vừa chạm vào trung điểm của đường гипotenuse. Diện tích của hình chữ nhật kết quả là bao nhiêu inch vuông?,24,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""24"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.12,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3081,groq_norag_geometry_20261221,Level 2,geometry,False,Bao nhiêu ống hình trụ đồng dạng cao 4 foot với đường kính trong là 2 inch cần thiết để chứa cùng một lượng nước như một ống có cùng chiều cao với đường kính trong là 12 inch?,36,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""36"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""36"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.87,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3082,groq_norag_geometry_20261221,Level 5,geometry,False,Một bát giác đều được tạo thành bằng cách cắt một tam giác vuông cân từ mỗi góc của một hình vuông có cạnh dài 2000. Tìm độ dài của mỗi cạnh của bát giác. Biểu thị câu trả lời của bạn dưới dạng đơn giản nhất có thể dưới dạng căn.,2000 \sqrt{2} - 2000,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""2000 \\sqrt{2} - 2000"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""2000 \\sqrt{2} - 2000"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.59,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3083,groq_norag_geometry_20261221,Level 2,geometry,False,Một kim tự tháp có 6 đỉnh và 6 mặt. Nó có bao nhiêu cạnh?,10\;\text{edges},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""10\\;"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""10\\;\\text{edges}"", ""angle"": false, ""unit"": ""edges"", ""unit_class"": ""other:edges"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.48,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3104,groq_norag_geometry_20261221,Level 3,geometry,False,"Đa giác bình hành $ABCD$ có $A(0, 1)$, $B(2, 1)$ và $C(4, 0)$ là ba đỉnh của nó. Tìm tổng của tọa độ điểm $D$.",2,2,True,True,PASS,exact,"{""left"": ""2"", ""right"": ""2"", ""left_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,4.44,"**Bước 1: Xác định các vectơ cạnh của tam giác được cho**  
+
+\[
+\vec{AB}=B-A=(2-0,\;1-1)=(2,0),\qquad 
+\vec{BC}=C-B=(4-2,\;0-1)=(2,-1).
+\]
+
+**Bước 2: Sử dụng tính chất của hình bình hành**  
+
+Trong hình bình hành \(ABCD\) (theo thứ tự các đỉnh quanh hình) ta có  
+
+\[
+\vec{AD}=\vec{BC}\quad\text{và}\quad \vec{DC}=\vec{AB}.
+\]
+
+Do đó  
+
+\[
+D=A+\vec{BC}=A+(C-B).
+\]
+
+**Bước 3: Tính tọa độ điểm \(D\)**  
+
+\[
+D=(0,1)+(2,-1)=(2,0).
+\]
+
+**Bước 4: Tính tổng tọa độ của \(D\)**  
+
+\[
+x_D+y_D=2+0=2.
+\]
+
+\[
+\boxed{2}
+\]",,False,hard,2512,unverified,unverified,none,Không có phương trình/biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 0.1}"
+3111,groq_norag_geometry_20261221,Level 1,geometry,False,"Một hộp lập phương đặc biệt có chiều dài cạnh là hai inch. Nếu hộp không có nắp, diện tích bề mặt ngoài của hộp là bao nhiêu?",20,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""20"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""20"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.62,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3114,groq_norag_geometry_20261221,Level 3,geometry,True,Thể tích của một kim tự tháp có đáy là một mặt của một khối lập phương có độ dài cạnh $2$ và có đỉnh là tâm của khối lập phương là bao nhiêu? Hãy đưa ra câu trả lời của bạn dưới dạng đơn giản nhất.,\frac 43,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac 43"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac 43"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.5,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3130,groq_norag_geometry_20261221,Level 5,geometry,False,"Một dây cung của một vòng tròn vuông góc với một bán kính tại trung điểm của bán kính. Tỷ lệ diện tích của vùng lớn hơn trong hai vùng mà dây cung chia vòng tròn thành so với vùng nhỏ hơn có thể được biểu thị dưới dạng $\displaystyle {{a\pi+b\sqrt{c}}\over{d\pi-e\sqrt{f}}}$, trong đó $a$, $b$, $c$, $d$, $e$ và $f$ là các số nguyên dương, $a$ và $e$ là tương đối nguyên tố, và không có $c$ hay $f$ nào bị chia hết bởi平方 của một số nguyên tố. Tìm phần còn lại khi sản phẩm $a\cdot b\cdot c\cdot d\cdot e\cdot f$ được chia cho 1000.",592,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""592"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""592"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3131,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ dưới đây, $WXYZ$ là một hình thang có $\overline{WX}\parallel \overline{ZY}$ và $\overline{WY}\perp\overline{ZY}$. Nếu $YZ = 12$, $\tan Z = 1.5$ và $\tan X = 3$, thì diện tích của $WXYZ$ là bao nhiêu?",162,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""162"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""162"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.51,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3140,groq_norag_geometry_20261221,Level 5,geometry,False,"Cho $A = (0, 0),$ $B = (1, 2),$ $C=(3, 3),$ và $D = (4, 0).$ Tứ giác $ABCD$ bị cắt thành hai mảnh có diện tích bằng nhau bởi một đường thẳng đi qua $A.$ Tìm tọa độ của điểm mà đường thẳng này cắt $\overline{CD}$?","(\tfrac{27}{8}, \tfrac{15}{8})",,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""(\\tfrac{27}{8}, \\tfrac{15}{8})"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.68,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3142,groq_norag_geometry_20261221,Level 4,geometry,False,"Chiều cao của một hình trụ thẳng là 2,5 lần bán kính của nó. Nếu diện tích bề mặt của hình trụ là $112\pi\text{ cm}^2$, thì bán kính của hình trụ tính bằng xentimét là bao nhiêu?",4,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,2.43,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3145,groq_norag_geometry_20261221,Level 1,geometry,False,"Các điểm $A(2,5)$ và $B(10,5)$ là các điểm cuối của đường kính của một đường tròn được biểu diễn trên mặt phẳng tọa độ. Diện tích của đường tròn là bao nhiêu đơn vị vuông? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.",16\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""16\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""16\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.18,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3148,groq_norag_geometry_20261221,Level 3,geometry,False,"Các độ cao $\overline{AX}$ và $\overline{BY}$ của tam giác nhọn $ABC$ cắt nhau tại $H$. Nếu $\angle AHB = 132^\circ$, thì $\angle ACB$ là gì?",48^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""48"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""48^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.49,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3153,groq_norag_geometry_20261221,Level 5,geometry,False,"Hai đỉnh không liền kề của một hình chữ nhật là $(4,3)$ và $(-4,-3),$ và hai đỉnh còn lại có tọa độ nguyên. Hãy tìm số hình chữ nhật thỏa mãn các điều kiện này.",5,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""5"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,2.41,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3158,groq_norag_geometry_20261221,Level 3,geometry,False,"Trong đa giác hình mũi tên được hiển thị dưới đây, các góc tại đỉnh $A$, $C$, $D$, $E$ và $F$ là góc vuông, $BC = FG = 5$, $CD = FE = 20$, $DE = 10$ và $AB = AG$. Tìm diện tích của đa giác $ABCDEFG$.",300,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""300"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""300"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.71,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3162,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, bốn điểm có tọa độ $A(0,1)$, $B(1,3)$, $C(5,2)$, và $D(4,0)$. Diện tích của tứ giác $ABCD$ là bao nhiêu?",9,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""9"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""9"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3169,groq_norag_geometry_20261221,Level 2,geometry,True,"Diện tích của hình vuông $ABCD$ là 100 centimét vuông, và $AE = 2$ cm. Diện tích của hình vuông $EFGH$ là bao nhiêu, tính bằng centimét vuông?",68,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""68"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""68"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3171,groq_norag_geometry_20261221,Level 5,geometry,False,"Các đường tròn có tâm tại $O$ và $P$ có bán kính 2 và 4, tương ứng, và nằm ngoài nhau. Các điểm $A$ và $B$ trên đường tròn có tâm $O$ và các điểm $C$ và $D$ trên đường tròn có tâm $P$ sao cho $\overline{AD}$ và $\overline{BC}$ là các tiếp tuyến bên ngoài chung của các đường tròn. Diện tích của lục giác lõm $AOBCPD$ là bao nhiêu?",24\sqrt{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""24\\sqrt{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""24\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.78,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3172,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong sơ đồ, $PRT$ và $QRS$ là các đường thẳng. Giá trị của $x$ là bao nhiêu?",55,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""55"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""55"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.54,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3175,groq_norag_geometry_20261221,Level 1,geometry,False,"Hai cạnh của một tam giác cân có độ dài 15 cm và 10 cm. Chu vi lớn nhất có thể của tam giác này là bao nhiêu, tính bằng xentimét?",40,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""40"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.59,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3185,groq_norag_geometry_20261221,Level 3,geometry,False,"Với một vòng tròn nhất định, một góc trung tâm $75^{\circ}$ sẽ cắt một cung có chiều dài $10\pi$ feet. Bán kính của vòng tròn này là gì?",24,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""24"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""24"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.44,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3188,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có một tam giác vuông $\triangle ABC$ trong đó các cạnh $AB$ và $BC$ có độ dài $6$ và $3\sqrt{3},$ tương ứng. Các trung tuyến $AM$ và $CN$ gặp nhau tại điểm $P.$ Độ dài của $CP$ là bao nhiêu?",4,Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).,False,False,UNPARSEABLE,unparseable,"{""left"": ""Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất)."", ""right"": ""4"", ""left_meta"": {""raw"": ""Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất)."", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""unparseable""}",math_constraints,pre_solve,False,False,0.01,Không tồn tại hình thỏa mãn dữ kiện đề bài. Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).,,False,hard,0,,,,,False,"{""pre_solve"": [{""rule_id"": ""GEO-01"", ""status"": ""FAIL"", ""message"": ""Ba cạnh không thỏa mãn bất đẳng thức tam giác (tổng hai cạnh nhỏ không lớn hơn cạnh lớn nhất).""}]}"
+3190,groq_norag_geometry_20261221,Level 5,geometry,False,Diện tích bề mặt bên của hình nón cụt của một hình nón thẳng đứng phải là tích của một nửa chiều cao nghiêng ($L$) và tổng của chu vi của hai mặt tròn. Số bao nhiêu centimét vuông trong diện tích bề mặt tổng của hình nón cụt được hiển thị ở đây? Hãy biểu thị câu trả lời của bạn dưới dạng $\pi$.,256 \pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""256 \\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""256 \\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,2.36,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3194,groq_norag_geometry_20261221,Level 3,geometry,True,Các cạnh kề nhau của thập giác thể hiện dưới đây gặp nhau tại các góc vuông. Perimeter của nó là gì?,44,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""44"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""44"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.6,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3199,groq_norag_geometry_20261221,Level 4,geometry,True,"Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?",80,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""80"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""80"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",groq,openai/gpt-oss-120b,False,False,11.86,"We need to parse the problem: ""Một chiếc dây đai được kéo chặt xung quanh ba vòng tròn có bán kính $10$ cm mỗi vòng tròn, như hình dưới. Chiều dài của chiếc dây đai, tính bằng cm, có thể được viết dưới dạng $a + b\pi$ với $a$ và $b$ là các số hữu tỷ. Giá trị của $a + b$ là bao nhiêu?""
+
+We need to compute the length of a belt (string) that tightly wraps around three circles of radius 10 cm each, as shown in a figure. The figure is not provided, but we can infer the arrangement: three circles of equal radius 10 cm, presumably arranged in a line or maybe in a triangular configuration. The belt is pulled tight around them, meaning it touches each circle externally and is tangent to them, forming a shape composed of arcs of circles and straight line segments connecting the tangent points.
+
+We need to determine the length of the belt. The belt length can be expressed as a + bπ, with a and b rational numbers. Find a + b.
+
+We need to interpret the arrangement. Usually, a belt around three equal circles can be arranged in a triangular configuration where the circles are mutually tangent (touch each other) and the belt wraps around them externally, forming a shape known as the ""convex hull"" of three circles. The belt touches each circle at two points (tangent points) and includes arcs of the circles and straight line segments connecting the tangent points. The shape is like a Reuleaux triangle? Actually, the convex hull of three equal circles arranged in a triangle (centers forming an equilateral triangle) yields a shape with three arcs of circles (each of 60 degrees) and three line segments (the outer tangents). But the belt is ""tight"" around them, meaning the belt is tangent to each circle at two points, and the belt's path is the convex hull of the circles. The length includes arcs of the circles (the outer arcs) and straight segments connecting the arcs.
+
+But we need to know the arrangement: Are the circles arranged in a line (collinear) or in a triangle? The phrase ""ba vòng tròn có bán kính 10 cm mỗi vòng tròn, như hình dưới"" suggests there is a figure. Without the figure, we need to deduce typical arrangement used in such problems. Usually, a belt around three circles of equal radius is a classic problem: three circles of radius r are placed such that each touches the other two (forming an equilateral triangle of side 2r). The belt is pulled tight around them, forming a shape consisting of three arcs of circles (each of 120 degrees?) Actually, need to think.
+
+If three circles of radius r are mutually tangent, the convex hull shape includes three outer arcs each of 120 degrees (i.e., 2π/3 rad). The straight segments are not present because the circles are touching each other; the belt would just follow the outer arcs of the circles, but there would be no straight segments because the circles are touching. However, the belt would be tangent to each circle at points where the line connecting the centers of two circles is tangent to the belt? Wait, if circles are tangent to each other, the belt around them would be just the outer boundary of the union of the three circles. That boundary consists of three arcs of circles, each of 240 degrees? Let's draw: three circles of radius r placed at vertices of an equilateral triangle side length 2r (touching). The union shape is like a ""triangular cluster"". The outer boundary is comprised of three arcs, each from one circle, spanning the angle of 240 degrees? Actually, each circle contributes an outer arc that is the part of its circumference not overlapped by the other circles. The overlapping region between circles is the lens shape. The outer arcs are each 240 degrees? Let's compute: The angle at the center of each circle that is interior to the triangle formed by the centers is 60 degrees (since the triangle is equilateral). The region of the circle inside the triangle is a sector of 60 degrees. The rest of the circle (360-60 = 300 degrees) is outside the triangle. However, the outer boundary of the union includes arcs that are not overlapped by other circles. But the arcs that are overlapped by other circles are interior to the union and not part of the outer boundary. The overlapping region between two circles is a lens shape that includes a sector of each circle of angle 60 degrees (the region where circles intersect). So each circle loses a 60-degree sector that is overlapped with each of the two neighboring circles? Actually, each circle touches the other two at a single point each (since they are tangent). Wait, if circles are tangent, they intersect at exactly one point, not overlapping region. So there is no overlapping area; they just touch at points. So the union shape is three circles touching at points. The outer boundary is comprised of three arcs each of 240 degrees? Let's think: For a single circle, the outer boundary is the entire circumference. When two circles are tangent externally, the outer boundary includes the entire circumference of both circles except the point of tangency (which is a single point). So the total length of the outer boundary of two tangent circles is just the sum of the circumferences: 2 * 2πr = 4πr. For three circles tangent pairwise, the outer boundary is the sum of the three circumferences: 3 * 2πr = 6πr. However, the belt that wraps tightly around them might not follow the entire circumference of each circle; it might go around the outermost convex hull, which includes arcs of each circle that are external, but there may be straight line segments connecting the circles if they are not touching. Actually, if the circles are placed such that they are not touching each other (i.e., separated by some distance), the belt will have straight segments tangent to two circles and arcs around each circle. The typical problem: three equal circles placed such that each pair is separated by a distance equal to the diameter (i.e., they are tangent). Then the belt would be just the sum of circumferences, which is trivial. So likely the circles are arranged in a line, with the belt wrapping around them like a belt around three pulleys. In that case, the belt touches each circle at two points, and there are straight segments connecting the tangent points between adjacent circles. This is a classic belt problem: length of belt around two pulleys (circles) is sum of arcs plus two straight segments. For three pulleys, the belt goes around all three, forming a shape with three arcs and three straight segments.
+
+Thus the figure likely shows three circles arranged in a row (collinear) with the belt wrapping around them externally, like a belt around three pulleys. The belt is ""tight"" meaning it is tangent to each circle at two points, and the straight segments are tangent to two circles at once. The belt is like a convex shape that encloses the three circles.
+
+Alternatively, the circles could be arranged in a triangle shape (like three circles at vertices of an equilateral triangle) and the belt wraps around them externally, forming a shape with three arcs and three straight segments connecting the arcs. That also yields a belt length that can be expressed as a + bπ.
+
+We need to determine which arrangement yields a rational a + bπ expression. Both will yield such expression.
+
+Let's consider typical contest problems: ""A belt is tightly wrapped around three circles of radius 10 cm each, as shown in the figure. The length of the belt, in cm, can be expressed as a + bπ where a and b are rational numbers. Find a + b."" This is reminiscent of a problem from AoPS or math contests. The typical arrangement is three circles arranged in a row (collinear) with the belt around them. The belt length includes three arcs each of 180 degrees? Actually, if three circles are arranged in a line, the belt will have arcs of 180 degrees on the outer sides (leftmost and rightmost circles) and arcs of 180 degrees on the top and bottom? Let's think.
+
+Better to reconstruct the geometry.
+
+We have three circles of radius r = 10 cm. The belt is pulled tight around them. The belt is a closed curve that is tangent to each circle at two points. The belt will consist of three arcs of the circles (the outer arcs) and three straight line segments connecting the arcs (the belt segments between circles). The arcs are the parts of each circle that are ""outside"" the convex hull of the three circles.
+
+If the circles are arranged",,True,hard,2719,,,,,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 1294.7}"
+3202,groq_norag_geometry_20261221,Level 4,geometry,False,Sally có một khối lập phương có độ dài cạnh $s$ đơn vị sao cho số đơn vị vuông trong diện tích bề mặt của khối lập phương bằng $\frac{1}{6}$ số đơn vị lập phương trong thể tích. Cô cũng muốn tạo một hình vuông mà số đơn vị vuông trong diện tích của hình vuông bằng số đơn vị lập phương trong thể tích của khối lập phương. Độ dài cạnh của hình vuông nên là bao nhiêu?,216,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""216"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""216"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.74,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3210,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. Diện tích của vùng bóng là bao nhiêu?",900\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""900\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""900\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.27,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3211,groq_norag_geometry_20261221,Level 1,geometry,True,Một hình tròn với tâm $C$ được hiển thị. Biểu thị diện tích của hình tròn dưới dạng hàm của $\pi$.,25\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""25\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""25\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3218,groq_norag_geometry_20261221,Level 4,geometry,False,"Bán kính của đường tròn nội tiếp tam giác $ABC$ là bao nhiêu nếu $AB = 12, AC=14, BC=16$? Hãy biểu thị câu trả lời dưới dạng đơn giản nhất với căn thức.",\sqrt{15},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\sqrt{15}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{15}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.36,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3220,groq_norag_geometry_20261221,Level 3,geometry,False,"Bán kính, tính bằng inch, của một hình trụ tròn đúng là bao nhiêu nếu diện tích bề mặt bên là $24\pi$ inch vuông và thể tích là $24\pi$ inch khối?",2,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""2"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""2"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.16,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3233,groq_norag_geometry_20261221,Level 3,geometry,True,Tam giác vuông cân $ABC$ bao quanh một nửa hình tròn có diện tích $2\pi$. Hình tròn có tâm $O$ nằm trên cạnh đối $AB$ và tiếp xúc với các cạnh $\overline{AC}$ và $\overline{BC}$. Diện tích của tam giác $ABC$ là bao nhiêu?,8,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,2.4,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3234,groq_norag_geometry_20261221,Level 2,geometry,False,"Một tam giác có đỉnh $A(-4, -1)$, $B (2, -1)$ và $C(1, 3)$. Diện tích, tính bằng đơn vị vuông, của tam giác $ABC$ là bao nhiêu?",12,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""12"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""12"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.58,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3241,groq_norag_geometry_20261221,Level 1,geometry,False,Tính $\sin 180^\circ$.,0,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""0"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""0"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.58,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3242,groq_norag_geometry_20261221,Level 3,geometry,False,Vòng tròn $C$ có bán kính 10 cm. Diện tích của tam giác nội tiếp lớn nhất có một cạnh là đường kính của vòng tròn $C$ là bao nhiêu centimet vuông?,100,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""100"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""100"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.21,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3243,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong tam giác đều $ABC$, nếu $BC$ được kéo dài đến một điểm $X$ sao cho $AC = CX$, thì số độ trong đo của góc $AXC$ là bao nhiêu?",15,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""15"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.8,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3248,groq_norag_geometry_20261221,Level 5,geometry,False,Thể tích của một hình trụ là 60 centimet khối. Số centimet khối trong thể tích của hình cầu nó bao quanh là bao nhiêu?,40,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""40"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""40"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.16,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3249,groq_norag_geometry_20261221,Level 3,geometry,False,"Một công ty sản xuất một thùng chứa nhôm rỗng hình lập phương chữ nhật với kích thước $10^{''}$ by $10^{''}$ by $12^{''}$. Nhôm có giá $\$0.05$ cho mỗi inch vuông. Hãy tính toán chi phí, bằng đô la, của nhôm được sử dụng để sản xuất một thùng chứa.",34,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""34"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""34"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.44,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3251,groq_norag_geometry_20261221,Level 5,geometry,False,"Một khối lập phương có cạnh 3 inch có một khối lập phương có cạnh 1 inch được cắt từ mỗi góc. Sau đó, một khối lập phương có cạnh 2 inch được chèn vào mỗi góc. Số inch vuông trong diện tích bề mặt của khối rắn kết quả là bao nhiêu?",198,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""198"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""198"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.5,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3254,groq_norag_geometry_20261221,Level 1,geometry,False,"Một hồ bơi hình chữ nhật có chiều rộng $6\text{ m}$, chiều dài $12\text{ m}$ và chiều sâu $4\text{ m}$. Nếu hồ bơi chứa nửa nước, thì thể tích nước trong hồ bơi là bao nhiêu?",144 \mbox{ m}^3,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""144"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""144 \\mbox{ m}^3"", ""angle"": false, ""unit"": ""m3"", ""unit_class"": ""volume"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.81,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3258,groq_norag_geometry_20261221,Level 5,geometry,False,"Kendra có một nguồn cung cấp dường như vô tận các que không thể gãy với chiều dài 2, 4 và 6 inch. Bằng cách sử dụng những que này, cô ấy có thể tạo ra bao nhiêu tam giác không đồng dạng nếu mỗi cạnh được tạo thành từ một que hoàn chỉnh? Hai que chỉ có thể được nối với nhau tại một đỉnh của tam giác. (Một tam giác với các cạnh có chiều dài 4, 6, 6 là một ví dụ về một tam giác như vậy cần được bao gồm, trong khi một tam giác với các cạnh có chiều dài 2, 2, 4 không nên được bao gồm.)",7,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""7"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.21,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3259,groq_norag_geometry_20261221,Level 4,geometry,False,"Độ cao $\overline{AD}$ và $\overline{BE}$ của $\triangle ABC$ giao nhau tại $H$. Nếu $\angle BAC = 54^\circ$ và $\angle ABC = 52^\circ$, thì $\angle AHB$ là gì?",106^\circ,106^{\circ},True,True,PASS,exact,"{""left"": ""106"", ""right"": ""106"", ""left_meta"": {""raw"": ""106^{\\circ}"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""right_meta"": {""raw"": ""106^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}}",groq,openai/gpt-oss-120b,False,False,12.85,"**Bước 1. Tính góc \(C\) của tam giác \(\triangle ABC\).**  
+
+Ta có tổng ba góc trong một tam giác bằng \(180^{\circ}\):
+\[
+\angle A+\angle B+\angle C=180^{\circ}.
+\]
+Thay \(\angle A=54^{\circ},\ \angle B=52^{\circ}\) vào,
+\[
+\angle C=180^{\circ}-(54^{\circ}+52^{\circ})
+          =180^{\circ}-106^{\circ}
+          =74^{\circ}.
+\]
+
+---
+
+**Bước 2. Liên hệ góc \(\angle AHB\) với \(\angle C\).**  
+
+- Đường cao \(AD\) đi qua \(H\) nên \(AH\) trùng với \(AD\). Vì \(AD\perp BC\) nên  
+  \[
+  AH\perp BC. \tag{1}
+  \]
+- Đường cao \(BE\) đi qua \(H\) nên \(BH\) trùng với \(BE\). Vì \(BE\perp AC\) nên  
+  \[
+  BH\perp AC. \tag{2}
+  \]
+
+Góc \(\angle AHB\) là góc tạo bởi hai đường thẳng \(AH\) và \(BH\).  
+Từ (1), (2) ta thấy \(AH\) và \(BH\) lần lượt vuông góc với \(BC\) và \(AC\).  
+Góc giữa hai đường thẳng vuông góc bằng góc bù của góc giữa các đường thẳng gốc, tức là
+
+\[
+\angle AHB = 180^{\circ}-\angle (BC,AC)=180^{\circ}-\angle C.
+\]
+
+(Đây là tính chất chuẩn: trong một tam giác nhọn, \(\displaystyle\angle AHB=180^{\circ}-\angle C\).)
+
+---
+
+**Bước 3. Thay \(\angle C=74^{\circ}\) vào công thức trên.**  
+
+\[
+\angle AHB = 180^{\circ}-74^{\circ}=106^{\circ}.
+\]
+
+---
+
+\[
+\boxed{106^{\circ}}
+\]",,False,hard,2973,unverified,unverified,none,Không tìm thấy biểu thức để kiểm chứng.,False,"{""geometry_detected"": false, ""question_type"": ""general"", ""parser_status"": ""NOT_RUN"", ""target_relation"": """", ""target_confidence"": null, ""solver_eligible"": null, ""eligibility_reason"": """", ""selected_solver"": """", ""solver_executed"": false, ""solver_status"": ""NOT_RUN"", ""solver_result"": """", ""verifier_status"": ""NOT_RUN"", ""verifier_reason"": """", ""solver_promoted"": false, ""final_source"": ""LOCAL_LLM"", ""fallback_reason"": """", ""elapsed_ms"": 1294.4}"
+3264,groq_norag_geometry_20261221,Level 2,geometry,False,"Trong tam giác vuông $JKL$ với $\angle JLK = 90^\circ$, chúng ta có $KL = 8$ và $\tan K = \frac{15}{8}$. Tìm $JL$.",15,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""15"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""15"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.58,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3266,groq_norag_geometry_20261221,Level 4,geometry,False,Tam giác vuông $ABC$ với các cạnh $AB=3$ cm và $CB=4$ cm được quay quanh một trong các cạnh của nó. Số cubic centimeters lớn nhất có thể trong thể tích của khối rắn kết quả là gì? Hãy biểu thị câu trả lời của bạn đến số nguyên gần nhất.,50,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""50"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.64,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3268,groq_norag_geometry_20261221,Level 3,geometry,True,"Trong sơ đồ, hai tam giác được hiển thị có đế song song. Tỷ lệ diện tích của tam giác nhỏ hơn so với diện tích của tam giác lớn hơn là bao nhiêu? Hãy biểu thị câu trả lời của bạn dưới dạng phân số thông thường.",\dfrac{4}{25},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\dfrac{4}{25}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\dfrac{4}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.57,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3275,groq_norag_geometry_20261221,Level 5,geometry,False,"Tam giác ABC có đỉnh $A(0, 0)$, $B(0, 3)$ và $C(5, 0)$. Một điểm $P$ bên trong tam giác cách điểm $A$ là $\sqrt{10}$ đơn vị và cách điểm $B$ là $\sqrt{13}$ đơn vị. Điểm $P$ cách điểm $C$ bao nhiêu đơn vị? Hãy biểu thị câu trả lời của bạn dưới dạng đơn giản nhất của biểu thức chứa căn.",\sqrt{5},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\sqrt{5}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.33,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3276,groq_norag_geometry_20261221,Level 1,geometry,False,"Tổng của các biện độ, tính bằng độ, của các góc trong hình lục giác lồi được cho là bao nhiêu?",720,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""720"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""720"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.75,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3277,groq_norag_geometry_20261221,Level 3,geometry,True,"Trong sơ đồ, bốn vòng tròn có bán kính 1 với tâm $P$, $Q$, $R$, và $S$ tiếp xúc với nhau và với các cạnh của $\triangle ABC$, như hình dưới. 
+
+Độ đo bằng độ của góc nhỏ nhất trong tam giác $PQS$ là bao nhiêu?",30^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""30"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""30^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.21,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3278,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong tam giác, $\angle A=\angle B$. Giá trị của $x$ là bao nhiêu?",3,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""3"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""3"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.91,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3282,groq_norag_geometry_20261221,Level 3,geometry,False,"Nếu thể tích của một hình cầu được inscribed trong một hình lập phương là $\frac{\pi}{6}$ cubic inches, thì số cubic inches trong thể tích của hình lập phương là gì?",1,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""1"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""1"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3307,groq_norag_geometry_20261221,Level 2,geometry,False,Một chiếc bình hình trụ cao 8 cm và có bán kính 3 cm. Cần bao nhiêu chiếc bình như vậy chứa nước để lấp đầy một bồn chứa hình cầu có bán kính 6 cm?,4,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""4"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""4"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.19,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3313,groq_norag_geometry_20261221,Level 3,geometry,True,"Một vòng tròn đơn vị có tâm tại $(5,0)$ và một vòng tròn thứ hai với bán kính $2$ đơn vị có tâm tại $(11,0)$ như hình dưới. Một tiếp tuyến nội chung của các vòng tròn cắt trục $x$ tại $Q(a,0)$. Giá trị của $a$ là bao nhiêu?",7,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""7"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""7"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.54,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3323,groq_norag_geometry_20261221,Level 2,geometry,True,"Mỗi một trong những vòng tròn nhỏ trong hình có bán kính một. Vòng tròn bên trong cùng tiếp xúc với sáu vòng tròn bao quanh nó, và mỗi một trong số những vòng tròn đó tiếp xúc với vòng tròn lớn và với các vòng tròn nhỏ lân cận. Tìm diện tích của vùng bóng.",2\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""2\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.73,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3327,groq_norag_geometry_20261221,Level 5,geometry,False,"Trong tam giác nhọn $ABC$, $\angle A = 68^\circ$. Hãy cho $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$. Tìm $\angle OBC$ theo độ.",22^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""22"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""22^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.47,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3330,groq_norag_geometry_20261221,Level 5,geometry,False,"Trong tam giác $ABC$, $\angle BAC = 72^\circ$. Vòng tròn nội tiếp của tam giác $ABC$ tiếp xúc với các cạnh $BC$, $AC$, và $AB$ tại $D$, $E$, và $F$ tương ứng. Tìm $\angle EDF$ theo độ.",54^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""54"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""54^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3336,groq_norag_geometry_20261221,Level 1,geometry,False,"Tam giác $AXY$ tương tự với tam giác $ZBC$. Nếu $AX = 6$ cm, $ZB = 18$ cm và $ZC = 63$ cm, thì độ dài của đoạn $AY$ là bao nhiêu centimet?",21,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""21"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.61,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3337,groq_norag_geometry_20261221,Level 3,geometry,False,"Trong $\triangle{RST}$, như hình, $\sin{R}=\frac{2}{5}$. Vậy $\sin{T}$ là gì?",\frac{\sqrt{21}}{5},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{\\sqrt{21}}{5}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{\\sqrt{21}}{5}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.46,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3345,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong $\triangle ABC$, giá trị của $x + y$ là bao nhiêu?",90,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""90"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""90"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.18,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3352,groq_norag_geometry_20261221,Level 1,geometry,False,"Các biện pháp của các phía của một tam giác là 7, 24 và 25. Diện tích của tam giác là gì?",84,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""84"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""84"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.19,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3355,groq_norag_geometry_20261221,Level 1,geometry,False,"Tam giác $ABC$ tương tự như tam giác $XYZ$ với cạnh $AB$ có độ dài 4 đơn vị, cạnh $BC$ có độ dài 6 đơn vị và cạnh $XY$ có độ dài 14 đơn vị. Độ dài của cạnh $YZ$ là bao nhiêu?",21,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""21"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""21"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.17,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3362,groq_norag_geometry_20261221,Level 5,geometry,False,Tam giác $ABC$ có $AB=BC=5$ và $AC=6$. Hãy để $E$ là chân của độ cao từ $B$ đến $\overline{AC}$ và để $D$ là chân của độ cao từ $A$ đến $\overline{BC}$. Tính diện tích của tam giác $DEC$.,\frac{108}{25},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\frac{108}{25}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\frac{108}{25}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.1,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3366,groq_norag_geometry_20261221,Level 4,geometry,False,"Chúng ta có một tam giác $\triangle ABC$ sao cho $AB = 6,$ $BC = 8,$ và $CA = 10.$ Nếu $AD$ là một phân giác góc sao cho $D$ nằm trên $BC,$ thì tìm giá trị của $AD^2.$",45,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""45"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""45"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,25.32,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3367,groq_norag_geometry_20261221,Level 1,geometry,True,"Trong sơ đồ, tâm của đường tròn là $O.$ Diện tích của vùng bóng là $20\%$ của diện tích của đường tròn. Giá trị của $x$ là bao nhiêu?",72,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""72"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""72"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.26,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3372,groq_norag_geometry_20261221,Level 5,geometry,False,Có bao nhiêu giá trị của $x$ với $0^\circ \le x < 990^\circ$ thỏa mãn $\sin x = -0.31$?,5,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""5"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""5"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.16,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3375,groq_norag_geometry_20261221,Level 5,geometry,False,"Bát giác $ABCDEFGH$ là đều góc. Biết rằng $AB=1$, $BC=2$, $CD=3$, $DE=4$, và $EF=FG=2$, tính chu vi của bát giác.",20+\sqrt{2},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""20+\\sqrt{2}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""20+\\sqrt{2}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3381,groq_norag_geometry_20261221,Level 2,geometry,False,Hai vòng tròn tiếp xúc ngoài nhau mỗi vòng tròn có bán kính 1 đơn vị. Mỗi vòng tròn tiếp xúc với ba cạnh của hình chữ nhật. Tìm diện tích của vùng bóng. Biểu thị câu trả lời của bạn dưới dạng $\pi$.,8-2\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8-2\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8-2\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,4.39,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3387,groq_norag_geometry_20261221,Level 3,geometry,False,Tính $\tan 240^\circ$.,\sqrt{3},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\sqrt{3}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{3}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.46,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3397,groq_norag_geometry_20261221,Level 4,geometry,True,"Tam giác $PAB$ và hình vuông $ABCD$ nằm trong các mặt phẳng vuông góc. Cho rằng $PA=3$, $PB=4$ và $AB=5$, tìm $PD$?",\sqrt{34},,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""\\sqrt{34}"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""\\sqrt{34}"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.21,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3407,groq_norag_geometry_20261221,Level 4,geometry,True,"Hình thoi $ABCD$ tương tự với hình thoi $BFDE$. Diện tích của hình thoi $ABCD$ là 24, và $\angle BAD=60^\circ$. Diện tích của hình thoi $BFDE$ là bao nhiêu?",8,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,1.21,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3416,groq_norag_geometry_20261221,Level 3,geometry,False,Một ngũ giác đều được quay ngược chiều kim đồng hồ quanh tâm của nó. Số độ tối thiểu nó phải được quay cho đến khi nó trùng với vị trí ban đầu của nó là bao nhiêu?,72,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""72"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""72"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.2,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,easy,0,,,,,False,{}
+3418,groq_norag_geometry_20261221,Level 5,geometry,False,"Các cạnh của một tam giác có diện tích dương có độ dài 4, 6 và $x$. Các cạnh của một tam giác thứ hai có diện tích dương có độ dài 4, 6 và $y$. Số dương nhỏ nhất nào là $\textbf{không}$ phải là một giá trị có thể của $|x-y|$?",8,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,3.65,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3419,groq_norag_geometry_20261221,Level 4,geometry,True,"Trong sơ đồ, $K$, $O$ và $M$ là tâm của ba nửa hình tròn. Ngoài ra, $OC = 32$ và $CB = 36$. 
+
+ 
+
+Diện tích của nửa hình tròn có tâm $K$ là bao nhiêu?",1250\pi,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""1250\\pi"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""1250\\pi"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.19,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3422,groq_norag_geometry_20261221,Level 2,geometry,True,"Ba tam giác cân đồng dạng $DAO,$ $AOB,$ và $OBC$ có $AD=AO=OB=BC=10$ và $AB=DO=OC=12.$ Những tam giác này được sắp xếp để tạo thành hình thang $ABCD,$ như được hiển thị. Điểm $P$ nằm trên cạnh $AB$ sao cho $OP$ vuông góc với $AB.$ Độ dài của $OP$ là bao nhiêu?",8,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""8"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""8"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.48,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3425,groq_norag_geometry_20261221,Level 2,geometry,False,Mean của các biện pháp của ba góc ngoài của một tam giác là gì nếu hai trong số các góc trong có các biện pháp của 63 và 78 độ?,120^\circ,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""120"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""120^\\circ"", ""angle"": true, ""unit"": ""deg"", ""unit_class"": ""angle"", ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,5.06,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}
+3434,groq_norag_geometry_20261221,Level 4,geometry,False,"Nếu độ đo弧 của một đường tròn tăng lên $20\%$ và bán kính của đường tròn tăng lên $25\%$, thì độ dài của弧 tăng lên bao nhiêu phần trăm?",50,,False,False,UNPARSEABLE,empty,"{""left"": """", ""right"": ""50"", ""left_meta"": {""raw"": """", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""right_meta"": {""raw"": ""50"", ""angle"": false, ""unit"": null, ""unit_class"": null, ""percent"": false}, ""reason"": ""empty_answer""}",retrieval,retrieval-only,False,False,0.59,"Không gọi được LLM nào (hết quota hoặc lỗi kết nối).
+
+Chưa sinh được lời giải mới và không tìm thấy bài tương tự. Hãy kiểm tra kết nối/provider hoặc thử lại sau.",,False,hard,0,,,,,False,{}

@@ -1,0 +1,289 @@
+{
+  "manifest_schema_version": "task072/1",
+  "run_id": "smoke_groq_20261221",
+  "start_time_utc": "2026-12-21T13:25:14.351168+00:00",
+  "end_time_utc": "2026-12-21T13:25:39.206084+00:00",
+  "duration_seconds": 24.855,
+  "status": "completed",
+  "dataset": {
+    "path": "data/evaluation/rag_eval_geometry.csv",
+    "sha256": "37f24dc5a7bf278b125152a3734e412868913fe04066fb2b227bd803f11b5c1f",
+    "question_count": 1,
+    "question_ids": [
+      3259
+    ]
+  },
+  "model": {
+    "model_path": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "model_name": "Qwen3-4B-math-v5-merged-Q4_K_M",
+    "model_sha256": "cbae94b49845e2cb3c38c17862b3626d33812e1a95091816a1bd805ae44ca9f3",
+    "model_size_bytes": 2497280576,
+    "mtime_epoch": 1796640512.6308835,
+    "quantization": null,
+    "context_length": 12288,
+    "parameter_count": null,
+    "server": {
+      "url": "http://127.0.0.1:8381/v1/models",
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    }
+  },
+  "code": {
+    "prompt_version": "7bdd3f82",
+    "prompt_hash": "7bdd3f82",
+    "prompt_hash_algorithm": "sha1[:8] of SYSTEM_PROMPT (from prompts.PROMPT_VERSION)",
+    "evaluator_hash": "6c338a0dd870c3c1800290369e8eb08ce241bd7e414ebbe2fe7b149074879e91",
+    "file_hashes": {
+      "local_llm.py": "e6353c5bbd1a4ab4cf44b09b495f0b65a5204abddaed22697a710a7c861bac94",
+      "config.py": "448270fe5a2c9f77fbc82e42d512cd8db0d7177171d542f1ee87fb0c4af8a72f",
+      "evaluate_rag.py": "d1dfa0612e7fcb361429aaeee6d757e1ff33474bdd9b308954ab62191d8c23fb",
+      "answer_equivalence.py": "6c338a0dd870c3c1800290369e8eb08ce241bd7e414ebbe2fe7b149074879e91",
+      "ai_engine/geometry/parser.py": "9176bcb39deaea10757f68e5b914ed90feda67c65150b7dbe04f5427bdbf422e",
+      "ai_engine/geometry/verifier.py": "c1d19b2aba391f8943606f820e60dc03ff9d970f1c561392cc16873885d4be68",
+      "ai_engine/geometry/target_extractor.py": "1888458c1d06d5feef21b6209c74ab4c8e2bfaf2d95e6d50046b9e47fdb11fb1"
+    },
+    "git": {
+      "available": true,
+      "reason": null,
+      "commit": "ccbce4b0a8028a42d2ab45be4d53bd759a89b20b",
+      "branch": "master",
+      "dirty": true,
+      "changed_count": 54,
+      "changed_files": [
+        "M ai_engine/math_tools/engine.py",
+        " M ai_engine/steps/builder.py",
+        " M ai_engine/steps/quadratic.py",
+        " M backend/app/api/analytics.py",
+        " M backend/app/api/practice.py",
+        " M backend/app/api/visualizations.py",
+        " M backend/app/models/visualization.py",
+        " M backend/app/schemas/practice.py",
+        " M backend/app/schemas/visualization.py",
+        " M backend/app/services/visualization_engine.py",
+        " M frontend/package-lock.json",
+        " M frontend/package.json",
+        " M frontend/src/App.tsx",
+        " M frontend/src/components/MainLayout.tsx",
+        " M frontend/src/components/practice/ResultPanel.tsx",
+        " M frontend/src/components/visualization/Graph2DCanvas.tsx",
+        " M frontend/src/components/visualization/VisualizationCard.tsx",
+        " M frontend/src/components/visualization/VisualizationPlayground.tsx",
+        " M frontend/src/hooks/usePracticeSession.ts",
+        " M frontend/src/lib/visualizationApi.ts",
+        " M frontend/src/lib/visualizationCore.ts",
+        " M frontend/src/pages/LearningAnalytics.tsx",
+        " M frontend/src/pages/Practice.tsx",
+        " M frontend/src/pages/Solver.tsx",
+        " M frontend/src/pages/VisualizationView.tsx",
+        " M frontend/src/types/practice.ts",
+        " M frontend/src/types/visualization.ts",
+        " M reports/math_constraints/benchmark_latest.csv",
+        " M reports/math_constraints/benchmark_latest.json",
+        " M tests/test_practice_api.py",
+        " M tests/test_visualization_api.py",
+        " M verifier.py",
+        "?? backend/app/services/visualization_ai.py",
+        "?? data/evaluation/benchmark/",
+        "?? docs/BENCHMARK.md",
+        "?? docs/PHASE1_CORE_AUDIT.md",
+        "?? frontend/src/components/practice/TodaySuggestions.tsx",
+        "?? frontend/src/components/visualization/Geometry3DBuilder.tsx",
+        "?? frontend/src/components/visualization/Graph3DCanvas.tsx",
+        "?? frontend/src/components/visualization/Phase34.test.tsx",
+        "?? frontend/src/components/visualization/Phase5.test.tsx",
+        "?? frontend/src/lib/visualizationGeometry3d.test.tsx",
+        "?? frontend/src/lib/visualizationGeometry3d.ts",
+        "?? frontend/src/pages/Gallery.tsx",
+        "?? reports/benchmark/",
+        "?? screenshots/",
+        "?? scripts/__init__.py",
+        "?? scripts/benchmark_modules.py",
+        "?? scripts/build_canonical_benchmark.py",
+        "?? scripts/scan_thin_question.py",
+        "?? tests/test_derived_quantity_guard.py",
+        "?? tests/test_thin_question_guard.py",
+        "?? tests/test_visualization_3d_phase1.py",
+        "?? tests/test_visualization_phase34.py"
+      ],
+      "git_exe": "C:\\Program Files\\Git\\cmd\\git.EXE"
+    }
+  },
+  "config": {
+    "provider": "groq",
+    "fallbacks": [
+      "gemini",
+      "local"
+    ],
+    "models": {
+      "groq": "openai/gpt-oss-120b",
+      "qwen": "qwen-plus",
+      "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ollama": "qwen2.5:7b",
+      "gemini": "gemini-3.5-flash",
+      "mistral": "mistral-small-latest",
+      "cloudflare": "@cf/openai/gpt-oss-120b"
+    },
+    "top_k": 8,
+    "top_k_max": 16,
+    "min_score": 0.45,
+    "max_context_chars": 600,
+    "max_context_chars_hard": 900,
+    "hard_providers": [],
+    "auto_provider_order": [
+      "groq",
+      "gemini",
+      "local"
+    ],
+    "retrieval_only": "fallback",
+    "reasoning_effort": "auto (không gửi tham số)",
+    "reasoning_effort_hard": "high",
+    "self_consistency": false,
+    "self_consistency_n": 3,
+    "self_consistency_auto_hard": false,
+    "verify_enabled": true,
+    "verify_timeout": 5.0,
+    "provider_timeout": 60.0,
+    "verify_worker": "inline",
+    "solver_first_enabled": true,
+    "rag_gate_cosine": 0.55,
+    "rag_context_show_answers": false,
+    "solve_max_concurrency": 1,
+    "solve_deadline_s": 45.0,
+    "mode_max_tokens": {
+      "learn": 900,
+      "solve": 1800,
+      "hint": 350,
+      "practice": 900,
+      "check": 1000,
+      "challenge": 1200
+    },
+    "local_max_context": 12288,
+    "local_allow_download": false,
+    "local_backend": "gguf",
+    "local_gguf_model": "E:\\MathMind-AI\\models\\qwen3-4b-gguf\\Qwen3-4B-math-v5-merged-Q4_K_M.gguf",
+    "local_n_gpu_layers": -1,
+    "local_server_url": "http://127.0.0.1:8381",
+    "local_server_auto_start": true,
+    "local_seed": "",
+    "geometry_solver_enabled": true,
+    "temperature": 0.2,
+    "max_output_tokens": 3000,
+    "local_enable_thinking": false,
+    "local_sampling_env": {
+      "LOCAL_TEMPERATURE": "",
+      "LOCAL_TOP_P": "",
+      "LOCAL_TOP_K": "",
+      "LOCAL_MIN_P": "",
+      "LOCAL_REPEAT_PENALTY": "",
+      "LOCAL_REPEAT_LAST_N": "",
+      "LOCAL_PRESENCE_PENALTY": "",
+      "LOCAL_FREQUENCY_PENALTY": "",
+      "LOCAL_SEED": ""
+    }
+  },
+  "args": {
+    "no_rag": true,
+    "no_cache": true,
+    "limit": 1,
+    "top_k": 8,
+    "min_score": null,
+    "provider": "groq",
+    "workers": 1
+  },
+  "execution": {
+    "workers": 1,
+    "geometry_solver_enabled": true,
+    "rag_enabled": false,
+    "cache_enabled": false,
+    "cloud_fallback_enabled": true,
+    "retry_enabled": true,
+    "local_backend": "gguf",
+    "provider": "groq"
+  },
+  "sampling": {
+    "client_effective_sampling": {
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "max_tokens": 1536,
+      "enable_thinking": false,
+      "source": "local_llm.effective_sampling"
+    },
+    "provider_config": {
+      "temperature": 0.2,
+      "max_output_tokens": 3000,
+      "local_seed": ""
+    },
+    "sampling_env": {
+      "LOCAL_TEMPERATURE": "",
+      "LOCAL_TOP_P": "",
+      "LOCAL_TOP_K": "",
+      "LOCAL_MIN_P": "",
+      "LOCAL_REPEAT_PENALTY": "",
+      "LOCAL_REPEAT_LAST_N": "",
+      "LOCAL_PRESENCE_PENALTY": "",
+      "LOCAL_FREQUENCY_PENALTY": "",
+      "LOCAL_SEED": ""
+    },
+    "request_sampling_parameters": null,
+    "server_default_sampling": null,
+    "resolved_effective_sampling": null,
+    "inherited_from_server_defaults": [],
+    "enable_thinking": false,
+    "regime": "unknown"
+  },
+  "runtime": {
+    "runtime_name": "llama.cpp/llama-server",
+    "runtime_version": null,
+    "server_endpoint": "http://127.0.0.1:8381/v1/models",
+    "server_health": null,
+    "server_props_snapshot": {
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "url": "http://127.0.0.1:8381"
+    }
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "cpu": {
+      "logical_cores": 20,
+      "physical_cores": 10,
+      "processor": "Intel64 Family 6 Model 62 Stepping 4, GenuineIntel"
+    },
+    "ram": {
+      "total_bytes": 34280296448,
+      "available_bytes": 23403208704
+    },
+    "gpu": {
+      "available": true,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce GTX 1660 Ti",
+          "vram": "6144 MiB",
+          "driver": "621.47"
+        }
+      ]
+    },
+    "packages": {
+      "psutil": "7.2.2"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "last_updated_utc": "2026-12-21T13:25:39.206084+00:00",
+  "result": {
+    "num_questions": 1,
+    "num_evaluated": 1,
+    "num_errors": 0,
+    "accuracy": 1.0,
+    "legacy_accuracy": 1.0,
+    "pass": 1,
+    "fail": 0,
+    "unparseable": 0,
+    "mean_latency": 18.06,
+    "latency_p50": 18.06,
+    "latency_p95": 18.06,
+    "truncated": 0,
+    "total_tokens": 982
+  }
+}

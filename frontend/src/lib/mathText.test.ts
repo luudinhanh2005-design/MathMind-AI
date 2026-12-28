@@ -114,6 +114,18 @@ describe("parseMathLines", () => {
     ]);
   });
 
+  it("nhận diện \\boxed{...} đứng lẻ ngoài $...$ thành inline math", () => {
+    const lines = parseMathLines(
+      "Đáp án: \\boxed{\\frac{\\sqrt{5}}{2} + \\frac{7}{2}}"
+    );
+    expect(lines).toHaveLength(1);
+    expect(
+      lines[0]
+        .filter((s) => s.kind === "inline")
+        .map((s) => (s as { kind: "inline"; expr: string }).expr)
+    ).toEqual(["\\boxed{\\frac{\\sqrt{5}}{2} + \\frac{7}{2}}"]);
+  });
+
   it("render hệ phương trình \\begin{cases}...\\end{cases} thành khối display", () => {
     const text = "Giải hệ phương trình:\n\\begin{cases} 2x + y = 5 \\\\ 3x - 2y = 4 \\end{cases}";
     const displays = displayExpressions(text);

@@ -9,6 +9,7 @@ import {
   type GradeResult,
   type PracticeConfig,
   type PracticeSession,
+  type QuestionType,
   type SessionItem,
   type TopicMeta,
 } from "../types/practice";
@@ -147,26 +148,57 @@ export function usePracticeSession(onChanged?: () => void) {
     [api]
   );
 
+  const launch = useCallback(
+    (nextConfig: PracticeConfig, difficulty: string, initial?: GeneratedQuestion) => {
+      const fresh: PracticeSession = {
+        id: newId(),
+        config: { ...nextConfig },
+        difficulty,
+        mode: "normal",
+        items: [],
+        queue: initial ? [initial] : [],
+        streakCorrect: 0,
+        streakWrong: 0,
+        startedAt: Date.now(),
+        questionStartedAt: Date.now(),
+      };
+      sessionRef.current = fresh;
+      setSession(fresh);
+      setQuestion(null);
+      setResult(null);
+      setError("");
+      setPhase("loading");
+      void fetchQuestion(fresh);
+    },
+    [fetchQuestion]
+  );
+
   const start = useCallback(() => {
-    const fresh: PracticeSession = {
-      id: newId(),
-      config: { ...config },
-      difficulty: config.difficulty,
-      mode: "normal",
-      items: [],
-      queue: [],
-      streakCorrect: 0,
-      streakWrong: 0,
-      startedAt: Date.now(),
-      questionStartedAt: Date.now(),
-    };
-    sessionRef.current = fresh;
-    setSession(fresh);
-    setQuestion(null);
-    setResult(null);
-    setError("");
-    void fetchQuestion(fresh);
-  }, [config, fetchQuestion]);
+    launch(config, config.difficulty);
+  }, [config, launch]);
+
+  const startTopic = useCallback(
+    (topic: string, difficulty: string) => {
+      const nextConfig: PracticeConfig = { ...config, topic, difficulty };
+      setConfig(nextConfig);
+      launch(nextConfig, difficulty);
+    },
+    [config, launch]
+  );
+
+  const startQuestion = useCallback(
+    (initial: GeneratedQuestion, topic: string, difficulty: string) => {
+      const nextConfig: PracticeConfig = {
+        ...config,
+        topic,
+        difficulty,
+        questionType: (initial.question_type as QuestionType) || config.questionType,
+      };
+      setConfig(nextConfig);
+      launch(nextConfig, difficulty, initial);
+    },
+    [config, launch]
+  );
 
   const submit = useCallback(
     async (answer: string) => {
@@ -299,6 +331,8 @@ export function usePracticeSession(onChanged?: () => void) {
     answered,
     goal,
     start,
+    startTopic,
+    startQuestion,
     submit,
     next,
     retry,

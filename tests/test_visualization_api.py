@@ -26,7 +26,7 @@ from app.core.security import (  # noqa: E402
 from app.db.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models.user import User  # noqa: E402
-from app.models.visualization import Visualization  # noqa: E402
+from app.models.visualization import Visualization, VisualizationEvent  # noqa: E402
 
 engine = create_engine(
     "sqlite://",
@@ -122,10 +122,12 @@ def _with_overrides():
 
 @pytest.fixture(autouse=True)
 def _clean_and_reset():
+    session.query(VisualizationEvent).delete()
     session.query(Visualization).delete()
     session.commit()
     visualizations_api._RATE_BUCKETS.clear()
     yield
+    session.query(VisualizationEvent).delete()
     session.query(Visualization).delete()
     session.commit()
     visualizations_api._RATE_BUCKETS.clear()
@@ -371,3 +373,105 @@ def test_guest_rate_limit(monkeypatch):
         json={"spec": _spec()},
     )
     assert other.status_code == 200
+
+
+def test_public_gallery_search_by_title_and_pagination():
+    for title, visibility in [
+        ("Parabol vui", "public"),
+        ("Parabol buon", "public"),
+        ("Duong tron", "public"),
+        ("Parabol rieng", "private"),
+    ]:
+        res = client.post(
+            "/api/visualizations",
+            json={"title": title, "spec": _spec(), "visibility": visibility},
+            headers=_auth("owner-token"),
+        )
+        assert res.status_code == 201, res.text
+
+    all_items = client.get("/api/visualizations/public?limit=2&offset=0")
+    assert all_items.status_code == 200
+    assert all_items.json()["total"] == 3
+    assert len(all_items.json()["items"]) == 2
+
+    search = client.get("/api/visualizations/public?q=parabol")
+    assert search.status_code == 200
+    body = search.json()
+    assert body["total"] == 2
+    assert all("Parabol" in item["title"] for item in body["items"])
+
+    page2 = client.get("/api/visualizations/public?limit=2&offset=2")
+    assert page2.json()["total"] == 3
+    assert len(page2.json()["items"]) == 1
+
+
+def test_visualization_events_and_student_analytics():
+    created = client.post(
+        "/api/visualizations",
+        json={"title": "Hinh cua toi", "spec": _spec(), "visibility": "private"},
+        headers=_auth("owner-token"),
+    )
+    viz_id = created.json()["id"]
+
+    for event_type, detail in [
+        ("view", "Hinh cua toi"),
+        ("param_change", "a=2"),
+        ("save", "Hinh cua toi"),
+    ]:
+        res = client.post(
+            "/api/visualizations/events",
+            json={
+                "event_type": event_type,
+                "visualization_id": viz_id,
+                "detail": detail,
+            },
+            headers=_auth("owner-token"),
+        )
+        assert res.status_code == 201, res.text
+
+    # Khách (không token) vẫn ghi nhận được nhưng không gắn user.
+    guest = client.post(
+        "/api/visualizations/events",
+        json={"event_type": "view", "detail": "guest"},
+    )
+    assert guest.status_code == 201
+    assert guest.json()["user_id"] is None
+
+    stats = client.get("/api/analytics/visualizations", headers=_auth("owner-token"))
+    assert stats.status_code == 200, stats.text
+    data = stats.json()
+    assert data["views"] == 1
+    assert data["saves"] == 1
+    assert data["param_changes"] == 1
+    assert data["total"] == 3
+    assert data["recent"][0]["title"] == "Hinh cua toi"
+
+    other = client.get("/api/analytics/visualizations", headers=_auth("other-token"))
+    assert other.json()["total"] == 0
+
+
+def test_ai_suggest_endpoint_uses_sympy_verification(monkeypatch):
+    from app.api import visualizations as api_module
+
+    monkeypatch.setattr(
+        api_module,
+        "suggest_visualization_with_ai",
+        lambda payload: api_module.from_expression(
+            api_module.FromExpressionRequest(
+                expression=payload.expression, kind=payload.kind, space=payload.space
+            )
+        ),
+    )
+    res = client.post(
+        "/api/visualizations/ai-suggest",
+        json={"expression": "x^2 - 2*x - 3"},
+    )
+    assert res.status_code == 200, res.text
+    assert res.json()["spec"]["kind"] == "graph2d"
+    assert res.json()["errors"] == []
+
+    bad = client.post(
+        "/api/visualizations/ai-suggest",
+        json={"expression": "__import__('os')"},
+    )
+    assert bad.status_code == 422

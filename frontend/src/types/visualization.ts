@@ -7,11 +7,17 @@ export type VizExpressionKind =
   | "parametric"
   | "polar"
   | "inequality"
-  | "implicit";
+  | "implicit"
+  | "parametric_surface";
 
 export type VizInequality = ">" | ">=" | "<" | "<=";
 export type VizVisibility = "private" | "unlisted" | "public";
-export type VizKind = "graph2d" | "geometry2d" | "numberline";
+export type VizKind =
+  | "graph2d"
+  | "graph3d"
+  | "geometry2d"
+  | "geometry3d"
+  | "numberline";
 
 export interface VizViewport {
   x: [number, number];
@@ -24,9 +30,12 @@ export interface VizExpression {
   expression: string;
   x_expression: string;
   y_expression: string;
+  z_expression?: string;
   domain?: [number, number] | null;
   t_range?: [number, number] | null;
   theta_range?: [number, number] | null;
+  u_range?: [number, number] | null;
+  v_range?: [number, number] | null;
   inequality: VizInequality;
   color: string;
   visible: boolean;
@@ -46,10 +55,24 @@ export interface VizParameter {
 export interface VizMarker {
   x: number;
   y: number;
+  z?: number | null;
   label: string;
   kind: string;
   color: string;
   step_id?: string | null;
+  highlight?: boolean;
+  note?: string;
+}
+
+export interface VizParameterMilestone {
+  name: string;
+  value: number;
+  label: string;
+  note: string;
+  kind: string;
+  x?: number | null;
+  y?: number | null;
+  color?: string;
 }
 
 export interface VizAnalysis {
@@ -62,6 +85,9 @@ export interface VizAnalysis {
   extrema?: { x: number; y: number; type: string }[];
   intersections?: { x: number; y: number }[];
   verified_by?: string;
+  is_surface?: boolean;
+  z_min?: number | null;
+  z_max?: number | null;
   is_polynomial?: boolean;
   [key: string]: unknown;
 }
@@ -75,6 +101,7 @@ export interface VisualizationSpec {
   parameters: VizParameter[];
   viewport: VizViewport;
   markers: VizMarker[];
+  parameter_milestones?: VizParameterMilestone[];
   analysis: VizAnalysis;
   geometry: Record<string, unknown>;
   step_ids: string[];
@@ -82,12 +109,14 @@ export interface VisualizationSpec {
   source: string;
 }
 
-export type VizSegments = [number, number][][];
+export type VizPoint = [number, number] | [number, number, number];
+export type VizSegments = VizPoint[][];
 
 export interface VisualizationRenderResult {
   spec: VisualizationSpec;
   samples: Record<string, VizSegments>;
   markers: VizMarker[];
+  parameter_milestones?: VizParameterMilestone[];
   analysis: VizAnalysis;
   errors: string[];
 }
@@ -128,9 +157,12 @@ export function normalizeVizExpression(
     expression: "",
     x_expression: "cos(t)",
     y_expression: "sin(t)",
+    z_expression: "",
     domain: null,
     t_range: [0, Math.PI * 2],
     theta_range: [0, Math.PI * 2],
+    u_range: null,
+    v_range: null,
     inequality: ">=",
     color: "#4f46e5",
     visible: true,
@@ -150,6 +182,7 @@ export function emptyVisualizationSpec(): VisualizationSpec {
     parameters: [],
     viewport: { x: [-10, 10], y: [-8, 8] },
     markers: [],
+    parameter_milestones: [],
     analysis: {},
     geometry: {},
     step_ids: [],
@@ -213,6 +246,7 @@ export function specFromLegacyGraph(
     parameters: [],
     viewport,
     markers,
+    parameter_milestones: [],
     analysis: {},
     geometry: {},
     step_ids: options.stepIds ?? [],

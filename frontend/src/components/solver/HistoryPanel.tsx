@@ -1,5 +1,6 @@
 import { History, Trash2, X } from "lucide-react";
 import type { SolverHistoryItem } from "../../lib/solverSession";
+import { MathText } from "../MathExpr";
 
 interface Props {
   items: SolverHistoryItem[];
@@ -58,9 +59,10 @@ export function HistoryPanel({ items, onSelect, onClear, onClose }: Props) {
                 onClick={() => onSelect(item)}
                 className="w-full rounded-lg border border-slate-200 px-3 py-2 text-left transition hover:border-primary-400 hover:bg-primary-50/50 dark:border-slate-700 dark:hover:border-primary-500 dark:hover:bg-primary-900/20"
               >
-                <span className="line-clamp-2 text-sm text-slate-800 dark:text-slate-100">
-                  {item.question}
-                </span>
+                <MathText
+                  text={item.question}
+                  className="text-sm text-slate-800 dark:text-slate-100 [&_p]:line-clamp-2"
+                />
                 <span className="mt-1 block text-xs text-slate-400">
                   {formatTime(item.savedAt)}
                 </span>

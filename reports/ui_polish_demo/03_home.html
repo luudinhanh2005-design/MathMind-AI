@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 3 — Trang chủ</title>
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/inter/800.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/jetbrains-mono/400.css">
+<link rel="stylesheet" href="../../frontend/node_modules/@fontsource/jetbrains-mono/500.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; width: 1440px; }
+  .math { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  </defs>
+</svg>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur">
+  <div class="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between px-8">
+    <a class="flex items-center gap-2.5">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-secondary-600 text-white shadow-[0_6px_14px_-6px_rgba(79,70,229,.7)]"><svg class="h-5 w-5"><use href="#i-sigma"/></svg></span>
+      <span class="text-[17px] font-bold tracking-tight text-slate-900">MathMind <span class="text-primary-600">AI</span></span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+      <a class="transition hover:text-primary-600">Tính năng</a>
+      <a class="transition hover:text-primary-600">Cách hoạt động</a>
+      <a class="transition hover:text-primary-600">Chấm bài</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a class="text-sm font-semibold text-slate-600 transition hover:text-primary-600">Đăng nhập</a>
+      <button class="inline-flex items-center gap-1.5 rounded-[10px] bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgba(79,70,229,.55)] transition hover:bg-primary-700">Dùng thử miễn phí</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="relative overflow-hidden border-b border-slate-100">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,.14),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(139,92,246,.12),transparent_50%)]"></div>
+  <div class="relative mx-auto grid max-w-[1200px] items-center gap-14 px-8 pb-20 pt-16 lg:grid-cols-[1.02fr_.98fr]">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-primary-200/70 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-primary-700 shadow-sm backdrop-blur">
+        <svg class="h-3.5 w-3.5"><use href="#i-spark"/></svg> Gia sư toán AI cho học sinh Việt Nam
+      </span>
+      <h1 class="mt-6 text-[52px] font-extrabold leading-[1.08] tracking-[-0.03em] text-slate-900">
+        Học toán <span class="bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">dễ hiểu</span>,<br>tiến bộ mỗi ngày.
+      </h1>
+      <p class="mt-6 max-w-[520px] text-[17px] leading-relaxed text-slate-600">
+        Chụp ảnh đề bài, nhận lời giải từng bước bằng tiếng Việt, kèm kiểm chứng tự động. Chấm bài để biết mình mất điểm ở đâu.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <button class="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(79,70,229,.65)] transition hover:bg-primary-700">
+          Bắt đầu miễn phí <svg class="h-[18px] w-[18px]"><use href="#i-arrow"/></svg>
+        </button>
+        <button class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-[15px] font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Xem demo</button>
+      </div>
+      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-slate-500">
+        <span class="flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><svg class="h-3 w-3"><use href="#i-check"/></svg></span> Không cần thẻ</span>
+        <span class="flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><svg class="h-3 w-3"><use href="#i-check"/></svg></span> Kiểm chứng bằng SymPy</span>
+        <span class="flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><svg class="h-3 w-3"><use href="#i-check"/></svg></span> Hoàn toàn tiếng Việt</span>
+      </div>
+    </div>
+
+    <!-- Chat preview -->
+    <div class="relative">
+      <div class="absolute -inset-6 -z-10 rounded-[36px] bg-gradient-to-br from-primary-100/70 to-secondary-100/60 blur-2xl"></div>
+      <div class="rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_24px_60px_-24px_rgba(15,23,42,.25)]">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-secondary-600 text-white"><svg class="h-5 w-5"><use href="#i-spark"/></svg></span>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-900">MathMind AI</p>
+            <p class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Trực tuyến · Đang kiểm chứng</p>
+          </div>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10.5px] font-semibold text-slate-500">Ví dụ</span>
+        </div>
+        <div class="mt-4 space-y-3.5 text-[13.5px]">
+          <div class="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-slate-100 px-4 py-2.5 text-slate-800">
+            Giải phương trình <span class="math text-[15px]">x² − 5x + 6 = 0</span>
+          </div>
+          <div class="max-w-[92%] rounded-2xl rounded-bl-md border border-primary-100 bg-primary-50/70 px-4 py-3.5">
+            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary-700"><svg class="h-3.5 w-3.5"><use href="#i-brain"/></svg> Lời giải từng bước</p>
+            <div class="mt-3 space-y-1.5 text-slate-700">
+              <p>Δ = (−5)² − 4·1·6 = 1</p>
+              <p><span class="math text-[15px]">x = (5 ± 1) / 2</span></p>
+              <p class="font-semibold text-primary-800"><span class="math text-[15px]">x = 2</span> hoặc <span class="math text-[15px]">x = 3</span></p>
+            </div>
+            <div class="mt-3 flex items-center gap-2 border-t border-primary-100 pt-3 text-[11.5px] font-semibold text-emerald-700">
+              <svg class="h-3.5 w-3.5"><use href="#i-shield"/></svg> SymPy đã kiểm chứng đáp án
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1.5 pl-4 text-sm text-slate-400">
+          Nhập đề bài của bạn...
+          <span class="ml-auto flex items-center gap-2">
+            <span class="flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-500"><svg class="h-[18px] w-[18px]"><use href="#i-camera"/></svg></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-primary-600 text-white"><svg class="h-[18px] w-[18px]"><use href="#i-arrow"/></svg></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="bg-slate-50/70 py-20">
+  <div class="mx-auto max-w-[1200px] px-8">
+    <div class="mx-auto max-w-[640px] text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-600">Tính năng</p>
+      <h2 class="mt-3 text-[34px] font-extrabold tracking-[-0.02em] text-slate-900">Mọi thứ bạn cần để giỏi toán</h2>
+      <p class="mt-3 text-[15px] text-slate-500">Một ứng dụng duy nhất: giải, luyện, vẽ hình và chấm bài.</p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,.22)] lg:col-span-2">
+        <div class="flex items-start gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-600"><svg class="h-6 w-6"><use href="#i-brain"/></svg></span>
+          <div>
+            <h3 class="text-[17px] font-bold text-slate-900">Giải toán</h3>
+            <p class="mt-1.5 max-w-[520px] text-sm leading-relaxed text-slate-600">Gia sư AI hoạt động 24/7, giải thích từng bước và điều chỉnh theo trình độ của bạn.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">Gõ đề</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">Chụp ảnh</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">Đồ thị minh họa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,.22)]">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-50 text-secondary-600"><svg class="h-6 w-6"><use href="#i-chart"/></svg></span>
+        <h3 class="mt-4 text-[17px] font-bold text-slate-900">Trực quan hóa</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Vẽ đồ thị và hình học 2D tương tác, giúp bạn &ldquo;thấy&rdquo; được bản chất toán học.</p>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,.22)]">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"><svg class="h-6 w-6"><use href="#i-shield"/></svg></span>
+        <h3 class="mt-4 text-[17px] font-bold text-slate-900">Kiểm chứng SymPy</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Mọi đáp án đều được SymPy xác minh tự động trước khi hiển thị.</p>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,.22)] lg:col-span-2">
+        <div class="flex items-start justify-between gap-6">
+          <div class="flex items-start gap-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600"><svg class="h-6 w-6"><use href="#i-clip"/></svg></span>
+            <div>
+              <h3 class="text-[17px] font-bold text-slate-900">Chấm bài &amp; bắt bẫy mất điểm</h3>
+              <p class="mt-1.5 max-w-[430px] text-sm leading-relaxed text-slate-600">Chụp ảnh bài làm, chấm thang điểm 10 và chỉ rõ lỗi mất 0,25 điểm kèm bằng chứng SymPy.</p>
+            </div>
+          </div>
+          <span class="hidden shrink-0 items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-700 sm:inline-flex">Thử ngay <svg class="h-3.5 w-3.5"><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+      <div class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,.22)] lg:col-span-3">
+        <div class="flex items-center gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-600"><svg class="h-6 w-6"><use href="#i-target"/></svg></span>
+          <div class="flex flex-1 flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-[17px] font-bold text-slate-900">Cá nhân hóa</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">Lộ trình học tập và bài tập phù hợp với điểm mạnh, điểm yếu của bạn.</p>
+            </div>
+            <div class="flex gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">Theo dõi tiến độ</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">Gợi ý mỗi ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="py-20">
+  <div class="mx-auto max-w-[1200px] px-8">
+    <div class="mx-auto max-w-[620px] text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-600">Quy trình</p>
+      <h2 class="mt-3 text-[34px] font-extrabold tracking-[-0.02em] text-slate-900">Cách hoạt động</h2>
+      <p class="mt-3 text-[15px] text-slate-500">Từ đề bài đến đáp án được kiểm chứng, chỉ trong 4 bước.</p>
+    </div>
+    <div class="relative mt-14 grid gap-6 md:grid-cols-4">
+      <div class="pointer-events-none absolute left-[12%] right-[12%] top-7 hidden h-px bg-gradient-to-r from-primary-200 via-secondary-200 to-primary-200 md:block"></div>
+      <div class="relative text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-100 bg-white text-primary-600 shadow-[0_10px_20px_-12px_rgba(79,70,229,.5)]"><svg class="h-6 w-6"><use href="#i-pen"/></svg></div>
+        <p class="mt-4 text-[11px] font-bold tracking-[0.14em] text-primary-500">01</p>
+        <h3 class="mt-1 text-[15px] font-bold text-slate-900">Nhập đề bài</h3>
+        <p class="mx-auto mt-1.5 max-w-[200px] text-sm text-slate-500">Gõ đề hoặc tải ảnh đề toán.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-100 bg-white text-primary-600 shadow-[0_10px_20px_-12px_rgba(79,70,229,.5)]"><svg class="h-6 w-6"><use href="#i-camera"/></svg></div>
+        <p class="mt-4 text-[11px] font-bold tracking-[0.14em] text-primary-500">02</p>
+        <h3 class="mt-1 text-[15px] font-bold text-slate-900">AI phân tích</h3>
+        <p class="mx-auto mt-1.5 max-w-[200px] text-sm text-slate-500">Nhận diện dạng toán, tìm bài tương tự.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-100 bg-white text-primary-600 shadow-[0_10px_20px_-12px_rgba(79,70,229,.5)]"><svg class="h-6 w-6"><use href="#i-brain"/></svg></div>
+        <p class="mt-4 text-[11px] font-bold tracking-[0.14em] text-primary-500">03</p>
+        <h3 class="mt-1 text-[15px] font-bold text-slate-900">Giải từng bước</h3>
+        <p class="mx-auto mt-1.5 max-w-[200px] text-sm text-slate-500">Lời giải chi tiết, giải thích lý do.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-100 bg-white text-emerald-600 shadow-[0_10px_20px_-12px_rgba(16,185,129,.5)]"><svg class="h-6 w-6"><use href="#i-shield"/></svg></div>
+        <p class="mt-4 text-[11px] font-bold tracking-[0.14em] text-emerald-600">04</p>
+        <h3 class="mt-1 text-[15px] font-bold text-slate-900">Kiểm chứng</h3>
+        <p class="mx-auto mt-1.5 max-w-[200px] text-sm text-slate-500">SymPy xác minh đáp án tự động.</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-gradient-to-r from-primary-600 to-secondary-600 px-9 py-8 text-white shadow-[0_20px_50px_-24px_rgba(79,70,229,.7)]">
+      <div>
+        <h3 class="text-[22px] font-extrabold tracking-tight">Sẵn sàng học toán dễ hiểu hơn?</h3>
+        <p class="mt-1 text-sm text-primary-100">Bắt đầu miễn phí, không cần đăng ký.</p>
+      </div>
+      <button class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-primary-700 shadow-sm transition hover:bg-primary-50">Bắt đầu miễn phí <svg class="h-4 w-4"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-slate-200 py-8">
+  <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-8 text-sm text-slate-500">
+    <div class="flex items-center gap-2.5 font-bold text-slate-800"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-600 text-white"><svg class="h-4 w-4"><use href="#i-sigma"/></svg></span> MathMind AI</div>
+    <p>Học toán dễ hiểu · Tiếng Việt · Kiểm chứng tự động</p>
+  </div>
+</footer>
+</body>
+</html>
