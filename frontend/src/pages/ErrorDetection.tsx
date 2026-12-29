@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
+  ClipboardPaste,
   History,
   Image as ImageIcon,
   Lightbulb,
@@ -45,6 +46,7 @@ interface StepStatus {
 interface GradeResult {
   score: number;
   max_score: number;
+  graded?: boolean;
   total_deduction: number;
   deductions: Deduction[];
   step_status: StepStatus[];
@@ -110,11 +112,32 @@ function gradeLabel(value: string | undefined): string {
   return GRADES.find((item) => item.value === value)?.label ?? "Vào 10";
 }
 
+/** Có ký hiệu LaTeX/`$` để hiện khung xem trước công thức. */
+function hasMath(text: string): boolean {
+  return /[$\\]/.test(text);
+}
+
+function FormulaPreview({ text }: { text: string }) {
+  if (!hasMath(text)) return null;
+  return (
+    <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 px-3 py-2">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1">
+        Xem trước
+      </p>
+      <MathText
+        text={text}
+        className="text-sm text-slate-800 dark:text-slate-100"
+      />
+    </div>
+  );
+}
+
 function normalizeResult(raw: any): GradeResult {
   const deductions: Deduction[] = Array.isArray(raw?.deductions) ? raw.deductions : [];
   return {
     score: Number(raw?.score ?? 0),
     max_score: Number(raw?.max_score ?? 10),
+    graded: raw?.graded !== false,
     total_deduction:
       raw?.total_deduction !== undefined
         ? Number(raw.total_deduction)
@@ -148,6 +171,7 @@ export default function ErrorDetection() {
   const [grade, setGrade] = useState("lop10");
 
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageTarget, setImageTarget] = useState<"question" | "solution">("solution");
   const [imagePreview, setImagePreview] = useState("");
   const [ocrText, setOcrText] = useState("");
   const [ocrLoading, setOcrLoading] = useState(false);
@@ -206,7 +230,7 @@ export default function ErrorDetection() {
     if (captureRef.current) captureRef.current.value = "";
   };
 
-  const runOcr = (file: File) => {
+  const runOcr = (file: File, target: "question" | "solution" = "solution") => {
     const requestId = ++ocrRequestRef.current;
     setOcrLoading(true);
     setOcrWarning("");
@@ -237,7 +261,11 @@ export default function ErrorDetection() {
         setOcrText(text);
         setOcrWarning(typeof data?.warning === "string" ? data.warning : "");
         if (text.trim()) {
-          setSolution(text);
+          if (target === "question") {
+            setQuestion(text);
+          } else {
+            setSolution(text);
+          }
         }
         setOcrLoading(false);
       })
@@ -250,15 +278,38 @@ export default function ErrorDetection() {
       });
   };
 
-  const selectImageFile = (file: File) => {
+  const selectImageFile = (
+    file: File,
+    target: "question" | "solution" = "solution"
+  ) => {
     if (!file.type.startsWith("image/")) return;
     if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageTarget(target);
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
     setOcrText("");
     setResult(null);
     setError("");
-    runOcr(file);
+    runOcr(file, target);
+  };
+
+  const handlePasteImage = (
+    e: React.ClipboardEvent<HTMLTextAreaElement>,
+    target: "question" | "solution"
+  ) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of Array.from(items)) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          selectImageFile(file, target);
+          toast("Đã dán ảnh, đang đọc chữ...", "success");
+        }
+        return;
+      }
+    }
   };
 
   const handleGrade = async (e: React.FormEvent) => {
@@ -313,6 +364,70 @@ export default function ErrorDetection() {
     }, 60);
   };
 
+  const pasteFromClipboard = async (target: "question" | "solution") => {
+    const inputId = target === "question" ? "exam-question" : "exam-solution";
+    const focusTarget = () => {
+      const el = document.getElementById(inputId) as HTMLTextAreaElement | null;
+      el?.focus();
+    };
+    const withTimeout = <T,>(promise: Promise<T>): Promise<T> =>
+      Promise.race([
+        promise,
+        new Promise<T>((_, reject) =>
+          window.setTimeout(() => reject(new Error("timeout")), 4000)
+        ),
+      ]);
+    try {
+      if (!navigator.clipboard) {
+        throw new Error("Trình duyệt không hỗ trợ đọc bộ nhớ tạm");
+      }
+      // Ưu tiên ảnh nếu bộ nhớ tạm đang có ảnh (vd: ảnh chụp màn hình).
+      if (navigator.clipboard.read) {
+        try {
+          const clipboardItems = await withTimeout(navigator.clipboard.read());
+          for (const item of clipboardItems) {
+            const imageType = item.types.find((t) => t.startsWith("image/"));
+            if (imageType) {
+              const blob = await item.getType(imageType);
+              const ext = imageType.split("/")[1] || "png";
+              selectImageFile(
+                new File([blob], `clipboard.${ext}`, { type: imageType }),
+                target
+              );
+              toast("Đã dán ảnh, đang đọc chữ...", "success");
+              return;
+            }
+          }
+        } catch {
+          // Không đọc được ảnh: thử đọc chữ bên dưới.
+        }
+      }
+      if (!navigator.clipboard.readText) {
+        throw new Error("Trình duyệt không hỗ trợ đọc bộ nhớ tạm");
+      }
+      // Một số trình duyệt nhúng không hiện hộp thoại cấp quyền clipboard,
+      // khiến readText() treo mãi. Chờ tối đa 4 giây rồi chuyển sang Ctrl+V.
+      const text = await withTimeout(navigator.clipboard.readText());
+      if (!text.trim()) {
+        toast("Bộ nhớ tạm đang trống", "error");
+        focusTarget();
+        return;
+      }
+      if (target === "question") {
+        setQuestion(text);
+      } else {
+        setSolution(text);
+      }
+      setResult(null);
+      setError("");
+      toast("Đã dán nội dung", "success");
+      focusTarget();
+    } catch {
+      focusTarget();
+      toast("Ô đã được chọn sẵn. Hãy nhấn Ctrl+V để dán vào ô.", "error");
+    }
+  };
+
   const startNew = () => {
     setQuestion("");
     setSolution("");
@@ -332,25 +447,40 @@ export default function ErrorDetection() {
       <form onSubmit={handleGrade} className="space-y-5">
         <Card className="p-6 space-y-5">
           <div>
-            <label
-              htmlFor="exam-question"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
-              Đề bài
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label
+                htmlFor="exam-question"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              >
+                Đề bài
+              </label>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => pasteFromClipboard("question")}
+              >
+                <ClipboardPaste className="w-3.5 h-3.5" /> Dán
+              </Button>
+            </div>
             <textarea
               id="exam-question"
-              className="input-base"
+              className="input-base font-mono text-sm"
               rows={2}
               value={question}
+              spellCheck={false}
+              autoCapitalize="off"
+              autoCorrect="off"
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ví dụ: Giải phương trình √(2x − 1) = x − 2"
+              onPaste={(e) => handlePasteImage(e, "question")}
+              placeholder="Ví dụ: Giải phương trình √(2x − 1) = x − 2 (dán được cả ảnh: Ctrl+V)"
             />
+            <FormulaPreview text={question} />
           </div>
 
           <div>
             <p className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Ảnh bài làm (chữ viết tay)
+              Ảnh đề bài / bài làm (chữ viết tay hoặc ảnh chụp màn hình)
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
@@ -432,17 +562,23 @@ export default function ErrorDetection() {
                   className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <PenLine className="w-4 h-4" /> Văn bản đọc được từ ảnh (sửa nếu sai)
+                    <PenLine className="w-4 h-4" /> Văn bản đọc được từ ảnh
+                    {imageTarget === "question" ? " (đề bài)" : " (bài làm)"} (sửa nếu sai)
                   </span>
                 </label>
                 <textarea
                   id="exam-ocr"
                   className="input-base font-mono text-sm"
                   rows={4}
+                  spellCheck={false}
                   value={ocrText}
                   onChange={(e) => {
                     setOcrText(e.target.value);
-                    setSolution(e.target.value);
+                    if (imageTarget === "question") {
+                      setQuestion(e.target.value);
+                    } else {
+                      setSolution(e.target.value);
+                    }
                   }}
                   placeholder="Văn bản OCR sẽ hiện ở đây..."
                 />
@@ -451,20 +587,35 @@ export default function ErrorDetection() {
           </div>
 
           <div>
-            <label
-              htmlFor="exam-solution"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-            >
-              Bài làm của bạn (từng bước)
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label
+                htmlFor="exam-solution"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              >
+                Bài làm của bạn (từng bước)
+              </label>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => pasteFromClipboard("solution")}
+              >
+                <ClipboardPaste className="w-3.5 h-3.5" /> Dán
+              </Button>
+            </div>
             <textarea
               id="exam-solution"
               className="input-base font-mono text-sm"
               rows={8}
               value={solution}
+              spellCheck={false}
+              autoCapitalize="off"
+              autoCorrect="off"
               onChange={(e) => setSolution(e.target.value)}
-              placeholder={"Bước 1: ...\nBước 2: ...\nVậy x = ..."}
+              onPaste={(e) => handlePasteImage(e, "solution")}
+              placeholder={"Bước 1: ...\nBước 2: ...\nVậy x = ... (dán được cả ảnh: Ctrl+V)"}
             />
+            <FormulaPreview text={solution} />
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-end gap-3">
@@ -529,28 +680,38 @@ export default function ErrorDetection() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <div
                 className={`shrink-0 rounded-2xl px-5 py-4 text-center ${
-                  result.deductions.length === 0
+                  result.graded === false
+                    ? "bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800"
+                    : result.deductions.length === 0
                     ? "bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800"
                     : "bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800"
                 }`}
               >
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Điểm dự kiến
+                  {result.graded === false ? "Trạng thái" : "Điểm dự kiến"}
                 </p>
-                <p
-                  className={`text-4xl font-extrabold leading-tight ${
-                    result.deductions.length === 0
-                      ? "text-green-700 dark:text-green-400"
-                      : "text-primary-700 dark:text-primary-300"
-                  }`}
-                >
-                  {fmtNumber(result.score)}
-                  <span className="text-lg font-semibold text-slate-500 dark:text-slate-400">
-                    /{fmtNumber(result.max_score)}
-                  </span>
-                </p>
+                {result.graded === false ? (
+                  <p className="text-lg font-extrabold leading-tight text-amber-700 dark:text-amber-400 max-w-[9rem]">
+                    Chưa chấm được
+                  </p>
+                ) : (
+                  <p
+                    className={`text-4xl font-extrabold leading-tight ${
+                      result.deductions.length === 0
+                        ? "text-green-700 dark:text-green-400"
+                        : "text-primary-700 dark:text-primary-300"
+                    }`}
+                  >
+                    {fmtNumber(result.score)}
+                    <span className="text-lg font-semibold text-slate-500 dark:text-slate-400">
+                      /{fmtNumber(result.max_score)}
+                    </span>
+                  </p>
+                )}
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {result.deductions.length === 0
+                  {result.graded === false
+                    ? "Cần giáo viên kiểm tra"
+                    : result.deductions.length === 0
                     ? "Không mất điểm"
                     : `Trừ ${fmtNumber(result.total_deduction)}đ`}
                 </p>

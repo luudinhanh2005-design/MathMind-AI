@@ -613,6 +613,16 @@ def _strip_derivative_notation(text: str) -> str:
     return value
 
 
+_GEOMETRY_LABEL_RE = re.compile(r"^[A-Z]{2,}(?:_\{?[A-Za-z0-9]+\}?)?$")
+
+
+def _is_geometry_label(divisor: str) -> bool:
+    """Tên đoạn thẳng/hình vẽ (SA, OA, AB...) — không phải ẩn bị chia."""
+
+    value = re.sub(r"\s+", "", divisor or "").strip("()")
+    return bool(_GEOMETRY_LABEL_RE.fullmatch(value))
+
+
 def _line_divisors(line: str) -> set[str]:
     """Biểu thức mẫu số/chia xuất hiện trong một dòng."""
 
@@ -643,6 +653,8 @@ def _forbidden_operations(
     }
     for divisor in _line_divisors(line):
         if _normalize_text(divisor) in previous_divisors:
+            continue
+        if _is_geometry_label(divisor):
             continue
         if not _divisor_contains_variable(divisor, var):
             continue

@@ -159,6 +159,17 @@ def _dispatch(kind: str, payload: dict[str, Any]) -> Any:
             )
         ]
 
+    if kind == "solid_steps":
+        from math_constraints.solid_steps import check_solid_steps
+
+        return [
+            _result_to_dict(item)
+            for item in check_solid_steps(
+                str(payload.get("question", "")),
+                str(payload.get("solution", "")),
+            )
+        ]
+
     if kind == "solveset":
         import sympy as sp
 

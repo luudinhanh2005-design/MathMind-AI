@@ -121,12 +121,14 @@ def split_steps(solution: str) -> list[dict[str, Any]]:
     raw = str(solution or "").strip()
     if not raw:
         return []
-    markers = [
-        match.start()
-        for match in re.finditer(
-            r"(?im)^\s*(?:bước|step)\s*\d+\s*[:.)-]?", raw
-        )
-    ]
+    # Nhận nhãn "Bước k" cả khi dán văn bản dính chữ (mất xuống dòng),
+    # ví dụ "...$60^\circ$.Bước 2: ..." hoặc "từng bướcBước 1: ...".
+    marker = re.compile(
+        r"(?:^|(?<=[\s.;:!?$]))\s*(?:bước|step)\s*\d+\s*(?:[:：]|[.)-](?=\s|$))"
+        r"|(?:bước|step)\s*\d+\s*[:：]",
+        re.IGNORECASE | re.MULTILINE,
+    )
+    markers = sorted({match.start() for match in marker.finditer(raw)})
     chunks: list[str]
     if len(markers) >= 2:
         chunks = []
@@ -607,6 +609,58 @@ def _check_true_answer(
         )
 
 
+def _check_solid_steps(
+    collector: _Collector, question: str, solution: str
+) -> None:
+    """Kiểm tra bước tính SA/V trong bài hình chóp (STEP-10)."""
+
+    results = _run_sandbox(
+        "solid_steps", {"question": question, "solution": solution}
+    )
+    for item in results:
+        status = str(item.get("status", "")).upper()
+        if status == "UNKNOWN":
+            continue
+        collector.machine_checks += 1
+        if status != "FAIL":
+            continue
+        message = str(item.get("message", "")).strip()
+        if not message:
+            continue
+        rule_id = str(item.get("rule_id", "STEP-10"))
+        if rule_id == "STEP-11":
+            code = "thieu_buoc_trung_gian"
+        elif rule_id in {"STEP-13", "STEP-14", "STEP-15"}:
+            code = "ket_qua_sai"
+        elif message.startswith("Bước tính thể tích sai") or (
+            rule_id == "STEP-12" and "đường sinh" not in message
+        ):
+            code = "ket_qua_sai"
+        else:
+            code = "buoc_bien_doi_sai"
+        offending = item.get("offending_value")
+        excerpt = None
+        if isinstance(offending, str) and offending:
+            text = str(solution or "")
+            position = text.find(offending)
+            if position >= 0:
+                start = max(
+                    text.rfind("\n", 0, position),
+                    text.rfind(". ", 0, position),
+                ) + 1
+                end = position + len(offending)
+                stop = text.find(".", end)
+                if stop >= 0:
+                    end = stop + 1
+                excerpt = text[start:end].strip()
+        collector.add(
+            code,
+            message,
+            rule_id=rule_id,
+            step_excerpt=excerpt or None,
+        )
+
+
 def _check_steps(
     collector: _Collector, solution: str
 ) -> None:
@@ -673,7 +727,9 @@ def _ai_review(
 
     info: dict[str, Any] = {"used": False, "note": "", "provider": None, "model": None, "step_notes": []}
     if not _ai_enabled():
-        info["note"] = "Lớp AI trình bày đang tắt (EXAM_GRADER_AI_ENABLED=0)."
+        info["note"] = (
+            "Phần nhận xét cách trình bày bằng AI đang tắt, không ảnh hưởng điểm."
+        )
         return info
     rubric_codes = ", ".join(rule["code"] for rule in load_rubric()["rules"])
     prompt = (
@@ -758,6 +814,24 @@ def _ai_review(
 # ---------------------------------------------------------------------------
 
 
+def _safe_step_excerpt(text: str, limit: int = 400) -> str:
+    """Cắt gọn nội dung bước nhưng không làm đứt đôi công thức ``$...$``.
+
+    Cắt giữa công thức làm giao diện không render được và hiện chữ LaTeX thô.
+    """
+
+    norm = _normalize_space(text)
+    norm = re.sub(r"^(?:bước|step)\s*\d+\s*[:.)-]?\s*", "", norm, flags=re.IGNORECASE)
+    if len(norm) <= limit:
+        return norm
+    cut = norm[:limit]
+    if cut.count("$$") % 2 == 1:
+        cut = cut[: cut.rfind("$$")]
+    elif cut.count("$") % 2 == 1:
+        cut = cut[: cut.rfind("$")]
+    return cut.rstrip() + "…"
+
+
 def _step_status(
     steps: list[dict[str, Any]],
     deductions: list[dict[str, Any]],
@@ -786,7 +860,7 @@ def _step_status(
         status.append(
             {
                 "index": index,
-                "excerpt": _normalize_space(step["text"])[:180],
+                "excerpt": _safe_step_excerpt(step["text"]),
                 "verdict": verdict,
                 "note": note_text,
             }
@@ -828,6 +902,7 @@ def grade_exam(
     _check_answer(collector, question, conclusion)
     _check_true_answer(collector, question, solution, roots)
     _check_steps(collector, solution)
+    _check_solid_steps(collector, question, solution)
 
     ai_info = (
         _ai_review(collector, question, solution)
@@ -863,7 +938,15 @@ def grade_exam(
         for item in deductions
         if item.get("source") == "sympy"
     )
-    if collector.needs_review:
+    graded = bool(collector.machine_checks or deductions)
+    if not graded:
+        score = 0.0
+        total_deduction = 0.0
+        confidence = "low"
+        collector.review(
+            "Chưa chấm được: hệ thống chưa có luật kiểm tra cho dạng đề này. Hãy kiểm tra thủ công."
+        )
+    elif collector.needs_review:
         confidence = "low"
     elif not roots and not collector.machine_checks:
         confidence = "low"
@@ -875,15 +958,17 @@ def grade_exam(
     else:
         confidence = "high"
 
-    summary = (
-        "Không phát hiện lỗi mất điểm."
-        if not deductions
-        else f"Có {len(deductions)} lỗi bị trừ {total_deduction:g} điểm."
-    )
+    if not graded:
+        summary = "Chưa chấm được: hệ thống chưa có luật kiểm tra cho dạng đề này."
+    elif not deductions:
+        summary = "Không phát hiện lỗi mất điểm."
+    else:
+        summary = f"Có {len(deductions)} lỗi bị trừ {total_deduction:g} điểm."
 
     return {
         "score": score,
         "max_score": max_score,
+        "graded": graded,
         "total_deduction": total_deduction,
         "deductions": deductions,
         "step_status": step_status,

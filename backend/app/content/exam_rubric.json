@@ -12,7 +12,7 @@
     "provided_by": "Người dùng cung cấp ngày 22/12/2026",
     "note": "Văn bản do người dùng cung cấp, chưa đối chiếu số hiệu văn bản gốc; giáo viên Toán cần duyệt trước khi dùng chính thức."
   },
-  "scoring_note": "Mỗi lỗi máy tự kiểm tra được trừ 0,25 điểm trên tổng điểm 10, làm tròn tổng điểm đến 0,25; phần chưa tự kiểm tra được ghi vào manual_rules để giáo viên xem, không tự trừ điểm. Khi có lỗi biến đổi ở bước trên, hệ thống không trừ thêm lỗi kết luận/kết quả phía dưới (quy tắc 'sai trên, dưới bỏ'). Hệ thống chưa chấm theo barem điểm từng ý của đề.",
+  "scoring_note": "Mỗi lỗi được trừ theo mức điểm riêng của từng ý trong bảng (0,25 đến 1,0 điểm) thay vì trừ đều 0,25: sai kết quả cuối trừ 1,0; sai bước biến đổi hoặc mất nghiệm trừ 0,5; thiếu điều kiện hoặc thiếu bước trung gian trừ 0,25. Làm tròn tổng điểm đến 0,25; phần chưa tự kiểm tra được ghi vào manual_rules để giáo viên xem, không tự trừ điểm. Khi có lỗi biến đổi ở bước trên, hệ thống không trừ thêm lỗi kết luận/kết quả phía dưới (quy tắc 'sai trên, dưới bỏ'). Hệ thống chưa chấm theo barem điểm từng ý của đề.",
   "rules": [
     {
       "code": "thieu_dieu_kien_xac_dinh",
@@ -29,7 +29,7 @@
     {
       "code": "nghiem_ngoai_lai",
       "label": "Quên đối chiếu điều kiện xác định để nhận/loại nghiệm",
-      "points": 0.25,
+      "points": 0.5,
       "grades": ["lop10", "thpt"],
       "group": "dai_so_giai_tich",
       "topic": "Căn thức & rút gọn biểu thức; Phương trình & bất phương trình",
@@ -41,7 +41,7 @@
     {
       "code": "quen_truong_hop_a_bang_0",
       "label": "Quên xét trường hợp hệ số a = 0 ở phương trình bậc hai có tham số",
-      "points": 0.25,
+      "points": 0.5,
       "grades": ["lop10", "thpt"],
       "group": "dai_so_giai_tich",
       "topic": "Phương trình bậc hai & Hệ thức Vi-ét",
@@ -53,7 +53,7 @@
     {
       "code": "ket_luan_thieu_nghiem",
       "label": "Kết luận thiếu nghiệm",
-      "points": 0.25,
+      "points": 0.5,
       "grades": ["lop10", "thpt"],
       "group": "dai_so_giai_tich",
       "topic": "Phương trình & bất phương trình",
@@ -65,31 +65,43 @@
     {
       "code": "ket_qua_sai",
       "label": "Kết quả cuối chưa đúng",
-      "points": 0.25,
+      "points": 1,
       "grades": ["lop10", "thpt"],
       "group": "dai_so_giai_tich",
       "topic": "Phương trình & bất phương trình",
       "source_ref": "Bổ sung của hệ thống: đối chiếu kết quả với đáp án SymPy",
-      "rule_ids": ["EXO-01"],
+      "rule_ids": ["EXO-01", "STEP-10", "STEP-12", "STEP-13", "STEP-14", "STEP-15"],
       "auto": true,
       "fix": "Thay ngược kết quả vào phương trình gốc để kiểm tra; đối chiếu với đáp án do SymPy giải và sửa lại phép tính sai dấu."
     },
     {
       "code": "buoc_bien_doi_sai",
       "label": "Biến đổi giữa các bước không tương đương",
-      "points": 0.25,
+      "points": 0.5,
       "grades": ["lop10", "thpt"],
       "group": "nguyen_tac_chung",
       "topic": "Sai trên, dưới bỏ; biến đổi phương trình",
       "source_ref": "Phần 1 – quy tắc 1 (Sai trên, dưới bỏ)",
-      "rule_ids": ["STEP-01", "STEP-02", "STEP-03", "STEP-04"],
+      "rule_ids": ["STEP-01", "STEP-02", "STEP-03", "STEP-04", "STEP-10", "STEP-12"],
       "auto": true,
       "fix": "Xem lại phép biến đổi giữa hai bước: có thể sai dấu, chia cho biểu thức có thể bằng 0 hoặc bình phương hai vế làm xuất hiện nghiệm ngoại lai. Sửa từ bước sai trước."
     },
     {
+      "code": "thieu_buoc_trung_gian",
+      "label": "Nhảy cóc, thiếu bước trung gian",
+      "points": 0.25,
+      "grades": ["lop10", "thpt"],
+      "group": "nguyen_tac_chung",
+      "topic": "Trình bày lời giải – thiếu bước tính toán",
+      "source_ref": "Phần 1 – quy tắc chấm từng ý; Phần 3 – mục 2 (bước nhảy cóc, thiếu căn cứ)",
+      "rule_ids": ["STEP-11"],
+      "auto": true,
+      "fix": "Ghi đủ bước trung gian trước khi kết luận: tính diện tích đáy S_ABC rồi thay vào công thức V = (1/3)·S_ABC·SA."
+    },
+    {
       "code": "ket_qua_khong_hop_le",
       "label": "Kết quả không hợp lệ theo điều kiện đề bài",
-      "points": 0.25,
+      "points": 0.5,
       "grades": ["lop10", "thpt"],
       "group": "dai_so_giai_tich",
       "topic": "Giải bài toán bằng cách lập phương trình; Toán thực tế; Hình học",

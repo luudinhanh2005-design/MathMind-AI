@@ -38,9 +38,15 @@ def test_rubric_is_data_driven_and_uses_quarter_point():
         "buoc_bien_doi_sai",
         "ket_qua_khong_hop_le",
     } <= codes
+    points_by_code = {rule["code"]: float(rule["points"]) for rule in rubric["rules"]}
+    # Trọng số trừ điểm theo từng ý, không còn trừ đều 0,25.
+    assert points_by_code["ket_qua_sai"] == 1.0
+    assert points_by_code["buoc_bien_doi_sai"] == 0.5
+    assert points_by_code["ket_luan_thieu_nghiem"] == 0.5
+    assert points_by_code["thieu_dieu_kien_xac_dinh"] == 0.25
     for rule in rubric["rules"]:
         assert rule["label"] and rule["fix"]
-        assert float(rule["points"]) == 0.25
+        assert float(rule["points"]) >= 0.25
         assert rule["rule_ids"]
         assert rule["topic"] and rule["source_ref"]
         assert rule["auto"] is True
@@ -125,7 +131,8 @@ def test_extraneous_and_missing_domain_for_rational_equation():
     extraneous = _by_code(result)["nghiem_ngoai_lai"]
     assert extraneous["rule_id"] == "DOM-01"
     assert "2" in extraneous["evidence"]
-    assert result["score"] == 9.5
+    assert extraneous["points"] == 0.5
+    assert result["score"] == 9.25
 
 
 def test_forgot_parameter_boundary_a_equals_zero():
@@ -139,7 +146,7 @@ def test_forgot_parameter_boundary_a_equals_zero():
     deduction = _by_code(result)["quen_truong_hop_a_bang_0"]
     assert deduction["rule_id"] == "ALG-01"
     assert "a = 0" in deduction["evidence"]
-    assert result["score"] == 9.75
+    assert result["score"] == 9.5
 
 
 def test_parameter_solution_with_a_zero_case_is_not_deducted():
@@ -162,7 +169,7 @@ def test_missing_root_is_detected_by_sympy():
     deduction = _by_code(result)["ket_luan_thieu_nghiem"]
     assert "-2" in deduction["evidence"]
     assert deduction["rule_id"] == "CMP-01"
-    assert result["score"] == 9.75
+    assert result["score"] == 9.5
 
 
 def test_wrong_final_answer_is_detected():
@@ -186,7 +193,7 @@ def test_wrong_sign_answer_deducts_wrong_result_and_missing_roots():
     codes = _codes(result)
     assert "ket_qua_sai" in codes
     assert "ket_luan_thieu_nghiem" in codes
-    assert result["score"] == 9.5
+    assert result["score"] == 8.5
 
 
 def test_confirmed_step_error_is_deducted():
@@ -198,10 +205,10 @@ def test_confirmed_step_error_is_deducted():
     assert "buoc_bien_doi_sai" in _codes(result)
     deduction = _by_code(result)["buoc_bien_doi_sai"]
     assert deduction["rule_id"].startswith("STEP-")
-    assert deduction["points"] == 0.25
+    assert deduction["points"] == 0.5
     # Quy tắc "sai trên, dưới bỏ": không trừ thêm lỗi kết luận/kết quả phía dưới.
     assert _codes(result) == ["buoc_bien_doi_sai"]
-    assert result["score"] == 9.75
+    assert result["score"] == 9.5
 
 
 def test_ai_layer_off_by_default_and_explained(monkeypatch):
@@ -211,7 +218,8 @@ def test_ai_layer_off_by_default_and_explained(monkeypatch):
         "Bước 1: x^2 = 4\nVậy x = 2 hoặc x = -2.",
     )
     assert result["ai_used"] is False
-    assert "EXAM_GRADER_AI_ENABLED" in result["ai_note"]
+    assert "AI" in result["ai_note"]
+    assert "EXAM_GRADER_AI_ENABLED" not in result["ai_note"]
     assert result["score"] == 10.0
 
 
@@ -262,7 +270,7 @@ def test_conclusion_without_diacritics_still_finds_all_roots():
     codes = _codes(result)
     assert "thieu_dieu_kien_xac_dinh" in codes
     assert "nghiem_ngoai_lai" in codes
-    assert result["score"] == 9.5
+    assert result["score"] == 9.25
 
 
 def test_parameter_boundary_ignores_constant_a():
@@ -295,3 +303,305 @@ def test_parameter_boundary_uses_correct_a_zero_value():
         allow_ai=False,
     )
     assert "quen_truong_hop_a_bang_0" not in _codes(checked)
+
+
+SOLID_QUESTION = (
+    r"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$. "
+    r"Cạnh bên $SA$ vuông góc với mặt phẳng đáy $(ABC)$ và góc giữa đường thẳng $SB$ "
+    r"với mặt phẳng đáy $(ABC)$ bằng $60^\circ$. "
+    r"Tính thể tích $V$ của khối chóp $S.ABC$ theo $a$."
+)
+
+SOLID_WRONG_SOLUTION = r"""Bước 1: Xác định đường cao
+SA vuông góc với (ABC), góc giữa SB và (ABC) là 60 độ.
+Bước 2: Tính độ dài đường cao SA
+Trong tam giác vuông SAB: $SA = AB \cdot \tan 60^\circ = a\sqrt{3}$.
+Viết nhầm thành $SA = 3a$.
+Bước 3: Tính diện tích đáy
+$S_{ABC} = \frac{a^2\sqrt{3}}{4}$.
+Bước 4: Tính thể tích
+$V_{S.ABC} = \frac{1}{3} \cdot \frac{a^2\sqrt{3}}{4} \cdot 3a = \frac{a^3\sqrt{3}}{4}$."""
+
+SOLID_CORRECT_SOLUTION = r"""Bước 1: Xác định đường cao
+SA vuông góc với (ABC), góc giữa SB và (ABC) là 60 độ.
+Bước 2: Tính độ dài đường cao SA
+$SA = AB \cdot \tan 60^\circ = a\sqrt{3}$.
+Bước 3: Tính diện tích đáy
+$S_{ABC} = \frac{a^2\sqrt{3}}{4}$.
+Bước 4: Tính thể tích
+$V_{S.ABC} = \frac{1}{3} \cdot \frac{a^2\sqrt{3}}{4} \cdot a\sqrt{3} = \frac{a^3}{4}$."""
+
+
+def test_solid_wrong_height_is_detected():
+    result = grade_exam(SOLID_QUESTION, SOLID_WRONG_SOLUTION, allow_ai=False)
+    codes = _codes(result)
+    assert codes == ["buoc_bien_doi_sai"]
+    deduction = _by_code(result)["buoc_bien_doi_sai"]
+    assert deduction["rule_id"] == "STEP-10"
+    assert "SA = 3a" in deduction["evidence"]
+    assert "√3·a" in deduction["evidence"]
+    assert deduction["step_index"] == 2
+    assert result["score"] == 9.5
+
+
+def test_solid_correct_solution_gets_full_score():
+    result = grade_exam(SOLID_QUESTION, SOLID_CORRECT_SOLUTION, allow_ai=False)
+    assert result["deductions"] == []
+    assert result["score"] == 10.0
+    assert result["machine_checks"] >= 2
+
+
+def test_solid_wrong_height_detected_with_ocr_latex_angle():
+    # Đề lấy từ OCR có thể ghi $60^{\circ}$, $60^o$ hoặc 60 độ.
+    for suffix in (r"$60^{\circ}$", r"$60^o$", "60 độ", "$60°$"):
+        question = (
+            r"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$. "
+            r"Cạnh bên $SA$ vuông góc với mặt phẳng đáy $(ABC)$ và góc giữa đường thẳng $SB$ "
+            r"với mặt phẳng đáy $(ABC)$ bằng " + suffix + r". "
+            r"Tính thể tích $V$ của khối chóp $S.ABC$ theo $a$."
+        )
+        result = grade_exam(question, SOLID_WRONG_SOLUTION, allow_ai=False)
+        assert _codes(result) == ["buoc_bien_doi_sai"], suffix
+        assert _by_code(result)["buoc_bien_doi_sai"]["rule_id"] == "STEP-10", suffix
+        assert result["score"] == 9.5, suffix
+
+
+# Lời giải đúng SA, đúng V nhưng nhảy cóc (không tính S_ABC, không thay vào
+# công thức V); văn bản bị dán dính chữ nên mất xuống dòng giữa các bước.
+SOLID_NO_STEPS_SOLUTION = (
+    "ách giải từng bướcBước 1: Xác định đường cao của hình chóp"
+    r"Theo đề bài, $SA \perp (ABC)$ nên $SA$ chính là chiều cao $h$ của hình chóp $S.ABC$."
+    r"Vì $SA \perp (ABC)$ nên hình chiếu vuông góc của $SB$ lên mặt phẳng $(ABC)$ là $AB$."
+    r"Do đó, góc giữa $SB$ và $(ABC)$ là góc $\widehat{SBA} = 60^\circ$."
+    r"Bước 2: Tính độ dài đường cao $SA$"
+    r"Xét tam giác $SAB$ vuông tại $A$ (vì $SA \perp AB$), ta có:"
+    r"$$\tan(\widehat{SBA}) = \frac{SA}{AB}$$"
+    r"Suy ra:"
+    r"$$SA = AB \cdot \tan 60^\circ = a \cdot \sqrt{3} = a\sqrt{3}$$. "
+    r"Kết luận: Thể tích của khối chóp $S.ABC$ là $V = \frac{a^3}{4}$."
+)
+
+
+def test_solid_missing_volume_steps_is_detected():
+    result = grade_exam(SOLID_QUESTION, SOLID_NO_STEPS_SOLUTION, allow_ai=False)
+    assert _codes(result) == ["thieu_buoc_trung_gian"]
+    deduction = _by_code(result)["thieu_buoc_trung_gian"]
+    assert deduction["rule_id"] == "STEP-11"
+    assert "Thiếu bước tính thể tích" in deduction["evidence"]
+    assert result["score"] == 9.75
+
+
+def test_split_steps_handles_glued_text():
+    steps = split_steps(SOLID_NO_STEPS_SOLUTION)
+    assert len(steps) == 2
+    assert steps[0]["text"].startswith("Bước 1:")
+    assert steps[1]["text"].startswith("Bước 2:")
+
+
+# Đề ghi ký hiệu vuông góc (⊥ / \perp) thay vì chữ "vuông góc".
+SOLID_SYMBOL_QUESTION = (
+    r"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$. "
+    r"Biết $SA \perp (ABC)$ và góc giữa $SB$ với mặt phẳng đáy $(ABC)$ bằng $60^\circ$. "
+    r"Tính thể tích khối chóp $S.ABC$."
+)
+
+SOLID_CHAIN_SOLUTION = (
+    r"Bước 1: Do $SA \perp (ABC)$ nên $\widehat{SBA} = 60^\circ$. "
+    r"Xét tam giác $SAB$ vuông tại $A$: $SA = AB \cdot \tan 60^\circ = a\sqrt{3}$. "
+    r"Bước 2: $S_{ABC} = \frac{a^2\sqrt{3}}{4}$. "
+    r"$V = \frac{1}{3} \cdot S_{ABC} \cdot SA = \frac{a^3}{4}$. "
+    r"Kết luận: $V = \frac{a^3}{4}$."
+)
+
+
+def test_solid_result_is_checked_with_perpendicular_symbol():
+    correct = grade_exam(SOLID_SYMBOL_QUESTION, SOLID_CHAIN_SOLUTION, allow_ai=False)
+    assert correct["deductions"] == []
+    assert correct["score"] == 10.0
+    assert correct["machine_checks"] >= 1
+
+    wrong = grade_exam(
+        SOLID_SYMBOL_QUESTION,
+        SOLID_CHAIN_SOLUTION.replace(r"\frac{a^3}{4}", r"\frac{a^3}{2}"),
+        allow_ai=False,
+    )
+    assert _codes(wrong) == ["ket_qua_sai"]
+    deduction = _by_code(wrong)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-10"
+    assert "Bước tính thể tích sai" in deduction["evidence"]
+    assert wrong["score"] == 9.0
+
+
+SOLID_WRONG_VOLUME_SOLUTION = (
+    r"Bước 1: $SA = AB \cdot \tan 60^\circ = a\sqrt{3}$. "
+    r"Bước 2: $S_{ABC} = \frac{a^2\sqrt{3}}{4}$. "
+    r"$V = \frac{1}{3} \cdot S_{ABC} \cdot SA = \frac{a^3}{2}$. "
+    r"Kết luận: $V = \frac{a^3}{2}$."
+)
+
+
+def test_solid_wrong_volume_is_detected_as_wrong_result():
+    result = grade_exam(
+        SOLID_SYMBOL_QUESTION, SOLID_WRONG_VOLUME_SOLUTION, allow_ai=False
+    )
+    assert _codes(result) == ["ket_qua_sai"]
+    deduction = _by_code(result)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-10"
+    assert "Bước tính thể tích sai" in deduction["evidence"]
+    assert "SA sai" not in deduction["evidence"]
+    assert result["score"] == 9.0
+    assert result["confidence"] != "low"
+
+
+CONE_QUESTION = (
+    r"Cho hình nón có bán kính đáy $r = 3\,\text{cm}$ và góc ở đỉnh bằng $60^\circ$. "
+    r"Tính diện tích xung quanh của hình nón."
+)
+
+CONE_WRONG_SOLUTION = (
+    r"Bước 1: Góc ở đỉnh bằng $60^\circ$ nên nửa góc ở đỉnh là "
+    r"$\widehat{OSA} = 60^\circ$. "
+    r"Bước 2: $\sin(\widehat{OSA}) = \frac{SA}{OA} \implies "
+    r"SA = OA \cdot \sin 60^\circ = 3 \cdot \frac{\sqrt{3}}{2} = \frac{3\sqrt{3}}{2}$. "
+    r"Bước 3: $S_{xq} = 2\pi \cdot 3 \cdot \frac{3\sqrt{3}}{2} = 9\pi\sqrt{3}$ "
+    r"\text{ (cm}^2\text{)}."
+)
+
+CONE_CORRECT_SOLUTION = (
+    r"Bước 1: Nửa góc ở đỉnh $\widehat{OSA} = 30^\circ$. "
+    r"Bước 2: $l = \frac{r}{\sin 30^\circ} = \frac{3}{1/2} = 6$. "
+    r"Bước 3: $S_{xq} = \pi r l = \pi \cdot 3 \cdot 6 = 18\pi$ (cm$^2$)."
+)
+
+
+def test_cone_wrong_lateral_area_is_detected():
+    result = grade_exam(CONE_QUESTION, CONE_WRONG_SOLUTION, allow_ai=False)
+    assert _codes(result) == ["ket_qua_sai"]
+    deduction = _by_code(result)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-12"
+    assert "diện tích xung quanh sai" in deduction["evidence"]
+    assert "18π" in deduction["evidence"]
+    assert result["score"] == 9.0
+    assert result["confidence"] != "low"
+
+
+def test_cone_correct_solution_gets_full_score():
+    result = grade_exam(CONE_QUESTION, CONE_CORRECT_SOLUTION, allow_ai=False)
+    assert result["deductions"] == []
+    assert result["score"] == 10.0
+
+
+# Lời giải đúng có dòng tỉ số lượng giác "\sin 30^\circ = OA/SA" — không được
+# báo nhầm thành "chia hai vế cho biểu thức chứa ẩn SA".
+def test_geometry_ratio_line_is_not_flagged_as_dividing_by_variable():
+    solution = (
+        r"Bước 1: Nửa góc ở đỉnh $\widehat{OSA} = 30^\circ$. "
+        r"Bước 2: $\sin 30^\circ = \frac{OA}{SA} \implies "
+        r"SA = \frac{OA}{\sin 30^\circ} = \frac{3}{1/2} = 6$. "
+        r"Bước 3: $S_{xq} = \pi r l = \pi \cdot 3 \cdot 6 = 18\pi$ (cm$^2$)."
+    )
+    result = grade_exam(CONE_QUESTION, solution, allow_ai=False)
+    assert "buoc_bien_doi_sai" not in _codes(result)
+    assert result["deductions"] == []
+    assert result["score"] == 10.0
+    assert result["graded"] is True
+
+
+CYLINDER_QUESTION = (
+    r"Cho hình trụ có bán kính đáy $r = 3\,\text{cm}$ và chiều cao $h = 4\,\text{cm}$. "
+    r"Tính diện tích xung quanh của hình trụ."
+)
+
+
+def test_cylinder_wrong_lateral_area_is_detected():
+    wrong = grade_exam(
+        CYLINDER_QUESTION,
+        r"Bước 1: $S_{xq} = 2\pi r h = 2\pi \cdot 3 \cdot 4 = 12\pi$ (cm$^2$).",
+        allow_ai=False,
+    )
+    assert _codes(wrong) == ["ket_qua_sai"]
+    deduction = _by_code(wrong)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-13"
+    assert "24π" in deduction["evidence"]
+    assert wrong["score"] == 9.0
+    assert wrong["graded"] is True
+
+    correct = grade_exam(
+        CYLINDER_QUESTION,
+        r"Bước 1: $S_{xq} = 2\pi r h = 2\pi \cdot 3 \cdot 4 = 24\pi$ (cm$^2$).",
+        allow_ai=False,
+    )
+    assert correct["deductions"] == []
+    assert correct["score"] == 10.0
+
+
+SPHERE_QUESTION = (
+    r"Cho hình cầu có bán kính $r = 2\,\text{cm}$. Tính diện tích mặt cầu."
+)
+
+
+def test_sphere_wrong_surface_area_is_detected():
+    wrong = grade_exam(
+        SPHERE_QUESTION,
+        r"Bước 1: $S = 4\pi r^2 = 4\pi \cdot 2^2 = 8\pi$ (cm$^2$).",
+        allow_ai=False,
+    )
+    assert _codes(wrong) == ["ket_qua_sai"]
+    deduction = _by_code(wrong)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-14"
+    assert "16π" in deduction["evidence"]
+    assert wrong["score"] == 9.0
+
+    correct = grade_exam(
+        SPHERE_QUESTION,
+        r"Bước 1: $S = 4\pi r^2 = 4\pi \cdot 2^2 = 16\pi$ (cm$^2$).",
+        allow_ai=False,
+    )
+    assert correct["deductions"] == []
+    assert correct["score"] == 10.0
+
+
+FUNCTION_QUESTION = r"Cho hàm số $y = x^2 - 3x + 2$. Tính $f(2)$."
+
+
+def test_function_value_is_detected_when_wrong():
+    wrong = grade_exam(
+        FUNCTION_QUESTION,
+        r"Bước 1: $f(2) = 2^2 - 3 \cdot 2 + 2 = 2$.",
+        allow_ai=False,
+    )
+    assert _codes(wrong) == ["ket_qua_sai"]
+    deduction = _by_code(wrong)["ket_qua_sai"]
+    assert deduction["rule_id"] == "STEP-15"
+    assert wrong["score"] == 9.0
+
+    correct = grade_exam(
+        FUNCTION_QUESTION,
+        r"Bước 1: $f(2) = 2^2 - 3 \cdot 2 + 2 = 0$.",
+        allow_ai=False,
+    )
+    assert correct["deductions"] == []
+    assert correct["score"] == 10.0
+
+
+def test_function_minimum_value_is_checked():
+    question = r"Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 4x + 3$."
+    wrong = grade_exam(question, r"Bước 1: $GTNN = 0$.", allow_ai=False)
+    assert _codes(wrong) == ["ket_qua_sai"]
+    assert _by_code(wrong)["ket_qua_sai"]["rule_id"] == "STEP-15"
+    correct = grade_exam(question, r"Bước 1: $GTNN = -1$.", allow_ai=False)
+    assert correct["deductions"] == []
+    assert correct["graded"] is True
+
+
+def test_unsupported_topic_is_marked_not_graded():
+    result = grade_exam(
+        "Cho hình lập phương ABCD.A'B'C'D' cạnh a. Tính thể tích khối lập phương.",
+        r"Bước 1: $V = a^3$.",
+        allow_ai=False,
+    )
+    assert result["graded"] is False
+    assert result["score"] == 0.0
+    assert result["confidence"] == "low"
+    assert "Chưa chấm được" in result["summary"]
+    assert any("Chưa chấm được" in item for item in result["needs_review"])

@@ -94,13 +94,14 @@ def test_grade_json_returns_deductions_and_saves_history(_client):
     )
     assert response.status_code == 200, response.text
     data = response.json()
-    assert data["score"] == 9.5
+    assert data["score"] == 9.25
     assert data["max_score"] == 10.0
+    assert data["graded"] is True
     codes = [item["code"] for item in data["deductions"]]
     assert "thieu_dieu_kien_xac_dinh" in codes
     assert "nghiem_ngoai_lai" in codes
     for item in data["deductions"]:
-        assert item["points"] == 0.25
+        assert item["points"] >= 0.25
         assert item["evidence"] and item["fix"] and item["label"]
     assert data["ocr_text"] == ""
     assert data["saved"] is True
@@ -110,7 +111,7 @@ def test_grade_json_returns_deductions_and_saves_history(_client):
     assert history.status_code == 200, history.text
     body = history.json()
     assert body["total"] == 1
-    assert body["items"][0]["score"] == 9.5
+    assert body["items"][0]["score"] == 9.25
     assert body["items"][0]["question"].startswith("Giải phương trình")
     assert len(body["items"][0]["deductions"]) == len(data["deductions"])
 

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Dựng slide thuyết trình MathMind-AI từ docs/KE_HOACH_THUYET_TRINH_MATHMIND.md.
+"""Dựng slide thuyết trình MathMind-AI.
 
 Chạy: .venv/Scripts/python.exe scripts/build_slides.py
-Kết quả: docs/MathMind-ThuyetTrinh.pptx
+Ảnh: slides/assets/ — Kết quả: slides/MathMind-ThuyetTrinh.pptx
 """
 from pathlib import Path
 
@@ -14,8 +14,8 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOTS = ROOT / "docs" / "screenshots"
-OUT = ROOT / "docs" / "MathMind-ThuyetTrinh.pptx"
+SHOTS = ROOT / "slides" / "assets"
+OUT = ROOT / "slides" / "MathMind-ThuyetTrinh.pptx"
 
 # ---- Bảng màu theo DESIGN_SYSTEM.md ----
 INDIGO = RGBColor(0x4F, 0x46, 0xE5)
@@ -232,7 +232,7 @@ tf = tbox(s, 1.0, 2.45, 5.3, 4.1)
 bullets(tf, [
     ("Giải toán tiếng Việt từng bước", " — từ đề bài đến kết luận."),
     ("Kiểm chứng bằng SymPy", " — kết luận toán do công cụ tất định tính."),
-    ("Chạy local", " — model Qwen3-4B fine-tune trên máy cá nhân."),
+    ("Chạy offline", " — model Qwen3-4B fine-tune chạy ngay trên máy, không cần internet."),
     ("Giao diện học tập đầy đủ", " — giải, chấm bài, luyện tập, quản trị."),
 ], size=16, gap=14)
 
@@ -276,7 +276,7 @@ para(tf, [{"t": "↓", "b": True, "c": INDIGO, "s": 24}], first=True, space_afte
 row2 = [
     ("RAG lai", ["FAISS (BKAI, 768 chiều) + BM25 + RRF", "7.495 bài Vietnamese-MATH", "Ngưỡng cosine bỏ ngữ cảnh nhiễu"]),
     ("Công cụ toán tất định", ["SymPy: phương trình, hệ, bất phương trình", "8 builder lời giải từng bước", "39 module math_constraints"]),
-    ("LLM", ["Qwen3-4B GGUF Q4_K_M, chạy local (:8381)", "~16 token/giây trên GTX 1660 Ti", "Cloud fallback khi chính sách cho phép"]),
+    ("LLM", ["Offline: Qwen3-4B GGUF Q4_K_M, cổng 8381", "Online: Groq gpt-oss-120b, dự phòng Gemini", "~16 token/giây trên GTX 1660 Ti"]),
 ]
 for i, (title, lines) in enumerate(row2):
     x = 0.7 + i * 4.1
@@ -421,19 +421,20 @@ s = new_slide()
 header(s, "Điểm nhấn 3 — Kiểm chứng", "Không tin model — tính lại và đối chiếu luật toán", 9)
 tf = tbox(s, 0.7, 1.8, 6.0, 4.4)
 bullets(tf, [
-    ("Verifier SymPy:", " verified / unverified / failed — thà để unverified còn hơn báo failed sai; tự sửa 1 lần khi failed."),
-    ("39 module math_constraints:", " miền xác định, nghiệm ngoại lai, dấu, đơn vị, tập nghiệm, tương đương từng bước…"),
-    ("Evaluator 4 trạng thái:", " PASS / NEED_RETRY / NEED_CLOUD_FALLBACK / FAILED."),
-    ("Scope guard:", " chặn câu ngoài toán trước khi gọi model (500/500 câu toán qua, 11/11 câu ngoài toán bị chặn)."),
-], size=14.5, gap=12)
+    ("Kết quả kiểm chứng", " có 3 mức: khớp (verified), chưa đủ căn cứ (unverified), sai (failed). Thà ghi “chưa kiểm được” còn hơn báo sai."),
+    ("Bắt lỗi toán thường gặp:", " chia cho 0, căn của số âm, nghiệm ngoại lai, sai dấu, sai đơn vị."),
+    ("Bài có tham số m:", " chia từng trường hợp theo mốc m — ví dụ m = 1 là bậc nhất, m ≠ 1 mới là bậc hai."),
+    ("Chưa đạt thì sao?", " — thử lại 1 lần; vẫn chưa đạt mới chuyển cloud nếu được phép."),
+    ("Câu hỏi không phải toán:", " chặn ngay từ đầu — 500/500 câu toán qua, 11/11 câu ngoài toán bị chặn."),
+], size=14, gap=9)
 picture_fit(s, "verification-checklist.png", 6.95, 1.75, 5.65, 3.1)
 trio = [("176/176", "ca bẫy bị bắt"), ("0/168", "chấm oan"), ("≈ 8,8 ms", "p95 bộ luật")]
 for i, (v, l) in enumerate(trio):
     x = 6.95 + i * 1.95
     stat_card(s, x, 5.1, 1.8, 1.15, v, l, vsize=19)
 tf = tbox(s, 6.95, 6.33, 5.65, 0.35)
-para(tf, [{"t": "Constraint engine — kết quả benchmark lưu trong repo.", "c": SLATE500, "s": 11.5}], first=True, space_after=0)
-notes(s, "Đây là điểm khác biệt lớn nhất so với chatbot thường. Hệ thống không tin model: kết quả được tính lại và đối chiếu với luật toán học.")
+para(tf, [{"t": "Bộ luật toán — kết quả benchmark lưu trong repo.", "c": SLATE500, "s": 11.5}], first=True, space_after=0)
+notes(s, "Đây là điểm khác biệt lớn nhất so với chatbot thường. Hệ thống không tin model. Kết quả được SymPy tính lại, ra ba mức: verified là khớp, unverified là chưa đủ căn cứ, failed là sai. Hệ thống thà để unverified còn hơn báo sai, và tự sửa một lần khi failed. 39 module luật toán kiểm tra điều kiện xác định, điều kiện ràng buộc, tham số và biện luận theo tham số, nghiệm ngoại lai, dấu, đơn vị, tập nghiệm và tính tương đương từng bước. Đánh giá có bốn mức: PASS, NEED_RETRY, NEED_CLOUD_FALLBACK, FAILED. Cuối cùng, bộ chặn câu ngoài toán chặn trước khi gọi model: 500 trên 500 câu toán đi qua, 11 trên 11 câu ngoài toán bị chặn.")
 
 # =====================================================================
 # SLIDE 10 — Kiểm soát cloud và bảo mật
@@ -528,7 +529,7 @@ rows = [
     ("Retrieval (100 câu, 91 có nhãn)", "hit@1 95,6%; hit@4 98,9%; MRR 0,970", "data/evaluation/retrieval_report.json"),
     ("End-to-end (Groq gpt-oss-120b, 100 câu)", "99/100 đúng (1 câu bị cắt token)", "data/evaluation/rag_report.json"),
     ("Verifier SymPy (100 dự đoán)", "0 âm tính giả; 98/100 unverified (cố ý thận trọng)", "data/evaluation/verifier_report.json"),
-    ("Kiểm thử (20/12/2026)", "1.644 test Python pass; 131 test frontend pass; tsc -b sạch", "docs/EVALUATION.md"),
+    ("Kiểm thử (20/12/2026)", "1.644 test Python pass; 131 test frontend pass; tsc -b sạch", "data/evaluation/"),
 ]
 tw = [3.55, 5.55, 2.83]
 tbl_shape = s.shapes.add_table(len(rows), 3, Inches(0.7), Inches(1.8), Inches(sum(tw)), Inches(4.0))
@@ -560,7 +561,7 @@ for r, row in enumerate(rows):
 box(s, 0.7, 6.1, 11.93, 0.62, fill=INDIGO_SOFT, border=RGBColor(0xC7, 0xD2, 0xFE), radius=0.15)
 tf = tbox(s, 0.95, 6.1, 11.4, 0.62, anchor=MSO_ANCHOR.MIDDLE)
 para(tf, [{"t": "Lưu ý: ", "b": True, "c": INDIGO, "s": 12.5},
-          {"t": "99/100 là kết quả của model cloud Groq — không phải model local. Toàn bộ cách đo và phân tích câu sai nằm trong docs/EVALUATION.md.",
+          {"t": "99/100 là kết quả của model cloud Groq — không phải model local. Toàn bộ cách đo và phân tích câu sai nằm trong data/evaluation/.",
            "c": SLATE600, "s": 12.5}], first=True, space_after=0)
 notes(s, "Toàn bộ số liệu có báo cáo lưu trong repo. Em dẫn hai số nổi bật: bộ luật toán bắt đủ 176 ca bẫy và không chấm oan câu nào; retrieval tìm đúng bài tương tự ở top 1 gần 96%. Nếu bị hỏi về độ chính xác model local: Model local 4B yếu hơn model cloud ở bài khó; hệ thống bù bằng công cụ SymPy, RAG và bước kiểm chứng, và chỉ chuyển cloud khi chính sách cho phép. Con số 99/100 là của model cloud Groq.")
 
@@ -588,7 +589,7 @@ tf = tbox(s, 7.13, 2.45, 5.25, 4.15)
 bullets(tf, [
     "Mở rộng dữ liệu hình học.",
     "Nâng model local cho bài khó.",
-    "Bản Android (đã có kế hoạch docs/ANDROID_APK_PLAN.md).",
+    "Bản Android (đã có kế hoạch).",
     "Báo cáo tiến độ chi tiết hơn.",
 ], size=15, gap=14)
 notes(s, "Nói thẳng giới hạn: kho hình học còn ít, verifier cố ý thận trọng, hình học không gian phức tạp chưa hỗ trợ, chấm bài theo luật, model local 4B còn hạn chế với bài rất khó. Hướng phát triển: mở rộng dữ liệu hình học, nâng model local, bản Android, báo cáo tiến độ chi tiết hơn.")

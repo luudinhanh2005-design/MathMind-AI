@@ -223,7 +223,9 @@ def latex_to_sympy(text: str) -> str:
                     output.append("/")
                     continue
                 if command == "pi":
-                    output.append("pi")
+                    # Thêm khoảng trắng để "\\pi\\sqrt{3}" không dính thành
+                    # "pisqrt(3)" (bị hiểu nhầm thành tích các chữ cái).
+                    output.append("pi ")
                     continue
                 if command in ("circ", "degree"):
                     output.append("*(pi/180)")
